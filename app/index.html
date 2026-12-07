@@ -616,7 +616,7 @@
       <a class="pill ytbtn notr" href="https://www.youtube.com/@CasinoRobberEU" target="_blank" rel="noopener" title="Casino Robber EU on YouTube">▶ YouTube</a>
       <label class="crsel notr" title="Language"><span aria-hidden="true">🌐</span><select id="crlang" data-langsel aria-label="Language"></select></label>
     </span>
-    <h1 class="notr">Casino <em>Robber</em><small class="build">v17</small></h1>
+    <h1 class="notr">Casino <em>Robber</em><small class="build">v18</small></h1>
   </header>
 
   <div class="card lock" id="lock">
@@ -643,8 +643,8 @@
           <div class="seg" id="filter">
             <button class="on" data-f="all" type="button">All</button>
             <button data-f="hard" type="button">Hard</button>
-            <button data-f="soft" type="button">Soft</button>
             <button data-f="pair" type="button">Pairs</button>
+            <button data-f="soft" type="button">Soft</button>
             <button data-f="weak" type="button" title="Hands you got wrong before">Mistakes</button>
           </div>
           <div class="seg" id="speed" hidden>
@@ -1086,7 +1086,7 @@
      S.lv[cell]: last answer in any practice mode (1 right, 0 wrong) · S.lc[cell]: last answer in the real shoe with bets and the count.
      Step 1: all of lv right → bets + count unlock · Step 2: all of lc right → deviations unlock. */
   var CELLS = []; ["H17", "H16", "H15", "H14", "H13", "H12", "H11", "H10", "H9", "H8", "S9", "S8", "S7", "S6", "S5", "S4", "S3", "S2", "P11", "P10", "P9", "P8", "P7", "P6", "P5", "P4", "P3", "P2"].forEach(function (k) { [2, 3, 4, 5, 6, 7, 8, 9, 10, 11].forEach(function (u) { CELLS.push(k + "|" + u); }); });
-  var GROUPS = [["slo", "S", 1, "Soft hands vs low cards (2–6)"], ["shi", "S", 0, "Soft hands vs high cards (7–A)"], ["hlo", "H", 1, "Hard hands vs low cards (2–6)"], ["hhi", "H", 0, "Hard hands vs high cards (7–A)"], ["plo", "P", 1, "Pairs vs low cards (2–6)"], ["phi", "P", 0, "Pairs vs high cards (7–A)"]];
+  var GROUPS = [["hlo", "H", 1, "Hard hands vs low cards (2–6)"], ["hhi", "H", 0, "Hard hands vs high cards (7–A)"], ["plo", "P", 1, "Pairs vs low cards (2–6)"], ["phi", "P", 0, "Pairs vs high cards (7–A)"], ["slo", "S", 1, "Soft hands vs low cards (2–6)"], ["shi", "S", 0, "Soft hands vs high cards (7–A)"]];
   function inGroup(ck, g) { if (!g) return true; var u = +ck.split("|")[1]; return ck[0] === g[1] && (g[2] ? u <= 6 : u >= 7); }
   function LV() {   /* older stats: a cell never missed counts as right, a missed one as still to fix */
     if (!S.lv) { S.lv = {}; Object.keys(S.cells || {}).forEach(function (ck) { var c = S.cells[ck]; if (c[0]) S.lv[ck] = c[1] ? 0 : 1; }); }
