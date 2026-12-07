@@ -333,6 +333,8 @@
   /* ---------- casino ---------- */
   .tabs.t6 { grid-template-columns: repeat(6, 1fr); }
   .tabs.t4 { grid-template-columns: repeat(4, 1fr); }
+  .tabs.t3 { grid-template-columns: repeat(3, 1fr); }
+  body.nocount .cnt-only, body.nocount .tabs [data-v=count] { display: none !important; }
   #v-stats .kpis { grid-template-columns: repeat(3, 1fr); }
   .tabs.t6 button { font-size: 12px; padding-left: 2px; padding-right: 2px; }
   .pill { border: 1px solid var(--line); background: rgba(20, 6, 8, .3); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
@@ -604,7 +606,7 @@
 
   <div class="app">
     <div class="card">
-      <nav class="tabs t4" role="tablist">
+      <nav class="tabs t4" id="tabs" role="tablist">
         <button class="on" data-v="play" type="button">Practice</button>
         <button data-v="chart" type="button">Chart</button>
         <button data-v="count" type="button">Count</button>
@@ -798,12 +800,12 @@
         </div>
         <div class="rows" id="cats"></div>
         <div class="net" id="net"></div>
-        <div class="gtitle">Card counting</div>
-        <div class="rows" id="crows"></div>
+        <div class="gtitle cnt-only">Card counting</div>
+        <div class="rows cnt-only" id="crows"></div>
         <div class="gtitle" hidden>Casino</div>
         <div class="rows" id="krows" hidden></div>
         <div class="lb"><div class="gtitle">Leaderboard</div>
-          <div class="seg" id="lbtabs"><button class="on" data-l="basic" type="button">Basic strategy</button><button data-l="deck" type="button">Deck speed</button><button data-l="cas" type="button" hidden>Casino</button><button data-l="shoe" type="button">Best shoe</button></div>
+          <div class="seg" id="lbtabs"><button class="on" data-l="basic" type="button">Basic strategy</button><button class="cnt-only" data-l="deck" type="button">Deck speed</button><button data-l="cas" type="button" hidden>Casino</button><button data-l="shoe" type="button">Best shoe</button></div>
           <div id="lbody"></div></div>
         <div class="worst"><div class="gtitle">Most missed</div><ol id="worst"></ol></div>
         <div class="foot"><span id="sync">–</span><button class="ghost" id="reset" type="button">Reset stats</button></div>
@@ -2781,7 +2783,10 @@
   $("cinfo").onclick = function () { showInfo(cm); };
   $("kinfo").onclick = function () { showInfo("casino"); };
   /* ================= TABS ================= */
+  var COUNT_ON = false;   /* Count tab switched off for now (owner's choice); set true to bring it back */
+  if (!COUNT_ON) { document.body.classList.add("nocount"); $("tabs").className = "tabs t3"; }
   function tab(v) {
+    if (v === "count" && !COUNT_ON) v = "play";
     [].forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.classList.toggle("on", b.dataset.v === v); });
     var game = v === "play" || v === "timed";
     document.body.classList.toggle("game", game || v === "count" || v === "casino"); if (game) requestAnimationFrame(sizeCards);
