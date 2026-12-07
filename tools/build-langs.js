@@ -29,6 +29,7 @@ function heads(doc, l, title, desc) {
   const set = (sel, v) => { const e = h.querySelector(sel); if (e && v) e.setAttribute("content", v); };
   set('meta[name="description"]', desc); set('meta[property="og:description"]', desc);
   set('meta[property="og:title"]', title); set('meta[property="og:url"]', url(l));
+  set('meta[property="og:image"]', SITE + "/shots/og-" + l + ".jpg");   /* share preview in the page's own language */
 }
 const plain = (html) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 
