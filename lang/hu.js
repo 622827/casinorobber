@@ -319,6 +319,10 @@
     "🔒 Unlocks with step 3: answer every hand right with the count in Practice.": "🔒 A 3. lépéssel nyílik meg: a Gyakorlásban counttal is minden kéz legyen jó.",
     "Discards": "Kidobott",
     "Like the app? Support its development": "Tetszik az app? Támogasd a fejlesztést",
+    "Deck on the clock": "Pakli stopperrel",
+    "Count one deck as fast as you can. Tap the card (or press Space) for the next one; the clock runs from the first card.": "Számolj végig egy paklit, amilyen gyorsan csak tudsz. Koppints a lapra (vagy nyomd meg a szóközt) a következőért; az óra az első laptól megy.",
+    "A full deck always adds up to 0, so 1–3 cards are secretly taken out first: the count you give at the end is the opposite of theirs.": "Egy teljes pakli countja mindig 0, ezért előtte 1–3 lapot titokban kiveszünk: a végén megadott count ezeknek az ellentettje.",
+    "Tap the card or press Space for the next one.": "Koppints a lapra, vagy nyomd meg a szóközt a következőért.",
     "Shuffle! New shoe.": "Keverés! Új cipő.",
     "Shuffle! New 6-deck shoe.": "Keverés! Új 6 paklis cipő.",
     "100 decisions": "100 döntés",
@@ -326,6 +330,7 @@
     "1 shoe played in Practice · All": "1 lejátszott cipő a Gyakorlás · Mind módban"
     };
   var TPL = {
+    deckBest: "Rekord: {1} mp",
     nowStage: "Most: {T1}",
     lock1: "🔒 A tétek és a count akkor nyílnak meg, ha minden kéz jó: {1}/{2}.", lock2: "🔒 Az eltérések akkor nyílnak meg, ha counttal is minden kéz jó: {1}/{2}.", wrongN: "{1} hibás",
       hudStreak: "Sorozat: {1}", hudBest: "Leghosszabb sorozat: {1}", lbStreak: "{1} helyes egymás után", lbTime: "{1} hiba nélkül", wellStreak: "Ügyes vagy! {1} egymás után! 🔥",

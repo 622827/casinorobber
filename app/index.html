@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=19"></script>
+<script src="/i18n.js?v=20"></script>
 <script src="/stats.js?v=2"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -310,6 +310,8 @@
   #cmode .locked { opacity: .5; } #cmode .locked::after { content: " 🔒"; font-size: .85em; }
   .support { display: block; margin: 18px auto 4px; width: fit-content; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(240, 212, 138, .3); color: var(--muted); font-size: 13px; text-decoration: none; }
   .support:hover { color: #f0d48a; border-color: #f0d48a; }
+  .tapdeck { display: grid; place-items: center; width: 100%; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
+  .tapdeck .pc { grid-area: 1 / 1; }
   .rintro { display: grid; gap: 14px; justify-items: center; padding: 0 8px; }
   .rrules { display: grid; gap: 8px; width: min(320px, 100%); }
   .rr { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-radius: 12px; background: rgba(0, 0, 0, .22); border: 1px solid rgba(244, 229, 196, .18); color: #f4e5c4; font-size: 15px; }
@@ -804,7 +806,7 @@
             <button class="on" data-m="run" type="button">Count drill</button>
             <button data-m="tc" data-step="1" type="button">True count & bet</button>
             <button data-m="dev" data-step="2" type="button">Deviations</button>
-            <button class="cnt-only" data-m="deck" type="button">Deck</button>
+            <button data-m="deck" type="button">Deck on the clock</button>
             <button class="cnt-only" data-m="table" type="button">Table</button>
           </div>
           <button class="pill info" id="cinfo" type="button" aria-label="Rules and how it works">i</button>
@@ -835,7 +837,7 @@
         <div class="gtitle" hidden>Casino</div>
         <div class="rows" id="krows" hidden></div>
         <div class="lb"><div class="gtitle">Leaderboard</div>
-          <div class="seg" id="lbtabs"><button class="on" data-l="basic" type="button">Basic strategy</button><button class="cnt-only" data-l="deck" type="button">Deck speed</button><button data-l="streak" type="button">Longest streak</button><button data-l="ctime" type="button">Longest count</button><button data-l="shoe" type="button">Best shoe</button></div>
+          <div class="seg" id="lbtabs"><button class="on" data-l="basic" type="button">Basic strategy</button><button data-l="deck" type="button">Deck speed</button><button data-l="streak" type="button">Longest streak</button><button data-l="ctime" type="button">Longest count</button><button data-l="shoe" type="button">Best shoe</button></div>
           <div id="lbody"></div></div>
         <div class="worst"><div class="gtitle">Most missed</div><ol id="worst"></ol></div>
         <div class="foot"><span id="sync">–</span><button class="ghost" id="reset" type="button">Reset stats</button></div>
@@ -1721,21 +1723,38 @@
   }
 
   /* ---------- 1) DECK: run a deck, give the running count ---------- */
+  /* One deck at your own pace: tap the card (or Space / Enter) for the next one; the clock runs from the first card.
+     1–3 cards are taken out unseen first, so the deck does not simply end at 0. */
+  var DK = null;
   function deckStart() {
-    cReset(); var d = shoe(1), hide = 1 + rnd(3), hidden = d.splice(0, hide), b = body();
-    hud("Deck drill", (52 - hide) + " cards");
-    var spot = el("div", "deckspot"); b.appendChild(spot);
-    b.appendChild(el("div", "subq", "Keep the running count. " + hide + " card" + (hide > 1 ? "s are" : " is") + " hidden, so the deck won't end at 0."));
+    cReset(); DK = null; var b = body(), r = CS().deck;
+    hud("Deck on the clock", r.best ? "Best " + r.best + " s" : "");
+    var box = el("div", "rintro");
+    box.appendChild(el("div", "subq", "Count one deck as fast as you can. Tap the card (or press Space) for the next one; the clock runs from the first card."));
+    box.appendChild(el("div", "subq", "A full deck always adds up to 0, so 1–3 cards are secretly taken out first: the count you give at the end is the opposite of theirs."));
+    var rl = el("div", "rrules"); [["2 3 4 5 6", "+1"], ["7 8 9", "0"], ["10 J Q K A", "−1"]].forEach(function (x) { var d = el("div", "rr"); d.appendChild(el("span", "", x[0])); d.appendChild(el("b", "", x[1])); rl.appendChild(d); });
+    box.appendChild(rl); b.appendChild(box);
     cidle("Count each card: 2–6 = +1 · 7–9 = 0 · 10–A = −1.");
-    var i = 0, rc = 0, t0 = performance.now();
-    ctl([{ t: "Stop", on: function () { deckStart(); } }]);
-    (function next() {
-      if (i >= d.length) return deckAsk(rc, hidden, (performance.now() - t0) / 1000);
-      var old = spot.firstChild; if (old) { old.classList.add("out"); setTimeout(function () { old.remove(); }, 250); }
-      var c = d[i++]; rc += HL(c); var ce = cardEl(c, 0); ce.style.animationDuration = Math.min(.4, cspd / 1600) + "s"; spot.appendChild(ce);
-      hud("Deck drill", (d.length - i) + " left");
-      cLater(next, cspd);
-    })();
+    ctl([{ t: "Start", primary: true, on: deckGo }]);
+  }
+  function deckGo() {
+    cReset(); var d = shoe(1), hide = 1 + rnd(3), hidden = d.splice(0, hide), b = body();
+    DK = { d: d, hidden: hidden, i: 0, rc: 0, t0: 0 };
+    hud("Deck on the clock", d.length + " left");
+    var spot = el("button", "deckspot tapdeck"); spot.type = "button"; spot.setAttribute("aria-label", "Next card"); b.appendChild(spot); DK.spot = spot;
+    b.appendChild(el("div", "subq", "Tap the card or press Space for the next one."));
+    spot.appendChild(cardEl(card(), 0, true));
+    spot.onclick = deckNext;
+    cidle("Count each card: 2–6 = +1 · 7–9 = 0 · 10–A = −1.");
+    ctl([{ t: "Stop", on: deckStart }]);
+  }
+  function deckNext() {
+    if (!DK) return;
+    if (DK.i >= DK.d.length) { var x = DK; DK = null; return deckAsk(x.rc, x.hidden, (performance.now() - x.t0) / 1000); }
+    if (!DK.t0) DK.t0 = performance.now();
+    var spot = DK.spot; [].slice.call(spot.children).forEach(function (o) { if (o.classList.contains("out")) o.remove(); else { o.classList.add("out"); setTimeout(function () { o.remove(); }, 160); } });
+    var c = DK.d[DK.i++]; DK.rc += HL(c); var ce = cardEl(c, 0); ce.style.animationDuration = ".16s"; spot.appendChild(ce);
+    hud("Deck on the clock", (DK.d.length - DK.i) + " left");
   }
   function deckAsk(rc, hidden, secs) {
     var b = body(); hud("Deck drill", secs.toFixed(1) + " s");
@@ -1925,8 +1944,8 @@
 
   /* ---------- mode switching ---------- */
   function cStart() {
-    cLocks();
-    $("cspeed").style.visibility = cm === "deck" || cm === "table" || cm === "run" ? "visible" : "hidden";
+    cLocks(); DK = null;
+    $("cspeed").style.visibility = cm === "table" || cm === "run" ? "visible" : "hidden";
     ({ run: function () { runIntro(false); }, deck: deckStart, table: tableStart, tc: tcStart, dev: devStart })[cm]();
     requestAnimationFrame(sizeCount);
   }
@@ -1945,6 +1964,7 @@
   $("cspeed").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; cspd = +b.dataset.s; [].forEach.call($("cspeed").children, function (x) { x.classList.toggle("on", x === b); }); });
   document.addEventListener("keydown", function (e) {
     if (mode !== "count" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (DK && (e.key === " " || e.key === "Enter" || e.key === "ArrowRight")) { e.preventDefault(); deckNext(); return; }
     if (STEP && (e.key === "ArrowUp" || e.key === "ArrowRight" || e.key === "+")) { e.preventDefault(); STEP.set(STEP.val + 1); }
     else if (STEP && (e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "-")) { e.preventDefault(); STEP.set(STEP.val - 1); }
     else if (e.key === "Enter") { var p = $("cctl").querySelector("button.primary:not([disabled])"); if (p) { e.preventDefault(); p.click(); } }
@@ -3033,7 +3053,7 @@
       rows.appendChild(r);
     });
     var C = CS(), cr = $("crows");
-    if (cr) { cr.textContent = ""; [["run", "Count drill"]].concat(phase() >= 1 ? [["tc", "True count"], ["bet", "Bet sizing"]] : [], phase() >= 2 ? [["dev", "Deviations"]] : []).forEach(function (x) {
+    if (cr) { cr.textContent = ""; [["run", "Count drill"], ["deck", "Deck on the clock"]].concat(phase() >= 1 ? [["tc", "True count"], ["bet", "Bet sizing"]] : [], phase() >= 2 ? [["dev", "Deviations"]] : []).forEach(function (x) {
       var c = C[x[0]], r = el("div", "row"), m = el("div", "meter"), i = el("i"); m.appendChild(i);
       (function (i, w) { requestAnimationFrame(function () { requestAnimationFrame(function () { i.style.width = w + "%"; }); }); })(i, pct(c.ok, c.n));
       r.appendChild(el("span", "", x[1])); r.appendChild(m); r.appendChild(el("span", "", c.n ? pct(c.ok, c.n) + "% · " + c.n + (x[0] === "deck" && c.best ? " · " + c.best + "s" : "") : "–")); cr.appendChild(r); }); }
@@ -3068,7 +3088,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 29;
+  var BUILD = 30;
   $("build").textContent = "v" + BUILD;
   function checkUpdate() {
     if (navigator.onLine === false) return;

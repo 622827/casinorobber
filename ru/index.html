@@ -68,7 +68,6 @@
   .devtag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6fd39a; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 0 rgba(111, 211, 154, .6); animation: pulse 2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(111, 211, 154, 0); } 100% { box-shadow: 0 0 0 0 rgba(111, 211, 154, 0); } }
   .f.road { position: relative; border-style: dashed; }
-  #roadmap .grid { grid-template-columns: repeat(2, 1fr); }
   .f.road .soon { position: absolute; top: 16px; right: 16px; font-size: 11.5px; font-weight: 600; color: var(--gold); background: rgba(240, 212, 138, .1); padding: 3px 9px; border-radius: 99px; }
   .gbtn { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 20px; border-radius: 12px; background: #fff; color: #1f1f1f; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .15s; }
   .gbtn:hover { transform: translateY(-1px); }
@@ -122,8 +121,19 @@
   }
   @media (prefers-reduced-motion: reduce) { .chipfloat { animation: none; } html { scroll-behavior: auto; } }
 </style>
-<script src="/i18n.js?v=19"></script>
+<script src="/i18n.js?v=20"></script>
 <script src="/stats.js?v=2"></script>
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -327,7 +337,6 @@
       <h2 data-t="dH" data-html="">Что <em>будет дальше</em></h2>
       <p class="sub" data-t="dSub">Casino Robber постоянно развивается. Скоро появятся эти функции, а приложение останется бесплатным.</p>
       <div class="grid">
-        <div class="f road"><span class="soon" data-t="soon">Скоро</span><div class="ic">⏱️</div><h3 data-t="d1h">Колода на время</h3><p data-t="d1p">Посчитай целую колоду как можно быстрее и поборись за место в рейтинге.</p></div>
         <div class="f road"><span class="soon" data-t="soon">Скоро</span><div class="ic">🃏</div><h3 data-t="d2h">Счёт за настоящим столом</h3><p data-t="d2p">Три игрока и дилер, раздача в порядке казино: считай каждую карту, которую видишь.</p></div>
         <div class="f road"><span class="soon" data-t="soon">Скоро</span><div class="ic">🎰</div><h3 data-t="d5h">Режим казино</h3><p data-t="d5p">Полный стол с ботами, ставками, страховкой и проверками счёта, как настоящий шуз от начала до конца.</p></div>
         <div class="f road"><span class="soon" data-t="soon">Скоро</span><div class="ic">👥</div><h3 data-t="d6h">Онлайн-стол</h3><p data-t="d6p">Садись за один стол с друзьями и играйте вместе из разных мест.</p></div>
