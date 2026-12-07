@@ -308,6 +308,10 @@
     "Tap a lesson to practise it.": "Koppints egy leckére a gyakorláshoz.",
     "Unlocked: bets and the count!": "Feloldva: tétek és count!",
     "Unlocked: the count deviations!": "Feloldva: a count szerinti eltérések!",
+    "Sign in with Google": "Belépés Google-lel",
+    "Save your progress": "Mentsd a haladásod",
+    "Sign in with Google so your progress is kept in the cloud, works on all your devices and gets you on the leaderboard. Your guest progress comes with you.": "Lépj be Google-lel: így a haladásod a felhőben marad, minden eszközödön elérhető, és felkerülsz a ranglistára. A vendégként elért eredményeid is jönnek veled.",
+    "Not now": "Most nem",
     "Shuffle! New shoe.": "Keverés! Új cipő.",
     "Shuffle! New 6-deck shoe.": "Keverés! Új 6 paklis cipő.",
     "100 decisions": "100 döntés",
@@ -352,7 +356,7 @@
     decksLeft: "{1} pakli van hátra", decks: "{1} pakli", hard: "Kemény {1}", soft: "Soft {1}", pair: "Pár {1}"
   };
   var LANDING = {
-      dTag: "Folyamatos fejlesztés alatt", dH: "Mi <em>jön még</em>?", dSub: "A Casino Robber folyamatos fejlesztés alatt áll. Ezek a funkciók jönnek hamarosan:", d1h: "Pakli gyakorlat stopperrel", d1p: "Számolj végig egy teljes paklit a lehető leggyorsabban, és versenyezz a ranglistán.", d2h: "Számolás valódi asztalnál", d2p: "Három játékos és az osztó, kaszinó sorrendben osztva: minden látott lapot számolj.", d3h: "True count és tétméret", d3p: "Váltsd át a running countot true countra, és gyakorold, mikor kell nagyot tenni.", d4h: "Eltérések gyakorlása", d4p: "Illustrious 18 + Fab 4: tanuld meg, mikor változtatja meg a count a helyes lépést.", d5h: "Kaszinó mód", d5p: "Teljes asztal botokkal, tétekkel, biztosítással és count-ellenőrzéssel, egy valódi cipő elejétől a végéig.", d6h: "Online asztal", d6p: "Ülj le a barátaiddal egy asztalhoz, és játsszatok együtt különböző helyekről.", soon: "Hamarosan",
+      dTag: "Folyamatos fejlesztés alatt", dH: "Mi <em>jön még</em>?", dSub: "A Casino Robber folyamatos fejlesztés alatt áll. Ezek a funkciók jönnek hamarosan, és az app ingyenes marad.", d1h: "Pakli gyakorlat stopperrel", d1p: "Számolj végig egy teljes paklit a lehető leggyorsabban, és versenyezz a ranglistán.", d2h: "Számolás valódi asztalnál", d2p: "Három játékos és az osztó, kaszinó sorrendben osztva: minden látott lapot számolj.", d3h: "True count és tétméret", d3p: "Váltsd át a running countot true countra, és gyakorold, mikor kell nagyot tenni.", d4h: "Eltérések gyakorlása", d4p: "Illustrious 18 + Fab 4: tanuld meg, mikor változtatja meg a count a helyes lépést.", d5h: "Kaszinó mód", d5p: "Teljes asztal botokkal, tétekkel, biztosítással és count-ellenőrzéssel, egy valódi cipő elejétől a végéig.", d6h: "Online asztal", d6p: "Ülj le a barátaiddal egy asztalhoz, és játsszatok együtt különböző helyekről.", soon: "Hamarosan",
     title: "Casino Robber · Tanuld meg a blackjack stratégiát és a lapszámolást", navF: "Funkciók", navPlay: "Játék", kicker: "Ingyenes blackjack tréner",
     h1: "Ne találgass.<br><em>Rabold ki a kaszinót</em> matekkal.",
     lead: "Tanuld meg a tökéletes alapstratégiát leckéről leckére, minden lépés indoklásával, aztán jöhet a Hi-Lo lapszámolás. A zsebedben, akár offline is.",
@@ -371,7 +375,7 @@
     h1h: "Tanuld meg a lépéseket", h1p: "Gyakorolj, amíg minden kézben a helyes lépést választod, és érted is, miért.",
     h2h: "Számold a lapokat", h2p: "Tartsd fejben a Hi-Lo countot egy 6 paklis cipőn át, és válaszolj jól minden ellenőrzésre.",
     h3h: "Tégy a számolás szerint", h3p: "A valódi számolással emeld a tétet, amikor a cipő neked kedvez.",
-    qH: "Kérdések", q1: "Ingyenes?", a1: "Igen. Nincs reklám, nincs fizetés, és sehol nincs benne valódi pénz.",
+    qH: "Kérdések", q1: "Ingyenes?", a1: "Igen, és az is marad: nincs előfizetés, nincs reklám, nincs alkalmazáson belüli vásárlás, és sehol nincs benne valódi pénz.",
     q2: "Kell fiók?", a2: "Nem. Azonnal kezdhetsz, az eredményed az eszközödön marad. Google-lel akkor lépj be, ha a felhőbe mentenéd, és fel akarsz kerülni a ranglistára.",
     q3: "Legális a lapszámolás?", a3: "Fejben számolni a lapokat legális, de a kaszinók magáncégek, és megkérhetik a számolót, hogy távozzon vagy ne játsszon blackjacket. A Casino Robber gyakorlójáték a blackjack matematikájának megtanulásához.",
     q4: "Hogyan telepítem?", a4: "Bökj az „App telepítése” gombra. Androidon és gépen a böngésző egy kattintással telepíti; iPhone-on megmutatjuk a két koppintást Safariban (Megosztás → Főképernyőhöz adás).",
