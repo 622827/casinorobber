@@ -79,6 +79,13 @@
   .bmc-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 12px; background: #ffdd00; color: #1f1a10; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); transition: transform .15s; }
   .bmc-btn:hover { transform: translateY(-1px); }
   #support { padding-top: 20px; }
+  .ytbox { position: relative; max-width: 760px; margin: 8px auto 22px; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); background: #000; }
+  .ytbox iframe, .ytfacade { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .ytfacade { padding: 0; cursor: pointer; background: #000; }
+  .ytfacade img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: opacity .2s; }
+  .ytfacade:hover img { opacity: 1; }
+  .ytplay { position: absolute; left: 50%; top: 50%; width: 74px; height: 52px; margin: -26px 0 0 -37px; border-radius: 14px; background: #ff0033; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
+  .ytplay::after { content: ""; position: absolute; left: 30px; top: 15px; border-style: solid; border-width: 11px 0 11px 19px; border-color: transparent transparent transparent #fff; }
   .f h3 { margin: 0 0 6px; font-size: 18px; }
   .f p { margin: 0; color: var(--mut); font-size: 15px; }
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -117,6 +124,28 @@
 </style>
 <script src="/i18n.js?v=19"></script>
 <script src="/stats.js?v=2"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -308,6 +337,12 @@
     <section class="ytsec">
       <h2 data-t="ytH" data-html="">Научи на <em>YouTube</em>-у</h2>
       <p class="sub" data-t="ytSub">Кратке анимиране лекције: како функционише бројање карата, основна стратегија руку по руку и митови који играче коштају новца. Погледај лекцију, па је увежбај овде. (Видео снимци су за сада на мађарском, стижу и други језици.)</p>
+      <div class="ytbox" id="ytbox">
+        <button class="ytfacade" type="button" aria-label="Play the latest videos" data-umami-event="youtube_play">
+          <img src="https://i.ytimg.com/vi/OCbwZxx1Lgg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+          <span class="ytplay" aria-hidden="true"></span>
+        </button>
+      </div>
       <div class="ctas" style="justify-content:center"><a class="btn pri" href="https://www.youtube.com/@CasinoRobberEU" data-umami-event="youtube" target="_blank" rel="noopener" data-t="ytBtn">▶ Гледај на YouTube-у</a></div>
     </section>
 
@@ -372,4 +407,11 @@
 <script src="/install.js"></script>
 
 
+<script>
+  /* the YouTube player loads only after a click (until then only the thumbnail image, no YouTube cookies); plays the channel's long-form uploads, newest first */
+  (function () { var b = document.getElementById("ytbox"); if (!b) return; b.querySelector(".ytfacade").addEventListener("click", function () {
+    var f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/videoseries?list=UULF0rDiSyJim49fRMRA0WfQGA&autoplay=1&rel=0";
+    f.title = "Casino Robber EU – YouTube"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; b.textContent = ""; b.appendChild(f);
+  }); })();
+</script>
 </body></html>
