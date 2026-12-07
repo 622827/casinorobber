@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=3"></script>
+<script src="/i18n.js?v=4"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Casino Robber">
@@ -272,6 +272,13 @@
   .hands.multi .ph .hchip { min-width: 30px; height: 30px; font-size: 9.5px; }
   .ph .hchip.grow { animation: chipgrow .6s cubic-bezier(.3, 1.6, .5, 1); }
   @keyframes chipgrow { 0% { transform: scale(.4) translateY(-30px); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } }
+  .locknote { display: block; width: 100%; margin: -6px 0 10px; padding: 7px 12px; border-radius: 10px; border: 1px dashed rgba(240, 212, 138, .45); background: rgba(240, 212, 138, .07); color: #f0d48a; font: 500 12.5px/1.35 Inter, sans-serif; text-align: left; cursor: pointer; }
+  .locknote[hidden], #pgchip[hidden] { display: none; }
+  body.game .locknote { margin: -2px 0 6px; padding: 5px 10px; font-size: 11.5px; }
+  .prow { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; width: 100%; padding: 10px 12px; margin: 0 0 8px; border-radius: 12px; border: 1px solid var(--line); background: rgba(20, 6, 8, .32); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+  .prow:hover { border-color: #f0d48a; } .prow b { font-weight: 600; font-size: 13.5px; } .prow small { color: var(--muted); font-size: 12px; text-align: right; }
+  .prow .meter { grid-column: 1 / -1; } .prow.done b::after { content: " ✓"; color: #6fd39a; }
+  .ptot { font: 400 30px "Instrument Serif", serif; color: #f4e5c4; margin: 2px 0 6px; }
   .chips.pbet { margin-top: 10px; flex: none; } .chips.pbet[hidden] { display: none; } .pbet .chip { width: 56px; height: 56px; font-size: 13px; }
   .chud[hidden] { display: none; }
   /* totals hidden: add up the cards yourself; they reappear when the round is over */
@@ -634,9 +641,12 @@
           </div>
           <button class="pill" id="totbtn" type="button" title="Show or hide hand totals">Totals: on</button>
           <button class="pill" id="cntbtn" type="button" title="Show or hide the running and true count">Count: on</button>
+          <button class="pill" id="progbtn" type="button"><span aria-hidden="true">📈 </span>Progress</button>
+          <button class="pill" id="pgchip" type="button" hidden><span id="pgname"></span><span aria-hidden="true"> ✕</span></button>
           <div class="score" id="sess">Session <b>0/0</b> · Streak <b>0</b></div>
         </div>
 
+        <button class="locknote" id="locknote" type="button" hidden></button>
         <div class="table" id="table">
           <div class="lbl">Dealer</div>
           <div class="chud pcount" id="pcount" hidden></div>
@@ -1059,8 +1069,62 @@
   function save() { S.at = Date.now(); saveLocal(); clearTimeout(saveT); if (!cloud.C) return; saveT = setTimeout(pushCloud, 1500); }
   window.addEventListener("pagehide", function () { if (saveT) { clearTimeout(saveT); pushCloud(); } });
 
+  /* ---------- learning path: every chart cell (280) must be answered right; the last answer counts ----------
+     S.lv[cell]: last answer in any practice mode (1 right, 0 wrong) · S.lc[cell]: last answer in the real shoe with bets and the count.
+     Step 1: all of lv right → bets + count unlock · Step 2: all of lc right → deviations unlock. */
+  var CELLS = []; ["H17", "H16", "H15", "H14", "H13", "H12", "H11", "H10", "H9", "H8", "S9", "S8", "S7", "S6", "S5", "S4", "S3", "S2", "P11", "P10", "P9", "P8", "P7", "P6", "P5", "P4", "P3", "P2"].forEach(function (k) { [2, 3, 4, 5, 6, 7, 8, 9, 10, 11].forEach(function (u) { CELLS.push(k + "|" + u); }); });
+  var GROUPS = [["slo", "S", 1, "Soft hands vs low cards (2–6)"], ["shi", "S", 0, "Soft hands vs high cards (7–A)"], ["hlo", "H", 1, "Hard hands vs low cards (2–6)"], ["hhi", "H", 0, "Hard hands vs high cards (7–A)"], ["plo", "P", 1, "Pairs vs low cards (2–6)"], ["phi", "P", 0, "Pairs vs high cards (7–A)"]];
+  function inGroup(ck, g) { if (!g) return true; var u = +ck.split("|")[1]; return ck[0] === g[1] && (g[2] ? u <= 6 : u >= 7); }
+  function LV() {   /* older stats: a cell never missed counts as right, a missed one as still to fix */
+    if (!S.lv) { S.lv = {}; Object.keys(S.cells || {}).forEach(function (ck) { var c = S.cells[ck]; if (c[0]) S.lv[ck] = c[1] ? 0 : 1; }); }
+    return S.lv;
+  }
+  function LC() { return S.lc || (S.lc = {}); }
+  function okIn(m, ck) { return (m[ck] || 0) >= 1; }
+  function doneIn(m, g) { var n = 0, t = 0; CELLS.forEach(function (ck) { if (!inGroup(ck, g)) return; t++; if (okIn(m, ck)) n++; }); return [n, t]; }
+  function phase() {   /* an unlock is kept for good (S.unl), even if a hand is missed later */
+    var p = doneIn(LV())[0] < CELLS.length ? 0 : doneIn(LC())[0] < CELLS.length ? 1 : 2;
+    if (p > (S.unl || 0)) S.unl = p; return S.unl || 0;
+  }
+  var PG = null;    /* the lesson (group) being practised, or null */
+  function pickCell(m) {   /* 3 of 4 rounds: a cell not yet right; otherwise any cell of the lesson */
+    var all = CELLS.filter(function (ck) { return inGroup(ck, PG); }), todo = all.filter(function (ck) { return !okIn(m, ck); });
+    var from = todo.length && Math.random() < .75 ? todo : all; return from[rnd(from.length)];
+  }
+  function lockNote() {
+    var n = $("locknote"); if (!n) return; var ph = phase();
+    if (mode !== "play" || ph === 2) { n.hidden = true; return; }
+    var d = doneIn(ph ? LC() : LV()); n.hidden = false;
+    n.textContent = ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 The deviations unlock when every hand is right with the count: " + d[0] + "/" + d[1] + ".";
+  }
+  function setPG(g) {
+    PG = g; $("pgchip").hidden = !g; $("pgname").textContent = g ? g[3] : "";
+  }
+  function showProgress() {
+    var ph = phase(), m = ph ? LC() : LV(), tot = doneIn(m);
+    $("ititle").textContent = "Progress";
+    var b = $("ibody"); b.textContent = "";
+    b.appendChild(el("h4", "", ["Step 1 of 3: basic strategy", "Step 2 of 3: basic strategy with the count", "Step 3 of 3: everything unlocked"][ph]));
+    b.appendChild(el("p", "", ["Answer every hand correctly once. Then bets and the count unlock, and after that the count-based deviations.", "Now the same with bets and the count: play every hand correctly in the real shoe (All). Then the deviations unlock.", "Bets, the count and the deviations are all unlocked."][ph]));
+    b.appendChild(el("div", "ptot", tot[0] + "/" + tot[1]));
+    var mt = el("div", "meter"), mi = el("i"); mi.style.width = Math.round(tot[0] / tot[1] * 100) + "%"; mt.appendChild(mi); b.appendChild(mt);
+    b.appendChild(el("p", "subnote", "Tap a lesson to practise it."));
+    GROUPS.forEach(function (g) {
+      var d = doneIn(m, g), wrong = CELLS.filter(function (ck) { return inGroup(ck, g) && m[ck] === 0; }).length;
+      var r = el("button", "prow" + (d[0] === d[1] ? " done" : "")); r.type = "button";
+      r.appendChild(el("b", "", g[3]));
+      var sm = el("small"); sm.appendChild(el("span", "", d[0] + "/" + d[1])); if (wrong) { sm.appendChild(document.createTextNode(" · ")); sm.appendChild(el("span", "", wrong + " wrong")); } r.appendChild(sm);
+      var me = el("div", "meter"), i = el("i"); i.style.width = Math.round(d[0] / d[1] * 100) + "%"; me.appendChild(i); r.appendChild(me);
+      r.onclick = function () { $("isheet").hidden = true; if (mode !== "play") tab("play"); setFilter("all"); setPG(g); pHud(); deal(); };
+      b.appendChild(r);
+    });
+    $("isheet").hidden = false; $("isheet").querySelector(".sheetbox").scrollTop = 0;
+  }
   function record(key, u, right, chosen) {
-    if (key) { var ck = key + "|" + u, c = S.cells[ck] || (S.cells[ck] = [0, 0]); c[0]++; if (!right) c[1]++; }
+    if (key) { var ck = key + "|" + u, c = S.cells[ck] || (S.cells[ck] = [0, 0]); c[0]++; if (!right) c[1]++;
+      var ph0 = phase(); LV()[ck] = right ? 1 : 0; if (cur && cur.shoe) LC()[ck] = right ? 1 : 0;
+      var ph1 = phase(); if (ph1 > ph0) { setTimeout(function () { msg(ph1 === 1 ? "Unlocked: bets and the count!" : "Unlocked: the count deviations!"); confetti(1); }, 600); }
+      lockNote(); }
     var k = key ? cat(key) : "soft"; S.cats[k][0]++; if (right) S.cats[k][1]++;
     if ((key && best(key, u) === "R") || chosen === "R") { S.cats.surr[0]++; if (right) S.cats.surr[1]++; }
     S.n++; if (right) S.ok++;
@@ -1073,7 +1137,7 @@
 
   function weakList() {
     var out = [];
-    Object.keys(S.cells).forEach(function (ck) { var c = S.cells[ck]; if (c[1] > 0) out.push({ ck: ck, w: c[1] / c[0] + c[1] * .05 }); });
+    var m = LV(); Object.keys(m).forEach(function (ck) { var c = S.cells[ck] || [1, 1]; if (m[ck] === 0) out.push({ ck: ck, w: 1 + c[1] / c[0] }); });
     return out;
   }
   /* Practice/Timed use a hidden 6-deck shoe (cut at 75%), like the casino: cards really leave the shoe.
@@ -1100,7 +1164,7 @@
   function pSee(c) { if (cur && cur.shoe || PS.dealing) { PS.rc += HL(c); pHud(); } return c; }   /* count every card that is shown face up */
   function pHud() {
     var h = $("pcount"); if (!h) return;
-    if (filter !== "all") { h.hidden = true; $("cntbtn").hidden = true; $("table").classList.remove("hascount"); return; }
+    if (filter !== "all" || phase() === 0) { h.hidden = true; $("cntbtn").hidden = true; $("table").classList.remove("hascount"); return; }
     $("table").classList.add("hascount");
     var left = Math.max(.5, Math.round(PS.shoe.length / 26) / 2), tc = Math.floor((PS.rc || 0) / left);
     $("cntbtn").hidden = false;
@@ -1134,13 +1198,23 @@
     PS.betting = true;
   }
   function deal() {
-    if (mode === "play" && filter === "all" && !PS.betting) return askBet();
+    var ph = phase(); lockNote();
+    if (mode === "play" && filter === "all" && ph > 0 && !PS.betting) return askBet();
     PS.betting = false; $("pbet").hidden = true;
-    var p, d, hole, useShoe = filter === "all";
-    if (useShoe) {                 /* All: real 6-deck shoe, casino order */
+    var p, d, hole, useShoe = filter === "all" && ph > 0;
+    if (useShoe) {                 /* All (after step 1): real 6-deck shoe, casino order */
       if (!PS.shoe.length) pShoe();
       else if (PS.shoe.length <= PS.cut) { pShoe(); msg("Shuffle! New 6-deck shoe."); }
-      PS.dealing = true; var a = pSee(pDraw()); d = pSee(pDraw()); var b = pSee(pDraw()); PS.dealing = false; hole = pDraw(); p = [a, b];
+      var tg = PG || (ph === 1 && Math.random() < .6) ? pickCell(LC()) : null;
+      PS.dealing = true;
+      if (tg) {   /* steer this round to a hand still to learn: its cards are taken out of the real shoe */
+        var hp = handFor(tg.split("|")[0]), tu = +tg.split("|")[1];
+        var a1 = pSee(pTake(function (v) { return v === val(hp[0]); })), d1 = pSee(pTake(function (v) { return v === tu; })), b1 = pSee(pTake(function (v) { return v === val(hp[1]); }));
+        p = [a1, b1]; d = d1;
+      } else { var a = pSee(pDraw()); d = pSee(pDraw()); var b = pSee(pDraw()); p = [a, b]; }
+      PS.dealing = false; hole = pDraw();
+    } else if (filter === "all") {   /* step 1: the hands still to learn come first */
+      var ck0 = pickCell(LV()); p = handFor(ck0.split("|")[0]); d = cardOfVal(+ck0.split("|")[1]);
     } else if (filter === "weak") { /* filters: infinite deck, just the hands you want to drill */
       var wl = weakList();
       if (!wl.length) { msg("No mistakes recorded yet. Dealing random hands."); setFilter("all"); return deal(); }
@@ -1249,7 +1323,7 @@
   function pTC() { var left = Math.max(.5, Math.round(PS.shoe.length / 26) / 2); return Math.floor((PS.rc || 0) / left); }
   function bestFor(h) {
     var base = basicFor(h);
-    if (!cur.shoe || !base.key) return base;
+    if (!cur.shoe || !base.key || phase() < 2) return base;
     var L = legal(h), key = base.key, u = cur.u, tc = pTC();
     for (var k = 0; k < DEV.length; k++) {
       var d = DEV[k]; if (d.k !== key || d.u !== u) continue;
@@ -1511,7 +1585,7 @@
     else if (cur && cur.over && (e.key === " " || e.key === "Enter")) { e.preventDefault(); deal(); }
   });
   function setFilter(f) {
-    filter = f;
+    filter = f; if (f !== "all") setPG(null);
     [].forEach.call($("filter").children, function (b) { b.classList.toggle("on", b.dataset.f === f); });
   }
   var hideTot = false; try { hideTot = localStorage.getItem("bj_hidetot") === "1"; } catch (e) {}
@@ -1521,7 +1595,9 @@
   $("cntbtn").onclick = function () { hideCnt = !hideCnt; try { localStorage.setItem("bj_hidecnt", hideCnt ? "1" : "0"); } catch (e) {} applyCnt(); msg(hideCnt ? "Count hidden: keep the running count in your head." : "Count shown."); };
   $("totbtn").onclick = function () { hideTot = !hideTot; try { localStorage.setItem("bj_hidetot", hideTot ? "1" : "0"); } catch (e) {} applyTot(); msg(hideTot ? "Totals hidden: add up your cards yourself. They show again when the round ends." : "Totals shown."); };
   applyTot(); applyCnt();
-  $("filter").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; setFilter(b.dataset.f); pHud(); deal(); });
+  $("filter").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; setFilter(b.dataset.f); setPG(null); pHud(); deal(); });
+  $("progbtn").onclick = showProgress; $("locknote").onclick = showProgress;
+  $("pgchip").onclick = function () { setPG(null); deal(); };
   $("speed").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; secs = +b.dataset.t;
     [].forEach.call($("speed").children, function (x) { x.classList.toggle("on", x === b); });
@@ -2882,7 +2958,7 @@
         UP.forEach(function (u) {
           var a = best(key, u), c = el("button", "c", a); c.type = "button"; c.dataset.a = a;
           var st = S.cells[key + "|" + u];
-          if (showM && st && st[1]) { c.classList.add("miss"); c.dataset.m = st[1]; }
+          if (showM && LV()[key + "|" + u] === 0) { c.classList.add("miss"); c.dataset.m = st ? st[1] : 1; }
           c.title = longLabel(key) + " vs " + upName(u) + ": " + NAME[a];
           c.dataset.u = u; c.dataset.key = key;
           c.onclick = function () {
@@ -2980,7 +3056,7 @@
       return x !== undefined ? x : y;
     }
     var m = add(a, b); m.v = 1;
-    ["best", "tbest"].forEach(function (k) { m[k] = Math.max(a[k] || 0, b[k] || 0); });
+    ["best", "tbest", "unl"].forEach(function (k) { m[k] = Math.max(a[k] || 0, b[k] || 0); });
     if (a.count && b.count && a.count.deck && b.count.deck) m.count.deck.best = Math.min(a.count.deck.best || 1e9, b.count.deck.best || 1e9) === 1e9 ? 0 : Math.min(a.count.deck.best || 1e9, b.count.deck.best || 1e9);
     if (m.count && m.count.run) ["streak", "secs", "seen"].forEach(function (k) { m.count.run[k] = Math.max((a.count && a.count.run && a.count.run[k]) || 0, (b.count && b.count.run && b.count.run[k]) || 0); });
     m.at = Date.now(); m.synced = 0; return m;
