@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=10"></script>
+<script src="/i18n.js?v=11"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Casino Robber">
@@ -238,7 +238,7 @@
 
   /* ---------- one-screen game layout (Practice / Timed): nothing scrolls ---------- */
   body.game { height: var(--apph, 100dvh); overflow: hidden; overscroll-behavior: none; }
-  body.game .wrap { height: var(--apph, 100dvh); display: flex; flex-direction: column; padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)); }
+  body.game .wrap { position: fixed; top: 0; bottom: 0; left: 0; right: 0; height: auto; display: flex; flex-direction: column; padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)); }
   body.game header { margin-bottom: 8px; flex: none; }
   body.game header h1 { font-size: 22px; }
   body.game .app { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -616,7 +616,7 @@
       <a class="pill ytbtn notr" href="https://www.youtube.com/@CasinoRobberEU" target="_blank" rel="noopener" title="Casino Robber EU on YouTube">▶ YouTube</a>
       <label class="crsel notr" title="Language"><span aria-hidden="true">🌐</span><select id="crlang" data-langsel aria-label="Language"></select></label>
     </span>
-    <h1 class="notr">Casino <em>Robber</em><small class="build">v19</small></h1>
+    <h1 class="notr">Casino <em>Robber</em><small class="build" id="build"></small></h1>
   </header>
 
   <div class="card lock" id="lock">
@@ -3046,6 +3046,24 @@
   };
 
   /* card size follows the table's real height, so the whole game fits one screen */
+  /* ---------- automatic update: /version.json holds the live build number ----------
+     Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
+     a newer build reloads the page (progress is saved locally, so nothing is lost). */
+  var BUILD = 20;
+  $("build").textContent = "v" + BUILD;
+  function checkUpdate() {
+    if (navigator.onLine === false) return;
+    fetch("/version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !(j.v > BUILD)) return;
+      var k = "cr_upd_" + j.v; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
+      try { saveLocal(); } catch (e) {}
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (g) { if (g) g.update(); }).catch(function () {});
+      msg("Updating…"); setTimeout(function () { location.reload(); }, 700);
+    }).catch(function () {});
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") checkUpdate(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) checkUpdate(); });
+  setInterval(checkUpdate, 5 * 60000); setTimeout(checkUpdate, 3000);
   /* the real visible height (iOS home-screen apps report 100dvh shorter than the screen) */
   function appH() { document.documentElement.style.setProperty("--apph", window.innerHeight + "px"); }
   appH(); window.addEventListener("resize", appH); window.addEventListener("orientationchange", function () { setTimeout(appH, 300); });

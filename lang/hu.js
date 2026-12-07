@@ -312,6 +312,7 @@
     "Save your progress": "Mentsd a haladásod",
     "Sign in with Google so your progress is kept in the cloud, works on all your devices and gets you on the leaderboard. Your guest progress comes with you.": "Lépj be Google-lel: így a haladásod a felhőben marad, minden eszközödön elérhető, és felkerülsz a ranglistára. A vendégként elért eredményeid is jönnek veled.",
     "Not now": "Most nem",
+    "Updating…": "Frissítés…",
     "Shuffle! New shoe.": "Keverés! Új cipő.",
     "Shuffle! New 6-deck shoe.": "Keverés! Új 6 paklis cipő.",
     "100 decisions": "100 döntés",

@@ -1,7 +1,7 @@
 /* Casino Robber – offline support for the whole site.
    Pages: network first (updates arrive at once), cache when offline. Assets, Firebase SDK, fonts: cache first, refreshed in the background.
    Firestore / Google sign-in traffic is never cached. */
-var VERSION = "cr-v19";
+var VERSION = "cr-v20";
 var CORE = [
   "/", "/app/", "/privacy.html", "/firebase-config.json", "/favicon.ico", "/manifest.json",
   "/i18n.js", "/install.js", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png",
@@ -25,11 +25,11 @@ function cacheable(url) {
 function pageKey(url) { var p = url.pathname; if (p === "/app" || p.indexOf("/app/") === 0) return "/app/"; if (p === "/" || p === "/index.html") return "/"; return p; }
 self.addEventListener("fetch", function (e) {
   var req = e.request; if (req.method !== "GET") return;
-  var url = new URL(req.url); if (!cacheable(url)) return;
+  var url = new URL(req.url); if (!cacheable(url) || url.pathname === "/version.json") return;
   if (req.mode === "navigate") {
     var key = pageKey(url);
     e.respondWith(Promise.race([
-      fetch(req).then(function (r) { if (r && r.ok) { var cp = r.clone(); caches.open(VERSION).then(function (c) { c.put(key, cp); }); } return r; }),
+      fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(function (r) { if (r && r.ok) { var cp = r.clone(); caches.open(VERSION).then(function (c) { c.put(key, cp); }); } return r; }),   /* no-cache: always ask the server, the 10-minute browser cache would show an old page */
       new Promise(function (_, rej) { setTimeout(rej, 9000); })
     ]).catch(function () { return caches.match(key, { ignoreSearch: true }).then(function (r) { return r || caches.match("/app/"); }); }));
     return;

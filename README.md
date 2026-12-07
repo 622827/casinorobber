@@ -8,3 +8,7 @@ Blackjack basic strategy and Hi-Lo card counting trainer. Static site on GitHub 
 - `sw.js` offline support for the whole site (bump `VERSION` after changes)
 - Firebase project `casinorobber` (Auth: Google; Firestore EU). `firestore.rules` is a copy of the published rules.
 - Stats from the old csikoscsapat.hu page can be imported with `/app/#import=<base64 JSON>`.
+
+## Releasing a change
+
+After every change to the app, raise the build number in **both** `version.json` and `BUILD` in `app/index.html` (and `VERSION` in `sw.js`). Open apps check `/version.json` when they come back to the foreground and every 5 minutes, and reload themselves when the number is higher.
