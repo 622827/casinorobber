@@ -68,6 +68,7 @@
   .devtag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6fd39a; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 0 rgba(111, 211, 154, .6); animation: pulse 2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(111, 211, 154, 0); } 100% { box-shadow: 0 0 0 0 rgba(111, 211, 154, 0); } }
   .f.road { position: relative; border-style: dashed; }
+  #roadmap .grid { grid-template-columns: repeat(2, 1fr); }
   .f.road .soon { position: absolute; top: 16px; right: 16px; font-size: 11.5px; font-weight: 600; color: var(--gold); background: rgba(240, 212, 138, .1); padding: 3px 9px; border-radius: 99px; }
   .gbtn { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 20px; border-radius: 12px; background: #fff; color: #1f1f1f; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .15s; }
   .gbtn:hover { transform: translateY(-1px); }
@@ -100,15 +101,59 @@
     .lead { margin-left: auto; margin-right: auto; }
     .ctas { justify-content: center; }
     .phone { transform: none; }
-    .grid, .shots, .steps { grid-template-columns: 1fr; }
+    .grid, .shots, .steps, #roadmap .grid { grid-template-columns: 1fr; }
     .shots { gap: 34px; }
     .chipfloat { display: none; }
     nav.top .hidem { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .chipfloat { animation: none; } html { scroll-behavior: auto; } }
 </style>
-<script src="/i18n.js?v=14"></script>
+<script src="/i18n.js?v=16"></script>
 <script src="/stats.js?v=2"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -204,8 +249,6 @@
       <div class="grid">
         <div class="f road"><span class="soon" data-t="soon">Ускоро</span><div class="ic">⏱️</div><h3 data-t="d1h">Шпил на време</h3><p data-t="d1p">Изброј цео шпил што брже и бори се за ранг листу.</p></div>
         <div class="f road"><span class="soon" data-t="soon">Ускоро</span><div class="ic">🃏</div><h3 data-t="d2h">Бројање за правим столом</h3><p data-t="d2p">Три играча и дилер, дељење редоследом као у казину: броји сваку карту коју видиш.</p></div>
-        <div class="f road"><span class="soon" data-t="soon">Ускоро</span><div class="ic">📊</div><h3 data-t="d3h">True count и висина улога</h3><p data-t="d3p">Претварај running count у true count и вежбај кад да улажеш много.</p></div>
-        <div class="f road"><span class="soon" data-t="soon">Ускоро</span><div class="ic">🔀</div><h3 data-t="d4h">Вежба одступања</h3><p data-t="d4p">Illustrious 18 + Fab 4: научи кад бројање мења тачан потез.</p></div>
         <div class="f road"><span class="soon" data-t="soon">Ускоро</span><div class="ic">🎰</div><h3 data-t="d5h">Казино режим</h3><p data-t="d5p">Цео сто са ботовима, улозима, осигурањем и проверама бројања, као права ципела од почетка до краја.</p></div>
         <div class="f road"><span class="soon" data-t="soon">Ускоро</span><div class="ic">👥</div><h3 data-t="d6h">Онлајн сто</h3><p data-t="d6p">Седи са пријатељима за један сто и играјте заједно са различитих места.</p></div>
       </div>

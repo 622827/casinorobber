@@ -68,6 +68,7 @@
   .devtag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6fd39a; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 0 rgba(111, 211, 154, .6); animation: pulse 2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(111, 211, 154, 0); } 100% { box-shadow: 0 0 0 0 rgba(111, 211, 154, 0); } }
   .f.road { position: relative; border-style: dashed; }
+  #roadmap .grid { grid-template-columns: repeat(2, 1fr); }
   .f.road .soon { position: absolute; top: 16px; right: 16px; font-size: 11.5px; font-weight: 600; color: var(--gold); background: rgba(240, 212, 138, .1); padding: 3px 9px; border-radius: 99px; }
   .gbtn { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 20px; border-radius: 12px; background: #fff; color: #1f1f1f; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .15s; }
   .gbtn:hover { transform: translateY(-1px); }
@@ -100,15 +101,59 @@
     .lead { margin-left: auto; margin-right: auto; }
     .ctas { justify-content: center; }
     .phone { transform: none; }
-    .grid, .shots, .steps { grid-template-columns: 1fr; }
+    .grid, .shots, .steps, #roadmap .grid { grid-template-columns: 1fr; }
     .shots { gap: 34px; }
     .chipfloat { display: none; }
     nav.top .hidem { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .chipfloat { animation: none; } html { scroll-behavior: auto; } }
 </style>
-<script src="/i18n.js?v=14"></script>
+<script src="/i18n.js?v=16"></script>
 <script src="/stats.js?v=2"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -204,8 +249,6 @@
       <div class="grid">
         <div class="f road"><span class="soon" data-t="soon">Coming soon</span><div class="ic">⏱️</div><h3 data-t="d1h">Deck drill on the clock</h3><p data-t="d1p">Count a whole deck as fast as you can and race for the leaderboard.</p></div>
         <div class="f road"><span class="soon" data-t="soon">Coming soon</span><div class="ic">🃏</div><h3 data-t="d2h">Counting at a real table</h3><p data-t="d2p">Three players and the dealer, dealt in casino order: count every card you see.</p></div>
-        <div class="f road"><span class="soon" data-t="soon">Coming soon</span><div class="ic">📊</div><h3 data-t="d3h">True count and bet sizing</h3><p data-t="d3p">Convert the running count to the true count and practise when to bet big.</p></div>
-        <div class="f road"><span class="soon" data-t="soon">Coming soon</span><div class="ic">🔀</div><h3 data-t="d4h">Deviations drill</h3><p data-t="d4p">Illustrious 18 + Fab 4: learn when the count changes the right move.</p></div>
         <div class="f road"><span class="soon" data-t="soon">Coming soon</span><div class="ic">🎰</div><h3 data-t="d5h">Casino mode</h3><p data-t="d5p">A full table with bots, bets, insurance and count checks, like a real shoe from start to finish.</p></div>
         <div class="f road"><span class="soon" data-t="soon">Coming soon</span><div class="ic">👥</div><h3 data-t="d6h">Online table</h3><p data-t="d6p">Sit at one table with your friends and play together from different places.</p></div>
       </div>

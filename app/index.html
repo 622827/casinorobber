@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=14"></script>
+<script src="/i18n.js?v=16"></script>
 <script src="/stats.js?v=2"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -307,6 +307,7 @@
   .deckspot .pc.out { animation: out .25s ease-in forwards; }
   @keyframes out { to { transform: translate3d(-120px, 40px, 0) rotate(-25deg); opacity: 0; } }
   .bigq { font: 400 clamp(22px, 6vw, 30px) "Instrument Serif", serif; color: #f4e5c4; text-align: center; line-height: 1.2; }
+  #cmode .locked { opacity: .5; } #cmode .locked::after { content: " 🔒"; font-size: .85em; }
   .rintro { display: grid; gap: 14px; justify-items: center; padding: 0 8px; }
   .rrules { display: grid; gap: 8px; width: min(320px, 100%); }
   .rr { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-radius: 12px; background: rgba(0, 0, 0, .22); border: 1px solid rgba(244, 229, 196, .18); color: #f4e5c4; font-size: 15px; }
@@ -797,11 +798,12 @@
       <!-- CARD COUNTING (Hi-Lo) -->
       <section class="view" id="v-count">
         <div class="bar">
-          <div class="seg cnt-only" id="cmode">
-            <button class="on" data-m="deck" type="button">Deck</button>
-            <button data-m="table" type="button">Table</button>
-            <button data-m="tc" type="button">True count</button>
-            <button data-m="dev" type="button">Deviations</button>
+          <div class="seg" id="cmode">
+            <button class="on" data-m="run" type="button">Count drill</button>
+            <button data-m="tc" data-step="1" type="button">True count & bet</button>
+            <button data-m="dev" data-step="2" type="button">Deviations</button>
+            <button class="cnt-only" data-m="deck" type="button">Deck</button>
+            <button class="cnt-only" data-m="table" type="button">Table</button>
           </div>
           <button class="pill info" id="cinfo" type="button" aria-label="Rules and how it works">i</button>
           <div class="seg" id="cspeed">
@@ -1920,6 +1922,7 @@
 
   /* ---------- mode switching ---------- */
   function cStart() {
+    cLocks();
     $("cspeed").style.visibility = cm === "deck" || cm === "table" || cm === "run" ? "visible" : "hidden";
     ({ run: function () { runIntro(false); }, deck: deckStart, table: tableStart, tc: tcStart, dev: devStart })[cm]();
     requestAnimationFrame(sizeCount);
@@ -1930,7 +1933,12 @@
     t.style.setProperty("--cw", cw.toFixed(1) + "px");
   }
   if (window.ResizeObserver) new ResizeObserver(sizeCount).observe($("cstage"));
-  $("cmode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; cm = b.dataset.m; [].forEach.call($("cmode").children, function (x) { x.classList.toggle("on", x === b); }); cStart(); });
+  function cLocks() {   /* True count & bet opens with step 2 of Practice, Deviations with step 3 */
+    var ph = phase(); [].forEach.call($("cmode").children, function (x) { x.classList.toggle("locked", +(x.dataset.step || 0) > ph); });
+  }
+  $("cmode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return;
+    if (b.classList.contains("locked")) { msg(b.dataset.step === "1" ? "🔒 Unlocks with step 2: answer every hand right in Practice." : "🔒 Unlocks with step 3: answer every hand right with the count in Practice."); return; }
+    cm = b.dataset.m; [].forEach.call($("cmode").children, function (x) { x.classList.toggle("on", x === b); }); cStart(); });
   $("cspeed").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; cspd = +b.dataset.s; [].forEach.call($("cspeed").children, function (x) { x.classList.toggle("on", x === b); }); });
   document.addEventListener("keydown", function (e) {
     if (mode !== "count" || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -3022,7 +3030,7 @@
       rows.appendChild(r);
     });
     var C = CS(), cr = $("crows");
-    if (cr) { cr.textContent = ""; [["run", "Count drill"]].forEach(function (x) {
+    if (cr) { cr.textContent = ""; [["run", "Count drill"]].concat(phase() >= 1 ? [["tc", "True count"], ["bet", "Bet sizing"]] : [], phase() >= 2 ? [["dev", "Deviations"]] : []).forEach(function (x) {
       var c = C[x[0]], r = el("div", "row"), m = el("div", "meter"), i = el("i"); m.appendChild(i);
       (function (i, w) { requestAnimationFrame(function () { requestAnimationFrame(function () { i.style.width = w + "%"; }); }); })(i, pct(c.ok, c.n));
       r.appendChild(el("span", "", x[1])); r.appendChild(m); r.appendChild(el("span", "", c.n ? pct(c.ok, c.n) + "% · " + c.n + (x[0] === "deck" && c.best ? " · " + c.best + "s" : "") : "–")); cr.appendChild(r); }); }
@@ -3057,7 +3065,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 24;
+  var BUILD = 26;
   $("build").textContent = "v" + BUILD;
   function checkUpdate() {
     if (navigator.onLine === false) return;

@@ -142,7 +142,7 @@
     "✕ Exit full screen": "✕ Kilépés a teljes képernyőből",
     "Full screen (F)": "Teljes képernyő (F)",
     "Show or hide hand totals": "Kezek összegének mutatása vagy elrejtése",
-    "Show or hide the running and true count": "A futó és a valódi számolás mutatása vagy elrejtése",
+    "Show or hide the running and true count": "A running és a true count mutatása vagy elrejtése",
     "Rules and how it works": "Szabályok és működés",
     "Loading…": "Betöltés…",
     "Dealing…": "Osztás…",
@@ -162,8 +162,8 @@
     "Deck speed": "Pakli sebessége",
     "Deck": "Pakli",
     "Table": "Asztal",
-    "True count": "Valódi számolás (TC)",
-    "Running count": "Futó számolás (RC)",
+    "True count": "True count (TC)",
+    "Running count": "Running count (RC)",
     "Deviations": "Eltérések",
     "Basic strategy": "Alapstratégia",
     "Card counting": "Lapszámolás",
@@ -196,12 +196,12 @@
     "Count hidden": "Számolás elrejtve",
     "Take insurance": "Biztosítás",
     "No insurance": "Nincs biztosítás",
-    "Running count?": "Futó számolás?",
-    "running count": "futó számolás",
-    "true count": "valódi számolás",
+    "Running count?": "Running count?",
+    "running count": "running count",
+    "true count": "true count",
     "Deck drill": "Pakli gyakorlat",
     "Table drill": "Asztal gyakorlat",
-    "True count & bet": "Valódi számolás és tét",
+    "True count & bet": "True count és tét",
     "6-deck shoe": "6 paklis cipő",
     "Illustrious 18 + Fab 4": "Illustrious 18 + Fab 4",
     "Shuffle! New 6-deck shoe, the count starts at 0.": "Keverés! Új 6 paklis cipő, a számolás 0-ról indul.",
@@ -225,7 +225,7 @@
     "21 · split, not BJ": "21 · split, nem BJ",
     "Push": "Döntetlen",
     "Round over.": "Vége a körnek.",
-    "Count hidden: keep the running count in your head.": "Számolás elrejtve: tartsd fejben a futó számolást.",
+    "Count hidden: keep the running count in your head.": "Számolás elrejtve: tartsd fejben a running countot.",
     "Count shown.": "Számolás látszik.",
     "Count hidden: keep it in your head.": "Számolás elrejtve: tartsd fejben.",
     "Totals hidden: add up your cards yourself. They show again when the round ends.": "Összegek elrejtve: add össze magad a lapjaid. A kör végén újra látszanak.",
@@ -235,16 +235,16 @@
     "Check": "Ellenőrzés",
     "Pause": "Szünet",
     "Count every card you see, including the dealer's hole card when it's turned.": "Számolj minden lapot, amit látsz, az osztó rejtett lapját is, amikor felfordítják.",
-    "Paused. What's the running count right now?": "Szünet. Mennyi most a futó számolás?",
+    "Paused. What's the running count right now?": "Szünet. Mennyi most a running count?",
     "Positive count: more 2–6s have left the shoe than 10s and aces, so what remains is rich in high cards. That's when the player has the edge.": "Pozitív számolás: több 2–6 ment ki a cipőből, mint 10-es és ász, így a maradék tele van nagy lapokkal. Ilyenkor a játékosé az előny.",
     "Negative count: many 10s and aces are already gone, so the rest of the shoe favours the dealer. Bet the minimum.": "Negatív számolás: sok 10-es és ász már kiment, így a cipő maradéka az osztónak kedvez. Tégy minimumot.",
     "Close to zero: the shoe is roughly neutral, the house keeps its usual small edge.": "Nulla körül: a cipő nagyjából semleges, a háznak megmarad a szokásos kis előnye.",
-    "True count = running count ÷ decks left, rounded down.": "Valódi számolás = futó számolás ÷ hátralévő paklik, lefelé kerekítve.",
-    "The same running count means more when fewer cards are left: +6 with 6 decks to go is a small surplus of high cards, +6 with 1 deck left is a big one. Dividing by the decks left turns it into a per-deck number you can bet on.": "Ugyanaz a futó számolás többet jelent, ha kevesebb lap maradt: +6 hat hátralévő paklinál kis többlet nagy lapokból, +6 egy paklinál nagy. A hátralévő paklikkal osztva paklinkénti számot kapsz, amire tétet tehetsz.",
+    "True count = running count ÷ decks left, rounded down.": "True count = running count ÷ hátralévő paklik, lefelé kerekítve.",
+    "The same running count means more when fewer cards are left: +6 with 6 decks to go is a small surplus of high cards, +6 with 1 deck left is a big one. Dividing by the decks left turns it into a per-deck number you can bet on.": "Ugyanaz a running count többet jelent, ha kevesebb lap maradt: +6 hat hátralévő paklinál kis többlet nagy lapokból, +6 egy paklinál nagy. A hátralévő paklikkal osztva paklinkénti számot kapsz, amire tétet tehetsz.",
     "Ramp: TC ≤ +1 → 1 · +2 → 2 · +3 → 4 · +4 → 6 · +5 or more → 8.": "Téthúzás: TC ≤ +1 → 1 · +2 → 2 · +3 → 4 · +4 → 6 · +5 vagy több → 8.",
-    "Off the top the house has about a 0.5% edge (H17). Each +1 of true count moves roughly 0.5% to you, so around TC +1 the game is even and from +2 you're the favourite. You bet big only when you have the edge, and the minimum when you don't.": "Induláskor a háznak kb. 0,5% előnye van (H17). A valódi számolás minden +1-e nagyjából 0,5%-ot tol feléd, így TC +1 körül kiegyenlített a játék, +2-től te vagy az esélyes. Csak akkor tégy nagyot, ha nálad az előny, különben a minimumot.",
+    "Off the top the house has about a 0.5% edge (H17). Each +1 of true count moves roughly 0.5% to you, so around TC +1 the game is even and from +2 you're the favourite. You bet big only when you have the edge, and the minimum when you don't.": "Induláskor a háznak kb. 0,5% előnye van (H17). A true count minden +1-e nagyjából 0,5%-ot tol feléd, így TC +1 körül kiegyenlített a játék, +2-től te vagy az esélyes. Csak akkor tégy nagyot, ha nálad az előny, különben a minimumot.",
     "Chips are in units (1 unit = your minimum bet).": "A zsetonok egységben vannak (1 egység = a minimális téted).",
-    "Bet ramp: TC +1 or less → $5 · +2 → $10 · +3 → $20 · +4 → $50 · +5 or more → $100. The house has about a 0.5% edge at TC 0, and every +1 of true count moves roughly 0.5% to you, so bet big only when the shoe is rich in 10s and aces.": "Téthúzás: TC +1 vagy kevesebb → $5 · +2 → $10 · +3 → $20 · +4 → $50 · +5 vagy több → $100. TC 0-nál a háznak kb. 0,5% előnye van, és a valódi számolás minden +1-e nagyjából 0,5%-ot tol feléd, ezért csak akkor tégy nagyot, ha a cipő tele van 10-esekkel és ászokkal.",
+    "Bet ramp: TC +1 or less → $5 · +2 → $10 · +3 → $20 · +4 → $50 · +5 or more → $100. The house has about a 0.5% edge at TC 0, and every +1 of true count moves roughly 0.5% to you, so bet big only when the shoe is rich in 10s and aces.": "Téthúzás: TC +1 vagy kevesebb → $5 · +2 → $10 · +3 → $20 · +4 → $50 · +5 vagy több → $100. TC 0-nál a háznak kb. 0,5% előnye van, és a true count minden +1-e nagyjából 0,5%-ot tol feléd, ezért csak akkor tégy nagyot, ha a cipő tele van 10-esekkel és ászokkal.",
     "Basic strategy or deviation?": "Alapstratégia vagy eltérés?",
     "Sign in to see and join the leaderboard.": "Lépj be, hogy lásd a ranglistát és felkerülj rá.",
     "The leaderboard needs a connection.": "A ranglistához internet kell.",
@@ -267,7 +267,7 @@
     "Why": "Miért",
     "Bust": "Besokallt",
     "· Shoe": "· Cipő",
-    "(running count).": "(futó számolás).",
+    "(running count).": "(running count).",
     "Keys: H · S · D · P · R · Space / Enter = next round": "Billentyűk: H · S · D · P · R · Szóköz / Enter = következő kör",
     "Units": "Egység",
     "Bet sizing": "Tétméretezés",
@@ -315,6 +315,9 @@
     "Updating…": "Frissítés…",
     "Hard hands": "Hard kezek",
     "Soft hands": "Soft kezek",
+    "🔒 Unlocks with step 2: answer every hand right in Practice.": "🔒 A 2. lépéssel nyílik meg: a Gyakorlásban minden kezet válaszolj meg jól.",
+    "🔒 Unlocks with step 3: answer every hand right with the count in Practice.": "🔒 A 3. lépéssel nyílik meg: a Gyakorlásban counttal is minden kéz legyen jó.",
+    "Discards": "Kidobott",
     "Shuffle! New shoe.": "Keverés! Új cipő.",
     "Shuffle! New 6-deck shoe.": "Keverés! Új 6 paklis cipő.",
     "100 decisions": "100 döntés",
@@ -343,12 +346,12 @@
     vsHand: " {1}. kéz: {H2} az osztó {3} lapja ellen.", vs: " {H1} az osztó {2} lapja ellen.",
     dBust: "Az osztó besokallt · {1}", dStandSoft: "Az osztó megáll · soft {1}", dStand: "Az osztó megáll · {1}", dSoft: "Osztó · soft {1}", d: "Osztó · {1}",
     resBJ: "Blackjack +{1}", resLose: "Vesztes −{1}", resSurr: "Feladás −{1}", resBust: "Besokallt −{1}", resWin: "Nyert +{1}",
-    nCards: "{1} lap", nLeft: "{1} maradt", deckHidden: "Vezesd a futó számolást. {1} lap el van rejtve, így a pakli nem 0-n ér véget.",
+    nCards: "{1} lap", nLeft: "{1} maradt", deckHidden: "Vezesd a running countot. {1} lap el van rejtve, így a pakli nem 0-n ér véget.",
     notQuite: "Nem egészen: {1} volt, te {2}-t mondtál.", timeBest: "Idő: {1} mp (új rekord!).", time: "Idő: {1} mp.",
     deckExpl: "Hi-Lo-ban egy teljes pakli összege pontosan 0 (20 kis lap +1, 20 nagy lap −1, 12 semleges). A rejtett lapok: {1}, együtt {2}, így a paklinak {3} = {4} értéken kellett véget érnie. A profik 25 másodperc alatt végigszámolnak egy paklit.",
     seat: "{1}. hely", round: "{1}. kör", checkIn: "Ellenőrzés a(z) {1}. kör után.", itsWas: "{1} (te {2}-t mondtál).", keepFrom: "Számolj tovább innen: {1}.",
-    rcIs: "Futó számolás {1}", aboutLeft: "Kb. {1} pakli van hátra a cipőben. Valódi számolás?", tcIs: "A TC {1} (te {2}-t mondtál).",
-    tcBet: "Valódi számolás {1}: mennyi a tét?", betUnits: "TC {2} mellett {1} egység a tét.", tcBadge: "Valódi számolás {1}",
+    rcIs: "Running count {1}", aboutLeft: "Kb. {1} pakli van hátra a cipőben. True count?", tcIs: "A TC {1} (te {2}-t mondtál).",
+    tcBet: "True count {1}: mennyi a tét?", betUnits: "TC {2} mellett {1} egység a tét.", tcBadge: "True count {1}",
     need: "Még senki nem érte el (minimum: {T1}).", minAppear: "Felkerülés feltétele: {T1}.",
     lbBasic: "{1}% · {2} döntés", lbDeck: "legjobb {1} mp · {2} helyes futás", lbShoe: "legjobb cipő {1} · {2} cipő", lbErr: "Nem sikerült betölteni a ranglistát ({1}).",
     youCorrect: " Te: {1}/{2} helyes.", chartTitle: "{H1} vs {2}: {T3}", chartHead: "{H1} vs {2} → {T3}. ",
@@ -379,7 +382,7 @@
     hH: "Három lépés az <em>előnyig</em>", hSub: "A lapszámolás csak tökéletes alapstratégiával működik. Ezért ott kezdesz.",
     h1h: "Tanuld meg a lépéseket", h1p: "Gyakorolj, amíg minden kézben a helyes lépést választod, és érted is, miért.",
     h2h: "Számold a lapokat", h2p: "Tartsd fejben a Hi-Lo countot egy 6 paklis cipőn át, és válaszolj jól minden ellenőrzésre.",
-    h3h: "Tégy a számolás szerint", h3p: "A valódi számolással emeld a tétet, amikor a cipő neked kedvez.",
+    h3h: "Tégy a számolás szerint", h3p: "A true counttal emeld a tétet, amikor a cipő neked kedvez.",
     qH: "Kérdések", q1: "Ingyenes?", a1: "Igen, és az is marad: nincs előfizetés, nincs reklám, nincs alkalmazáson belüli vásárlás, és sehol nincs benne valódi pénz.",
     q2: "Kell fiók?", a2: "Nem. Azonnal kezdhetsz, az eredményed az eszközödön marad. Google-lel akkor lépj be, ha a felhőbe mentenéd, és fel akarsz kerülni a ranglistára.",
     q3: "Legális a lapszámolás?", a3: "Fejben számolni a lapokat legális, de a kaszinók magáncégek, és megkérhetik a számolót, hogy távozzon vagy ne játsszon blackjacket. A Casino Robber gyakorlójáték a blackjack matematikájának megtanulásához.",
@@ -406,24 +409,24 @@
     dev: DEV,
     tables: {
       hl: "<table><tr><th>Lapok</th><th>Hi-Lo érték</th><th>Miért</th></tr><tr><td>2 3 4 5 6</td><td><b>+1</b></td><td>A kis lapok az osztónak segítenek, akinek 17-ig kötelező lapot húznia.</td></tr><tr><td>7 8 9</td><td><b>0</b></td><td>Nagyjából semlegesek.</td></tr><tr><td>10 J Q K A</td><td><b>−1</b></td><td>A nagy lapok neked segítenek: több blackjack (3:2-t fizet), jobb duplázások, több osztói besokallás.</td></tr></table>",
-      ramp: "<table><tr><th>Valódi számolás</th><th>Tét</th><th>Előnyöd (kb.)</th></tr><tr><td>+1 vagy kevesebb</td><td>1 egység</td><td>−0,5% – 0%</td></tr><tr><td>+2</td><td>2 egység</td><td>+0,5%</td></tr><tr><td>+3</td><td>4 egység</td><td>+1%</td></tr><tr><td>+4</td><td>6 egység</td><td>+1,5%</td></tr><tr><td>+5 vagy több</td><td>8 egység</td><td>+2% vagy több</td></tr></table>",
+      ramp: "<table><tr><th>True count</th><th>Tét</th><th>Előnyöd (kb.)</th></tr><tr><td>+1 vagy kevesebb</td><td>1 egység</td><td>−0,5% – 0%</td></tr><tr><td>+2</td><td>2 egység</td><td>+0,5%</td></tr><tr><td>+3</td><td>4 egység</td><td>+1%</td></tr><tr><td>+4</td><td>6 egység</td><td>+1,5%</td></tr><tr><td>+5 vagy több</td><td>8 egység</td><td>+2% vagy több</td></tr></table>",
       devHead: "<th>Kéz</th><th>Eltérés</th><th>Különben</th>"
     },
     info: {
       run: ["Hogyan működik a lapszámolás?", "<p>Szia! Itt egy 6 paklis cipőből fogsz lapokat látni, egyesével, mint a kaszinóban. A Hi-Lo rendszerrel fejben adod össze őket: ez a <b>running count</b>.</p>{HL_T}<h4>Így működik</h4><ul><li>Nyomd meg az Indítást: jönnek a lapok. Tanuláshoz válaszd a Lassút, ha már megy, a Gyorsat.</li><li>10–30 másodpercenként megállnak a lapok, és megkérdezem a running countot. A − / + gombokkal add meg.</li><li>Ha jó: ügyes vagy, nő a sorozatod. Ha nem: kiírom az eltérést, és a helyes countról folytatod.</li><li>Ha a cipőt megkeverik, a count újra 0-ról indul.</li></ul><h4>Ranglista</h4><p>A leghosszabb helyes sorozatod és a leghosszabb hibátlan számolási időd felkerül a ranglistára.</p>"],
 
-      deck: ["Pakli gyakorlat", "<p>Az alap számolási gyakorlat: egy paklit kapsz lapról lapra, és vezeted a <b>futó számolást</b> (running count).</p>{HL_T}" +
-        "<h4>Hogyan működik</h4><ul><li>Indulás előtt 1–3 véletlen lap el van rejtve, így a pakli nem 0-n ér véget, és nem tudod kitalálni.</li><li>A végén add meg a futó számolást. Mérjük az időt; a legjobb időd felkerül a ranglistára.</li><li>Sebesség: a Lassú / Közepes / Gyors / Profi beállítja, milyen gyorsan jönnek a lapok.</li></ul>" +
+      deck: ["Pakli gyakorlat", "<p>Az alap számolási gyakorlat: egy paklit kapsz lapról lapra, és vezeted a <b>running countot</b>.</p>{HL_T}" +
+        "<h4>Hogyan működik</h4><ul><li>Indulás előtt 1–3 véletlen lap el van rejtve, így a pakli nem 0-n ér véget, és nem tudod kitalálni.</li><li>A végén add meg a running countot. Mérjük az időt; a legjobb időd felkerül a ranglistára.</li><li>Sebesség: a Lassú / Közepes / Gyors / Profi beállítja, milyen gyorsan jönnek a lapok.</li></ul>" +
         "<h4>Tippek</h4><ul><li>Egy teljes pakli összege mindig 0. Ha nem jön ki, kihagytál egy lapot.</li><li>Tanuld meg kiejteni a párokat: egy kis és egy nagy lap együtt 0 (pl. 5 + K).</li><li>Cél: pontos számolás paklinként 25 másodperc alatt.</li></ul>"],
       table: ["Asztal gyakorlat", "<p>Valódi 6 paklis cipő egy háromhelyes asztalon az osztóval, kaszinó sorrendben osztva: 1., 2., 3. hely, az osztó felfordított lapja, aztán egy második kör, az osztó rejtett lapja lefordítva.</p>{HL_T}" +
         "<h4>Mit számolj</h4><ul><li>Minden lapot, amit látsz: a játékosok lapjait, a kért lapokat és duplázásokat, az osztó felfordított lapját, a rejtett lapot, amikor felfordítják, és az osztó húzásait.</li><li>A számolás körről körre megy tovább, amíg a cipőt meg nem keverik (75%-os behatolásnál). Keverés után újra 0-ról indul.</li></ul>" +
-        "<h4>Ellenőrzések</h4><p>Néhány körönként a játék megáll, és megkérdezi a futó számolást. A Szünet gombbal bármikor kérdezhetsz.</p>" +
-        "<h4>Miért működik</h4><p>Ha már sok kis lap kiment, a cipő maradéka tele van 10-esekkel és ászokkal, és ez a játékosnak kedvez. A futó számolás pontosan ezt a többletet követi.</p>"],
-      tc: ["Valódi számolás és tét", "<p>A futó számolás önmagában félrevezető: +6 hat hátralévő paklinál kis többlet nagy lapokból, +6 egy paklinál nagy. Ezért átváltod <b>valódi számolásra</b> (true count), ez a paklinkénti többlet.</p>" +
-        "<h4>Képlet</h4><p><b>Valódi számolás = futó számolás ÷ hátralévő paklik</b>, lefelé kerekítve (a 0 felé csonkolás is elfogadott). A hátralévő paklikat a dobott lapok tálcájáról becsüld, fél paklira pontosan.</p>" +
+        "<h4>Ellenőrzések</h4><p>Néhány körönként a játék megáll, és megkérdezi a running countot. A Szünet gombbal bármikor kérdezhetsz.</p>" +
+        "<h4>Miért működik</h4><p>Ha már sok kis lap kiment, a cipő maradéka tele van 10-esekkel és ászokkal, és ez a játékosnak kedvez. A running count pontosan ezt a többletet követi.</p>"],
+      tc: ["True count és tét", "<p>A running count önmagában félrevezető: +6 hat hátralévő paklinál kis többlet nagy lapokból, +6 egy paklinál nagy. Ezért átváltod <b>true countra</b>, ez a paklinkénti többlet.</p>" +
+        "<h4>Képlet</h4><p><b>True count = running count ÷ hátralévő paklik</b>, lefelé kerekítve (a 0 felé csonkolás is elfogadott). A hátralévő paklikat a dobott lapok tálcájáról becsüld, fél paklira pontosan.</p>" +
         "<h4>Téthúzás (1–8 szórás, 6 pakli, H17)</h4>{RAMP_T}" +
-        "<p>Induláskor a ház előnye kb. 0,5%. A valódi számolás minden +1-e nagyjából 0,5%-ot tol feléd, így kb. TC +2-től te vagy az esélyes. Ilyenkor tegyél többet; különben a minimumot.</p>"],
-      dev: ["Eltérések", "<p>Bizonyos számolásoknál a legjobb lépés eltér az alapstratégiától. Az <b>index</b> az a valódi számolás, ahol a lépés megváltozik: az indexen vagy felette játszd az eltérést, alatta a másikat.</p>" +
+        "<p>Induláskor a ház előnye kb. 0,5%. A true count minden +1-e nagyjából 0,5%-ot tol feléd, így kb. TC +2-től te vagy az esélyes. Ilyenkor tegyél többet; különben a minimumot.</p>"],
+      dev: ["Eltérések", "<p>Bizonyos számolásoknál a legjobb lépés eltér az alapstratégiától. Az <b>index</b> az a true count, ahol a lépés megváltozik: az indexen vagy felette játszd az eltérést, alatta a másikat.</p>" +
         "<h4>Miért vannak</h4><ul><li>Magas számolás = több 10-es maradt: a gyenge kezekre kért lap gyakrabban sokall be, az osztó is gyakrabban sokall be, a duplázásokból gyakrabban lesz 20–21.</li><li>Alacsony számolás = kevesebb 10-es: biztonságosabb lapot kérni, a 12–13-on megállás rosszabb.</li><li>A biztosítás mellékfogadás, ami csak akkor fizet, ha elég 10-es maradt (TC +3).</li></ul>" +
         "<h4>Illustrious 18 + Fab 4 (ebben a játékban: 6 pakli, H17, késői feladás)</h4>{DEV_T}" +
         "<p>A „feladás nélkül” jelölésű sorok akkor érvényesek, ha nem adhatod fel (lapkérés vagy split után). Ha a feladás elérhető, a Fab 4 sorok döntenek.</p>"]
