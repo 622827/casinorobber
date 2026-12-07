@@ -15,8 +15,8 @@
   }
   window.CR_LANG = lang; window.CR_LANGS = LANGS;
   document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : lang;
-  window.crSetLang = function (l) { try { localStorage.setItem("cr_lang", l); } catch (e) {} location.reload(); };
-  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=11"><\/script>');
+  window.crSetLang = function (l) { try { if (window.crTrack) window.crTrack("lang_change", { to: l, from: lang || "en" }); } catch (e) {} try { localStorage.setItem("cr_lang", l); } catch (e) {} location.reload(); };
+  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=12"><\/script>');
 
   /* language picker: every <select data-langsel> */
   function pickers() {

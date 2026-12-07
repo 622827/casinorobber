@@ -58,9 +58,10 @@
     b.appendChild(w);
   }
   function open() {
+    if (window.crTrack) window.crTrack("install_open");
     if (standalone()) return;
     if (deferred) {
-      sheet(function (b) { b.appendChild(el("p", "", TX.why)); btns(b, function () { var d = deferred; close(); d.prompt(); d.userChoice.then(function (r) { if (r && r.outcome === "accepted") { deferred = null; sync(); } }).catch(function () {}); }); });
+      sheet(function (b) { b.appendChild(el("p", "", TX.why)); btns(b, function () { var d = deferred; close(); d.prompt(); d.userChoice.then(function (r) { if (r && r.outcome === "accepted") { deferred = null; sync(); if (window.crTrack) window.crTrack("install_done"); } }).catch(function () {}); }); });
       return;
     }
     if (inApp) { sheet(function (b) { b.appendChild(el("p", "", TX.inapp)); linkRow(b); b.appendChild(el("p", "", "<small>" + TX.inappTip + "</small>")); btns(b); }); return; }
