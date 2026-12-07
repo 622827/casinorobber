@@ -3,7 +3,7 @@
    Only runs on the live domain, so local tests never count. Keep events few: the free plan counts every event and property. */
 (function () {
   "use strict";
-  var ID = "";   /* Umami website ID (cloud.umami.is → Websites → casinorobber.eu → Edit) */
+  var ID = "b66f9eee-2092-4c85-91eb-e32d0e0bdde8";   /* Umami website ID (cloud.umami.is → Websites → casinorobber.eu → Edit) */
   var q = [];
   window.crTrack = function (name, data) {
     try { if (window.umami && window.umami.track) window.umami.track(name, data); else if (q.length < 40) q.push([name, data]); } catch (e) {}
