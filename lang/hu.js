@@ -377,6 +377,7 @@
     q4: "Hogyan telepítem?", a4: "Bökj az „App telepítése” gombra. Androidon és gépen a böngésző egy kattintással telepíti; iPhone-on megmutatjuk a két koppintást Safariban (Megosztás → Főképernyőhöz adás).",
     q5: "Működik offline?", a5: "Igen. Az első látogatás után az egész tréner internet nélkül is működik. A statisztikád szinkronizál, ha újra van kapcsolat.",
     cH: "Készen állsz <em style=\"color:#ffe3a0\">kirabolni a kaszinót?</em>", cP: "Kezdd egy leosztással. Tíz másodperc.",
+    navYt: "▶ Videók", ytH: "Tanuld meg a <em>YouTube</em>-on", ytSub: "Rövid, animált leckék: hogyan működik a lapszámolás, az alapstratégia kézről kézre, és a tévhitek, amik pénzbe kerülnek. Nézd meg a leckét, aztán gyakorold itt.", ytBtn: "▶ Nézd a YouTube-on",
     priv: "Adatvédelem és kapcsolat",
     rg: "A Casino Robber gyakorlójáték, itt nincs valódi pénzes szerencsejáték. Ha a szerencsejáték gondot okoz, kérj segítséget – elérhetőségek az adatvédelmi oldalon."
   };

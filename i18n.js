@@ -16,7 +16,7 @@
   window.CR_LANG = lang; window.CR_LANGS = LANGS;
   document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : lang;
   window.crSetLang = function (l) { try { localStorage.setItem("cr_lang", l); } catch (e) {} location.reload(); };
-  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=5"><\/script>');
+  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=6"><\/script>');
 
   /* language picker: every <select data-langsel> */
   function pickers() {

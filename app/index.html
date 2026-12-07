@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=5"></script>
+<script src="/i18n.js?v=6"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Casino Robber">
@@ -520,6 +520,7 @@
   .hbtns { margin-left: auto; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
   .hbtns .pill { white-space: nowrap; padding: 4px 11px; font-size: 11.5px; }
   .hbtns .pill[hidden] { display: none; }
+  .hbtns .ytbtn { text-decoration: none; color: #ffb0b0; border-color: rgba(255, 90, 90, .45); }
   .crinst { background: linear-gradient(180deg, #f0d48a, #c99a3e); color: #2a1a0c; border-color: transparent; font-weight: 700; }
   .crsel { position: relative; display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(240, 212, 138, .3); background: rgba(255, 255, 255, .05); border-radius: 999px; padding: 0 8px 0 10px; color: #f6ead6; font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer; }
   .crsel select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: inherit; font: inherit; padding: 6px 16px 6px 2px; cursor: pointer; outline: none; }
@@ -602,6 +603,7 @@
     <span class="hbtns">
       <button class="pill crinst" id="crinst" type="button" hidden>⬇ Install app</button>
       <button class="pill fsbtn" id="fsbtn" type="button" hidden title="Full screen (F)">⛶ Full screen</button>
+      <a class="pill ytbtn notr" href="https://www.youtube.com/@CasinoRobberEU" target="_blank" rel="noopener" title="Casino Robber EU on YouTube">▶ YouTube</a>
       <label class="crsel notr" title="Language"><span aria-hidden="true">🌐</span><select id="crlang" data-langsel aria-label="Language"></select></label>
     </span>
     <h1 class="notr">Casino <em>Robber</em></h1>

@@ -202,6 +202,7 @@
       q4: "Jak zainstalować?", a4: "Stuknij „Zainstaluj aplikację”. Na Androidzie i komputerze przeglądarka zainstaluje ją jednym kliknięciem; na iPhonie pokażemy dwa stuknięcia w Safari (Udostępnij → Do ekranu początkowego).",
       q5: "Czy działa offline?", a5: "Tak. Po pierwszej wizycie cały trener działa bez internetu. Statystyki zsynchronizują się po powrocie online.",
       cH: "Gotowy, by <em style=\"color:#ffe3a0\">okraść kasyno?</em>", cP: "Zacznij od jednego rozdania. To dziesięć sekund.",
+      navYt: "▶ Filmy", ytH: "Ucz się na <em>YouTube</em>", ytSub: "Krótkie animowane lekcje: jak działa liczenie kart, podstawowa strategia ręka po ręce i mity, które kosztują graczy pieniądze. Obejrzyj lekcję, a potem ćwicz tutaj. (Filmy są na razie po węgiersku, kolejne języki wkrótce.)", ytBtn: "▶ Oglądaj na YouTube",
       priv: "Prywatność i kontakt",
       rg: "Casino Robber to gra treningowa. Nie ma tu hazardu na prawdziwe pieniądze. Jeśli hazard sprawia ci problemy, poszukaj pomocy: kontakty na stronie prywatności."
     },

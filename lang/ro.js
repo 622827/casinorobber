@@ -202,6 +202,7 @@
       q4: "Cum o instalez?", a4: "Atinge „Instalează aplicația”. Pe Android și pe calculator browserul o instalează cu un clic; pe iPhone îți arătăm cele două atingeri din Safari (Partajează → Adaugă pe ecranul principal).",
       q5: "Merge offline?", a5: "Da. După prima vizită tot antrenorul merge fără internet. Statisticile se sincronizează când revii online.",
       cH: "Gata să <em style=\"color:#ffe3a0\">jefuiești cazinoul?</em>", cP: "Începe cu o mână. Durează zece secunde.",
+      navYt: "▶ Videoclipuri", ytH: "Învață pe <em>YouTube</em>", ytSub: "Lecții animate scurte: cum funcționează numărarea cărților, strategia de bază mână cu mână și miturile care îi costă bani pe jucători. Urmărește o lecție, apoi exers-o aici. (Deocamdată videoclipurile sunt în maghiară; urmează și alte limbi.)", ytBtn: "▶ Urmărește pe YouTube",
       priv: "Confidențialitate și contact",
       rg: "Casino Robber e un joc de antrenament. Aici nu se joacă pe bani reali. Dacă jocurile de noroc îți fac probleme, cere ajutor: găsești contacte pe pagina de confidențialitate."
     },

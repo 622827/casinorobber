@@ -202,6 +202,7 @@
       q4: "Ako ju nainštalujem?", a4: "Ťukni na „Nainštalovať aplikáciu“. Na Androide a počítači ju prehliadač nainštaluje jedným kliknutím; na iPhone ti ukážeme dve ťuknutia v Safari (Zdieľať → Pridať na plochu).",
       q5: "Funguje offline?", a5: "Áno. Po prvej návšteve funguje celý tréner bez internetu. Štatistiky sa synchronizujú, keď budeš znova online.",
       cH: "Pripravený <em style=\"color:#ffe3a0\">vykradnúť kasíno?</em>", cP: "Začni jednou rukou. Trvá to desať sekúnd.",
+      navYt: "▶ Videá", ytH: "Nauč sa to na <em>YouTube</em>", ytSub: "Krátke animované lekcie: ako funguje počítanie kariet, základná stratégia ruku po ruke a mýty, ktoré hráčov stoja peniaze. Pozri si lekciu a potom ju precvič tu. (Videá sú zatiaľ v maďarčine, ďalšie jazyky pribudnú.)", ytBtn: "▶ Pozerať na YouTube",
       priv: "Súkromie a kontakt",
       rg: "Casino Robber je tréningová hra. Nehrá sa tu o skutočné peniaze. Ak ti hazard robí problémy, vyhľadaj pomoc: kontakty nájdeš na stránke súkromia."
     },
