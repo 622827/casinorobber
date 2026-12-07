@@ -318,6 +318,7 @@
     "🔒 Unlocks with step 2: answer every hand right in Practice.": "🔒 A 2. lépéssel nyílik meg: a Gyakorlásban minden kezet válaszolj meg jól.",
     "🔒 Unlocks with step 3: answer every hand right with the count in Practice.": "🔒 A 3. lépéssel nyílik meg: a Gyakorlásban counttal is minden kéz legyen jó.",
     "Discards": "Kidobott",
+    "Like the app? Support its development": "Tetszik az app? Támogasd a fejlesztést",
     "Shuffle! New shoe.": "Keverés! Új cipő.",
     "Shuffle! New 6-deck shoe.": "Keverés! Új 6 paklis cipő.",
     "100 decisions": "100 döntés",
