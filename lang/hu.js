@@ -12,10 +12,10 @@
       11: "Ászokat mindig splittelj. Két 11-ről induló kéz többet ér egy soft 12-nél.",
       10: "10-eseket soha ne splittelj. A 20 már nyerő kéz.",
       9: "9-eseket 2–9 ellen splittelj, kivéve a 7-est; 7, 10 és ász ellen állj meg. 7 ellen a 18-ad már veri az osztó valószínű 17-ét.",
-      8: "8-asokat mindig splittelj. A kemény 16 a legrosszabb kéz, két 8-ról induló kéz jobban jár.",
+      8: "8-asokat mindig splittelj. A hard 16 a legrosszabb kéz, két 8-ról induló kéz jobban jár.",
       7: "7-eseket 2–7 ellen splittelj, különben kérj lapot. 8-tól felfelé két 7-es túl gyenge a splithez.",
       6: "6-osokat 2–6 ellen splittelj (az osztó besokallós lapjai), különben kérj lapot.",
-      5: "5-ösöket soha ne splittelj. Kemény 10-ként játszd: 2–9 ellen duplázz, 10 és ász ellen kérj lapot.",
+      5: "5-ösöket soha ne splittelj. Hard 10-ként játszd: 2–9 ellen duplázz, 10 és ász ellen kérj lapot.",
       4: "4-eseket csak 5–6 ellen splittelj (split utáni duplázással), különben kérj lapot.",
       3: "3-asokat 2–7 ellen splittelj, különben kérj lapot.",
       2: "2-eseket 2–7 ellen splittelj, különben kérj lapot."
@@ -30,15 +30,15 @@
       3: "Soft 14 (A,3): 5–6 ellen duplázz, különben kérj lapot.",
       2: "Soft 13 (A,2): 5–6 ellen duplázz, különben kérj lapot."
     })[v];
-    if (v === 16) return "Kemény 16: 9, 10 és ász ellen add fel. Különben 2–6 ellen állj meg, 7–8 ellen kérj lapot.";
-    if (v === 15) return "Kemény 15: 10 ellen add fel. Különben 2–6 ellen állj meg, 7, 8, 9 és ász ellen kérj lapot.";
-    if (v >= 17) return "Kemény 17 vagy több: mindig állj meg.";
-    if (v >= 13) return "Kemény 13–16: 2–6 ellen állj meg, hadd sokalljon be az osztó; 7-től felfelé kérj lapot.";
-    if (v === 12) return "Kemény 12: csak 4–6 ellen állj meg, 2, 3 és 7-től felfelé kérj lapot. 2–3 ellen az osztó túl ritkán sokall be.";
-    if (v === 11) return "Kemény 11: mindig duplázz.";
-    if (v === 10) return "Kemény 10: 2–9 ellen duplázz, 10 és ász ellen kérj lapot.";
-    if (v === 9) return "Kemény 9: 3–6 ellen duplázz, különben kérj lapot.";
-    return "Kemény 8 vagy kevesebb: mindig kérj lapot, nem sokallhatsz be.";
+    if (v === 16) return "Hard 16: 9, 10 és ász ellen add fel. Különben 2–6 ellen állj meg, 7–8 ellen kérj lapot.";
+    if (v === 15) return "Hard 15: 10 ellen add fel. Különben 2–6 ellen állj meg, 7, 8, 9 és ász ellen kérj lapot.";
+    if (v >= 17) return "Hard 17 vagy több: mindig állj meg.";
+    if (v >= 13) return "Hard 13–16: 2–6 ellen állj meg, hadd sokalljon be az osztó; 7-től felfelé kérj lapot.";
+    if (v === 12) return "Hard 12: csak 4–6 ellen állj meg, 2, 3 és 7-től felfelé kérj lapot. 2–3 ellen az osztó túl ritkán sokall be.";
+    if (v === 11) return "Hard 11: mindig duplázz.";
+    if (v === 10) return "Hard 10: 2–9 ellen duplázz, 10 és ász ellen kérj lapot.";
+    if (v === 9) return "Hard 9: 3–6 ellen duplázz, különben kérj lapot.";
+    return "Hard 8 vagy kevesebb: mindig kérj lapot, nem sokallhatsz be.";
   }
 
   function reason(key, u) {
@@ -46,7 +46,7 @@
     if (t === "H") {
       if (v >= 17) return (v === 17 ? "A 17-re" : "Ilyen magas összegre") + " lapot kérve legalább " + pBust(v) + "%-ban besokallsz. Az összeged már veri vagy döntetlenre hozza az osztó legtöbb végeredményét, úgyhogy ne kockáztass.";
       if (v === 16 && u >= 9) return "A 16 " + nm(u) + " ellen nagyjából csak minden 4. leosztást nyeri meg: ha megállsz, veszítesz, amikor az osztó 17+-ot csinál, ha lapot kérsz, 62%-ban besokallsz. Átlagban a téted több mint felét buknád, így olcsóbb pontosan a felét feladni.";
-      if (v === 15 && u === 10) return "10-es ellen a kemény 15 átlagban valamivel több mint a tét felét veszíti, akár kérsz, akár megállsz, ezért a −0,5-ös feladás a legkisebb veszteség.";
+      if (v === 15 && u === 10) return "10-es ellen a hard 15 átlagban valamivel több mint a tét felét veszíti, akár kérsz, akár megállsz, ezért a −0,5-ös feladás a legkisebb veszteség.";
       if (v >= 12 && v <= 16) {
         if (v === 12 && (u === 2 || u === 3)) return "12-nél csak egy 10-es értékű lap sokall be (31%). Az osztó " + nm(u) + " mellett csak kb. " + db + "%-ban sokall be, ez nem elég ahhoz, hogy megállj, ezért a lapkérés kicsit jobb.";
         if (weak) return "Az osztónak 17-ig kötelező lapot húznia, és " + nm(u) + " felfordított lappal kb. " + db + "%-ban besokall. Ha a " + v + "-re lapot kérsz, " + pBust(v) + "%-ban te sokallsz be. Hagyd, hogy az osztó vállalja a kockázatot.";
@@ -74,7 +74,7 @@
     if (v === 9) return u === 7 ? "7-es mellett az osztó legvalószínűbb végeredménye 17, és a 18-ad ezt már veri. Ne kockáztass második tétet." : u >= 10 ? nm(u)[0].toUpperCase() + nm(u).slice(1) + " ellen mindkét 9-ről induló új kéz esélytelenebb lenne. A split dupla pénzt tenne egy gyenge helyzetbe, ezért állj meg 18-on." : "A 18 " + nm(u) + " ellen csak átlagos. Két 9-ről induló kéz összesen többet nyer, mint egy 18.";
     if (v === 8) return "A 16 a legrosszabb összeg a blackjackben. Két 8-ról induló kézből még lehet 18–19. Erős lapok ellen is kevesebbet veszítesz splittel, mint a 16 kijátszásával.";
     if (v === 7) return u <= 7 ? "A 14 gyenge, de " + nm(u) + " ellen két 7-ről induló kéz jobban jár, mert az osztó gyakran besokall vagy alacsonyan áll meg." : "Az erős " + nm(u) + " ellen két 7-es két gyenge kéz lenne. Inkább kérj lapot a 14-re.";
-    if (v === 6) return u <= 6 ? "A kemény 12 gyenge kéz. A gyenge " + nm(u) + " ellen (kb. " + db + "%-ban besokall) a split két jó helyzetű kezet ad." : "Az erős " + nm(u) + " ellen a split csak megduplázza a pénzt gyenge kezeken. Játszd a 12-t normálisan (lapkérés).";
+    if (v === 6) return u <= 6 ? "A hard 12 gyenge kéz. A gyenge " + nm(u) + " ellen (kb. " + db + "%-ban besokall) a split két jó helyzetű kezet ad." : "Az erős " + nm(u) + " ellen a split csak megduplázza a pénzt gyenge kezeken. Játszd a 12-t normálisan (lapkérés).";
     if (v === 5) return "Két 5-ös 10, az egyik legjobb duplázó kéz. Ha splitteled, két gyenge, 5-ről induló kezet kapsz.";
     if (v === 4) return u === 5 || u === 6 ? "A 8 gyenge kéz. Az osztó leggyengébb lapjai ellen, split utáni duplázással két 4-ről induló kéz valamivel többet ér." : "A 8 nem sokallhat be, úgyhogy csak kérj lapot. A 4-esek splitje csak 5-ös vagy 6-os ellen éri meg.";
     return u <= 7 ? "A " + (2 * v) + " gyenge összeg. " + nm(u)[0].toUpperCase() + nm(u).slice(1) + " ellen, split utáni duplázással két kis kéz többet nyer, mint egy." : "Az erős " + nm(u) + " ellen a split csak dupla pénzt tesz két gyenge kézbe. Inkább kérj lapot.";
@@ -152,7 +152,7 @@
     "Dealer": "Osztó",
     "You": "Te",
     "All": "Mind",
-    "Hard": "Kemény",
+    "Hard": "Hard",
     "Soft": "Soft",
     "Pairs": "Párok",
     "Slow": "Lassú",
@@ -178,7 +178,7 @@
     "Reset stats": "Statisztika törlése",
     "Tap again to reset": "Koppints újra a törléshez",
     "Stats reset.": "Statisztika törölve.",
-    "Hard totals": "Kemény kezek",
+    "Hard totals": "Hard kezek",
     "Soft totals": "Soft kezek",
     "Deck count": "Pakli számolás",
     "Table count": "Asztal számolás",
@@ -295,8 +295,8 @@
     "Progress": "Haladás",
     "Soft hands vs low cards (2–6)": "Soft kezek kis lapok ellen (2–6)",
     "Soft hands vs high cards (7–A)": "Soft kezek nagy lapok ellen (7–A)",
-    "Hard hands vs low cards (2–6)": "Kemény kezek kis lapok ellen (2–6)",
-    "Hard hands vs high cards (7–A)": "Kemény kezek nagy lapok ellen (7–A)",
+    "Hard hands vs low cards (2–6)": "Hard kezek kis lapok ellen (2–6)",
+    "Hard hands vs high cards (7–A)": "Hard kezek nagy lapok ellen (7–A)",
     "Pairs vs low cards (2–6)": "Párok kis lapok ellen (2–6)",
     "Pairs vs high cards (7–A)": "Párok nagy lapok ellen (7–A)",
     "Step 1 of 3: basic strategy": "1/3. lépés: alapstratégia",
@@ -353,7 +353,7 @@
     signFail2: "A belépés nem sikerült ({1}). Próbáld újra:", signFail: "A belépés nem sikerült ({1}).",
     savedDev: "Mentve ezen az eszközön (felhő: {1})", synced: "Mentve a felhőbe · {1}", cloudFail: "A felhőbe mentés nem sikerült ({1}), ezen az eszközön megmaradt",
     betAmt: "Tét ${1}", shoeAmt: "Cipő {1}",
-    decksLeft: "{1} pakli van hátra", decks: "{1} pakli", hard: "Kemény {1}", soft: "Soft {1}", pair: "Pár {1}"
+    decksLeft: "{1} pakli van hátra", decks: "{1} pakli", hard: "Hard {1}", soft: "Soft {1}", pair: "Pár {1}"
   };
   var LANDING = {
       gIn: "Belépés Google-lel",
@@ -366,7 +366,7 @@
     fH: "Minden, ami egy <em>lapszámolónak</em> kell", fSub: "Az első leosztástól egy hat paklis cipő számolásáig, lépésről lépésre.",
     f1h: "Tökéletes alapstratégia", f1p: "Minden kezet az H17 táblázathoz mérünk, és érthetően elmagyarázzuk, miért az a helyes lépés.",
     f2h: "Hi-Lo lapszámolás", f2p: "A lapok egyesével jönnek, 10–30 másodpercenként megadod a running countot. Lassan vagy gyorsan, megdöntendő sorozattal.",
-    f3h: "Leckék és haladás", f3p: "Hat lecke (soft, kemény és pár kezek kis és nagy lapok ellen) haladás oldallal. A hiba eltűnik, amint jól válaszolsz.",
+    f3h: "Leckék és haladás", f3p: "Hat lecke (soft, hard és pár kezek kis és nagy lapok ellen) haladás oldallal. A hiba eltűnik, amint jól válaszolsz.",
     f4h: "Lépésről lépésre feloldás", f4p: "Mind a 280 kéz helyes válaszával nyílnak meg a tétek és a count, utána a count szerinti eltérések.",
     f5h: "Statisztika és ranglista", f5p: "Lásd, melyik kezeket rontod el, kövesd a pontosságodat, és versenyezz a leghosszabb számolási sorozatért.",
     f6h: "Offline is működik", f6p: "Telepítsd a telefonodra vagy a gépedre. Internet nélkül is fut, és szinkronizál, ha újra van kapcsolat.",
@@ -424,7 +424,7 @@
         "<h4>Illustrious 18 + Fab 4 (ebben a játékban: 6 pakli, H17, késői feladás)</h4>{DEV_T}" +
         "<p>A „feladás nélkül” jelölésű sorok akkor érvényesek, ha nem adhatod fel (lapkérés vagy split után). Ha a feladás elérhető, a Fab 4 sorok döntenek.</p>"]
     },
-    hand: { hard: "Kemény", soft: "Soft", pair: "Pár", pairAces: "Ász pár", bust: "Besokallt", oneCard: "1 lap", splitNotBJ: "21 · split, nem BJ" },
+    hand: { hard: "Hard", soft: "Soft", pair: "Pár", pairAces: "Ász pár", bust: "Besokallt", oneCard: "1 lap", splitNotBJ: "21 · split, nem BJ" },
     pl: function (n, w, r) { return r + " " + ({ units: "egység", cards: "lap", decks: "pakli", decisions: "döntés", rounds: "kör", shoes: "cipő", runs: "helyes futás", seconds: "mp" })[w]; },
     dict: DICT,
     p: TPL,
