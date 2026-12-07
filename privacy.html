@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#3a1519">
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
+<script src="/i18n.js?v=2"></script>
 <style>
   body { margin: 0; background: #1a0b0d; color: #f6ead6; font: 16px/1.65 Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
@@ -28,7 +29,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a href="/">← Casino Robber</a><label class="crsel notr" title="Language / Nyelv"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Language / Nyelv"><option value="en">English</option><option value="hu">Magyar</option></select></label></div>
+  <div class="top"><a href="/">← Casino Robber</a><label class="crsel notr" title="Language"><span aria-hidden="true">🌐</span><select id="lang" data-langsel aria-label="Language"></select></label></div>
 
   <div id="en">
     <h1>Privacy & contact</h1>
@@ -54,40 +55,11 @@
     <p>Casino Robber is a training game for learning the maths of blackjack. There is no betting with real money. If gambling is causing problems for you or someone close to you, help is available: <a href="https://www.begambleaware.org" rel="noopener">BeGambleAware</a>, <a href="https://www.gamblersanonymous.org" rel="noopener">Gamblers Anonymous</a>.</p>
   </div>
 
-  <div id="hu" hidden>
-    <h1>Adatvédelem és kapcsolat</h1>
-    <small>Utolsó frissítés: 2026. december 7.</small>
-    <h2>Ki üzemelteti</h2>
-    <p>A Casino Robbert (casinorobber.eu) Csikós Máté üzemelteti, Budapest. Kapcsolat: <a href="mailto:csikos.mate.ovb@gmail.com">csikos.mate.ovb@gmail.com</a>.</p>
-    <h2>Mit tárolunk</h2>
-    <ul>
-      <li><b>Belépés nélkül:</b> semmi nem hagyja el az eszközödet. Az eredményeid és beállításaid a böngésződ helyi tárolójában maradnak.</li>
-      <li><b>Google-belépés esetén:</b> a Google átadja a fiókazonosítódat, a neved és az e-mail-címed. A gyakorlási statisztikádat egy saját, privát rekordban tároljuk, amit csak te olvashatsz.</li>
-      <li><b>Ranglista:</b> ha be vagy lépve, a keresztneved és a legjobb eredményeid megjelennek a ranglistán, amit a többi belépett játékos lát.</li>
-    </ul>
-    <p>Nem használunk hirdetést, követést vagy analitikai sütiket, és soha nem adjuk el vagy adjuk tovább az adataidat.</p>
-    <h2>Igénybe vett szolgáltatások</h2>
-    <ul>
-      <li>Google Firebase (belépés és adatbázis, az adatok az EU-ban vannak) – <a href="https://firebase.google.com/support/privacy" rel="noopener">adatvédelem</a></li>
-      <li>GitHub Pages (a weboldal tárhelye; a szerver biztonsági okból naplózhatja az IP-címeket) – <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">adatvédelem</a></li>
-      <li>Google Fonts (betűtípusok) – <a href="https://policies.google.com/privacy" rel="noopener">adatvédelem</a></li>
-    </ul>
-    <h2>Jogaid</h2>
-    <p>Bármikor kérheted az adataid másolatát, javítását vagy törlését: írj a fenti címre. A statisztikád törlésével a ranglistáról is lekerülsz. Panaszt a Nemzeti Adatvédelmi és Információszabadság Hatóságnál is tehetsz (NAIH, <a href="https://naih.hu" rel="noopener">naih.hu</a>).</p>
-    <h2>Nincs valódi pénz</h2>
-    <p>A Casino Robber gyakorlójáték a blackjack matematikájának megtanulásához. Valódi pénzzel nem lehet fogadni. Ha a szerencsejáték neked vagy egy hozzád közel állónak gondot okoz, kérj segítséget: <a href="https://www.begambleaware.org" rel="noopener">BeGambleAware</a>, <a href="https://www.gamblersanonymous.org" rel="noopener">Gamblers Anonymous</a>.</p>
-  </div>
 </div>
 <script>
 (function () {
-  var l = ""; try { l = localStorage.getItem("cr_lang") || ""; } catch (e) {}
-  if (l !== "hu" && l !== "en") l = /^hu\b/i.test(navigator.language || "") ? "hu" : "en";
-  var hu = l === "hu"; document.documentElement.lang = l;
-  document.getElementById("hu").hidden = !hu; document.getElementById("en").hidden = hu;
-  if (hu) document.title = "Adatvédelem és kapcsolat · Casino Robber";
-  window.CR_LANG = l;
-  (function () { var s = document.getElementById("lang"); if (!s) return; s.value = window.CR_LANG === "hu" ? "hu" : "en";
-    s.onchange = function () { try { localStorage.setItem("cr_lang", s.value); } catch (e) {} location.reload(); }; })();
+  var p = window.CR && window.CR.pack();
+  if (p && p.privacy) { document.getElementById("en").innerHTML = p.privacy; var t = document.querySelector("#en h1"); if (t) document.title = t.textContent + " · Casino Robber"; }
 })();
 </script>
 </body>

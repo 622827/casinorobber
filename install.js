@@ -5,7 +5,6 @@
    A link with ?install (e.g. casinorobber.eu/?install) opens the install step at once. */
 (function () {
   "use strict";
-  var L = (window.CR_LANG || (/^hu\b/i.test(navigator.language || "") ? "hu" : "en")) === "hu" ? "hu" : "en";
   var TX = {
     en: { install: "⬇ Install app", title: "Install Casino Robber", go: "Install", later: "Not now", done: "Installed. Open it from your home screen.",
       why: "One tap and it lives on your home screen: full screen, no browser bars, works offline.",
@@ -16,18 +15,9 @@
       android: ["Open the browser menu (⋮ at the top right).", "Tap <b>Install app</b> or <b>Add to Home screen</b>.", "Confirm. Done."],
       mac: ["In Safari choose <b>File → Add to Dock</b>.", "Or open the page in Chrome or Edge and click the install icon in the address bar."],
       desk: ["Open the page in <b>Chrome</b> or <b>Edge</b>.", "Click the install icon at the right end of the address bar.", "Confirm. It opens like a normal program."],
-      copy: "Copy link", copied: "Link copied", close: "Close" },
-    hu: { install: "⬇ App telepítése", title: "Casino Robber telepítése", go: "Telepítés", later: "Most nem", done: "Kész, telepítve. A kezdőképernyőről nyisd meg.",
-      why: "Egy koppintás, és ott lesz a kezdőképernyődön: teljes képernyő, böngészősáv nélkül, offline is megy.",
-      ios: ["Koppints a Safari alján a <b>Megosztás</b> gombra <span class=\"crsh\"></span> (iPaden fent van).", "Görgess le, és válaszd a <b>Főképernyőhöz adás</b> lehetőséget.", "Koppints a <b>Hozzáadás</b> gombra. Kész: a Casino Robber ott van a kezdőképernyőn."],
-      iosOther: "iPhone-on csak a <b>Safariból</b> lehet appot telepíteni. Másold ki a linket, és nyisd meg Safariban:",
-      inapp: "Ez az oldal egy másik alkalmazáson belül van nyitva, ahonnan nem lehet telepíteni. Nyisd meg a böngésződben (Chrome vagy Safari):",
-      inappTip: "Tipp: koppints a ⋯ menüre, és válaszd a „Megnyitás böngészőben” lehetőséget.",
-      android: ["Nyisd meg a böngésző menüjét (⋮ jobb felül).", "Koppints az <b>Alkalmazás telepítése</b> vagy a <b>Hozzáadás a kezdőképernyőhöz</b> lehetőségre.", "Erősítsd meg. Kész."],
-      mac: ["Safariban válaszd a <b>Fájl → Hozzáadás a Dockhoz</b> menüpontot.", "Vagy nyisd meg Chrome-ban vagy Edge-ben, és kattints a címsorban a telepítés ikonra."],
-      desk: ["Nyisd meg az oldalt <b>Chrome</b>-ban vagy <b>Edge</b>-ben.", "Kattints a címsor jobb szélén a telepítés ikonra.", "Erősítsd meg. Úgy nyílik meg, mint egy rendes program."],
-      copy: "Link másolása", copied: "Link kimásolva", close: "Bezárás" }
-  }[L];
+      copy: "Copy link", copied: "Link copied", close: "Close" }
+  }.en;
+  var PK = window.CR && window.CR.pack && window.CR.pack(); if (PK && PK.install) TX = PK.install;
   var ua = navigator.userAgent || "", deferred = null;
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/i.test(ua), isMac = /Macintosh/.test(ua) && !isIOS;

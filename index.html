@@ -101,14 +101,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .chipfloat { animation: none; } html { scroll-behavior: auto; } }
 </style>
-<script>
-  (function () {
-    var l = ""; try { l = localStorage.getItem("cr_lang") || ""; } catch (e) {}
-    var q = location.search.match(/[?&]lang=(hu|en)/); if (q) { l = q[1]; try { localStorage.setItem("cr_lang", l); } catch (e) {} }
-    if (l !== "hu" && l !== "en") l = /^hu\b/i.test(navigator.language || "") ? "hu" : "en";
-    window.CR_LANG = l; document.documentElement.lang = l;
-  })();
-</script>
+<script src="/i18n.js?v=2"></script>
 </head>
 <body>
   <div class="wrap">
@@ -116,7 +109,7 @@
       <a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span>Casino <em>Robber</em></span></a>
       <span class="sp"></span>
       <a class="pill hidem" href="#features" data-t="navF">Features</a>
-      <label class="crsel notr" title="Language / Nyelv"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Language / Nyelv"><option value="en">English</option><option value="hu">Magyar</option></select></label>
+      <label class="crsel notr" title="Language"><span aria-hidden="true">🌐</span><select id="lang" data-langsel aria-label="Language"></select></label>
       <a class="pill" href="/app/" data-t="navPlay" style="background:linear-gradient(180deg,#ffe3a0,#d6a64a);color:#2a1a0c;border:0">Play</a>
     </nav>
 
@@ -200,46 +193,18 @@
 
 <script>
 (function () {
-  var HU = {
-    navF: "Funkciók", navPlay: "Játék", kicker: "Ingyenes blackjack tréner",
-    h1: "Ne találgass.<br><em>Rabold ki a kaszinót</em> matekkal.",
-    lead: "Tanuld meg a tökéletes alapstratégiát, minden lépésnél azzal, hogy miért az a helyes, aztán sajátítsd el a Hi-Lo lapszámolást, a valódi számolást és a tétméretezést. A zsebedben, akár offline is.",
-    cta: "Játék most, ingyen", install: "⬇ App telepítése",
-    note: "Nem kell regisztrálni. Google-lel csak akkor lépj be, ha a felhőben is meg akarod őrizni a statisztikád, és fel akarsz kerülni a ranglistára.",
-    fH: "Minden, ami egy <em>lapszámolónak</em> kell", fSub: "Az első leosztástól egy hat paklis cipő számolásáig, lépésről lépésre.",
-    f1h: "Tökéletes alapstratégia", f1p: "Minden kezet az H17 táblázathoz mérünk, és érthetően elmagyarázzuk, miért az a helyes lépés.",
-    f2h: "Hi-Lo lapszámolás", f2p: "Pakli gyakorlat stopperrel, igazi asztal hat paklis cipővel és számolás-ellenőrzésekkel.",
-    f3h: "Valódi számolás és tét", f3p: "Váltsd át a futó számolást, méretezd a tétet a valódi számolás szerint, és tanuld meg, mikor tegyél nagyot.",
-    f4h: "Illustrious 18 + Fab 4", f4p: "A számolás szerinti eltérések, amik a különbséget adják, beépítve a gyakorlásba.",
-    f5h: "Statisztika és ranglista", f5p: "Lásd, melyik kezeket rontod el, kövesd a pontosságod, és versenyezz a leggyorsabb pakliért.",
-    f6h: "Offline is működik", f6p: "Telepítsd a telefonodra vagy a gépedre. Internet nélkül is fut, és szinkronizál, ha újra van kapcsolat.",
-    sH: "Nézd meg <em>működés közben</em>", sSub: "Valódi kaszinószabályok: az osztó soft 17-en lapot húz, késői feladás, split utáni duplázás, a blackjack 3:2-t fizet.",
-    s1h: "Gyakorlás", s1p: "Kezek igazi cipőből, tétekkel és számolással.", s2h: "Számolás", s2p: "Pakli, asztal, valódi számolás, tét, eltérések.", s3h: "Táblázat", s3p: "A teljes stratégiatáblázat. Koppints bármelyik cellára, és megtudod, miért.",
-    hH: "Három lépés az <em>előnyig</em>", hSub: "A lapszámolás csak tökéletes alapstratégiával működik. Ezért ott kezdesz.",
-    h1h: "Tanuld meg a lépéseket", h1p: "Gyakorolj, amíg minden kézben a helyes lépést választod, és érted is, miért.",
-    h2h: "Számold a lapokat", h2p: "Edzd a Hi-Lo számolást, amíg egy teljes paklit 25 másodperc alatt végigszámolsz.",
-    h3h: "Tégy a számolás szerint", h3p: "A valódi számolással emeld a tétet, amikor a cipő neked kedvez.",
-    qH: "Kérdések", q1: "Ingyenes?", a1: "Igen. Nincs reklám, nincs fizetés, és sehol nincs benne valódi pénz.",
-    q2: "Kell fiók?", a2: "Nem. Azonnal kezdhetsz, az eredményed az eszközödön marad. Google-lel akkor lépj be, ha a felhőbe mentenéd, és fel akarsz kerülni a ranglistára.",
-    q3: "Legális a lapszámolás?", a3: "Fejben számolni a lapokat legális, de a kaszinók magáncégek, és megkérhetik a számolót, hogy távozzon vagy ne játsszon blackjacket. A Casino Robber gyakorlójáték a blackjack matematikájának megtanulásához.",
-    q4: "Hogyan telepítem?", a4: "Bökj az „App telepítése” gombra. Androidon és gépen a böngésző egy kattintással telepíti; iPhone-on megmutatjuk a két koppintást Safariban (Megosztás → Főképernyőhöz adás).",
-    q5: "Működik offline?", a5: "Igen. Az első látogatás után az egész tréner internet nélkül is működik. A statisztikád szinkronizál, ha újra van kapcsolat.",
-    cH: "Készen állsz <em style=\"color:#ffe3a0\">kirabolni a kaszinót?</em>", cP: "Kezdd egy leosztással. Tíz másodperc.",
-    priv: "Adatvédelem és kapcsolat",
-    rg: "A Casino Robber gyakorlójáték, itt nincs valódi pénzes szerencsejáték. Ha a szerencsejáték gondot okoz, kérj segítséget – elérhetőségek az adatvédelmi oldalon."
-  };
+  var HU = window.CR && window.CR.pack() && window.CR.pack().landing;
   var EN_RG = "Casino Robber is a training game. There is no real-money gambling here. If gambling is causing you problems, get help: see the contacts on the privacy page.";
-  var hu = window.CR_LANG === "hu";
+  var hu = !!HU;
   [].forEach.call(document.querySelectorAll("[data-t]"), function (e) {
     var k = e.dataset.t;
     if (k === "rg" && !hu) { e.textContent = EN_RG; return; }
     if (!hu || !HU[k]) return;
     if (e.hasAttribute("data-html")) e.innerHTML = HU[k]; else e.textContent = HU[k];
   });
-  if (hu) { document.title = "Casino Robber · Tanuld meg a blackjack stratégiát és a lapszámolást"; }
-  [].forEach.call(document.querySelectorAll("img[data-shot], #heroimg"), function (i) { var s = i.dataset.shot || "practice"; i.src = "/shots/" + (hu ? "hu" : "en") + "-" + s + ".png"; });
-(function () { var s = document.getElementById("lang"); if (!s) return; s.value = window.CR_LANG === "hu" ? "hu" : "en";
-    s.onchange = function () { try { localStorage.setItem("cr_lang", s.value); } catch (e) {} location.reload(); }; })();
+  if (hu && HU.title) document.title = HU.title;
+  [].forEach.call(document.querySelectorAll("img[data-shot], #heroimg"), function (i) { var s = i.dataset.shot || "practice"; i.src = "/shots/" + (window.CR_LANG === "hu" ? "hu" : "en") + "-" + s + ".png"; });
+
   document.getElementById("yr").textContent = new Date().getFullYear();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
   /* already installed and opened as an app: go straight to the game */
