@@ -1556,7 +1556,7 @@
   function score() {
     var extra = mode === "timed" ? " · Run <b>" + timedRun + "</b> (best " + S.tbest + ")" : " · Streak <b>" + sess.streak + "</b>";
     var un = sess.units, us = (un > 0 ? "+" : un < 0 ? "−" : "") + Math.abs(un);
-    var money = mode === "play" && filter === "all", dl = sess.dollars || 0;
+    var money = mode === "play" && filter === "all" && phase() > 0, dl = sess.dollars || 0;
     $("sess").innerHTML = "Decisions <b>" + sess.ok + "/" + sess.n + "</b>" + extra + (money ? " · <b class=\"" + (dl > 0 ? "up" : dl < 0 ? "dn" : "") + "\">" + (dl > 0 ? "+" : dl < 0 ? "−" : "") + "$" + Math.abs(dl).toLocaleString("en-US") + "</b>" : " · Units <b class=\"" + (un > 0 ? "up" : un < 0 ? "dn" : "") + "\">" + us + "</b>");
   }
   var tWait = 0;
