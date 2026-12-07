@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=2"></script>
+<script src="/i18n.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Casino Robber">
@@ -294,6 +294,10 @@
   .deckspot .pc.out { animation: out .25s ease-in forwards; }
   @keyframes out { to { transform: translate3d(-120px, 40px, 0) rotate(-25deg); opacity: 0; } }
   .bigq { font: 400 clamp(22px, 6vw, 30px) "Instrument Serif", serif; color: #f4e5c4; text-align: center; line-height: 1.2; }
+  .rintro { display: grid; gap: 14px; justify-items: center; padding: 0 8px; }
+  .rrules { display: grid; gap: 8px; width: min(320px, 100%); }
+  .rr { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-radius: 12px; background: rgba(0, 0, 0, .22); border: 1px solid rgba(244, 229, 196, .18); color: #f4e5c4; font-size: 15px; }
+  .rr b { font: 400 26px "Instrument Serif", serif; }
   .subq { font-size: 12.5px; color: rgba(244, 229, 196, .75); text-align: center; }
   .stepper { display: flex; align-items: center; justify-content: center; gap: 10px; }
   .stepper button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(214, 177, 106, .45); background: rgba(5, 25, 16, .55); color: #f4e5c4; font-size: 24px; font-weight: 600; cursor: pointer; }
@@ -334,7 +338,7 @@
   .tabs.t6 { grid-template-columns: repeat(6, 1fr); }
   .tabs.t4 { grid-template-columns: repeat(4, 1fr); }
   .tabs.t3 { grid-template-columns: repeat(3, 1fr); }
-  body.nocount .cnt-only, body.nocount .tabs [data-v=count] { display: none !important; }
+  body.nocount .cnt-only { display: none !important; }
   #v-stats .kpis { grid-template-columns: repeat(3, 1fr); }
   .tabs.t6 button { font-size: 12px; padding-left: 2px; padding-right: 2px; }
   .pill { border: 1px solid var(--line); background: rgba(20, 6, 8, .3); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
@@ -769,7 +773,7 @@
       <!-- CARD COUNTING (Hi-Lo) -->
       <section class="view" id="v-count">
         <div class="bar">
-          <div class="seg" id="cmode">
+          <div class="seg cnt-only" id="cmode">
             <button class="on" data-m="deck" type="button">Deck</button>
             <button data-m="table" type="button">Table</button>
             <button data-m="tc" type="button">True count</button>
@@ -777,10 +781,8 @@
           </div>
           <button class="pill info" id="cinfo" type="button" aria-label="Rules and how it works">i</button>
           <div class="seg" id="cspeed">
-            <button data-s="1100" type="button">Slow</button>
-            <button class="on" data-s="750" type="button">Med</button>
-            <button data-s="450" type="button">Fast</button>
-            <button data-s="280" type="button">Pro</button>
+            <button class="on" data-s="1200" type="button">Slow</button>
+            <button data-s="750" type="button">Fast</button>
           </div>
         </div>
         <div class="table cstage" id="cstage">
@@ -800,12 +802,12 @@
         </div>
         <div class="rows" id="cats"></div>
         <div class="net" id="net"></div>
-        <div class="gtitle cnt-only">Card counting</div>
-        <div class="rows cnt-only" id="crows"></div>
+        <div class="gtitle">Card counting</div>
+        <div class="rows" id="crows"></div>
         <div class="gtitle" hidden>Casino</div>
         <div class="rows" id="krows" hidden></div>
         <div class="lb"><div class="gtitle">Leaderboard</div>
-          <div class="seg" id="lbtabs"><button class="on" data-l="basic" type="button">Basic strategy</button><button class="cnt-only" data-l="deck" type="button">Deck speed</button><button data-l="cas" type="button" hidden>Casino</button><button data-l="shoe" type="button">Best shoe</button></div>
+          <div class="seg" id="lbtabs"><button class="on" data-l="basic" type="button">Basic strategy</button><button class="cnt-only" data-l="deck" type="button">Deck speed</button><button data-l="streak" type="button">Longest streak</button><button data-l="ctime" type="button">Longest count</button><button data-l="shoe" type="button">Best shoe</button></div>
           <div id="lbody"></div></div>
         <div class="worst"><div class="gtitle">Most missed</div><ol id="worst"></ol></div>
         <div class="foot"><span id="sync">–</span><button class="ghost" id="reset" type="button">Reset stats</button></div>
@@ -1528,10 +1530,10 @@
 
   /* ================= CARD COUNTING (Hi-Lo) ================= */
   function HL(c) { var v = val(c); return v <= 6 ? 1 : v >= 10 ? -1 : 0; }   /* 2–6 = +1 · 7–9 = 0 · 10–A = −1 */
-  function CS() { var c = S.count || (S.count = {}); ["deck", "table", "tc", "bet", "dev"].forEach(function (k) { c[k] = c[k] || { n: 0, ok: 0 }; }); return c; }
+  function CS() { var c = S.count || (S.count = {}); ["deck", "table", "tc", "bet", "dev", "run"].forEach(function (k) { c[k] = c[k] || { n: 0, ok: 0 }; }); return c; }
   function cRec(k, right, extra) { var c = CS()[k]; c.n++; if (right) c.ok++; if (extra) extra(c); save(); }
   function shoe(decks) { var a = []; for (var d = 0; d < decks; d++) for (var s = 0; s < 4; s++) for (var r = 0; r < 13; r++) a.push({ r: RANKS[r], s: SUITS[s] }); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  var cm = "deck", cspd = 750, cgen = 0, CT = [];
+  var cm = "run", cspd = 1200, cgen = 0, CT = [];
   function cLater(fn, ms) { var my = cgen; CT.push(setTimeout(function () { if (my === cgen) fn(); }, ms)); }
   function cReset() { cgen++; CT.forEach(clearTimeout); CT = []; }
   function signed(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n); }
@@ -1559,6 +1561,60 @@
   var STEP = null;   /* the active stepper, for keyboard ← → / + − */
   function hud(l, r) { var h = $("chud"); h.textContent = ""; h.appendChild(el("span", "", l || "")); h.appendChild(el("span", "", r || "")); }
   function body() { var b = $("cbody"); b.textContent = ""; STEP = null; return b; }
+
+  /* ---------- 0) RUN: endless 6-deck shoe, one card at a time; every 10–30 s of dealing the player gives the running count ---------- */
+  var RN = null;
+  function mmss(sec) { sec = Math.floor(sec); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
+  function runIntro(full) {
+    cReset(); RN = null; var b = body(), r = CS().run, x = infoHTML("run"), first = !r.seen;
+    hud("Count drill", r.streak ? "Longest streak" + " " + r.streak : "");
+    var box = el("div", "rintro");
+    box.appendChild(el("div", "subq", "Cards come one by one. Every 10–30 seconds I'll ask for the running count."));
+    var rl = el("div", "rrules"); [["2 3 4 5 6", "+1"], ["7 8 9", "0"], ["10 J Q K A", "−1"]].forEach(function (x) { var d = el("div", "rr"); d.appendChild(el("span", "", x[0])); d.appendChild(el("b", "", x[1])); rl.appendChild(d); });
+    box.appendChild(rl); b.appendChild(box);
+    if (first || full) { showInfo("run"); r.seen = 1; save(); }
+    cidle("Count each card: 2–6 = +1 · 7–9 = 0 · 10–A = −1.");
+    var bt = [{ t: "Start", primary: true, on: runStart }];
+    bt.push({ t: "How it works", on: function () { showInfo("run"); } });
+    ctl(bt);
+  }
+  function runStart() {
+    cReset(); var r = CS().run; if (!r.seen) { r.seen = 1; save(); }
+    RN = { shoe: shoe(6), cut: 78, rc: 0, streak: 0, dealt: 0, live: 0, askAt: 0 };
+    runResume();
+  }
+  function runResume() {
+    var b = body(); RN.spot = el("div", "deckspot"); b.appendChild(RN.spot);
+    RN.askAt = RN.dealt + 10 + rnd(21);
+    cidle("Count each card: 2–6 = +1 · 7–9 = 0 · 10–A = −1.");
+    ctl([{ t: "Stop", on: function () { runIntro(false); } }]);
+    runHud(); cLater(runTick, 350);
+  }
+  function runHud() { hud("Count drill", (RN.streak ? "Streak " + RN.streak + " · " : "") + mmss(RN.live)); }
+  function runTick() {
+    if (RN.dealt >= RN.askAt) return runAsk();
+    if (RN.shoe.length <= RN.cut) { RN.shoe = shoe(6); RN.rc = 0; msg("Shuffle! New 6-deck shoe, the count starts at 0."); }
+    var old = RN.spot.firstChild; if (old) { old.classList.add("out"); setTimeout(function () { old.remove(); }, 250); }
+    var c = RN.shoe.pop(), ce = cardEl(c, 0); RN.rc += HL(c); ce.style.animationDuration = Math.min(.4, cspd / 1600) + "s"; RN.spot.appendChild(ce);
+    RN.dealt += cspd / 1000; RN.live += cspd / 1000; runHud();
+    cLater(runTick, cspd);
+  }
+  function runAsk() {
+    var b = body(); b.appendChild(el("div", "bigq", "Running count?"));
+    var st = stepper(0, "running count"); STEP = st; b.appendChild(st);
+    cidle("Use − / + (or arrow keys), then Check.");
+    ctl([{ t: "Check", primary: true, on: function () {
+      var right = st.val === RN.rc, r = CS().run; r.n++;
+      if (right) { r.ok++; RN.streak++; r.streak = Math.max(r.streak || 0, RN.streak); r.secs = Math.max(r.secs || 0, Math.round(RN.live)); }
+      save(); pushBoard();
+      if (right) cfb("Correct: " + signed(RN.rc) + ".", true, "Well done!" + (RN.streak > 1 ? " " + RN.streak + " in a row! 🔥" : ""));
+      else cfb("Not quite: it was " + signed(RN.rc) + ", you said " + signed(st.val) + ".", false, "Keep counting from " + signed(RN.rc) + ".");
+      if (!right) { RN.streak = 0; RN.live = 0; }
+      if (right && RN.streak % 5 === 0) confetti(.5);
+      runHud(); STEP = null;
+      ctl([{ t: "Continue →", primary: true, on: runResume }, { t: "Stop", on: function () { runIntro(false); } }]);
+    } }]);
+  }
 
   /* ---------- 1) DECK: run a deck, give the running count ---------- */
   function deckStart() {
@@ -1765,8 +1821,8 @@
 
   /* ---------- mode switching ---------- */
   function cStart() {
-    $("cspeed").style.visibility = cm === "deck" || cm === "table" ? "visible" : "hidden";
-    ({ deck: deckStart, table: tableStart, tc: tcStart, dev: devStart })[cm]();
+    $("cspeed").style.visibility = cm === "deck" || cm === "table" || cm === "run" ? "visible" : "hidden";
+    ({ run: function () { runIntro(false); }, deck: deckStart, table: tableStart, tc: tcStart, dev: devStart })[cm]();
     requestAnimationFrame(sizeCount);
   }
   function sizeCount() {
@@ -2718,7 +2774,7 @@
   var LB = { tab: "basic", data: null, at: 0 };
   function boardDoc() {
     var C = CS(), ks = KS();
-    return { name: (cloud.C && cloud.C.name) || "Player", basic: [S.ok || 0, S.n || 0], deck: [C.deck.best || 0, C.deck.ok || 0], cas: [Math.round((ks.units || 0) * 2) / 2, ks.rounds || 0], shoe: [S.shoes ? (S.shoeBest || 0) : 0, S.shoes || 0], at: Date.now() };
+    return { name: (cloud.C && cloud.C.name) || "Player", basic: [S.ok || 0, S.n || 0], deck: [C.deck.best || 0, C.deck.ok || 0], cas: [C.run.streak || 0, C.run.secs || 0, C.run.n || 0],   /* "cas" (old casino slot, allowed by the rules) now holds the counting drill */ shoe: [S.shoes ? (S.shoeBest || 0) : 0, S.shoes || 0], at: Date.now() };
   }
   function pushBoard() {
     if (!cloud.ok || !cloud.C || !cloud.C.uid || navigator.onLine === false) return;
@@ -2740,6 +2796,7 @@
     if (LB.tab === "basic") { need = "100 decisions"; rows = D.filter(function (x) { return x.basic && x.basic[1] >= 100; }).map(function (x) { return { x: x, v: x.basic[0] / x.basic[1], t: Math.round(x.basic[0] / x.basic[1] * 100) + "% · " + x.basic[1] + " decisions" }; }).sort(function (a, b) { return b.v - a.v; }); }
     else if (LB.tab === "deck") { need = "5 correct deck runs"; rows = D.filter(function (x) { return x.deck && x.deck[1] >= 5 && x.deck[0] > 0; }).map(function (x) { return { x: x, v: x.deck[0], t: x.deck[0] + " s best · " + x.deck[1] + " correct runs" }; }).sort(function (a, b) { return a.v - b.v; }); }
     else if (LB.tab === "shoe") { need = "1 shoe played in Practice · All"; rows = D.filter(function (x) { return x.shoe && x.shoe[1] >= 1; }).map(function (x) { return { x: x, v: x.shoe[0], t: (x.shoe[0] >= 0 ? "+" : "−") + "$" + Math.abs(x.shoe[0]).toLocaleString("en-US") + " best shoe · " + x.shoe[1] + " shoe" + (x.shoe[1] > 1 ? "s" : "") }; }).sort(function (a, b) { return b.v - a.v; }); }
+    else if (LB.tab === "streak" || LB.tab === "ctime") { var ix = LB.tab === "streak" ? 0 : 1; need = "10 count checks"; rows = D.filter(function (x) { return x.cas && x.cas.length === 3 && x.cas[2] >= 10 && x.cas[ix] > 0; }).map(function (x) { return { x: x, v: x.cas[ix], t: ix ? mmss(x.cas[1]) + " without a mistake" : x.cas[0] + " correct in a row" }; }).sort(function (a, b) { return b.v - a.v; }); }
     else { need = "50 casino rounds"; rows = D.filter(function (x) { return x.cas && x.cas[1] >= 50; }).map(function (x) { var p = x.cas[0] / x.cas[1] * 100; return { x: x, v: p, t: signed(Math.round(p * 10) / 10) + " units / 100 rounds · " + x.cas[1] + " rounds" }; }).sort(function (a, b) { return b.v - a.v; }); }
     if (!rows.length) { box.textContent = "Nobody has qualified yet (minimum: " + need + ")."; return; }
     var ol = el("ol");
@@ -2755,6 +2812,9 @@
     var DEV_T = "<table><tr><th>Hand</th><th>Deviation</th><th>Otherwise</th></tr>" + devRows + "</table>";
     if (HU) { var tx = HU.info(k, { DEV_T: DEV_T }); if (tx) return tx; }
     return ({
+      run: ["How the counting drill works", "<p>Hi! Here you'll see cards one by one from a six-deck shoe, like in a casino. Keep a running total in your head with the Hi-Lo system: this is the <b>running count</b>.</p>" + HL_T +
+        "<h4>How it works</h4><ul><li>Press Start: the cards begin to come. Choose Slow to learn, Fast once it goes well.</li><li>Every 10–30 seconds the cards stop and I ask for the running count. Enter it with − / +.</li><li>If it's right: well done, your streak grows. If not, you'll see the difference, and you go on from the correct count.</li><li>When the shoe is shuffled, the count starts again from 0.</li></ul>" +
+        "<h4>Leaderboard</h4><p>Your longest streak of correct answers and your longest time counting without a mistake go on the leaderboard.</p>"],
       deck: ["Deck drill", "<p>The basic counting exercise: one deck is dealt card by card and you keep the <b>running count</b>.</p>" + HL_T +
         "<h4>How the drill works</h4><ul><li>1–3 random cards are hidden before the start, so the deck doesn't end on 0 and you can't guess.</li><li>At the end enter the running count. The time is measured; your best time goes to the leaderboard.</li><li>Speed: Slow / Med / Fast / Pro sets how quickly the cards come.</li></ul>" +
         "<h4>Tips</h4><ul><li>A full deck always sums to 0. If you're off, you missed a card.</li><li>Learn to cancel pairs: a low and a high card together are 0 (e.g. 5 + K).</li><li>Goal: a correct count in under 25 seconds per deck.</li></ul>"],
@@ -2783,8 +2843,8 @@
   $("cinfo").onclick = function () { showInfo(cm); };
   $("kinfo").onclick = function () { showInfo("casino"); };
   /* ================= TABS ================= */
-  var COUNT_ON = false;   /* Count tab switched off for now (owner's choice); set true to bring it back */
-  if (!COUNT_ON) { document.body.classList.add("nocount"); $("tabs").className = "tabs t3"; }
+  var COUNT_ON = true;    /* false hides the Count tab; the old drills (deck, table, TC, deviations) stay hidden via body.nocount */
+  document.body.classList.add("nocount"); if (!COUNT_ON) $("tabs").className = "tabs t3";
   function tab(v) {
     if (v === "count" && !COUNT_ON) v = "play";
     [].forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.classList.toggle("on", b.dataset.v === v); });
@@ -2863,7 +2923,7 @@
       rows.appendChild(r);
     });
     var C = CS(), cr = $("crows");
-    if (cr) { cr.textContent = ""; [["deck", "Deck count"], ["table", "Table count"], ["tc", "True count"], ["bet", "Bet sizing"], ["dev", "Deviations"]].forEach(function (x) {
+    if (cr) { cr.textContent = ""; [["run", "Count drill"]].forEach(function (x) {
       var c = C[x[0]], r = el("div", "row"), m = el("div", "meter"), i = el("i"); m.appendChild(i);
       (function (i, w) { requestAnimationFrame(function () { requestAnimationFrame(function () { i.style.width = w + "%"; }); }); })(i, pct(c.ok, c.n));
       r.appendChild(el("span", "", x[1])); r.appendChild(m); r.appendChild(el("span", "", c.n ? pct(c.ok, c.n) + "% · " + c.n + (x[0] === "deck" && c.best ? " · " + c.best + "s" : "") : "–")); cr.appendChild(r); }); }
@@ -2922,6 +2982,7 @@
     var m = add(a, b); m.v = 1;
     ["best", "tbest"].forEach(function (k) { m[k] = Math.max(a[k] || 0, b[k] || 0); });
     if (a.count && b.count && a.count.deck && b.count.deck) m.count.deck.best = Math.min(a.count.deck.best || 1e9, b.count.deck.best || 1e9) === 1e9 ? 0 : Math.min(a.count.deck.best || 1e9, b.count.deck.best || 1e9);
+    if (m.count && m.count.run) ["streak", "secs", "seen"].forEach(function (k) { m.count.run[k] = Math.max((a.count && a.count.run && a.count.run[k]) || 0, (b.count && b.count.run && b.count.run[k]) || 0); });
     m.at = Date.now(); m.synced = 0; return m;
   }
   /* stats brought over from the old csikoscsapat.hu page: #import=<base64 JSON> */

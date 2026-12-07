@@ -284,6 +284,14 @@
     "Play without signing in": "Játék bejelentkezés nélkül",
     "Your stats are private and saved to your account. Works offline too.": "A statisztikád privát, és a fiókodban marad. Offline is működik.",
     "New shoe": "Új cipő",
+    "Count drill": "Lapszámolás",
+    "Start": "Indítás",
+    "How it works": "Hogyan működik?",
+    "Well done!": "Ügyes vagy!",
+    "Longest streak": "Leghosszabb sorozat",
+    "Longest count": "Leghosszabb számolás",
+    "10 count checks": "10 count-ellenőrzés",
+    "Cards come one by one. Every 10–30 seconds I'll ask for the running count.": "A lapok egyesével jönnek. 10–30 másodpercenként megkérdezem a running countot.",
     "Shuffle! New shoe.": "Keverés! Új cipő.",
     "Shuffle! New 6-deck shoe.": "Keverés! Új 6 paklis cipő.",
     "100 decisions": "100 döntés",
@@ -291,7 +299,8 @@
     "1 shoe played in Practice · All": "1 lejátszott cipő a Gyakorlás · Mind módban"
     };
   var TPL = {
-    betKey: "${1} tét ({2}. billentyű)", betRight: "${1} tét: helyes TC {2} mellett.", betWrong: "TC {1}: a számolás szerint ${2} a tét, te ${3}-t tettél.",
+    hudStreak: "Sorozat: {1}", hudBest: "Leghosszabb sorozat: {1}", lbStreak: "{1} helyes egymás után", lbTime: "{1} hiba nélkül", wellStreak: "Ügyes vagy! {1} egymás után! 🔥",
+          betKey: "${1} tét ({2}. billentyű)", betRight: "${1} tét: helyes TC {2} mellett.", betWrong: "TC {1}: a számolás szerint ${2} a tét, te ${3}-t tettél.",
     bestShoe: "Új legjobb cipő: +${1}!", shoeDone: "Vége a cipőnek: {1}. Új cipő, a számolás 0.",
     hudRC: "RC {1} · TC {2} · {3} pakli van hátra{T4}",
     peekAce: "Ász felfordított lapnál az osztó először benéz a rejtett lapja alá; a blackjack mindenki előtt lezárja a kört.",
@@ -373,6 +382,7 @@
       devHead: "<th>Kéz</th><th>Eltérés</th><th>Különben</th>"
     },
     info: {
+      run: ["Hogyan működik a lapszámolás?", "<p>Szia! Itt egy 6 paklis cipőből fogsz lapokat látni, egyesével, mint a kaszinóban. A Hi-Lo rendszerrel fejben adod össze őket: ez a <b>running count</b>.</p>{HL_T}<h4>Így működik</h4><ul><li>Nyomd meg az Indítást: jönnek a lapok. Tanuláshoz válaszd a Lassút, ha már megy, a Gyorsat.</li><li>10–30 másodpercenként megállnak a lapok, és megkérdezem a running countot. A − / + gombokkal add meg.</li><li>Ha jó: ügyes vagy, nő a sorozatod. Ha nem: kiírom az eltérést, és a helyes countról folytatod.</li><li>Ha a cipőt megkeverik, a count újra 0-ról indul.</li></ul><h4>Ranglista</h4><p>A leghosszabb helyes sorozatod és a leghosszabb hibátlan számolási időd felkerül a ranglistára.</p>"],
 
       deck: ["Pakli gyakorlat", "<p>Az alap számolási gyakorlat: egy paklit kapsz lapról lapra, és vezeted a <b>futó számolást</b> (running count).</p>{HL_T}" +
         "<h4>Hogyan működik</h4><ul><li>Indulás előtt 1–3 véletlen lap el van rejtve, így a pakli nem 0-n ér véget, és nem tudod kitalálni.</li><li>A végén add meg a futó számolást. Mérjük az időt; a legjobb időd felkerül a ranglistára.</li><li>Sebesség: a Lassú / Közepes / Gyors / Profi beállítja, milyen gyorsan jönnek a lapok.</li></ul>" +
