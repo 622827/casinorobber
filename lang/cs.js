@@ -177,6 +177,7 @@
       decksLeft: "zbývá {N:decks:1}", decks: "{N:decks:1}", hard: "Tvrdá {1}", soft: "Měkká {1}", pair: "Pár {1}"
     },
     landing: {
+      dTag: "V neustálém vývoji", dH: "Co <em>přijde dál</em>", dSub: "Casino Robber se neustále vyvíjí. Tyto funkce jsou na cestě:", d1h: "Trénink balíčku na čas", d1p: "Spočítej celý balíček co nejrychleji a bojuj o žebříček.", d2h: "Počítání u skutečného stolu", d2p: "Tři hráči a krupiér, rozdáváno v pořadí kasina: počítej každou kartu, kterou vidíš.", d3h: "True count a výše sázky", d3p: "Převáděj running count na true count a procvičuj, kdy sázet hodně.", d4h: "Trénink odchylek", d4p: "Illustrious 18 + Fab 4: nauč se, kdy count mění správný tah.", d5h: "Režim kasina", d5p: "Plný stůl s boty, sázkami, pojištěním a kontrolou countu, jako skutečná bota od začátku do konce.", d6h: "Online stůl", d6p: "Sedni si s přáteli k jednomu stolu a hrajte spolu z různých míst.", soon: "Brzy",
       title: "Casino Robber · Nauč se strategii blackjacku a počítání karet", navF: "Funkce", navPlay: "Hrát", kicker: "Bezplatný trenér blackjacku",
       h1: "Žádné hádání.<br><em>Vykraď kasino</em> matematikou.",
       lead: "Nauč se dokonalou základní strategii s vysvětlením každého tahu, pak zvládni počítání karet Hi-Lo, true count a výši sázek. V kapse, i offline.",

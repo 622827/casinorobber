@@ -177,6 +177,7 @@
       decksLeft: "noch {N:decks:1}", decks: "{N:decks:1}", hard: "Hart {1}", soft: "Soft {1}", pair: "Paar {1}"
     },
     landing: {
+      dTag: "In ständiger Entwicklung", dH: "Was <em>als Nächstes kommt</em>", dSub: "Casino Robber wird ständig weiterentwickelt. Diese Funktionen sind unterwegs:", d1h: "Deck-Training auf Zeit", d1p: "Zähle ein ganzes Deck so schnell wie möglich und kämpfe um die Rangliste.", d2h: "Zählen am echten Tisch", d2p: "Drei Spieler und der Geber, in Casino-Reihenfolge ausgeteilt: zähle jede Karte, die du siehst.", d3h: "True Count und Einsatzhöhe", d3p: "Rechne den Running Count in den True Count um und übe, wann du hoch setzt.", d4h: "Abweichungen üben", d4p: "Illustrious 18 + Fab 4: lerne, wann der Count den richtigen Zug ändert.", d5h: "Casino-Modus", d5p: "Ein voller Tisch mit Bots, Einsätzen, Versicherung und Count-Abfragen, wie ein echter Schuh von Anfang bis Ende.", d6h: "Online-Tisch", d6p: "Setz dich mit deinen Freunden an einen Tisch und spielt gemeinsam von verschiedenen Orten.", soon: "Bald",
       title: "Casino Robber · Blackjack-Strategie und Kartenzählen lernen", navF: "Funktionen", navPlay: "Spielen", kicker: "Kostenloser Blackjack-Trainer",
       h1: "Schluss mit Raten.<br><em>Raub das Casino aus</em> – mit Mathe.",
       lead: "Lerne die perfekte Grundstrategie mit dem Grund hinter jedem Zug, dann meistere Hi-Lo-Kartenzählen, den True Count und die Einsatzhöhe. In deiner Tasche, auch offline.",
