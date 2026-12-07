@@ -16,10 +16,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Casino Robber">
 <meta name="theme-color" content="#3a1519">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Blackjack">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -150,6 +148,13 @@
   .pc .ix b.t { font-size: calc(var(--w) * .17); letter-spacing: -.07em; margin-left: -1px; }
   .pc .ix b.u { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
   .pc .ix i { font-style: normal; font-size: calc(var(--w) * .14); margin-top: 1px; }
+  .pc .ctr { display: none; }
+  .simple .pc .pip, .simple .pc .fig, .simple .pc .ace, .simple .pc .ix.br { display: none; }
+  .simple .pc .ctr { display: flex; flex-direction: column; align-items: center; justify-content: center; position: absolute; inset: 0; line-height: .9; }
+  .simple .pc .ctr b { font: 600 calc(var(--w) * .5) "Instrument Serif", serif; letter-spacing: -.04em; }
+  .simple .pc .ctr i { font-style: normal; font-size: calc(var(--w) * .42); margin-top: calc(var(--w) * .02); }
+  .simple .pc .ix.tl b { font-size: calc(var(--w) * .24); } .simple .pc .ix.tl i { font-size: calc(var(--w) * .18); }
+  .simple .pc .ix.tl { top: 3px; left: 4px; }
   .pc .ix.tl { top: 5px; left: 6px; } .pc .ix.br { bottom: 5px; right: 6px; transform: rotate(180deg); }
   .pc .pip { position: absolute; transform: translate(-50%, -50%); font-size: calc(var(--w) * .18); line-height: 1; }
   .pc .pip.dn { transform: translate(-50%, -50%) rotate(180deg); }
@@ -232,8 +237,8 @@
   .ghost.arm { border-color: var(--bad); color: var(--bad); }
 
   /* ---------- one-screen game layout (Practice / Timed): nothing scrolls ---------- */
-  body.game { height: 100dvh; overflow: hidden; overscroll-behavior: none; }
-  body.game .wrap { height: 100dvh; display: flex; flex-direction: column; padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)); }
+  body.game { height: var(--apph, 100dvh); overflow: hidden; overscroll-behavior: none; }
+  body.game .wrap { height: var(--apph, 100dvh); display: flex; flex-direction: column; padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)); }
   body.game header { margin-bottom: 8px; flex: none; }
   body.game header h1 { font-size: 22px; }
   body.game .app { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -274,7 +279,7 @@
   @keyframes chipgrow { 0% { transform: scale(.4) translateY(-30px); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } }
   .locknote { display: block; width: 100%; margin: -6px 0 10px; padding: 7px 12px; border-radius: 10px; border: 1px dashed rgba(240, 212, 138, .45); background: rgba(240, 212, 138, .07); color: #f0d48a; font: 500 12.5px/1.35 Inter, sans-serif; text-align: left; cursor: pointer; }
   .locknote[hidden], #pgchip[hidden] { display: none; }
-  body.game .locknote { margin: -2px 0 6px; padding: 5px 10px; font-size: 11.5px; }
+  body.game .locknote { margin: -2px 0 6px; padding: 4px 10px; font-size: 11px; line-height: 1.3; }
   .prow { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; width: 100%; padding: 10px 12px; margin: 0 0 8px; border-radius: 12px; border: 1px solid var(--line); background: rgba(20, 6, 8, .32); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
   .prow:hover { border-color: #f0d48a; } .prow b { font-weight: 600; font-size: 13.5px; } .prow small { color: var(--muted); font-size: 12px; text-align: right; }
   .prow .meter { grid-column: 1 / -1; } .prow.done b::after { content: " ✓"; color: #6fd39a; }
@@ -287,7 +292,7 @@
   #cntbtn[hidden] { display: none; }
   body.game .next { margin-top: 8px; flex: none; height: 47px; }
   .next .rr { display: inline-block; margin-right: 10px; padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: rgba(58, 15, 18, .18); }
-  body.game .fb { flex: none; height: clamp(112px, 20dvh, 170px); overflow: hidden; margin-top: 8px; padding: 9px 11px; font-size: 13px; line-height: 1.42; min-height: 0; }
+  body.game .fb { flex: none; height: clamp(96px, 16dvh, 170px); overflow: hidden; margin-top: 8px; padding: 9px 11px; font-size: 13px; line-height: 1.42; min-height: 0; }
   body.game .fb.idle { display: grid; }
   body.game .keys { display: none; }
 
@@ -1293,6 +1298,7 @@
   function fillFace(f, c) {
     f.textContent = "";
     ["tl", "br"].forEach(function (p) { var ix = el("div", "ix " + p); ix.appendChild(el("b", c.r === "6" || c.r === "9" ? "u" : c.r === "10" ? "t" : "", c.r)); ix.appendChild(el("i", "", c.s)); f.appendChild(ix); });
+    var ctr = el("div", "ctr"); ctr.appendChild(el("b", "", c.r)); ctr.appendChild(el("i", "", c.s)); f.appendChild(ctr);
     if (c.r === "A") { f.appendChild(el("div", "ace", c.s)); }
     else if (PIPS[c.r]) {
       PIPS[c.r].forEach(function (p) { var s = el("span", "pip" + (p[1] > 52 ? " dn" : ""), c.s); s.style.left = p[0] + "%"; s.style.top = p[1] + "%"; f.appendChild(s); });
@@ -3039,13 +3045,17 @@
   };
 
   /* card size follows the table's real height, so the whole game fits one screen */
+  /* the real visible height (iOS home-screen apps report 100dvh shorter than the screen) */
+  function appH() { document.documentElement.style.setProperty("--apph", window.innerHeight + "px"); }
+  appH(); window.addEventListener("resize", appH); window.addEventListener("orientationchange", function () { setTimeout(appH, 300); });
   function sizeCards() {
     var t = $("table"); if (!t || !t.clientHeight) return;
     var h = t.clientHeight, w = t.clientWidth;
     t.classList.toggle("tight", h < 400);           /* small screens: drop the table print */
-    var cw = Math.max(30, Math.min(118, (h - 128) / 2.8, (w - 40) / 3.4));
+    var cw = Math.max(30, Math.min(118, (h - 100) / 2.8, (w - 40) / 3.2));
     t.style.setProperty("--cw", cw.toFixed(1) + "px");
     while (t.scrollHeight > t.clientHeight + 1 && cw > 30) { cw -= 2; t.style.setProperty("--cw", cw + "px"); }
+    t.classList.toggle("simple", cw < 64);           /* small cards: big rank and suit instead of crowded pips */
   }
   if (window.ResizeObserver) new ResizeObserver(sizeCards).observe($("table")); else window.addEventListener("resize", sizeCards);
 
