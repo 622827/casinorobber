@@ -12,3 +12,9 @@ Blackjack basic strategy and Hi-Lo card counting trainer. Static site on GitHub 
 ## Releasing a change
 
 After every change to the app, raise the build number in **both** `version.json` and `BUILD` in `app/index.html` (and `VERSION` in `sw.js`). Open apps check `/version.json` when they come back to the foreground and every 5 minutes, and reload themselves when the number is higher.
+
+## Language pages (SEO)
+
+The landing page exists once per language: `/` (English, x-default) and `/hu/`, `/de/`, `/pl/`, `/cs/`, `/sk/`, `/ro/`, `/ru/`, `/sr/` – fully translated static HTML with hreflang links, plus `sitemap.xml`. They are generated, never edited by hand: after any change to `index.html` or to a pack's `landing` texts run
+
+    npm i --no-save jsdom && node tools/build-langs.js

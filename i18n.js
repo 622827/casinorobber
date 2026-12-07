@@ -8,15 +8,21 @@
   var LANGS = [["en", "English"], ["hu", "Magyar"], ["de", "Deutsch"], ["pl", "Polski"], ["cs", "Čeština"], ["sk", "Slovenčina"], ["ro", "Română"], ["ru", "Русский"], ["sr", "Српски"]];
   var codes = LANGS.map(function (l) { return l[0]; });
   var lang = "";
-  try { var q = location.search.match(/[?&]lang=([a-z]{2})/); if (q && codes.indexOf(q[1]) > -1) localStorage.setItem("cr_lang", q[1]); lang = localStorage.getItem("cr_lang") || ""; } catch (e) {}
+  var pm = location.pathname.match(/^\/([a-z]{2})\/(index\.html)?$/), PATHLANG = pm && codes.indexOf(pm[1]) > -1 ? pm[1] : "";   /* landing language folders: /hu/, /de/, … */
+  try { var q = location.search.match(/[?&]lang=([a-z]{2})/); if (q && codes.indexOf(q[1]) > -1) localStorage.setItem("cr_lang", q[1]); if (PATHLANG) localStorage.setItem("cr_lang", PATHLANG); lang = localStorage.getItem("cr_lang") || ""; } catch (e) {}
+  if (PATHLANG) lang = PATHLANG;
   if (codes.indexOf(lang) < 0) {
     var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
     lang = "en"; for (var i = 0; i < nav.length; i++) { var c = nav[i] === "sh" || nav[i] === "bs" ? "sr" : nav[i]; if (codes.indexOf(c) > -1) { lang = c; break; } }
   }
+  /* the root landing page sends visitors to their own language's page (search engines crawl in English and stay on /) */
+  if ((location.pathname === "/" || location.pathname === "/index.html") && lang !== "en" && !/[?&]lang=/.test(location.search)) { location.replace("/" + lang + "/" + location.hash); return; }
   window.CR_LANG = lang; window.CR_LANGS = LANGS;
   document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : lang;
-  window.crSetLang = function (l) { try { if (window.crTrack) window.crTrack("lang_change", { to: l, from: lang || "en" }); } catch (e) {} try { localStorage.setItem("cr_lang", l); } catch (e) {} location.reload(); };
-  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=12"><\/script>');
+  window.crSetLang = function (l) { try { if (window.crTrack) window.crTrack("lang_change", { to: l, from: lang || "en" }); } catch (e) {} try { localStorage.setItem("cr_lang", l); } catch (e) {}
+    if (location.pathname === "/" || location.pathname === "/index.html" || PATHLANG) location.href = l === "en" ? "/?lang=en" : "/" + l + "/";   /* landing: go to that language's own page */
+    else location.reload(); };
+  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=13"><\/script>');
 
   /* language picker: every <select data-langsel> */
   function pickers() {
