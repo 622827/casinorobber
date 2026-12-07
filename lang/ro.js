@@ -177,6 +177,7 @@
       decksLeft: "au rămas {N:decks:1}", decks: "{N:decks:1}", hard: "Hard {1}", soft: "Soft {1}", pair: "Pereche {1}"
     },
     landing: {
+      gIn: "Conectează-te cu Google",
       dTag: "În dezvoltare continuă", dH: "Ce <em>urmează</em>", dSub: "Casino Robber este dezvoltat continuu. Aceste funcții sunt pe drum, iar aplicația rămâne gratuită.", d1h: "Antrenament cu pachetul, contra cronometru", d1p: "Numără un pachet întreg cât mai repede și luptă pentru clasament.", d2h: "Numărare la o masă reală", d2p: "Trei jucători și dealerul, împărțit în ordinea de la cazinou: numără fiecare carte pe care o vezi.", d3h: "True count și mărimea mizei", d3p: "Transformă running countul în true count și exersează când să pariezi mare.", d4h: "Antrenament pentru abateri", d4p: "Illustrious 18 + Fab 4: învață când countul schimbă mutarea corectă.", d5h: "Modul cazinou", d5p: "O masă completă cu boți, mize, asigurare și verificări ale countului, ca un sabot real de la început la sfârșit.", d6h: "Masă online", d6p: "Stai la aceeași masă cu prietenii și jucați împreună din locuri diferite.", soon: "În curând",
       title: "Casino Robber · Învață strategia de blackjack și numărarea cărților", navF: "Funcții", navPlay: "Joacă", kicker: "Antrenor gratuit de blackjack",
       h1: "Gata cu ghicitul.<br><em>Jefuiește cazinoul</em> cu matematică.",

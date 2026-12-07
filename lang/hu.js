@@ -356,6 +356,7 @@
     decksLeft: "{1} pakli van hátra", decks: "{1} pakli", hard: "Kemény {1}", soft: "Soft {1}", pair: "Pár {1}"
   };
   var LANDING = {
+      gIn: "Belépés Google-lel",
       dTag: "Folyamatos fejlesztés alatt", dH: "Mi <em>jön még</em>?", dSub: "A Casino Robber folyamatos fejlesztés alatt áll. Ezek a funkciók jönnek hamarosan, és az app ingyenes marad.", d1h: "Pakli gyakorlat stopperrel", d1p: "Számolj végig egy teljes paklit a lehető leggyorsabban, és versenyezz a ranglistán.", d2h: "Számolás valódi asztalnál", d2p: "Három játékos és az osztó, kaszinó sorrendben osztva: minden látott lapot számolj.", d3h: "True count és tétméret", d3p: "Váltsd át a running countot true countra, és gyakorold, mikor kell nagyot tenni.", d4h: "Eltérések gyakorlása", d4p: "Illustrious 18 + Fab 4: tanuld meg, mikor változtatja meg a count a helyes lépést.", d5h: "Kaszinó mód", d5p: "Teljes asztal botokkal, tétekkel, biztosítással és count-ellenőrzéssel, egy valódi cipő elejétől a végéig.", d6h: "Online asztal", d6p: "Ülj le a barátaiddal egy asztalhoz, és játsszatok együtt különböző helyekről.", soon: "Hamarosan",
     title: "Casino Robber · Tanuld meg a blackjack stratégiát és a lapszámolást", navF: "Funkciók", navPlay: "Játék", kicker: "Ingyenes blackjack tréner",
     h1: "Ne találgass.<br><em>Rabold ki a kaszinót</em> matekkal.",

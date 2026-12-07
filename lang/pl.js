@@ -177,6 +177,7 @@
       decksLeft: "zostało {N:decks:1}", decks: "{N:decks:1}", hard: "Twarde {1}", soft: "Miękkie {1}", pair: "Para {1}"
     },
     landing: {
+      gIn: "Zaloguj się przez Google",
       dTag: "W ciągłym rozwoju", dH: "Co <em>nadchodzi</em>", dSub: "Casino Robber jest stale rozwijane. Te funkcje są w drodze, a aplikacja pozostaje darmowa.", d1h: "Trening talii na czas", d1p: "Policz całą talię jak najszybciej i walcz o miejsce w rankingu.", d2h: "Liczenie przy prawdziwym stole", d2p: "Trzech graczy i krupier, rozdanie w kolejności kasynowej: licz każdą kartę, którą widzisz.", d3h: "True count i wysokość stawki", d3p: "Przeliczaj running count na true count i ćwicz, kiedy stawiać dużo.", d4h: "Trening odstępstw", d4p: "Illustrious 18 + Fab 4: naucz się, kiedy count zmienia właściwy ruch.", d5h: "Tryb kasyna", d5p: "Pełny stół z botami, stawkami, ubezpieczeniem i sprawdzaniem countu, jak prawdziwy but od początku do końca.", d6h: "Stół online", d6p: "Usiądź przy jednym stole z przyjaciółmi i grajcie razem z różnych miejsc.", soon: "Wkrótce",
       title: "Casino Robber · Naucz się strategii blackjacka i liczenia kart", navF: "Funkcje", navPlay: "Graj", kicker: "Darmowy trener blackjacka",
       h1: "Koniec ze zgadywaniem.<br><em>Okradnij kasyno</em> matematyką.",
