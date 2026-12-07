@@ -19,11 +19,16 @@
   button { border: 1px solid rgba(240, 212, 138, .3); background: rgba(255, 255, 255, .05); color: #f6ead6; border-radius: 999px; padding: 6px 14px; font: 600 13px Inter, system-ui; cursor: pointer; }
   small { color: #b9a386; }
   [hidden] { display: none; }
+  .crsel { position: relative; display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(240, 212, 138, .3); background: rgba(255, 255, 255, .05); border-radius: 999px; padding: 0 8px 0 10px; color: #f6ead6; font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer; }
+  .crsel select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: inherit; font: inherit; padding: 6px 16px 6px 2px; cursor: pointer; outline: none; }
+  .crsel::after { content: "▾"; position: absolute; right: 9px; pointer-events: none; font-size: 11px; opacity: .8; }
+  .crsel select option { color: #1d1a1c; background: #fbf4ea; }
+  .crsel:focus-within { border-color: rgba(240, 212, 138, .7); }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a href="/">← Casino Robber</a><button id="lang" type="button">Magyar</button></div>
+  <div class="top"><a href="/">← Casino Robber</a><label class="crsel notr" title="Language / Nyelv"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Language / Nyelv"><option value="en">English</option><option value="hu">Magyar</option></select></label></div>
 
   <div id="en">
     <h1>Privacy & contact</h1>
@@ -80,8 +85,9 @@
   var hu = l === "hu"; document.documentElement.lang = l;
   document.getElementById("hu").hidden = !hu; document.getElementById("en").hidden = hu;
   if (hu) document.title = "Adatvédelem és kapcsolat · Casino Robber";
-  var b = document.getElementById("lang"); b.textContent = hu ? "English" : "Magyar";
-  b.onclick = function () { try { localStorage.setItem("cr_lang", hu ? "en" : "hu"); } catch (e) {} location.reload(); };
+  window.CR_LANG = l;
+  (function () { var s = document.getElementById("lang"); if (!s) return; s.value = window.CR_LANG === "hu" ? "hu" : "en";
+    s.onchange = function () { try { localStorage.setItem("cr_lang", s.value); } catch (e) {} location.reload(); }; })();
 })();
 </script>
 </body>

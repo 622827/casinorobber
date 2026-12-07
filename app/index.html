@@ -505,6 +505,11 @@
   .hbtns .pill { white-space: nowrap; padding: 4px 11px; font-size: 11.5px; }
   .hbtns .pill[hidden] { display: none; }
   .crinst { background: linear-gradient(180deg, #f0d48a, #c99a3e); color: #2a1a0c; border-color: transparent; font-weight: 700; }
+  .crsel { position: relative; display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(240, 212, 138, .3); background: rgba(255, 255, 255, .05); border-radius: 999px; padding: 0 8px 0 10px; color: #f6ead6; font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer; }
+  .crsel select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: inherit; font: inherit; padding: 6px 16px 6px 2px; cursor: pointer; outline: none; }
+  .crsel::after { content: "▾"; position: absolute; right: 9px; pointer-events: none; font-size: 11px; opacity: .8; }
+  .crsel select option { color: #1d1a1c; background: #fbf4ea; }
+  .crsel:focus-within { border-color: rgba(240, 212, 138, .7); }
   .crhome { color: inherit; opacity: .8; text-decoration: none; font-size: 13px; }
   .fsbtn[hidden] { display: none; }
   .fsbtn + h1 { margin-left: 0; }
@@ -581,7 +586,7 @@
     <span class="hbtns">
       <button class="pill crinst" id="crinst" type="button" hidden>⬇ Install app</button>
       <button class="pill fsbtn" id="fsbtn" type="button" hidden title="Full screen (F)">⛶ Full screen</button>
-      <button class="pill crlang notr" id="crlang" type="button" title="Language / Nyelv">HU · EN</button>
+      <label class="crsel notr" title="Language / Nyelv"><span aria-hidden="true">🌐</span><select id="crlang" aria-label="Language / Nyelv"><option value="en">English</option><option value="hu">Magyar</option></select></label>
     </span>
     <h1 class="notr">Casino <em>Robber</em></h1>
   </header>
@@ -2705,8 +2710,8 @@
     document.addEventListener("keydown", function (e) { if ((e.key === "f" || e.key === "F") && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || "")) { e.preventDefault(); toggle(); } });
   })();
   /* language switch: Hungarian / English (reloads the page) */
-  $("crlang").textContent = window.CR_LANG === "hu" ? "English" : "Magyar";
-  $("crlang").onclick = function () { if (window.crSetLang) window.crSetLang(window.CR_LANG === "hu" ? "en" : "hu"); };
+(function () { var s = document.getElementById("crlang"); if (!s) return; s.value = window.CR_LANG === "hu" ? "hu" : "en";
+    s.onchange = function () { try { localStorage.setItem("cr_lang", s.value); } catch (e) {} location.reload(); }; })();
   /* ================= LEADERBOARD (bj_board/<uid>: first name + three scores) ================= */
   var LB = { tab: "basic", data: null, at: 0 };
   function boardDoc() {
