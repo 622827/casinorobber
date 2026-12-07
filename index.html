@@ -1,4 +1,246 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Casino Robber</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a0b0d;color:#f0d48a;font:600 18px system-ui}</style></head>
-<body><p>Casino Robber – coming soon.</p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casino Robber · Learn blackjack strategy and card counting</title>
+<meta name="description" content="Free blackjack trainer: perfect basic strategy with the reason behind every move, Hi-Lo card counting drills, true count and bet sizing. Works offline, installs like an app.">
+<meta name="theme-color" content="#3a1519">
+<link rel="icon" href="/favicon.ico">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Casino Robber">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://casinorobber.eu/">
+<meta property="og:title" content="Casino Robber · Blackjack trainer">
+<meta property="og:description" content="Learn perfect basic strategy and Hi-Lo card counting. Free, works offline, installs like an app.">
+<meta property="og:image" content="https://casinorobber.eu/shots/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #1a0b0d; --bg2: #2a1014; --card: rgba(255, 255, 255, .04); --line: rgba(240, 212, 138, .18); --gold: #f0d48a; --gold2: #c99a3e; --ink: #f6ead6; --mut: #cdb79a; --felt: #1f6a47; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: radial-gradient(1200px 700px at 50% -10%, #4a1a21 0%, var(--bg) 60%) fixed, var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--gold); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  nav.top { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 400 26px "Instrument Serif", Georgia, serif; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .brand em { color: var(--gold); }
+  .sp { flex: 1; }
+  .pill { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: 600 13px Inter, system-ui; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .pill:hover { border-color: rgba(240, 212, 138, .5); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 26px; border-radius: 14px; font: 700 17px Inter, system-ui; text-decoration: none; cursor: pointer; border: 0; transition: transform .15s, box-shadow .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn.pri { background: linear-gradient(180deg, #ffe3a0, #d6a64a); color: #2a1a0c; box-shadow: 0 10px 30px rgba(214, 166, 74, .35); }
+  .btn.pri:hover { box-shadow: 0 14px 40px rgba(214, 166, 74, .5); }
+  .btn.sec { background: rgba(255, 255, 255, .06); color: var(--ink); border: 1px solid var(--line); }
+  [hidden] { display: none !important; }
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 30px 0 60px; }
+  .kicker { display: inline-block; font: 700 12px Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); background: rgba(240, 212, 138, .08); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  h1 { font: 400 clamp(44px, 6.4vw, 78px)/1.02 "Instrument Serif", Georgia, serif; margin: 18px 0 14px; letter-spacing: -.01em; }
+  h1 em { color: var(--gold); }
+  .lead { font-size: 19px; color: var(--mut); max-width: 560px; margin: 0 0 26px; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .note { margin-top: 14px; font-size: 13.5px; color: var(--mut); opacity: .85; }
+  .phone { position: relative; justify-self: center; width: min(330px, 80vw); aspect-ratio: 390 / 844; border-radius: 44px; padding: 10px; background: linear-gradient(160deg, #2b2b2f, #0d0d10); box-shadow: 0 40px 90px rgba(0, 0, 0, .6), inset 0 0 0 1.5px rgba(255, 255, 255, .08); transform: rotate(3deg); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 34px; display: block; background: #2a1014; }
+  .phone::after { content: ""; position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; border-radius: 999px; background: #0d0d10; }
+  .chipfloat { position: absolute; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font: 800 15px Inter; color: #fff; border: 5px dashed rgba(255, 255, 255, .55); box-shadow: 0 10px 25px rgba(0, 0, 0, .45); animation: bob 5s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-12px) rotate(10deg); } }
+  /* sections */
+  section { padding: 56px 0; }
+  h2 { font: 400 clamp(34px, 4.4vw, 50px)/1.1 "Instrument Serif", Georgia, serif; margin: 0 0 10px; }
+  h2 em { color: var(--gold); }
+  .sub { color: var(--mut); max-width: 640px; margin: 0 0 30px; font-size: 17px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .f { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .f .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: rgba(240, 212, 138, .1); margin-bottom: 12px; }
+  .f h3 { margin: 0 0 6px; font-size: 18px; }
+  .f p { margin: 0; color: var(--mut); font-size: 15px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .shot { text-align: center; }
+  .shot .phone { transform: none; width: 100%; max-width: 300px; margin: 0 auto 14px; }
+  .shot b { display: block; font-size: 16px; }
+  .shot span { color: var(--mut); font-size: 14px; }
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { position: relative; padding: 22px 22px 22px 70px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; left: 20px; top: 20px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 400 22px "Instrument Serif", serif; background: var(--gold); color: #2a1a0c; }
+  .step h3 { margin: 0 0 4px; font-size: 17px; }
+  .step p { margin: 0; color: var(--mut); font-size: 15px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary::after { content: "+"; color: var(--gold); font-size: 22px; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq p { margin: 10px 0 0; color: var(--mut); }
+  .final { text-align: center; padding: 70px 20px; border-radius: 28px; background: radial-gradient(700px 300px at 50% 0%, #2f8a5f33, transparent), linear-gradient(180deg, #1f6a47, #134330); border: 1px solid rgba(240, 212, 138, .3); margin: 20px 0 60px; }
+  .final h2 { margin-bottom: 8px; }
+  .final p { color: #e7f3ea; margin: 0 0 24px; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--mut); font-size: 14px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+  footer a { color: var(--mut); }
+  .rg { font-size: 13px; opacity: .8; width: 100%; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 10px; }
+    .lead { margin-left: auto; margin-right: auto; }
+    .ctas { justify-content: center; }
+    .phone { transform: none; }
+    .grid, .shots, .steps { grid-template-columns: 1fr; }
+    .shots { gap: 34px; }
+    .chipfloat { display: none; }
+    nav.top .hidem { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .chipfloat { animation: none; } html { scroll-behavior: auto; } }
+</style>
+<script>
+  (function () {
+    var l = ""; try { l = localStorage.getItem("cr_lang") || ""; } catch (e) {}
+    var q = location.search.match(/[?&]lang=(hu|en)/); if (q) { l = q[1]; try { localStorage.setItem("cr_lang", l); } catch (e) {} }
+    if (l !== "hu" && l !== "en") l = /^hu\b/i.test(navigator.language || "") ? "hu" : "en";
+    window.CR_LANG = l; document.documentElement.lang = l;
+  })();
+</script>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top">
+      <a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span>Casino <em>Robber</em></span></a>
+      <span class="sp"></span>
+      <a class="pill hidem" href="#features" data-t="navF">Features</a>
+      <button class="pill" id="lang" type="button">Magyar</button>
+      <a class="pill" href="/app/" data-t="navPlay" style="background:linear-gradient(180deg,#ffe3a0,#d6a64a);color:#2a1a0c;border:0">Play</a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <span class="kicker" data-t="kicker">Free blackjack trainer</span>
+        <h1 data-t="h1" data-html>Stop guessing.<br><em>Rob the casino</em> with math.</h1>
+        <p class="lead" data-t="lead">Learn perfect basic strategy with the reason behind every move, then master Hi-Lo card counting, the true count and bet sizing. In your pocket, even offline.</p>
+        <div class="ctas">
+          <a class="btn pri" href="/app/" data-t="cta">Play now, free</a>
+          <button class="btn sec" type="button" data-install data-t="install">⬇ Install app</button>
+        </div>
+        <div class="note" data-t="note">No sign-up needed. Sign in with Google only if you want your stats in the cloud and a place on the leaderboard.</div>
+      </div>
+      <div style="position:relative">
+        <div class="phone"><img id="heroimg" src="/shots/en-practice.png" alt="Casino Robber practice screen" width="390" height="844"></div>
+        <div class="chipfloat" style="background:#c9545a;left:2%;top:12%">$5</div>
+        <div class="chipfloat" style="background:#3fa877;right:0;top:46%;animation-delay:-2s">$20</div>
+        <div class="chipfloat" style="background:#1d1a1c;left:8%;bottom:8%;animation-delay:-3.5s">$100</div>
+      </div>
+    </header>
+
+    <section id="features">
+      <h2 data-t="fH" data-html>Everything a <em>card counter</em> needs</h2>
+      <p class="sub" data-t="fSub">From your first hand to counting a six-deck shoe, one step at a time.</p>
+      <div class="grid">
+        <div class="f"><div class="ic">🎯</div><h3 data-t="f1h">Perfect basic strategy</h3><p data-t="f1p">Every hand checked against the H17 chart, with a plain explanation of why the right move is right.</p></div>
+        <div class="f"><div class="ic">🧠</div><h3 data-t="f2h">Hi-Lo card counting</h3><p data-t="f2p">Deck drills against the clock, a real table with a six-deck shoe, and count check-ins.</p></div>
+        <div class="f"><div class="ic">📈</div><h3 data-t="f3h">True count & bets</h3><p data-t="f3p">Convert the running count, size your bets by the true count, and learn when to bet big.</p></div>
+        <div class="f"><div class="ic">🔀</div><h3 data-t="f4h">Illustrious 18 + Fab 4</h3><p data-t="f4p">The count-based deviations that make the difference, built into practice.</p></div>
+        <div class="f"><div class="ic">🏆</div><h3 data-t="f5h">Stats & leaderboard</h3><p data-t="f5p">See which hands you miss, track your accuracy and compete for the fastest deck.</p></div>
+        <div class="f"><div class="ic">📱</div><h3 data-t="f6h">Works offline</h3><p data-t="f6p">Install it on your phone or computer. It runs without internet and syncs when you're back.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-t="sH" data-html>See it <em>in action</em></h2>
+      <p class="sub" data-t="sSub">Real casino rules: dealer hits soft 17, late surrender, double after split, blackjack pays 3:2.</p>
+      <div class="shots">
+        <div class="shot"><div class="phone"><img src="/shots/en-practice.png" data-shot="practice" alt="" loading="lazy" width="390" height="844"></div><b data-t="s1h">Practice</b><span data-t="s1p">Play hands from a real shoe, with bets and the count.</span></div>
+        <div class="shot"><div class="phone"><img src="/shots/en-count.png" data-shot="count" alt="" loading="lazy" width="390" height="844"></div><b data-t="s2h">Count</b><span data-t="s2p">Deck drill, table drill, true count, bets, deviations.</span></div>
+        <div class="shot"><div class="phone"><img src="/shots/en-chart.png" data-shot="chart" alt="" loading="lazy" width="390" height="844"></div><b data-t="s3h">Chart</b><span data-t="s3p">The full strategy chart. Tap any cell to see why.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-t="hH" data-html>Three steps to <em>an edge</em></h2>
+      <p class="sub" data-t="hSub">Counting only works if your basic strategy is perfect. So that's where you start.</p>
+      <div class="steps">
+        <div class="step"><h3 data-t="h1h">Learn the moves</h3><p data-t="h1p">Practice until you make the right play on every hand, and understand why.</p></div>
+        <div class="step"><h3 data-t="h2h">Count the cards</h3><p data-t="h2p">Train the Hi-Lo count until a whole deck takes you under 25 seconds.</p></div>
+        <div class="step"><h3 data-t="h3h">Bet with the count</h3><p data-t="h3p">Use the true count to raise your bet when the shoe is in your favour.</p></div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2 data-t="qH" data-html>Questions</h2>
+      <details><summary data-t="q1">Is it free?</summary><p data-t="a1">Yes. No ads, no payments, no real money anywhere in the app.</p></details>
+      <details><summary data-t="q2">Do I need an account?</summary><p data-t="a2">No. You can start playing right away; your progress stays on your device. Sign in with Google if you want it saved in the cloud and want to appear on the leaderboard.</p></details>
+      <details><summary data-t="q3">Is card counting legal?</summary><p data-t="a3">Counting cards in your head is legal, but casinos are private businesses and can ask a counter to leave or stop playing blackjack. Casino Robber is a training game for learning the maths of blackjack.</p></details>
+      <details><summary data-t="q4">How do I install it?</summary><p data-t="a4">Tap “Install app”. On Android and on computers your browser installs it in one click; on iPhone we show you the two taps in Safari (Share → Add to Home Screen).</p></details>
+      <details><summary data-t="q5">Does it work offline?</summary><p data-t="a5">Yes. After the first visit the whole trainer works without internet. Your stats sync when you're back online.</p></details>
+    </section>
+
+    <div class="final">
+      <h2 data-t="cH" data-html>Ready to <em style="color:#ffe3a0">rob the casino?</em></h2>
+      <p data-t="cP">Start with one hand. It takes ten seconds.</p>
+      <div class="ctas" style="justify-content:center">
+        <a class="btn pri" href="/app/" data-t="cta">Play now, free</a>
+        <button class="btn sec" type="button" data-install data-t="install" style="color:#fff">⬇ Install app</button>
+      </div>
+    </div>
+
+    <footer>
+      <span>© <span id="yr">2026</span> Casino Robber</span>
+      <a href="/privacy.html" data-t="priv">Privacy & contact</a>
+      <a href="/app/" data-t="navPlay">Play</a>
+      <span class="rg" data-t="rg">Casino Robber is a training game. There is no real-money gambling here. If gambling is causing you problems, get help: see the contacts on the privacy page.</span>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var HU = {
+    navF: "Funkciók", navPlay: "Játék", kicker: "Ingyenes blackjack tréner",
+    h1: "Ne találgass.<br><em>Rabold ki a kaszinót</em> matekkal.",
+    lead: "Tanuld meg a tökéletes alapstratégiát, minden lépésnél azzal, hogy miért az a helyes, aztán sajátítsd el a Hi-Lo lapszámolást, a valódi számolást és a tétméretezést. A zsebedben, akár offline is.",
+    cta: "Játék most, ingyen", install: "⬇ App telepítése",
+    note: "Nem kell regisztrálni. Google-lel csak akkor lépj be, ha a felhőben is meg akarod őrizni a statisztikád, és fel akarsz kerülni a ranglistára.",
+    fH: "Minden, ami egy <em>lapszámolónak</em> kell", fSub: "Az első leosztástól egy hat paklis cipő számolásáig, lépésről lépésre.",
+    f1h: "Tökéletes alapstratégia", f1p: "Minden kezet az H17 táblázathoz mérünk, és érthetően elmagyarázzuk, miért az a helyes lépés.",
+    f2h: "Hi-Lo lapszámolás", f2p: "Pakli gyakorlat stopperrel, igazi asztal hat paklis cipővel és számolás-ellenőrzésekkel.",
+    f3h: "Valódi számolás és tét", f3p: "Váltsd át a futó számolást, méretezd a tétet a valódi számolás szerint, és tanuld meg, mikor tegyél nagyot.",
+    f4h: "Illustrious 18 + Fab 4", f4p: "A számolás szerinti eltérések, amik a különbséget adják, beépítve a gyakorlásba.",
+    f5h: "Statisztika és ranglista", f5p: "Lásd, melyik kezeket rontod el, kövesd a pontosságod, és versenyezz a leggyorsabb pakliért.",
+    f6h: "Offline is működik", f6p: "Telepítsd a telefonodra vagy a gépedre. Internet nélkül is fut, és szinkronizál, ha újra van kapcsolat.",
+    sH: "Nézd meg <em>működés közben</em>", sSub: "Valódi kaszinószabályok: az osztó soft 17-en lapot húz, késői feladás, split utáni duplázás, a blackjack 3:2-t fizet.",
+    s1h: "Gyakorlás", s1p: "Kezek igazi cipőből, tétekkel és számolással.", s2h: "Számolás", s2p: "Pakli, asztal, valódi számolás, tét, eltérések.", s3h: "Táblázat", s3p: "A teljes stratégiatáblázat. Koppints bármelyik cellára, és megtudod, miért.",
+    hH: "Három lépés az <em>előnyig</em>", hSub: "A lapszámolás csak tökéletes alapstratégiával működik. Ezért ott kezdesz.",
+    h1h: "Tanuld meg a lépéseket", h1p: "Gyakorolj, amíg minden kézben a helyes lépést választod, és érted is, miért.",
+    h2h: "Számold a lapokat", h2p: "Edzd a Hi-Lo számolást, amíg egy teljes paklit 25 másodperc alatt végigszámolsz.",
+    h3h: "Tégy a számolás szerint", h3p: "A valódi számolással emeld a tétet, amikor a cipő neked kedvez.",
+    qH: "Kérdések", q1: "Ingyenes?", a1: "Igen. Nincs reklám, nincs fizetés, és sehol nincs benne valódi pénz.",
+    q2: "Kell fiók?", a2: "Nem. Azonnal kezdhetsz, az eredményed az eszközödön marad. Google-lel akkor lépj be, ha a felhőbe mentenéd, és fel akarsz kerülni a ranglistára.",
+    q3: "Legális a lapszámolás?", a3: "Fejben számolni a lapokat legális, de a kaszinók magáncégek, és megkérhetik a számolót, hogy távozzon vagy ne játsszon blackjacket. A Casino Robber gyakorlójáték a blackjack matematikájának megtanulásához.",
+    q4: "Hogyan telepítem?", a4: "Bökj az „App telepítése” gombra. Androidon és gépen a böngésző egy kattintással telepíti; iPhone-on megmutatjuk a két koppintást Safariban (Megosztás → Főképernyőhöz adás).",
+    q5: "Működik offline?", a5: "Igen. Az első látogatás után az egész tréner internet nélkül is működik. A statisztikád szinkronizál, ha újra van kapcsolat.",
+    cH: "Készen állsz <em style=\"color:#ffe3a0\">kirabolni a kaszinót?</em>", cP: "Kezdd egy leosztással. Tíz másodperc.",
+    priv: "Adatvédelem és kapcsolat",
+    rg: "A Casino Robber gyakorlójáték, itt nincs valódi pénzes szerencsejáték. Ha a szerencsejáték gondot okoz, kérj segítséget – elérhetőségek az adatvédelmi oldalon."
+  };
+  var EN_RG = "Casino Robber is a training game. There is no real-money gambling here. If gambling is causing you problems, get help: see the contacts on the privacy page.";
+  var hu = window.CR_LANG === "hu";
+  [].forEach.call(document.querySelectorAll("[data-t]"), function (e) {
+    var k = e.dataset.t;
+    if (k === "rg" && !hu) { e.textContent = EN_RG; return; }
+    if (!hu || !HU[k]) return;
+    if (e.hasAttribute("data-html")) e.innerHTML = HU[k]; else e.textContent = HU[k];
+  });
+  if (hu) { document.title = "Casino Robber · Tanuld meg a blackjack stratégiát és a lapszámolást"; }
+  [].forEach.call(document.querySelectorAll("img[data-shot], #heroimg"), function (i) { var s = i.dataset.shot || "practice"; i.src = "/shots/" + (hu ? "hu" : "en") + "-" + s + ".png"; });
+  var lb = document.getElementById("lang"); lb.textContent = hu ? "English" : "Magyar";
+  lb.onclick = function () { try { localStorage.setItem("cr_lang", hu ? "en" : "hu"); } catch (e) {} location.reload(); };
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
+  /* already installed and opened as an app: go straight to the game */
+  if ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true) location.replace("/app/");
+})();
+</script>
+<script src="/install.js"></script>
+</body>
+</html>

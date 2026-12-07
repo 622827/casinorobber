@@ -1,0 +1,19 @@
+{
+  "id": "/app/",
+  "name": "Casino Robber – Blackjack Trainer",
+  "short_name": "Casino Robber",
+  "description": "Blackjack basic strategy and Hi-Lo card counting trainer. Casino table, online play with friends. Works offline.",
+  "lang": "en",
+  "start_url": "/app/?pwa=1",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a0b0d",
+  "theme_color": "#3a1519",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

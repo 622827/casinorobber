@@ -22,26 +22,6 @@ service cloud.firestore {
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
-    // Online tables: only the host writes the table; players' moves go to /act, the host applies and deletes them.
-    match /bj_tables/{t} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null && request.resource.data.host == request.auth.uid
-        && request.resource.data.name is string && request.resource.data.name.size() <= 60;
-      allow update: if request.auth != null && resource.data.host == request.auth.uid
-        && request.resource.data.host == request.auth.uid;
-      allow delete: if request.auth != null && resource.data.host == request.auth.uid;
-      match /act/{a} {
-        allow read: if request.auth != null;
-        allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['uid', 'name', 'type', 'seat', 'val', 'hand', 'text', 'at'])
-          && request.resource.data.type is string && request.resource.data.type.size() <= 10
-          && (!('name' in request.resource.data) || request.resource.data.name.size() <= 40)
-          && (!('text' in request.resource.data) || request.resource.data.text.size() <= 120);
-        allow delete: if request.auth != null
-          && get(/databases/$(database)/documents/bj_tables/$(t)).data.host == request.auth.uid;
-      }
-    }
-
     // Everything else: closed.
     match /{document=**} {
       allow read, write: if false;
