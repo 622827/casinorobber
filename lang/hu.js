@@ -313,6 +313,8 @@
     "Sign in with Google so your progress is kept in the cloud, works on all your devices and gets you on the leaderboard. Your guest progress comes with you.": "Lépj be Google-lel: így a haladásod a felhőben marad, minden eszközödön elérhető, és felkerülsz a ranglistára. A vendégként elért eredményeid is jönnek veled.",
     "Not now": "Most nem",
     "Updating…": "Frissítés…",
+    "Hard hands": "Hard kezek",
+    "Soft hands": "Soft kezek",
     "Shuffle! New shoe.": "Keverés! Új cipő.",
     "Shuffle! New 6-deck shoe.": "Keverés! Új 6 paklis cipő.",
     "100 decisions": "100 döntés",
@@ -320,6 +322,7 @@
     "1 shoe played in Practice · All": "1 lejátszott cipő a Gyakorlás · Mind módban"
     };
   var TPL = {
+    nowStage: "Most: {T1}",
     lock1: "🔒 A tétek és a count akkor nyílnak meg, ha minden kéz jó: {1}/{2}.", lock2: "🔒 Az eltérések akkor nyílnak meg, ha counttal is minden kéz jó: {1}/{2}.", wrongN: "{1} hibás",
       hudStreak: "Sorozat: {1}", hudBest: "Leghosszabb sorozat: {1}", lbStreak: "{1} helyes egymás után", lbTime: "{1} hiba nélkül", wellStreak: "Ügyes vagy! {1} egymás után! 🔥",
           betKey: "${1} tét ({2}. billentyű)", betRight: "${1} tét: helyes TC {2} mellett.", betWrong: "TC {1}: a számolás szerint ${2} a tét, te ${3}-t tettél.",
