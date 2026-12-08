@@ -383,6 +383,7 @@
   /* real 700 weight (800 is not loaded, the browser faked it and the figure looked warped); fixed round size; long amounts get a smaller "$" so the number stays centred */
   .ph .hchip { width: 34px; min-width: 34px; padding: 0; font-weight: 700 !important; letter-spacing: 0; font-variant-numeric: tabular-nums; line-height: 1; } .hands.multi .ph .hchip { width: 30px; min-width: 30px; }
   .ph .hchip .hv { display: inline-flex; align-items: baseline; justify-content: center; } .ph .hchip .hv small { font-size: .72em; margin-right: .5px; }
+  .ph .hchip.dchip { margin-left: -6px; }
   .ph .hchip.wonchip { margin-left: -6px; box-shadow: 0 0 0 2px var(--ok), 0 0 14px rgba(111, 211, 160, .6); }
   .ph .hchip[data-n="3"] { font-size: 8.5px; } .ph .hchip .hv { transform: translateY(.5px); } .ph .hchip[data-n="4"] { font-size: 8px; } .hands.multi .ph .hchip[data-n="3"] { font-size: 8.5px; }
   .ph .hchip.grow { animation: chipgrow .6s cubic-bezier(.3, 1.6, .5, 1); }
@@ -1875,16 +1876,18 @@
     else if (how === "win") c.animate([{ transform: away, opacity: 0 }, { transform: away, opacity: 1, offset: .12 }, { transform: "none", opacity: 1 }], { duration: 750, delay: 250, easing: "cubic-bezier(.3, .9, .4, 1)", fill: "backwards" });
     else c.animate([{ transform: "none", opacity: 1 }, { transform: away, opacity: .9, offset: .85 }, { transform: away, opacity: 0 }], { duration: 750, delay: 300, easing: "cubic-bezier(.5, 0, .7, .4)", fill: "forwards" });
   }
-  function handChip(h, pop) {
+  function handChip(h) {   /* one chip per stake: a double or a split puts out a second $-stake chip, it is never merged into one bigger chip (owner) */
     if (!cur || !cur.stake || !h.ph) return;
-    var amt = cur.stake * (h.doubled ? 2 : 1), c = h.chip;
+    var c = h.chip;
     if (!c || !h.ph.contains(c)) {
-      c = h.chip = el("span", "hchip");
+      c = h.chip = el("span", "hchip"); chipFace(c, cur.stake);
       var f = el("div", "pfoot"); h.ph.insertBefore(f, h.tot); f.appendChild(c); f.appendChild(h.tot);
-      chipFace(c, amt); chipFly(c, "in"); pop = false;
+      if (!h.placed) { h.placed = 1; chipFly(c, "in"); }
     }
-    chipFace(c, amt);
-    if (pop) { c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); }
+    if (h.doubled && (!h.chip2 || !h.ph.contains(h.chip2))) {
+      var c2 = h.chip2 = el("span", "hchip dchip"); chipFace(c2, cur.stake); c.parentNode.insertBefore(c2, c.nextSibling);
+      if (!h.placed2) { h.placed2 = 1; chipFly(c2, "in"); }
+    }
     pHud();
   }
   function isBJ2(cs) { return cs.length === 2 && dTotal(cs).t === 21; }
@@ -2139,8 +2142,9 @@
       h.res = el("div", "res " + cls, txt); h.ph.appendChild(h.res);
       /* the money moves as chips beside your stake: a win slides in next to it, a loss takes the stake away */
       if (st && h.chip && h.ph.contains(h.chip)) {
-        if (u > 0) { var wc = el("span", "hchip wonchip"); chipFace(wc, u * st); h.chip.parentNode.insertBefore(wc, h.chip.nextSibling); chipFly(wc, "win"); }
-        else if (u < 0) chipFly(h.chip, "lose");
+        var last = h.chip2 && h.ph.contains(h.chip2) ? h.chip2 : h.chip;
+        if (u > 0) (u === 2 ? [st, st] : [u * st]).forEach(function (v, k) { var wc = el("span", "hchip wonchip"); chipFace(wc, v); last.parentNode.insertBefore(wc, last.nextSibling); last = wc; setTimeout(function () { chipFly(wc, "win"); }, 0); });
+        else if (u < 0) { chipFly(h.chip, "lose"); if (last !== h.chip) chipFly(last, "lose"); }
       }
     });
     sess.units += net; S.units = (S.units || 0) + net; S.rounds = (S.rounds || 0) + 1;
@@ -3740,7 +3744,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 70;
+  var BUILD = 71;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
