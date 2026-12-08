@@ -337,6 +337,14 @@
   @media (max-width: 520px) and (max-height: 760px) { body.game .hbtns .ytbtn { font-size: 0; gap: 0; padding: 0 10px; } body.game .hbtns .ytbtn .ico { width: 18px; height: 18px; } body.game .hbtns #crinst { display: none; } header { margin-bottom: 8px; } body.game .wrap { padding-top: max(8px, env(safe-area-inset-top)); } body.game .acts button { padding: 8px 2px 6px; } body.game .acts button small { display: none; } }
   @media (max-width: 520px) { .pcount .cb.tag, .pcount .cb.bet { display: none; }   /* the bet already shows on the chip by the hand; one row keeps the dealer label and the cards clear */ .chud.pcount { gap: 4px; } .pcount .cb { padding: 2px 8px; } .pcount .cb b { font-size: 17px; } .pcount .cb.dk { font-size: 12px; } }
   @media (min-width: 900px) { .pcount .cb b { font-size: 22px; } .pcount .cb small { font-size: 12px; } .pcount .cb.dk { font-size: 14px; } }
+  /* count bar: one even row of equal-height pills, one radius, one label style, centred text (owner: the mixed sizes looked irregular) */
+  .pcount .cb { align-items: center; height: 34px; padding: 0 12px; border-radius: 10px; gap: 7px; box-sizing: border-box; line-height: 1; }
+  .pcount .cb small { font-size: 11px !important; font-weight: 600 !important; letter-spacing: .06em; text-transform: uppercase; }
+  .pcount .cb b { font-size: 18px !important; line-height: 1; }
+  .pcount .cb.dk, .pcount .cb.tag { font-size: 13px !important; }
+  .pcount .cb.tag { padding: 0 12px; border-style: solid; background: rgba(5, 25, 16, .35); color: rgba(244, 229, 196, .78); }
+  @media (max-width: 520px) { .pcount .cb { height: 30px; padding: 0 9px; } .pcount .cb b { font-size: 16px !important; } .pcount .cb.dk { font-size: 12px !important; } }
+  @media (min-width: 900px) { .pcount .cb { height: 38px; } .pcount .cb b { font-size: 20px !important; } .pcount .cb.dk, .pcount .cb.tag { font-size: 14px !important; } }
   body.game .table.hascount { padding-top: 48px; }
   .pfoot { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
   .pfoot .tot { margin-top: 0 !important; }
@@ -3629,7 +3637,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 47;
+  var BUILD = 48;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
