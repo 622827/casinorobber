@@ -383,6 +383,8 @@
   /* real 700 weight (800 is not loaded, the browser faked it and the figure looked warped); fixed round size; long amounts get a smaller "$" so the number stays centred */
   .ph .hchip { width: 34px; min-width: 34px; padding: 0; font-weight: 700 !important; letter-spacing: 0; font-variant-numeric: tabular-nums; line-height: 1; } .hands.multi .ph .hchip { width: 30px; min-width: 30px; }
   .ph .hchip .hv { display: inline-flex; align-items: baseline; justify-content: center; } .ph .hchip .hv small { font-size: .72em; margin-right: .5px; }
+  .ph .hchip.wonchip { margin-left: -6px; animation: chipIn .55s cubic-bezier(.2, 1.4, .4, 1) both; box-shadow: 0 0 0 2px var(--ok), 0 0 14px rgba(111, 211, 160, .6); } .ph .hchip.lostchip { transition: opacity .5s .2s, transform .5s .2s; opacity: .25; transform: translateY(-10px) scale(.85); }
+  @keyframes chipIn { 0% { opacity: 0; transform: translate(40px, -30px) scale(.6); } 100% { opacity: 1; transform: none; } }
   .ph .hchip[data-n="3"] { font-size: 8.5px; } .ph .hchip .hv { transform: translateY(.5px); } .ph .hchip[data-n="4"] { font-size: 8px; } .hands.multi .ph .hchip[data-n="3"] { font-size: 8.5px; }
   .ph .hchip.grow { animation: chipgrow .6s cubic-bezier(.3, 1.6, .5, 1); }
   @keyframes chipgrow { 0% { transform: scale(.4) translateY(-30px); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } }
@@ -441,6 +443,7 @@
   @keyframes nextPulse { 0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 8px 24px rgba(0, 0, 0, .3); } 50% { transform: scale(1.025); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 8px 28px rgba(227, 197, 124, .35), 0 0 0 4px rgba(227, 197, 124, .18); } }
   .ptot { font: 400 32px/1.1 "Instrument Serif", serif; color: var(--u-ink); margin: 16px 0 8px; font-variant-numeric: tabular-nums; }
   #ibody > .meter { height: 4px; margin-bottom: 16px; border-radius: 2px; background: var(--u-line); } #ibody > .meter i { border-radius: 2px; background: var(--u-gold); }
+  .pbet .chip[disabled] { cursor: default; opacity: .4; } .pbet .chip.right, .pbet .chip.wrong { opacity: 1; outline-offset: 3px; } .pbet .chip.right { outline: 4px solid var(--ok); animation: pop .45s cubic-bezier(.3, 1.6, .5, 1); } .pbet .chip.wrong { outline: 4px solid var(--bad); }
   .chips.pbet { margin-top: 12px; gap: 12px; flex: none; } .chips.pbet[hidden] { display: none; } .pbet .chip { width: 56px; height: 56px; font-size: 13px; }
   .chud[hidden] { display: none; }
   /* totals hidden: add up the cards yourself; they reappear when the round is over */
@@ -1775,18 +1778,26 @@
     if (scnOn()) { if (PS.shoe.length < 40) { PS.shoe = shoe(6); } newScn(); }
     else { if (PS.scn) { PS.scn = null; pShoe(); } if (!PS.shoe.length) pShoe(); else if (PS.shoe.length <= PS.cut) { finishShoe(); pShoe(); } }   /* shuffle before the bet, so the bet sees the new count */
     pHud();
-    var box = $("pbet"); box.textContent = ""; box.hidden = false;
+    var box = $("pbet"); box.textContent = ""; box.hidden = false; delete box.dataset.done;
     PSTAKES.forEach(function (c, k) {
       var x = el("button", "chip" + (c[0] >= 100 ? " w3" : ""), "$" + c[0]); x.type = "button"; x.style.setProperty("--c", c[1]); x.title = "Bet $" + c[0] + " (key " + (k + 1) + ")";
       x.onclick = function () {
-        box.hidden = true; PS.stake = c[0];
+        if (box.dataset.done) return; box.dataset.done = "1"; PS.stake = c[0];
         var tc = pTC(), want = pBetFor(tc), right = c[0] === want; cRec("bet", right);
         if (PS.scn) { var q = CTK(); q.pb = right ? (q.pb || 0) + 1 : 0; q.pbBest = Math.max(q.pbBest || 0, q.pb); save(); ctCheck(); lockNote(); window.crTrack && crTrack("bet_puzzle", { ok: right ? "yes" : "no" }); }
         PS.betFb = { ok: right, head: right ? "Bet $" + c[0] + ": right for TC " + signed(tc) + "." : "TC " + signed(tc) + ": the count says bet $" + want + ", you bet $" + c[0] + ".",
           why: "Bet ramp: TC +1 or less → 1× ($5, minimum) · +2 → 2× ($10) · +3 → 4× ($20) · +4 → 10× ($50) · +5 or more → 20× ($100). The house has about a 0.5% edge at TC 0, and every +1 of true count moves roughly 0.5% to you, so bet big only when the shoe is rich in 10s and aces.",
           calc: PS.scn ? signed(PS.scn.rc) + " ÷ " + PS.scn.left + " decks left = TC " + signed(tc) + " → bet $" + want + " (" + (want / 5) + "× the $5 minimum)." : "" };
-        buzz(right ? 10 : [30, 40, 30]); deal();
+        /* the bet gets the same instant feedback as a move: green / red chip, table glow, vibration, confetti when right */
+        [].forEach.call(box.children, function (y) { y.disabled = true; if (+y.dataset.v === want) y.classList.add("right"); else if (y === x) y.classList.add("wrong"); });
+        var tb = $("table"); tb.classList.remove("win", "lose"); void tb.offsetWidth; tb.classList.add(right ? "win" : "lose");
+        buzz(right ? 10 : [30, 40, 30]); if (right) confetti(.45);
+        var bf = $("fb"); bf.className = "fb"; bf.textContent = "";
+        bf.appendChild(el("b", right ? "ok" : "no", PS.betFb.head));
+        if (PS.betFb.calc) bf.appendChild(el("span", "why", PS.betFb.calc));
+        var g0 = gen; setTimeout(function () { if (g0 !== gen) return; box.hidden = true; deal(); }, right ? 750 : 1500);
       };
+      x.dataset.v = c[0];
       box.appendChild(x);
     });
     var fb = $("fb"); fb.className = "fb idle"; fb.style.fontSize = "";
@@ -1847,6 +1858,11 @@
   function nextCard() { return cur && cur.shoe ? pSee(pDraw()) : card(); }
   /* each hand shows its own stake as a chip; it grows on a double, a split adds a chip for the new hand */
   function totalStake() { return (cur.hands || []).reduce(function (t, h) { return t + cur.stake * (h.doubled ? 2 : 1); }, 0); }
+  function chipFace(c, amt) {
+    var a = String(Math.round(amt * 100) / 100);
+    c.textContent = ""; var hv = el("span", "hv"); hv.appendChild(el("small", "", "$")); hv.appendChild(document.createTextNode(a)); c.appendChild(hv); c.dataset.n = a.length;   /* longer amounts get a smaller figure so it stays inside the inlay */
+    c.style.setProperty("--c", (PSTAKES.filter(function (x) { return x[0] === amt; })[0] || [0, amt >= 100 ? "#1d1a1c" : "#8a5ab8"])[1]);
+  }
   function handChip(h, pop) {
     if (!cur || !cur.stake || !h.ph) return;
     var amt = cur.stake * (h.doubled ? 2 : 1), c = h.chip;
@@ -1854,8 +1870,7 @@
       c = h.chip = el("span", "hchip");
       var f = el("div", "pfoot"); h.ph.insertBefore(f, h.tot); f.appendChild(c); f.appendChild(h.tot);
     }
-    c.textContent = ""; var hv = el("span", "hv"); hv.appendChild(el("small", "", "$")); hv.appendChild(document.createTextNode(String(amt))); c.appendChild(hv); c.dataset.n = String(amt).length;   /* longer amounts get a smaller figure so it stays inside the inlay */
-    c.style.setProperty("--c", (PSTAKES.filter(function (x) { return x[0] === amt; })[0] || [0, amt >= 100 ? "#1d1a1c" : "#8a5ab8"])[1]);
+    chipFace(c, amt);
     if (pop) { c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); }
     pHud();
   }
@@ -2107,6 +2122,11 @@
       else { u = 0; cls = "p"; txt = "Push"; }
       net += u;
       h.res = el("div", "res " + cls, txt); h.ph.appendChild(h.res);
+      /* the money moves as chips beside your stake: a win slides in next to it, a loss takes the stake away */
+      if (st && h.chip && h.ph.contains(h.chip)) {
+        if (u > 0) { var wc = el("span", "hchip wonchip"); chipFace(wc, u * st); h.chip.parentNode.insertBefore(wc, h.chip.nextSibling); }
+        else if (u < 0) h.chip.classList.add("lostchip");
+      }
     });
     sess.units += net; S.units = (S.units || 0) + net; S.rounds = (S.rounds || 0) + 1;
     if (st) { sess.dollars = (sess.dollars || 0) + net * st; S.dollars = (S.dollars || 0) + net * st; if (!cur.scn) shoeAdd(net * st); pHud(); }
@@ -3705,7 +3725,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 61;
+  var BUILD = 63;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
