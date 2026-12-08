@@ -324,6 +324,18 @@
     "A full deck always adds up to 0, so 1–3 cards are secretly taken out first: the count you give at the end is the opposite of theirs.": "Egy teljes pakli countja mindig 0, ezért előtte 1–3 lapot titokban kiveszünk: a végén megadott count ezeknek az ellentettje.",
     "Tap the card or press Space for the next one.": "Koppints a lapra, vagy nyomd meg a szóközt a következőért.",
     "Lesson complete! 🎉": "Lecke teljesítve! 🎉",
+    "Count task complete! The deviations are unlocked. 🎉": "Számolási feladat teljesítve! Feloldva: az eltérések. 🎉",
+    "Count task (unlocks the deviations):": "Számolási feladat (ezzel nyílnak meg az eltérések):",
+    "You've mastered basic strategy! 🎉": "Az alapstratégiát már nagyon jól tudod! 🎉",
+    "You played every hand right. Now let's perfect the count: that's what gives you the edge over the casino.": "Minden kezet helyesen játszottál. Most tökéletesítsük a számolást: ez adja meg az előnyt a kaszinóval szemben.",
+    "Your task in the Count tab:": "A feladatod a Számolás fülön:",
+    "To the Count tab →": "Irány a Számolás fül →",
+    "When you complete it, the deviations unlock.": "Ha teljesíted, feloldódnak az eltérések.",
+    "Practice stays open: from now on it deals from a real shoe, with bets and the count.": "A Gyakorlás nyitva marad: mostantól valódi cipőből oszt, tétekkel és counttal.",
+    "Step 2 of 3: the count": "2/3. lépés: a számolás",
+    "You've mastered basic strategy. Now perfect the count in the Count tab: when you complete the task, the deviations unlock. Practice stays open.": "Az alapstratégiát már nagyon jól tudod. Most a Számolás fülön tökéletesítsd a számolást: ha teljesíted a feladatot, feloldódnak az eltérések. A Gyakorlás nyitva marad.",
+    "🔒 Unlocks when you complete the count task: Count drill 5 right in a row and True count & bet 10 right in a row.": "🔒 Akkor nyílik meg, ha teljesíted a számolási feladatot: Lapszámolás 5 helyes egymás után és True count és tét 10 helyes egymás után.",
+
     "Great job! You played every hand of this lesson right:": "Ügyes vagy! Ennek a leckének minden kezét helyesen játszottad:",
     "Next lesson →": "Következő lecke →",
     "Stay on this lesson": "Maradok ennél a leckénél",
@@ -335,6 +347,7 @@
     "1 shoe played in Practice · All": "1 lejátszott cipő a Gyakorlás · Mind módban"
     };
   var TPL = {
+    ctRun: "Lapszámolás: 5 helyes egymás után ({1}/5)", ctTc: "True count és tét: 10 helyes egymás után ({1}/10)", lock3: "🔒 Teljesítsd a számolási feladatot a Számolás fülön, és feloldódnak az eltérések: {1}/2 kész.", ctProg: "Számolási feladat: {1}/10 egymás után",
     deckBest: "Rekord: {1} mp",
     nowStage: "Most: {T1}",
     lock1: "🔒 A tétek és a count akkor nyílnak meg, ha minden kéz jó: {1}/{2}.", lock2: "🔒 Az eltérések akkor nyílnak meg, ha counttal is minden kéz jó: {1}/{2}.", wrongN: "{1} hibás",

@@ -279,7 +279,16 @@
   .ph .hchip.grow { animation: chipgrow .6s cubic-bezier(.3, 1.6, .5, 1); }
   @keyframes chipgrow { 0% { transform: scale(.4) translateY(-30px); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } }
   .locknote { display: block; width: 100%; margin: -6px 0 10px; padding: 7px 12px; border-radius: 10px; border: 1px dashed rgba(240, 212, 138, .45); background: rgba(240, 212, 138, .07); color: #f0d48a; font: 500 12.5px/1.35 Inter, sans-serif; text-align: left; cursor: pointer; }
-  .locknote[hidden], #pgchip[hidden] { display: none; }
+  .locknote[hidden], #pgchip[hidden], .ctask[hidden] { display: none; }
+  .ctask { margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; border: 1px dashed rgba(240, 212, 138, .5); background: rgba(240, 212, 138, .07); color: #f0d48a; font: 500 12.5px/1.4 Inter, sans-serif; animation: viewin .3s ease-out; }
+  .ctask > b { display: block; margin-bottom: 4px; font-weight: 600; }
+  .cttask { display: grid; gap: 6px; margin: 0 auto 14px; max-width: 360px; text-align: left; }
+  .ctitem { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13.5px; }
+  .ctask .ctitem { font-size: 12.5px; color: #f0d48a; }
+  .ctitem i { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(240, 212, 138, .6); color: #10301f; font: 700 11px Inter, sans-serif; font-style: normal; }
+  .ctitem.ok i { background: #6fd39a; border-color: #6fd39a; animation: titlePop .5s cubic-bezier(.2, 1.6, .4, 1); }
+  .ctitem.ok span { opacity: .75; }
+  .cele > .cttask { animation: celeItem .45s .5s cubic-bezier(.2, 1.3, .4, 1) both; }
   body.game .locknote { margin: -2px 0 6px; padding: 4px 10px; font-size: 11px; line-height: 1.3; }
   .prow { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; width: 100%; padding: 10px 12px; margin: 0 0 8px; border-radius: 12px; border: 1px solid var(--line); background: rgba(20, 6, 8, .32); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
   .prow:hover { border-color: #f0d48a; } .prow b { font-weight: 600; font-size: 13.5px; } .prow small { color: var(--muted); font-size: 12px; text-align: right; }
@@ -845,6 +854,7 @@
             <button data-s="750" type="button">Fast</button>
           </div>
         </div>
+        <div class="ctask" id="ctask" hidden></div>
         <div class="table cstage" id="cstage">
           <div class="chud" id="chud"></div>
           <div class="cbody" id="cbody"></div>
@@ -1134,8 +1144,44 @@
   function okIn(m, ck) { return (m[ck] || 0) >= 1; }
   function doneIn(m, g) { var n = 0, t = 0; CELLS.forEach(function (ck) { if (!inGroup(ck, g)) return; t++; if (okIn(m, ck)) n++; }); return [n, t]; }
   function phase() {   /* an unlock is kept for good (S.unl), even if a hand is missed later */
-    var p = doneIn(LV())[0] < CELLS.length ? 0 : doneIn(LC())[0] < CELLS.length ? 1 : 2;
+    var p = doneIn(LV())[0] < CELLS.length ? 0 : countDone() ? 2 : 1;
     if (p > (S.unl || 0)) S.unl = p; return S.unl || 0;
+  }
+  /* step 2 = the count task in the Count tab: Count drill 5 right in a row + True count & bet 10 rounds right in a row */
+  function CTK() { var c = S.ctask || (S.ctask = {}); c.tc = c.tc || 0; c.tcBest = c.tcBest || 0; return c; }
+  function ctRun() { return Math.min(5, (CS().run.streak) || 0); }
+  function ctTc() { return Math.min(10, CTK().tcBest); }
+  function countDone() { return ctRun() >= 5 && ctTc() >= 10; }
+  function ctCheck() {   /* after every count answer: step 2 → 3 when the task is complete */
+    var was = S.unl || 0; ctBanner(); if (was !== 1 || !countDone()) return;
+    phase(); save(); cLocks(); lockNote(); window.crTrack && crTrack("unlock", { step: 3 });
+    setTimeout(function () { msg("Count task complete! The deviations are unlocked. 🎉"); confetti(1); }, 500);
+  }
+  function ctItems(box) {   /* the two task lines with ✓ / progress */
+    [[ctRun(), 5, "Count drill: 5 right in a row (" + ctRun() + "/5)"], [ctTc(), 10, "True count & bet: 10 right in a row (" + ctTc() + "/10)"]].forEach(function (x) {
+      var r = el("div", "ctitem" + (x[0] >= x[1] ? " ok" : "")); r.appendChild(el("i", "", x[0] >= x[1] ? "✓" : "")); r.appendChild(el("span", "", x[2])); box.appendChild(r); });
+  }
+  function ctBanner() {   /* task box on top of the Count tab while step 2 is open */
+    var b = $("ctask"); if (!b) return; b.hidden = phase() !== 1; if (b.hidden) return;
+    b.textContent = ""; b.appendChild(el("b", "", "Count task (unlocks the deviations):")); ctItems(b);
+  }
+  function goCount(m) {   /* open the Count tab on a drill */
+    if (mode !== "count") tab("count");
+    var bt = $("cmode").querySelector('[data-m="' + (m || "run") + '"]');
+    if (bt && !bt.classList.contains("on")) bt.click();
+  }
+  function countIntro() {   /* step 1 done: praise, Practice stays open, send to the Count tab */
+    $("isheet").classList.remove("out"); $("isheet").classList.add("cele");
+    $("ititle").textContent = "You've mastered basic strategy! 🎉"; var b = $("ibody"); b.textContent = ""; b.className = "offer cele";
+    b.appendChild(el("p", "", "You played every hand right. Now let's perfect the count: that's what gives you the edge over the casino."));
+    b.appendChild(el("h4", "", "Your task in the Count tab:"));
+    var t = el("div", "cttask"); ctItems(t); b.appendChild(t);
+    var go = el("button", "btnnext"); go.type = "button"; go.appendChild(el("span", "", "To the Count tab →")); go.appendChild(el("small", "", "When you complete it, the deviations unlock."));
+    go.onclick = function (ev) { pressFx(go, ev, function () { celeClose(); window.crTrack && crTrack("count_intro_go"); goCount("run"); setTimeout(function () { offerSignIn(true); }, 4000); }); };
+    b.appendChild(go);
+    b.appendChild(el("p", "subnote", "Practice stays open: from now on it deals from a real shoe, with bets and the count."));
+    var st = el("button", "later", "Not now"); st.type = "button"; st.onclick = function () { celeClose(); setTimeout(function () { offerSignIn(true); }, 600); }; b.appendChild(st);
+    $("iok").hidden = true; $("isheet").hidden = false; $("isheet").querySelector(".sheetbox").scrollTop = 0; confetti(1);
   }
   var PG = null;    /* the lesson (group) being practised, or null */
   var ORDER = [["H", "Hard hands"], ["P", "Pairs"], ["S", "Soft hands"]];   /* learning order without a chosen lesson */
@@ -1148,9 +1194,9 @@
   function lockNote() {
     var n = $("locknote"); if (!n) return; var ph = phase();
     if (mode !== "play" || ph === 2) { n.hidden = true; return; }
-    var d = doneIn(ph ? LC() : LV()); n.hidden = false;
-    n.textContent = ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 The deviations unlock when every hand is right with the count: " + d[0] + "/" + d[1] + ".";
-    var st = !PG && filter === "all" ? stageOf(ph ? LC() : LV()) : null;
+    var d = doneIn(LV()); n.hidden = false;
+    n.textContent = ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 Complete the count task in the Count tab and the deviations unlock: " + ((ctRun() >= 5 ? 1 : 0) + (ctTc() >= 10 ? 1 : 0)) + "/2 done.";
+    var st = !PG && filter === "all" && ph === 0 ? stageOf(LV()) : null;
     if (st) { n.appendChild(document.createTextNode(" ")); n.appendChild(el("b", "", "Now: " + st[1])); }
   }
   function setPG(g) {
@@ -1158,7 +1204,7 @@
   }
   /* a lesson (group) just became fully right: praise + a button to the next unfinished lesson */
   function lessonDone(g, m) {
-    if (!$("isheet").hidden) return;
+    if (!$("isheet").hidden || phase() > 0) return;
     var i = GROUPS.indexOf(g), order = GROUPS.slice(i + 1).concat(GROUPS.slice(0, i)), nx = order.filter(function (x) { var d = doneIn(m, x); return d[0] < d[1]; })[0];
     $("ititle").textContent = "Lesson complete! 🎉"; var b = $("ibody"); b.textContent = ""; b.className = "offer cele"; $("isheet").classList.remove("out"); $("isheet").classList.add("cele");
     b.appendChild(el("p", "", "Great job! You played every hand of this lesson right:")); b.appendChild(el("h4", "", g[3]));
@@ -1190,11 +1236,14 @@
     setTimeout(function () { fn(); btn.classList.remove("tap"); fx.remove(); delete btn.dataset.busy; }, 340);
   }
   function showProgress() {
-    var ph = phase(), m = ph ? LC() : LV(), tot = doneIn(m);
+    var ph = phase(), m = LV(), tot = doneIn(m);
     $("isheet").classList.remove("cele", "out"); $("iok").hidden = false; $("ibody").className = ""; $("ititle").textContent = "Progress";
     var b = $("ibody"); b.textContent = "";
-    b.appendChild(el("h4", "", ["Step 1 of 3: basic strategy", "Step 2 of 3: basic strategy with the count", "Step 3 of 3: everything unlocked"][ph]));
-    b.appendChild(el("p", "", ["Answer every hand correctly once. Then bets and the count unlock, and after that the count-based deviations.", "Now the same with bets and the count: play every hand correctly in the real shoe (All). Then the deviations unlock.", "Bets, the count and the deviations are all unlocked."][ph]));
+    b.appendChild(el("h4", "", ["Step 1 of 3: basic strategy", "Step 2 of 3: the count", "Step 3 of 3: everything unlocked"][ph]));
+    b.appendChild(el("p", "", ["Answer every hand correctly once. Then bets and the count unlock, and after that the count-based deviations.", "You've mastered basic strategy. Now perfect the count in the Count tab: when you complete the task, the deviations unlock. Practice stays open.", "Bets, the count and the deviations are all unlocked."][ph]));
+    if (ph === 1) { var t = el("div", "cttask"); ctItems(t); b.appendChild(t);
+      var go = el("button", "btnnext"); go.type = "button"; go.appendChild(el("span", "", "To the Count tab →")); go.appendChild(el("small", "", "When you complete it, the deviations unlock."));
+      go.onclick = function (ev) { pressFx(go, ev, function () { $("isheet").hidden = true; goCount(ctRun() >= 5 ? "tc" : "run"); }); }; b.appendChild(go); }
     b.appendChild(el("div", "ptot", tot[0] + "/" + tot[1]));
     var mt = el("div", "meter"), mi = el("i"); mi.style.width = Math.round(tot[0] / tot[1] * 100) + "%"; mt.appendChild(mi); b.appendChild(mt);
     b.appendChild(el("p", "subnote", "Tap a lesson to practise it."));
@@ -1211,10 +1260,10 @@
   }
   function record(key, u, right, chosen) {
     if (key) { var ck = key + "|" + u, c = S.cells[ck] || (S.cells[ck] = [0, 0]); c[0]++; if (!right) c[1]++;
-      var ph0 = phase(), lm = ph0 ? LC() : LV(), before = right ? GROUPS.filter(function (g) { return inGroup(ck, g) && doneIn(lm, g)[0] < doneIn(lm, g)[1]; }) : [];
+      var ph0 = phase(), lm = LV(), before = right ? GROUPS.filter(function (g) { return inGroup(ck, g) && doneIn(lm, g)[0] < doneIn(lm, g)[1]; }) : [];
       LV()[ck] = right ? 1 : 0; if (cur && cur.shoe) LC()[ck] = right ? 1 : 0;
       before.forEach(function (g) { var d = doneIn(lm, g); if (d[0] === d[1]) setTimeout(function () { lessonDone(g, lm); }, 1200); });
-      var ph1 = phase(); if (ph1 > ph0) { setTimeout(function () { msg(ph1 === 1 ? "Unlocked: bets and the count!" : "Unlocked: the count deviations!"); confetti(1); }, 600); setTimeout(function () { offerSignIn(true); }, 2600); window.crTrack && crTrack("unlock", { step: ph1 + 1 }); }
+      var ph1 = phase(); if (ph1 > ph0) { if (ph1 === 1) setTimeout(function () { if ($("isheet").hidden) countIntro(); else { msg("Unlocked: bets and the count!"); confetti(1); } }, 600); else { setTimeout(function () { msg("Unlocked: the count deviations!"); confetti(1); }, 600); setTimeout(function () { offerSignIn(true); }, 2600); } window.crTrack && crTrack("unlock", { step: ph1 + 1 }); }
       lockNote(); }
     var k = key ? cat(key) : "soft"; S.cats[k][0]++; if (right) S.cats[k][1]++;
     if ((key && best(key, u) === "R") || chosen === "R") { S.cats.surr[0]++; if (right) S.cats.surr[1]++; }
@@ -1296,7 +1345,7 @@
     if (useShoe) {                 /* All (after step 1): real 6-deck shoe, casino order */
       if (!PS.shoe.length) pShoe();
       else if (PS.shoe.length <= PS.cut) { pShoe(); msg("Shuffle! New 6-deck shoe."); }
-      var tg = PG || (ph === 1 && Math.random() < .6) ? pickCell(LC()) : null;
+      var tg = PG ? pickCell(LV()) : null;
       PS.dealing = true;
       if (tg) {   /* steer this round to a hand still to learn: its cards are taken out of the real shoe */
         var hp = handFor(tg.split("|")[0]), tu = +tg.split("|")[1];
@@ -1690,7 +1739,7 @@
   $("totbtn").onclick = function () { hideTot = !hideTot; try { localStorage.setItem("bj_hidetot", hideTot ? "1" : "0"); } catch (e) {} applyTot(); msg(hideTot ? "Totals hidden: add up your cards yourself. They show again when the round ends." : "Totals shown."); };
   applyTot(); applyCnt();
   $("filter").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; setFilter(b.dataset.f); setPG(null); pHud(); deal(); });
-  $("progbtn").onclick = showProgress; $("locknote").onclick = showProgress;
+  $("progbtn").onclick = showProgress; $("locknote").onclick = function () { if (phase() === 1) goCount(ctRun() >= 5 ? "tc" : "run"); else showProgress(); };
   $("pgchip").onclick = function () { setPG(null); deal(); };
   $("speed").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; secs = +b.dataset.t;
@@ -1777,7 +1826,7 @@
     ctl([{ t: "Check", primary: true, on: function () {
       var right = st.val === RN.rc, r = CS().run; r.n++; window.crTrack && crTrack("count_check", { ok: right ? "yes" : "no" });
       if (right) { r.ok++; RN.streak++; r.streak = Math.max(r.streak || 0, RN.streak); r.secs = Math.max(r.secs || 0, Math.round(RN.live)); }
-      save(); pushBoard();
+      save(); pushBoard(); ctCheck();
       if (right) cfb("Correct: " + signed(RN.rc) + ".", true, "Well done!" + (RN.streak > 1 ? " " + RN.streak + " in a row! 🔥" : ""));
       else cfb("Not quite: it was " + signed(RN.rc) + ", you said " + signed(st.val) + ".", false, "Keep counting from " + signed(RN.rc) + ".");
       if (!right) { RN.streak = 0; RN.live = 0; }
@@ -1922,7 +1971,7 @@
     var st = stepper(0, "true count"); STEP = st; b.appendChild(st);
     cidle("True count = running count ÷ decks left, rounded down.");
     ctl([{ t: "Check", primary: true, on: function () {
-      var right = st.val === want || st.val === alt; cRec("tc", right);
+      var right = st.val === want || st.val === alt; cRec("tc", right); TCOK = right; if (!right) { CTK().tc = 0; save(); ctCheck(); }
       cfb(right ? "Correct: TC " + signed(want) + "." : "TC is " + signed(want) + " (you said " + signed(st.val) + ").", right,
         signed(rc) + " ÷ " + left + " = " + exact.toFixed(2) + " → " + signed(want) + ".",
         "The same running count means more when fewer cards are left: +6 with 6 decks to go is a small surplus of high cards, +6 with 1 deck left is a big one. Dividing by the decks left turns it into a per-deck number you can bet on.");
@@ -1937,6 +1986,8 @@
       var x = el("button", "chip", String(u)); x.type = "button"; x.style.setProperty("--c", COLS[u]); x.title = u + " unit" + (u > 1 ? "s" : "");
       x.onclick = function () {
         var w = betFor(tc), right = u === w; cRec("bet", right);
+        var q = CTK(); q.tc = right && TCOK ? q.tc + 1 : 0; q.tcBest = Math.max(q.tcBest, q.tc); TCOK = false; save(); ctCheck();
+        if (phase() === 1 && q.tc > 0 && q.tc < 10) msg("Count task: " + q.tc + "/10 in a row");
         [].forEach.call(ch.children, function (y) { y.disabled = true; if (+y.textContent === w) y.classList.add("right"); else if (y === x) y.classList.add("wrong"); });
         cfb(right ? "Correct: " + w + " unit" + (w > 1 ? "s" : "") + "." : "Bet " + w + " unit" + (w > 1 ? "s" : "") + " at TC " + signed(tc) + ".", right,
           "Ramp: TC ≤ +1 → 1 · +2 → 2 · +3 → 4 · +4 → 6 · +5 or more → 8.",
@@ -1946,8 +1997,9 @@
       ch.appendChild(x);
     });
     b.appendChild(ch); b.appendChild(el("div", "subq", "Chips are in units (1 unit = your minimum bet)."));
-    ctl([{ t: "Skip", on: tcStart }]);
+    ctl([{ t: "Skip", on: function () { if (TCOK) { CTK().tc = 0; TCOK = false; save(); ctCheck(); } tcStart(); } }]);
   }
+  var TCOK = false;   /* the true count of the current round was right */
 
   /* ---------- 4) DEVIATIONS: Illustrious 18 + Fab 4, adapted to this H17 + late-surrender chart ---------- */
   /* t: player cards, u: upcard, i: index, a: move at TC >= i, b: move below, why */
@@ -2011,6 +2063,7 @@
   function cStart() {
     cLocks(); DK = null;
     $("cspeed").style.visibility = cm === "table" || cm === "run" ? "visible" : "hidden";
+    ctBanner();
     ({ run: function () { runIntro(false); }, deck: deckStart, table: tableStart, tc: tcStart, dev: devStart })[cm]();
     requestAnimationFrame(sizeCount);
   }
@@ -2024,7 +2077,7 @@
     var ph = phase(); [].forEach.call($("cmode").children, function (x) { x.classList.toggle("locked", +(x.dataset.step || 0) > ph); });
   }
   $("cmode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return;
-    if (b.classList.contains("locked")) { msg(b.dataset.step === "1" ? "🔒 Unlocks with step 2: answer every hand right in Practice." : "🔒 Unlocks with step 3: answer every hand right with the count in Practice."); return; }
+    if (b.classList.contains("locked")) { msg(b.dataset.step === "1" ? "🔒 Unlocks with step 2: answer every hand right in Practice." : "🔒 Unlocks when you complete the count task: Count drill 5 right in a row and True count & bet 10 right in a row."); return; }
     cm = b.dataset.m; [].forEach.call($("cmode").children, function (x) { x.classList.toggle("on", x === b); }); cStart(); });
   $("cspeed").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; cspd = +b.dataset.s; [].forEach.call($("cspeed").children, function (x) { x.classList.toggle("on", x === b); }); });
   document.addEventListener("keydown", function (e) {
@@ -3153,7 +3206,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 34;
+  var BUILD = 35;
   $("build").textContent = "v" + BUILD;
   function checkUpdate() {
     if (navigator.onLine === false) return;
