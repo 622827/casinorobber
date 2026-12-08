@@ -366,9 +366,12 @@
     body.game header h1 { margin-left: 0; font-size: 22px; }
   }
   /* phones with a short table: no Dealer / You labels and the dealer total tucked under the cards, so the cards can be bigger (owner) */
-  @media (max-width: 520px) { body.game .table.tight .lbl { display: none; } body.game .table.tight .tot.dtot { margin-top: -12px; position: relative; z-index: 3; min-height: 22px; } body.game .fb { height: clamp(84px, 13dvh, 140px); } }
+  @media (max-width: 520px) { body.game .table.tight .lbl { display: none; } body.game .table.tight .tot.dtot { margin-top: -4px; position: relative; z-index: 3; min-height: 22px; } body.game .fb { height: clamp(84px, 13dvh, 140px); } }
   /* phones: smaller count pills, in proportion to the app (owner) */
-  @media (max-width: 520px) { .pcount .cb { height: 22px !important; padding: 0 7px !important; gap: 4px; border-radius: 7px; } .pcount .cb small { font-size: 9px !important; } .pcount .cb b { font-size: 12.5px !important; } .pcount .cb.dk, .pcount .cb.tag { font-size: 10.5px !important; } body.game .table.hascount { padding-top: 32px !important; } .chud.pcount { top: 6px; gap: 4px !important; } }
+  @media (max-width: 520px) { .pcount .cb { height: 25px !important; padding: 0 9px !important; gap: 5px; border-radius: 8px; } .pcount .cb small { font-size: 9.5px !important; } .pcount .cb b { font-size: 14px !important; } .pcount .cb.dk, .pcount .cb.tag { font-size: 11.5px !important; } body.game .table.hascount { padding-top: 36px !important; } .chud.pcount { top: 6px; gap: 6px !important; } }
+  html.iosweb body.game .wrap { bottom: auto; height: 100lvh; padding-bottom: max(8px, calc(100lvh - 100dvh + 8px)) !important; }   /* iPhone Safari (not the installed app): fill down under the collapsed address bar */
+  /* phones: the bottom strip under the feedback goes to the table; only a thin margin above the home bar stays */
+  @media (max-width: 520px) { body.game .wrap { padding-bottom: max(4px, calc(env(safe-area-inset-bottom) - 22px)) !important; } }
   .pfoot { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
   .pfoot .tot { margin-top: 0 !important; }
   .ph .hchip { flex: none; min-width: 34px; height: 34px; padding: 0 3px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; color: #fff;
@@ -1177,13 +1180,15 @@
       var cx = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), cy = Math.max(8, Math.min(innerHeight - hh - 8, r.top + r.height / 2 - hh / 2));
       var cand = [["below", cx, r.bottom + gap], ["above", cx, r.top - hh - gap], ["left", r.left - w - 12, cy], ["right", r.right + 12, cy]].filter(function (p) {
         return p[1] >= 4 && p[2] >= 4 && p[1] + w <= innerWidth - 4 && p[2] + hh <= innerHeight - 4; });
-      if (!cand.length) cand = [["below", cx, Math.min(innerHeight - hh - 4, r.bottom + gap)]];
+      for (var sy = 8; sy + hh <= innerHeight - 4; sy += 16) cand.push(["free", cx, sy]);   /* also any free strip on the screen */
       var info = infoRects(t), best = null;
-      cand.forEach(function (p, i) { var sc = overlap(p[1], p[2], w, hh, info) + i; if (!best || sc < best.sc) best = { p: p, sc: sc }; });
+      cand.forEach(function (p, i) { var sc = overlap(p[1], p[2], w, hh, info) + i * .01; if (!best || sc < best.sc) best = { p: p, sc: sc }; });
+      /* nowhere free: never cover text, cards or controls (owner); only the target glows */
+      if (!best || best.sc > 60) { h.hidden = true; t.classList.add("hintglow"); glow = t; shown = c[0]; seen[c[0]] = 1; return; }
       var pos = best.p[0], x = best.p[1], y = best.p[2];
       h.classList.toggle("below", pos === "below");
       h.style.left = x + "px"; h.style.top = y + "px";
-      if (multi || pos === "left" || pos === "right") ar.remove();
+      if (multi || pos === "left" || pos === "right" || pos === "free") ar.remove();
       else { ar.style.left = Math.max(10, Math.min(w - 28, r.left + r.width / 2 - x - 9)) + "px"; ar.style.top = pos === "below" ? "-18px" : (hh + 2) + "px"; }
       t.classList.add("hintglow"); glow = t; shown = c[0]; seen[c[0]] = 1;
       window.crTrack && crTrack("hint", { where: c[0].replace(/[\d.]+$/, "") });
@@ -3664,7 +3669,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 53;
+  var BUILD = 55;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
@@ -3687,6 +3692,7 @@
   window.addEventListener("pageshow", function (e) { if (e.persisted) checkUpdate(); });
   setInterval(checkUpdate, 5 * 60000); setTimeout(checkUpdate, 3000);
   /* the real visible height (iOS home-screen apps report 100dvh shorter than the screen) */
+  try { if (/iP(hone|od|ad)/.test(navigator.userAgent) && !navigator.standalone && !(window.matchMedia && matchMedia("(display-mode: standalone)").matches) && CSS.supports("height", "100lvh")) document.documentElement.classList.add("iosweb"); } catch (e) {}
   function appH() { document.documentElement.style.setProperty("--apph", window.innerHeight + "px"); }
   appH(); window.addEventListener("resize", appH); if (window.visualViewport) visualViewport.addEventListener("resize", appH);   /* Safari: follow the toolbar collapsing, so no empty strip stays at the bottom */ window.addEventListener("orientationchange", function () { setTimeout(appH, 300); });
   function sizeCards() {
