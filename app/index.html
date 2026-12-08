@@ -1791,7 +1791,7 @@
         /* the bet gets the same instant feedback as a move: green / red chip, table glow, vibration, confetti when right */
         [].forEach.call(box.children, function (y) { y.disabled = true; if (+y.dataset.v === want) y.classList.add("right"); else if (y === x) y.classList.add("wrong"); });
         var tb = $("table"); tb.classList.remove("win", "lose"); void tb.offsetWidth; tb.classList.add(right ? "win" : "lose");
-        buzz(right ? 10 : [30, 40, 30]); if (right) confetti(.45);
+        buzz(right ? 10 : [30, 40, 30]); if (right && want >= 50) confetti(.6);   /* confetti only for the big bets, $50 and $100 */
         var bf = $("fb"); bf.className = "fb"; bf.textContent = "";
         bf.appendChild(el("b", right ? "ok" : "no", PS.betFb.head));
         if (PS.betFb.calc) bf.appendChild(el("span", "why", PS.betFb.calc));
@@ -2055,7 +2055,9 @@
     });
     var tb = $("table"); tb.classList.remove("win", "lose"); void tb.offsetWidth; tb.classList.add(right ? "win" : "lose");
     buzz(right ? 10 : [30, 40, 30]);
-    if (right && sess.streak && sess.streak % 10 === 0) { confetti(); msg(sess.streak + " in a row! 🔥"); }
+    if (right && sess.streak && sess.streak % 10 === 0) msg(sess.streak + " in a row! 🔥");
+    /* confetti only for big money (owner): a right double or split that puts $40 or more on the table */
+    if (right && cur.stake && (a === "D" || a === "P") && totalStake() + cur.stake >= 40) confetti(.6);
     var fb = $("fb"); fb.className = "fb"; fb.textContent = ""; cur.hadFb = true;
     fb.appendChild(el("b", right ? "ok" : "no", (right ? "Correct: " + NAME[B.a] + "." : (a ? "Wrong. " : "Time's up. ") + "Correct move: " + NAME[B.a] + ".") + (B.dev ? " (count deviation)" : "")));
     fb.appendChild(document.createTextNode(" " + (cur.hands.length > 1 ? "Hand " + (cur.idx + 1) + ": " : "") + handLabel(h) + (h.cards.length > 2 ? " (" + h.cards.length + " cards)" : "") + " vs dealer " + upName(cur.u) + "."));
@@ -3725,7 +3727,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 63;
+  var BUILD = 64;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
