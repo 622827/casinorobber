@@ -83,17 +83,15 @@
   .heromasc svg { width: 88px; height: 104px; overflow: visible; flex: none; }
   .heromasc .bub { max-width: 320px; margin-bottom: 48px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); font: 400 15px/22px Inter, sans-serif; position: relative; }
   .heromasc .bub::before { content: ""; position: absolute; left: -6px; bottom: 16px; width: 10px; height: 10px; background: var(--card); border-left: 1px solid var(--line2); border-bottom: 1px solid var(--line2); transform: rotate(45deg); }
-  /* life on the landing (owner's request): clay chips orbit the phone in 3D, passing in front of and behind it; the Ace breathes, blinks and waves now and then */
-  .orbit { position: relative; display: grid; place-items: center; perspective: 1100px; transform-style: preserve-3d; --rx: 230px; --rz: 150px; --ry: 30px; --sine: cubic-bezier(.37, 0, .63, 1); }
-  .orbit .phone { position: relative; }
-  /* smooth ellipse: x and z are two sine-like swings a quarter period apart; the browser sorts depth, so chips really pass behind the phone */
-  .orbit .ox, .orbit .oz { position: absolute; left: 50%; top: 46%; width: 0; height: 0; transform-style: preserve-3d; }
-  .orbit .ox { animation: ox 6s var(--sine) var(--d) infinite alternate; }
-  .orbit .oz { left: 0; top: 0; animation: oz 6s var(--sine) calc(var(--d) - 3s) infinite alternate; }
-  @keyframes ox { from { transform: translateX(calc(var(--rx) * -1)); } to { transform: translateX(var(--rx)); } }
-  @keyframes oz { from { transform: translate3d(0, var(--ry), var(--rz)); } to { transform: translate3d(0, calc(var(--ry) * -1), calc(var(--rz) * -1)); } }
-  .orbit .chipfloat { left: 0; top: 0; margin: -32px 0 0 -32px; will-change: transform; animation: spin 7s linear infinite; }
-  @keyframes spin { to { transform: rotateY(360deg) rotateX(14deg); } }
+  /* life on the landing (owner's request): the clay chips rest around the phone and float softly; the Ace breathes, blinks and waves now and then */
+  .orbit { position: relative; display: grid; place-items: center; perspective: 900px; }
+  .orbit .phone { position: relative; z-index: 1; }
+  /* the chips rest around the phone and float softly, each tilted so its thickness shows */
+  .orbit .chipfloat { z-index: 2; will-change: transform; animation: chipFloat 6.5s ease-in-out var(--d) infinite; }
+  @keyframes chipFloat {
+    0%, 100% { transform: translateY(0) rotateX(28deg) rotateY(var(--t)) rotateZ(0deg); }
+    50%      { transform: translateY(-12px) rotateX(18deg) rotateY(calc(var(--t) * -.6)) rotateZ(6deg); }
+  }
   /* a real 3D clay chip: two faces 8px apart, seven edge slices between them, so it shows its thickness when it turns */
   .chipfloat { transform-style: preserve-3d; background: none !important; box-shadow: none !important; }
   .chipfloat .ed, .chipfloat .fc { position: absolute; inset: 0; border-radius: 50%; backface-visibility: visible; }
@@ -181,16 +179,38 @@
     section { padding: 64px 0; }
     .bmc { flex-direction: column; align-items: flex-start; } .bmc-btn { width: 100%; justify-content: center; }
     .shot .phone { margin: 0 auto 16px; } .shot { text-align: center; }
-    .orbit { --rx: 150px; --rz: 110px; --ry: 20px; } .orbit .chipfloat { width: 52px; height: 52px; margin: -26px 0 0 -26px; --fs: 12px; }
+    .orbit .chipfloat { width: 52px; height: 52px; --fs: 12px; }
     .heromasc svg { width: 72px; height: 85px; } .heromasc .bub { margin-bottom: 40px; font-size: 14px; }
     nav.top .hidem { display: none; }
   }
   @media (max-width: 400px) { .brand img { display: none; } .crsel select { max-width: 84px; text-overflow: ellipsis; } }
-  @media (prefers-reduced-motion: reduce) { .orbit .ox, .orbit .oz, .orbit .chipfloat, .heromasc svg, .heromasc svg * { animation: none !important; } .orbit .ox { display: none; }
+  @media (prefers-reduced-motion: reduce) { .orbit .chipfloat, .heromasc svg, .heromasc svg * { animation: none !important; }
   .hero { animation: none; } html { scroll-behavior: auto; } }
 </style>
 <script src="/i18n.js?v=24"></script>
 <script src="/stats.js?v=3"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -549,9 +569,9 @@
       </div>
       <div class="orbit">
         <div class="phone" style="transform:rotate(2deg)"><img id="heroimg" src="/shots/en-practice.png" alt="Casino Robber practice screen" width="390" height="844"></div>
-        <div class="ox" style="--d:0s"><div class="oz"><div class="chipfloat" style="--c:#a3262c"><i class="ed" style="--z:-3px"></i><i class="ed" style="--z:-2px"></i><i class="ed" style="--z:-1px"></i><i class="ed" style="--z:0px"></i><i class="ed" style="--z:1px"></i><i class="ed" style="--z:2px"></i><i class="ed" style="--z:3px"></i><b class="fc fr">$5</b><b class="fc bk">$5</b></div></div></div>
-        <div class="ox" style="--d:-4s"><div class="oz"><div class="chipfloat" style="--c:#1d6b43"><i class="ed" style="--z:-3px"></i><i class="ed" style="--z:-2px"></i><i class="ed" style="--z:-1px"></i><i class="ed" style="--z:0px"></i><i class="ed" style="--z:1px"></i><i class="ed" style="--z:2px"></i><i class="ed" style="--z:3px"></i><b class="fc fr">$20</b><b class="fc bk">$20</b></div></div></div>
-        <div class="ox" style="--d:-8s"><div class="oz"><div class="chipfloat" style="--c:#1a1718;--fs:12px"><i class="ed" style="--z:-3px"></i><i class="ed" style="--z:-2px"></i><i class="ed" style="--z:-1px"></i><i class="ed" style="--z:0px"></i><i class="ed" style="--z:1px"></i><i class="ed" style="--z:2px"></i><i class="ed" style="--z:3px"></i><b class="fc fr">$100</b><b class="fc bk">$100</b></div></div></div>
+        <div class="chipfloat" style="left:4%;top:14%;--d:0s;--t:-18deg;--c:#a3262c"><i class="ed" style="--z:-3px"></i><i class="ed" style="--z:-2px"></i><i class="ed" style="--z:-1px"></i><i class="ed" style="--z:0px"></i><i class="ed" style="--z:1px"></i><i class="ed" style="--z:2px"></i><i class="ed" style="--z:3px"></i><b class="fc fr">$5</b><b class="fc bk">$5</b></div>
+        <div class="chipfloat" style="right:-2%;top:46%;--d:-2.2s;--t:14deg;--c:#1d6b43"><i class="ed" style="--z:-3px"></i><i class="ed" style="--z:-2px"></i><i class="ed" style="--z:-1px"></i><i class="ed" style="--z:0px"></i><i class="ed" style="--z:1px"></i><i class="ed" style="--z:2px"></i><i class="ed" style="--z:3px"></i><b class="fc fr">$20</b><b class="fc bk">$20</b></div>
+        <div class="chipfloat" style="right:8%;bottom:10%;--d:-4.1s;--t:-10deg;--c:#1a1718;--fs:12px"><i class="ed" style="--z:-3px"></i><i class="ed" style="--z:-2px"></i><i class="ed" style="--z:-1px"></i><i class="ed" style="--z:0px"></i><i class="ed" style="--z:1px"></i><i class="ed" style="--z:2px"></i><i class="ed" style="--z:3px"></i><b class="fc fr">$100</b><b class="fc bk">$100</b></div>
       </div>
     </header>
 
