@@ -295,6 +295,22 @@
   @keyframes prowTap { 0% { transform: scale(.95); } 45% { transform: scale(1.03); } 100% { transform: scale(1); } }
   @keyframes tapRipple { from { transform: scale(0); opacity: 1; } to { transform: scale(40); opacity: 0; } }
   @keyframes meterGlow { 50% { filter: brightness(1.6) drop-shadow(0 0 6px #f0d48a); } }
+  /* "Lesson complete" sheet: bouncy entrance, staggered content, golden shimmer, pulsing next button, slide-out on close */
+  #isheet.cele .sheetbox { animation: celeIn .55s cubic-bezier(.2, 1.35, .4, 1); }
+  #isheet.cele.out { animation: fadeOut .28s ease-in forwards; } #isheet.cele.out .sheetbox { animation: celeOut .28s ease-in forwards; }
+  #isheet.cele #ititle { display: inline-block; transform-origin: 20% 70%; animation: titlePop .6s .15s cubic-bezier(.2, 1.6, .4, 1) both; }
+  .cele > p, .cele > h4, .cele > .btnnext, .cele > .later { animation: celeItem .45s cubic-bezier(.2, 1.3, .4, 1) both; }
+  .cele > p:first-child { animation-delay: .3s; } .cele > h4 { animation-delay: .42s; } .cele > .btnnext, .cele > p + .later { animation-delay: .56s; } .cele > .btnnext + .later { animation-delay: .68s; }
+  .cele > h4 { background: linear-gradient(100deg, #f0d48a 35%, #fff6d8 50%, #f0d48a 65%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: celeItem .45s .42s cubic-bezier(.2, 1.3, .4, 1) both, shimmer 2.4s 1s ease-in-out infinite; }
+  .cele > .btnnext:not(.tap) { animation: celeItem .45s .56s cubic-bezier(.2, 1.3, .4, 1) both, nextPulse 1.8s 1.4s ease-in-out infinite; }
+  .cele > .later { transition: color .2s, transform .15s; } .cele > .later:active { transform: scale(.94); color: var(--ink); }
+  @keyframes celeIn { 0% { transform: translateY(70%) scale(.92); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  @keyframes celeOut { to { transform: translateY(40%) scale(.96); opacity: 0; } }
+  @keyframes fadeOut { to { opacity: 0; } }
+  @keyframes titlePop { 0% { transform: scale(.4) rotate(-8deg); opacity: 0; } 60% { transform: scale(1.12) rotate(3deg); opacity: 1; } 100% { transform: none; } }
+  @keyframes celeItem { from { transform: translateY(14px) scale(.96); opacity: 0; } }
+  @keyframes shimmer { 0%, 30% { background-position: 100% 0; } 70%, 100% { background-position: 0 0; } }
+  @keyframes nextPulse { 0%, 100% { transform: scale(1); box-shadow: 0 10px 26px rgba(0, 0, 0, .35); } 50% { transform: scale(1.025); box-shadow: 0 10px 30px rgba(232, 101, 91, .55), 0 0 0 4px rgba(247, 162, 138, .18); } }
   .ptot { font: 400 30px "Instrument Serif", serif; color: #f4e5c4; margin: 2px 0 6px; }
   .chips.pbet { margin-top: 10px; flex: none; } .chips.pbet[hidden] { display: none; } .pbet .chip { width: 56px; height: 56px; font-size: 13px; }
   .chud[hidden] { display: none; }
@@ -1144,16 +1160,23 @@
   function lessonDone(g, m) {
     if (!$("isheet").hidden) return;
     var i = GROUPS.indexOf(g), order = GROUPS.slice(i + 1).concat(GROUPS.slice(0, i)), nx = order.filter(function (x) { var d = doneIn(m, x); return d[0] < d[1]; })[0];
-    $("ititle").textContent = "Lesson complete! 🎉"; var b = $("ibody"); b.textContent = ""; b.className = "offer";
+    $("ititle").textContent = "Lesson complete! 🎉"; var b = $("ibody"); b.textContent = ""; b.className = "offer cele"; $("isheet").classList.remove("out"); $("isheet").classList.add("cele");
     b.appendChild(el("p", "", "Great job! You played every hand of this lesson right:")); b.appendChild(el("h4", "", g[3]));
     if (nx) {
       var go = el("button", "btnnext"); go.type = "button"; go.appendChild(el("span", "", "Next lesson →")); go.appendChild(el("small", "", nx[3]));
-      go.onclick = function (ev) { pressFx(go, ev, function () { $("isheet").hidden = true; if (window.crTrack) crTrack("lesson_next", { from: g[0], to: nx[0] }); setFilter("all"); setPG(nx); pHud(); deal(); }); };
+      go.onclick = function (ev) { pressFx(go, ev, function () { celeClose(); if (window.crTrack) crTrack("lesson_next", { from: g[0], to: nx[0] }); setFilter("all"); setPG(nx); pHud(); deal(); }); };
       b.appendChild(go);
-      var st = el("button", "later", "Stay on this lesson"); st.type = "button"; st.onclick = function () { $("isheet").hidden = true; }; b.appendChild(st);
-    } else { b.appendChild(el("p", "", "That was the last lesson of this step!")); var ok = el("button", "later", "Got it"); ok.type = "button"; ok.onclick = function () { $("isheet").hidden = true; }; b.appendChild(ok); }
+      var st = el("button", "later", "Stay on this lesson"); st.type = "button"; st.onclick = function () { celeClose(); }; b.appendChild(st);
+    } else { b.appendChild(el("p", "", "That was the last lesson of this step!")); var ok = el("button", "later", "Got it"); ok.type = "button"; ok.onclick = function () { celeClose(); }; b.appendChild(ok); }
     $("iok").hidden = true; $("isheet").hidden = false; confetti(.8);
     if (window.crTrack) crTrack("lesson_done", { lesson: g[0], step: phase() + 1 });
+  }
+  /* close the "lesson complete" sheet with a slide-out (instant with reduced motion) */
+  function celeClose() {
+    var sh = $("isheet"); if (sh.hidden) return;
+    function done() { sh.hidden = true; sh.classList.remove("cele", "out"); }
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
+    sh.classList.add("out"); setTimeout(done, 280);
   }
   /* tap animation on a lesson button, then run the action (instant with reduced motion; ignores double taps) */
   function pressFx(btn, ev, fn) {
@@ -1168,7 +1191,7 @@
   }
   function showProgress() {
     var ph = phase(), m = ph ? LC() : LV(), tot = doneIn(m);
-    $("iok").hidden = false; $("ibody").className = ""; $("ititle").textContent = "Progress";
+    $("isheet").classList.remove("cele", "out"); $("iok").hidden = false; $("ibody").className = ""; $("ititle").textContent = "Progress";
     var b = $("ibody"); b.textContent = "";
     b.appendChild(el("h4", "", ["Step 1 of 3: basic strategy", "Step 2 of 3: basic strategy with the count", "Step 3 of 3: everything unlocked"][ph]));
     b.appendChild(el("p", "", ["Answer every hand correctly once. Then bets and the count unlock, and after that the count-based deviations.", "Now the same with bets and the count: play every hand correctly in the real shoe (All). Then the deviations unlock.", "Bets, the count and the deviations are all unlocked."][ph]));
@@ -3009,7 +3032,7 @@
         "<p>“Count: Shown” displays the running and true count while you learn; keep it hidden to practise.</p>" + "<h4>Hi-Lo values</h4>" + HL_T]
     })[k];
   }
-  function showInfo(k) { $("iok").hidden = false; $("ibody").className = ""; var x = infoHTML(k); $("ititle").textContent = x[0]; $("ibody").innerHTML = x[1]; $("isheet").hidden = false; $("isheet").querySelector(".sheetbox").scrollTop = 0; }
+  function showInfo(k) { $("isheet").classList.remove("cele", "out"); $("iok").hidden = false; $("ibody").className = ""; var x = infoHTML(k); $("ititle").textContent = x[0]; $("ibody").innerHTML = x[1]; $("isheet").hidden = false; $("isheet").querySelector(".sheetbox").scrollTop = 0; }
   $("iok").onclick = function () { $("isheet").hidden = true; };
   $("isheet").addEventListener("click", function (e) { if (e.target === $("isheet")) $("isheet").hidden = true; });
   $("cinfo").onclick = function () { showInfo(cm); };
@@ -3130,7 +3153,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 33;
+  var BUILD = 34;
   $("build").textContent = "v" + BUILD;
   function checkUpdate() {
     if (navigator.onLine === false) return;
@@ -3204,7 +3227,7 @@
     if (!force && Date.now() - last < 3 * 864e5) return;
     try { localStorage.setItem("cr_offer", String(Date.now())); } catch (e) {}
     window.crTrack && crTrack("signin_offer", { why: force ? "unlock" : "15_decisions" });
-    $("ititle").textContent = "Save your progress"; var b = $("ibody"); b.textContent = ""; b.className = "offer";
+    $("isheet").classList.remove("cele", "out"); $("ititle").textContent = "Save your progress"; var b = $("ibody"); b.textContent = ""; b.className = "offer";
     b.appendChild(el("p", "", "Sign in with Google so your progress is kept in the cloud, works on all your devices and gets you on the leaderboard. Your guest progress comes with you."));
     var g = el("button", "gsmall"); g.type = "button"; g.innerHTML = GSVG; g.appendChild(el("span", "", "Sign in with Google")); g.onclick = function () { window.crTrack && crTrack("signin_click", { from: "offer" }); $("isheet").hidden = true; if (FBX) FBX.signIn(); else location.reload(); }; b.appendChild(g);
     var l = el("button", "later", "Not now"); l.type = "button"; l.onclick = function () { $("isheet").hidden = true; }; b.appendChild(l);
