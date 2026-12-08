@@ -651,20 +651,18 @@
   /* ---------- mascot: the masked Ace ---------- */
   .masc { display: inline-block; width: 64px; height: 76px; flex: none; transform-origin: 50% 100%; }
   .masc svg { width: 100%; height: 100%; overflow: visible; }
-  .masc.pop { animation: mascPop .6s cubic-bezier(.2, 1.6, .4, 1) both, mascBob 2.6s .7s ease-in-out infinite; }
+  .masc.pop { animation: mascPop .5s cubic-bezier(.2, 1.3, .4, 1) both, mascBob 4s .6s ease-in-out infinite; }
   .masc .eyes { transform-origin: 50px 45px; animation: mascBlink 4.2s 1.2s infinite; }
   .masc .arm-r { transform-origin: 76px 60px; } .masc .arm-l { transform-origin: 24px 60px; }
-  .masc.cheer .arm-r { animation: mascWave .5s .5s ease-in-out 4 alternate; } .masc.cheer .arm-l { animation: mascWaveL .5s .5s ease-in-out 4 alternate; }
-  .masc.happy .arm-r, .masc.teach .arm-r { animation: mascWave .45s .6s ease-in-out 2 alternate; }
-  .masc.cheer { animation: mascPop .6s cubic-bezier(.2, 1.6, .4, 1) both, mascJump .7s .6s ease-in-out 3; }
-  .masc .tie { transform-origin: 80px 42px; animation: mascTie 1.2s ease-in-out infinite alternate; }
-  @keyframes mascPop { 0% { transform: translateY(40px) scale(.4) rotate(-12deg); opacity: 0; } 60% { transform: translateY(-6px) scale(1.08) rotate(4deg); opacity: 1; } 100% { transform: none; } }
-  @keyframes mascBob { 50% { transform: translateY(-3px) rotate(-2deg); } }
+  .masc.cheer .arm-r { animation: mascWave .35s .5s ease-in-out 2 alternate; }
+  .masc .tie { transform-origin: 80px 42px; animation: mascTie 2.4s ease-in-out infinite alternate; }
+  @keyframes mascPop { 0% { transform: translateY(24px) scale(.7); opacity: 0; } 70% { transform: translateY(-3px) scale(1.02); opacity: 1; } 100% { transform: none; } }
+  @keyframes mascBob { 50% { transform: translateY(-1.5px); } }
   @keyframes mascJump { 0%, 100% { transform: none; } 40% { transform: translateY(-12px) rotate(-4deg) scale(1.04); } 70% { transform: translateY(0) scaleY(.94); } }
   @keyframes mascBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
-  @keyframes mascWave { from { transform: rotate(0); } to { transform: rotate(-24deg); } }
+  @keyframes mascWave { from { transform: rotate(0); } to { transform: rotate(-12deg); } }
   @keyframes mascWaveL { from { transform: rotate(0); } to { transform: rotate(24deg); } }
-  @keyframes mascTie { from { transform: rotate(-6deg); } to { transform: rotate(10deg); } }
+  @keyframes mascTie { from { transform: rotate(-3deg); } to { transform: rotate(6deg); } }
   .msg { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; text-align: left; }
   .msg .masc { width: 58px; height: 69px; margin: -30px 0 -6px; }
   .imasc { display: flex; justify-content: center; margin: -4px 0 2px; } .imasc[hidden] { display: none; }
@@ -931,32 +929,32 @@
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
   /* the masked Ace: an original card character with a bandit mask. moods: happy, cheer, think, sad, teach */
-  function mascSVG(m) {
-    var up = m === "cheer", mouth = m === "cheer" ? '<path d="M41 56 Q50 67 59 56 Z" fill="#7a1f24"/><path d="M44 58 Q50 62 56 58" fill="#e8655b"/>'
-      : m === "sad" ? '<path d="M42 61 Q50 54 58 61" fill="none" stroke="#2a0f0f" stroke-width="2.6" stroke-linecap="round"/>'
-      : m === "think" ? '<path d="M43 59 Q48 57 57 60" fill="none" stroke="#2a0f0f" stroke-width="2.6" stroke-linecap="round"/>'
-      : '<path d="M41 56 Q50 64 59 56" fill="none" stroke="#2a0f0f" stroke-width="2.6" stroke-linecap="round"/>';
-    var pup = m === "think" ? [3, -2] : m === "sad" ? [0, 2] : [0, 0];
-    var armR = up ? 'M76 58 Q88 46 90 34' : m === "teach" || m === "happy" ? 'M76 60 Q88 54 92 44' : 'M76 62 Q86 68 88 76';
-    var armL = up ? 'M24 58 Q12 46 10 34' : m === "think" ? 'M24 62 Q30 70 38 66' : 'M24 62 Q14 68 12 76';
-    var hL = up ? [10, 32] : m === "think" ? [39, 65] : [12, 77], hR = up ? [90, 32] : m === "teach" || m === "happy" ? [92, 43] : [88, 77];
+  function mascSVG(m) {   /* a cool, confident card: slanted eyes, smirk, gold-edged card, restrained poses */
+    var mouth = m === "cheer" ? '<path d="M42 58 Q50 64 59 57" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"/>'
+      : m === "sad" ? '<path d="M43 61 Q50 58 57 61" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"/>'
+      : m === "think" ? '<path d="M44 60 L56 59" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"/>'
+      : '<path d="M43 59 Q51 62 58 57" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"/>';
+    var look = m === "think" ? [2, -1] : m === "sad" ? [0, 1.5] : [1, 0];
+    var lid = m === "sad" ? "M31 40 L45 43 M69 40 L55 43" : m === "cheer" ? "" : "M31 40.5 L45 42 M69 40.5 L55 42";   /* lowered lids: calm, sure of itself */
+    var armR = m === "cheer" ? 'M76 58 Q86 50 88 38' : m === "teach" ? 'M76 60 Q86 56 94 50' : 'M76 62 Q84 70 85 80';
+    var armL = m === "think" ? 'M24 62 Q30 72 40 66' : 'M24 62 Q16 70 15 80';
+    var hL = m === "think" ? [41, 65] : [15, 81], hR = m === "cheer" ? [88, 36] : m === "teach" ? [95, 49] : [85, 81];
+    var Lb = function (d) { return '<path d="' + d + '" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"/>'; };
+    var G = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="4.4" fill="#1d1a1c" stroke="#d9b45a" stroke-width="1.4"/>'; };
     return '<svg viewBox="0 0 100 118" aria-hidden="true">' +
-      '<ellipse cx="50" cy="113" rx="24" ry="4" fill="rgba(0,0,0,.28)"/>' +
-      '<path d="M40 96 L38 108" stroke="#2a0f0f" stroke-width="3.5" stroke-linecap="round"/><path d="M60 96 L62 108" stroke="#2a0f0f" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<ellipse cx="35" cy="109" rx="6" ry="3.4" fill="#c9545a"/><ellipse cx="65" cy="109" rx="6" ry="3.4" fill="#c9545a"/>' +
-      '<g class="arm-l"><path d="' + armL + '" fill="none" stroke="#2a0f0f" stroke-width="3.5" stroke-linecap="round"/><circle cx="' + hL[0] + '" cy="' + hL[1] + '" r="5" fill="#fff" stroke="#2a0f0f" stroke-width="2"/></g>' +
-      '<g class="arm-r"><path d="' + armR + '" fill="none" stroke="#2a0f0f" stroke-width="3.5" stroke-linecap="round"/><circle cx="' + hR[0] + '" cy="' + hR[1] + '" r="5" fill="#fff" stroke="#2a0f0f" stroke-width="2"/></g>' +
-      '<g transform="rotate(-5 50 56)"><rect x="22" y="14" width="56" height="84" rx="10" fill="#fbf6ea" stroke="#2a0f0f" stroke-width="2.6"/>' +
-      '<text x="29" y="28" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#1d1a1c">A</text><path d="M42 19 c-3 3 -4 4 -4 6 a2.2 2.2 0 0 0 4 1 l-1 3 h2 l-1 -3 a2.2 2.2 0 0 0 4 -1 c0 -2 -1 -3 -4 -6z" fill="#1d1a1c"/>' +
-      '<path d="M50 74 c-6 6 -9 8 -9 12 a4.5 4.5 0 0 0 8 2 l-2 6 h6 l-2 -6 a4.5 4.5 0 0 0 8 -2 c0 -4 -3 -6 -9 -12z" fill="#1d1a1c"/>' +
-      '<g class="tie"><path d="M77 41 Q88 38 93 44 Q86 44 82 47 Z" fill="#1d1a1c"/><path d="M77 45 Q87 48 90 56 Q84 52 79 50 Z" fill="#1d1a1c"/></g>' +
-      '<path d="M22 38 Q50 32 78 38 L78 50 Q66 54 58 48 Q50 44 42 48 Q34 54 22 50 Z" fill="#1d1a1c"/>' +
-      '<g class="eyes"><ellipse cx="38" cy="44" rx="6.5" ry="5.5" fill="#fff"/><ellipse cx="62" cy="44" rx="6.5" ry="5.5" fill="#fff"/>' +
-      '<circle cx="' + (39 + pup[0]) + '" cy="' + (45 + pup[1]) + '" r="3" fill="#2a0f0f"/><circle cx="' + (63 + pup[0]) + '" cy="' + (45 + pup[1]) + '" r="3" fill="#2a0f0f"/>' +
-      '<circle cx="' + (40 + pup[0]) + '" cy="' + (44 + pup[1]) + '" r="1" fill="#fff"/><circle cx="' + (64 + pup[0]) + '" cy="' + (44 + pup[1]) + '" r="1" fill="#fff"/></g>' +
-      (m === "sad" ? '<path d="M31 37 L43 40 M69 37 L57 40" stroke="#fbf6ea" stroke-width="1.6"/>' : '') +
-      '<circle cx="31" cy="58" r="3.6" fill="#f2a1a1" opacity=".7"/><circle cx="69" cy="58" r="3.6" fill="#f2a1a1" opacity=".7"/>' + mouth +
-      '</g></svg>';
+      '<ellipse cx="50" cy="113" rx="22" ry="3.5" fill="rgba(0,0,0,.3)"/>' +
+      '<g>' + Lb("M41 96 L40 108") + Lb("M59 96 L60 108") + '</g>' +
+      '<path d="M33 108 h9 a2 2 0 0 1 0 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"/><path d="M58 108 h9 a2 2 0 0 1 1 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"/>' +
+            '<g transform="rotate(-4 50 56)"><rect x="22" y="14" width="56" height="84" rx="8" fill="#f7f1e3" stroke="#1d1a1c" stroke-width="2.4"/>' +
+      '<rect x="26" y="18" width="48" height="76" rx="5" fill="none" stroke="#d9b45a" stroke-width="1.2"/>' +
+      '<text x="29" y="30" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#1d1a1c">A</text><path d="M40 21 c-2.6 2.6 -3.5 3.5 -3.5 5.2 a2 2 0 0 0 3.5 .9 l-.9 2.6 h1.8 l-.9 -2.6 a2 2 0 0 0 3.5 -.9 c0 -1.7 -.9 -2.6 -3.5 -5.2z" fill="#1d1a1c"/>' +
+      '<path d="M50 72 c-6 6 -9 8 -9 12 a4.5 4.5 0 0 0 8 2 l-2 6 h6 l-2 -6 a4.5 4.5 0 0 0 8 -2 c0 -4 -3 -6 -9 -12z" fill="#1d1a1c"/>' +
+      '<g class="tie"><path d="M77 41 Q87 39 92 43 Q86 44 82 46 Z" fill="#1d1a1c"/><path d="M77 45 Q86 47 89 54 Q84 51 79 49 Z" fill="#1d1a1c"/></g>' +
+      '<path d="M22 38 Q50 33 78 38 L78 49 Q66 52 58 47 Q50 44 42 47 Q34 52 22 49 Z" fill="#1d1a1c"/>' +
+      '<g class="eyes"><ellipse cx="38" cy="43.5" rx="6" ry="4.2" fill="#fff"/><ellipse cx="62" cy="43.5" rx="6" ry="4.2" fill="#fff"/>' +
+      '<circle cx="' + (38 + look[0]) + '" cy="' + (44 + look[1]) + '" r="2.6" fill="#1d1a1c"/><circle cx="' + (62 + look[0]) + '" cy="' + (44 + look[1]) + '" r="2.6" fill="#1d1a1c"/>' +
+      (lid ? '<path d="' + lid + '" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"/>' : '') + '</g>' +
+      mouth + '</g>' + '<g class="arm-l">' + Lb(armL) + G(hL[0], hL[1]) + '</g><g class="arm-r">' + Lb(armR) + G(hR[0], hR[1]) + '</g>' + '</svg>';
   }
   function mascot(m) { var d = el("span", "masc pop " + (m || "happy")); d.innerHTML = mascSVG(m || "happy"); return d; }
   function sheetMasc(m) { var b = $("imasc"); if (!b) return; b.textContent = ""; b.hidden = !m; if (m) b.appendChild(mascot(m)); }
