@@ -380,7 +380,10 @@
     background: radial-gradient(circle, #efe7d2 0 45%, #c9a75a 46% 49%, transparent 50%), repeating-conic-gradient(from -6deg, #e4dcc6 0 12deg, var(--c, #9e2b2f) 12deg 60deg);
     box-shadow: 0 2px 0 color-mix(in srgb, var(--c, #9e2b2f) 50%, #000), 0 6px 12px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(0, 0, 0, .45); }
   .hands.multi .ph .hchip { min-width: 30px; height: 30px; font-size: 9.5px; }
-  .ph .hchip { letter-spacing: -.02em; font-weight: 800 !important; } .ph .hchip[data-n="3"] { font-size: 8px; } .ph .hchip[data-n="4"] { font-size: 7.5px; } .hands.multi .ph .hchip[data-n="3"] { font-size: 7.5px; }
+  /* real 700 weight (800 is not loaded, the browser faked it and the figure looked warped); fixed round size; long amounts get a smaller "$" so the number stays centred */
+  .ph .hchip { width: 34px; min-width: 34px; padding: 0; font-weight: 700 !important; letter-spacing: 0; font-variant-numeric: tabular-nums; line-height: 1; } .hands.multi .ph .hchip { width: 30px; min-width: 30px; }
+  .ph .hchip .hv { display: inline-flex; align-items: baseline; justify-content: center; } .ph .hchip .hv small { font-size: .72em; margin-right: .5px; }
+  .ph .hchip[data-n="3"] { font-size: 8.5px; } .ph .hchip .hv { transform: translateY(.5px); } .ph .hchip[data-n="4"] { font-size: 8px; } .hands.multi .ph .hchip[data-n="3"] { font-size: 8.5px; }
   .ph .hchip.grow { animation: chipgrow .6s cubic-bezier(.3, 1.6, .5, 1); }
   @keyframes chipgrow { 0% { transform: scale(.4) translateY(-30px); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } }
   .locknote { display: block; width: 100%; margin: -4px 0 12px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--u-line2); background: var(--u-bg2); color: var(--u-mut); font: 400 13px/20px Inter, sans-serif; text-align: left; cursor: pointer; transition: border-color .15s var(--u-ease), color .15s var(--u-ease); }
@@ -1841,7 +1844,7 @@
       c = h.chip = el("span", "hchip");
       var f = el("div", "pfoot"); h.ph.insertBefore(f, h.tot); f.appendChild(c); f.appendChild(h.tot);
     }
-    c.textContent = "$" + amt; c.dataset.n = String(amt).length;   /* longer amounts get a smaller figure so it stays inside the inlay */
+    c.textContent = ""; var hv = el("span", "hv"); hv.appendChild(el("small", "", "$")); hv.appendChild(document.createTextNode(String(amt))); c.appendChild(hv); c.dataset.n = String(amt).length;   /* longer amounts get a smaller figure so it stays inside the inlay */
     c.style.setProperty("--c", (PSTAKES.filter(function (x) { return x[0] === amt; })[0] || [0, amt >= 100 ? "#1d1a1c" : "#8a5ab8"])[1]);
     if (pop) { c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); }
     pHud();
@@ -3692,7 +3695,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 58;
+  var BUILD = 59;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
