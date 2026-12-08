@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=28"></script>
+<script src="/i18n.js?v=29"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3740,7 +3740,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 68;
+  var BUILD = 70;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
@@ -3792,7 +3792,7 @@
     if (ph && n.parentNode !== hd) hd.appendChild(n);
     else if (!ph && n.parentNode === hd) $("table").parentNode.insertBefore(n, $("table"));
   }
-  $("shopbtn").onclick = function () { msg("Shop: coming soon! Here you'll spend the chips you win at the table."); };   /* placeholder until the shop opens (owner) */
+  $("shopbtn").onclick = function () { msg("Shop: coming soon! You'll spend chips here that you win in the Casino mode, which is also coming soon. Practice is for learning, so it doesn't earn shop chips."); };   /* placeholder until the shop opens (owner) */
   placeLock(); window.addEventListener("resize", placeLock);
   if (window.ResizeObserver) new ResizeObserver(sizeCards).observe($("table")); else window.addEventListener("resize", sizeCards);
 

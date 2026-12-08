@@ -392,7 +392,7 @@
     "Great job! You played every hand of this lesson right:": "Ügyes vagy! Ennek a leckének minden kezét helyesen játszottad:",
     "Next lesson →": "Következő lecke →",
     "Stay on this lesson": "Maradok ennél a leckénél",
-    "Shop": "Shop", "Soon": "Hamarosan", "Shop: coming soon! Here you'll spend the chips you win at the table.": "Shop: hamarosan! Itt költheted majd el az asztalnál nyert zsetonjaidat.",
+    "Shop": "Shop", "Soon": "Hamarosan", "Shop: coming soon! You'll spend chips here that you win in the Casino mode, which is also coming soon. Practice is for learning, so it doesn't earn shop chips.": "Shop: hamarosan! Itt a szintén hamarosan érkező Kaszinó menüpontban nyert zsetonjaidat költheted el. A gyakorlás a tanulásé, ott nem lehet shop-zsetont nyerni.",
     "That was the last lesson of this step!": "Ez volt ennek a lépésnek az utolsó leckéje!",
     "Shuffle! New shoe.": "Keverés! Új cipő.",
     "Shuffle! New 6-deck shoe.": "Keverés! Új 6 paklis cipő.",
