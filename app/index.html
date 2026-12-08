@@ -50,6 +50,10 @@
     -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased;
   }
   button { font: inherit; color: inherit; }
+  /* owner: the header controls are velvet burgundy, not black slabs */
+  header .pill, header .crsel, header a.pill, .who.guest #signout, header .gsmall { background: rgba(92, 32, 40, .55) !important; border-color: rgba(255, 214, 200, .18) !important; color: var(--u-ink) !important; }
+  .tabs { background: rgba(92, 32, 40, .45) !important; border-color: rgba(255, 214, 200, .14) !important; }
+  header .pill:hover, header .crsel:hover, .who.guest #signout:hover, header .gsmall:hover { background: rgba(112, 40, 49, .65) !important; }
   /* owner: semi-bold text everywhere in the app (the big serif titles and the card faces keep their own weights) */
   body { font-weight: 600; }
   button, .tabs button, .pill, .seg button, .acts button, .fb, .locknote, .pcount .cb, .lbl, .tot, .score, label, select { font-weight: 600 !important; }
