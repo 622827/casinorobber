@@ -420,6 +420,8 @@
   .next .rr { display: inline-block; margin-right: 8px; padding: 2px 8px; border: 0; border-radius: 6px; font-size: 13px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--u-gold-ink); background: rgba(36, 26, 11, .12); }
   body.game .fb { flex: none; height: clamp(96px, 16dvh, 168px); overflow: hidden; margin-top: 8px; padding: 8px 12px; font-size: 13px; line-height: 1.45; min-height: 0; }
   body.game .fb.idle { display: grid; }
+  body.game .fb { overflow-y: auto; -webkit-overflow-scrolling: touch; }   /* a long explanation scrolls instead of being cut off */
+  @media (max-width: 520px) and (max-height: 760px) { body.game .fb { height: clamp(72px, 13dvh, 120px); font-size: 12px; } body.game .locknote { padding: 6px 10px; font-size: 12px; margin-bottom: 6px; } body.game .table.hascount { padding-top: 42px; } }
   body.game .keys { display: none; }
 
   /* ---------- card counting ---------- */
@@ -1644,7 +1646,9 @@
   function pHud() {
     var h = $("pcount"); if (!h) return;
     if (filter !== "all" || phase() === 0) { h.hidden = true; $("cntbtn").hidden = true; $("table").classList.remove("hascount"); return; }
+    var hadC = $("table").classList.contains("hascount");
     $("table").classList.add("hascount"); $("cntbtn").hidden = false; h.hidden = false;
+    if (!hadC && window.requestAnimationFrame) requestAnimationFrame(function () { if (typeof sizeCards === "function") sizeCards(); });   /* the count bar takes room: refit the cards */
     var scn = PS.scn && scnOn(), left = scn ? PS.scn.left : Math.max(.5, Math.round(PS.shoe.length / 26) / 2), rc = scn ? PS.scn.rc : (PS.rc || 0), tc = scn ? PS.scn.tc : Math.floor(rc / left);
     var items = [];
     if (scn) items.push(["tag", "", "Puzzle"]);
@@ -3637,7 +3641,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 48;
+  var BUILD = 49;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
@@ -3668,7 +3672,9 @@
     t.classList.toggle("tight", h < 400);           /* small screens: drop the table print */
     var cw = Math.max(30, Math.min(118, (h - 100) / 2.8, (w - 40) / 3.2));
     t.style.setProperty("--cw", cw.toFixed(1) + "px");
-    while (t.scrollHeight > t.clientHeight + 1 && cw > 30) { cw -= 2; t.style.setProperty("--cw", cw + "px"); }
+    /* the player side is round: besides not overflowing, the lowest card must stay clear of the curved rim */
+    function low() { var tb = t.getBoundingClientRect().bottom, m = 0; [].forEach.call(t.querySelectorAll("#player .hand, #player .pc"), function (c) { var r = c.getBoundingClientRect(); if (r.height) m = Math.max(m, r.bottom - (tb - Math.max(22, h * .07))); }); return m > 0; }
+    while ((t.scrollHeight > t.clientHeight + 1 || low()) && cw > 30) { cw -= 2; t.style.setProperty("--cw", cw + "px"); }
     t.classList.toggle("simple", w < 560 || cw < 64);  /* phones always (no flipping between hands), elsewhere only small cards: big rank and suit */
   }
   if (window.ResizeObserver) new ResizeObserver(sizeCards).observe($("table")); else window.addEventListener("resize", sizeCards);
