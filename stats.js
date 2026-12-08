@@ -8,6 +8,19 @@
   window.crTrack = function (name, data) {
     try { if (window.umami && window.umami.track) window.umami.track(name, data); else if (q.length < 40) q.push([name, data]); } catch (e) {}
   };
+  /* the owner's own devices: open any page once with ?notrack to leave this browser out of the statistics, ?track to count it again */
+  var off = false;
+  try {
+    var qs = location.search;
+    if (/[?&]notrack\b/.test(qs)) { localStorage.setItem("cr_notrack", "1"); localStorage.setItem("umami.disabled", "1"); note("✓ This browser is now left out of the statistics."); }
+    else if (/[?&]track\b/.test(qs)) { localStorage.removeItem("cr_notrack"); localStorage.removeItem("umami.disabled"); note("✓ This browser counts in the statistics again."); }
+    off = localStorage.getItem("cr_notrack") === "1";
+  } catch (e) {}
+  function note(t) {
+    function show() { var d = document.createElement("div"); d.textContent = t; d.style.cssText = "position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99;background:#1d3a2a;color:#e8ffe9;border:1px solid #6fd39a;padding:9px 14px;border-radius:12px;font:600 13px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4)"; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 4500); }
+    if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
+  }
+  if (off) { window.crTrack = function () {}; return; }
   if (!ID || !/(^|\.)casinorobber\.eu$/.test(location.hostname)) return;
   var s = document.createElement("script");
   s.defer = true; s.src = "https://cloud.umami.is/script.js";

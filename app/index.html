@@ -12,7 +12,7 @@
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
 <script src="/i18n.js?v=23"></script>
-<script src="/stats.js?v=2"></script>
+<script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Casino Robber">
@@ -269,12 +269,22 @@
   body.game .acts { margin-top: 8px; flex: none; gap: 6px; }
   body.game .acts button { padding: 11px 2px 9px; font-size: 13.5px; }
   .acts.hide { display: none; }
-  .chud.pcount { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; justify-content: flex-start; text-transform: none; letter-spacing: .02em; font-size: 11px; } .chud.pcount b { color: #fff; }
-  body.game .table.hascount { padding-top: 30px; }
+  .chud.pcount { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; top: 8px; text-transform: none; letter-spacing: 0; font-size: 12px; color: #f0d48a; }
+  .pcount .cb { display: inline-flex; align-items: baseline; gap: 5px; padding: 3px 10px; border-radius: 10px; background: rgba(10, 3, 4, .45); border: 1px solid rgba(240, 212, 138, .45); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); white-space: nowrap; }
+  .pcount .cb small { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #f0d48a; }
+  .pcount .cb b { font-size: 19px; line-height: 1.1; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+  .pcount .cb.tc { background: linear-gradient(135deg, #f7d98e, #d9a94a); border-color: #fff3c8; } .pcount .cb.tc small, .pcount .cb.tc b { color: #2a0f0f; }
+  .pcount .cb.dk { font-size: 13px; font-weight: 600; color: #fbf3de; } .pcount .cb.tag { padding: 3px 8px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; background: rgba(240, 212, 138, .14); }
+  .pcount .cb.bump { animation: cntBump .45s cubic-bezier(.2, 1.6, .4, 1); }
+  @keyframes cntBump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  @media (max-width: 520px) { .pcount .cb.tag { display: none; } .chud.pcount { gap: 5px; } .pcount .cb { padding: 2px 8px; } .pcount .cb b { font-size: 17px; } .pcount .cb.dk { font-size: 12px; } }
+  @media (min-width: 900px) { .pcount .cb b { font-size: 22px; } .pcount .cb small { font-size: 12px; } .pcount .cb.dk { font-size: 14px; } }
+  body.game .table.hascount { padding-top: 48px; }
   .pfoot { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
   .pfoot .tot { margin-top: 0 !important; }
   .ph .hchip { flex: none; min-width: 34px; height: 34px; padding: 0 3px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; color: #fff;
-    background: radial-gradient(circle, var(--c, #c9545a) 0 50%, #fff 51% 57%, var(--c, #c9545a) 58%); box-shadow: 0 4px 10px rgba(0, 0, 0, .45), inset 0 0 0 2px rgba(255, 255, 255, .25); }
+    background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--c, #c9545a) 72%, #fff) 0, var(--c, #c9545a) 40%, color-mix(in srgb, var(--c, #c9545a) 70%, #000) 56%, rgba(246, 239, 220, .7) 57% 60%, transparent 61%), repeating-conic-gradient(from 8deg, #f6efdc 0 13deg, var(--c, #c9545a) 13deg 45deg);
+    box-shadow: 0 2px 0 color-mix(in srgb, var(--c, #c9545a) 55%, #000), 0 6px 12px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(0, 0, 0, .35); text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
   .hands.multi .ph .hchip { min-width: 30px; height: 30px; font-size: 9.5px; }
   .ph .hchip.grow { animation: chipgrow .6s cubic-bezier(.3, 1.6, .5, 1); }
   @keyframes chipgrow { 0% { transform: scale(.4) translateY(-30px); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } }
@@ -361,9 +371,19 @@
   .stepper button:active { transform: scale(.94); }
   .stepper output { min-width: 86px; text-align: center; font: 400 44px "Instrument Serif", serif; color: #fff; }
   .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-  .chip { width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; font-weight: 800; font-size: 15px; color: #fff; position: relative;
-    background: radial-gradient(circle, var(--c) 0 52%, #fff 53% 58%, var(--c) 59%); box-shadow: 0 6px 14px rgba(0, 0, 0, .45), inset 0 0 0 3px rgba(255, 255, 255, .25); transition: transform .12s; }
-  .chip:hover:not([disabled]) { transform: translateY(-2px); }
+  /* premium casino chip: edge spots, a dark inner ring, a dashed inlay with the value, gloss and a visible chip edge */
+  .chip { width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; font: 800 15px/1 Inter, sans-serif; color: #fff; position: relative; isolation: isolate;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .6); letter-spacing: -.01em;
+    background: radial-gradient(circle, transparent 0 63%, rgba(0, 0, 0, .28) 64% 67%, transparent 68%), repeating-conic-gradient(from 8deg, #f6efdc 0 13deg, var(--c) 13deg 45deg);
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 55%, #000), 0 4px 0 rgba(0, 0, 0, .35), 0 10px 18px rgba(0, 0, 0, .5), inset 0 0 0 1.5px rgba(0, 0, 0, .35);
+    transition: transform .15s cubic-bezier(.3, 1.5, .5, 1), box-shadow .15s; }
+  .chip::before { content: ""; position: absolute; inset: 17%; border-radius: 50%; z-index: -1;
+    background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--c) 70%, #fff) 0, var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000) 100%);
+    box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .35), inset 0 0 0 2px color-mix(in srgb, var(--c) 60%, #000), inset 0 0 0 3.5px rgba(246, 239, 220, .55); }
+  .chip::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; z-index: -1; pointer-events: none;
+    background: linear-gradient(155deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 42%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .22)); }
+  .chip:hover:not([disabled]) { transform: translateY(-3px); box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 55%, #000), 0 4px 0 rgba(0, 0, 0, .35), 0 16px 22px rgba(0, 0, 0, .5), 0 0 16px rgba(240, 212, 138, .35), inset 0 0 0 1.5px rgba(0, 0, 0, .35); }
+  .chip:active:not([disabled]) { transform: translateY(1px) scale(.96); }
   .chip.right { outline: 3px solid var(--ok); outline-offset: 2px; } .chip.wrong { outline: 3px solid var(--bad); outline-offset: 2px; }
   .chip[disabled] { cursor: default; }
   .cctl { margin-top: 8px; display: flex; gap: 8px; flex: none; }
@@ -1491,15 +1511,27 @@
   }
   function pShoe() { shoeStart(); PS.shoe = shoe(6); PS.shoe.pop(); /* burn card */ PS.rc = 0; pHud(); }
   function pSee(c) { if (PS.scn) return c; if (cur && cur.shoe || PS.dealing) { PS.rc += HL(c); pHud(); } return c; }   /* count every card that is shown face up */
+  /* count bar on the table: big RC / TC badges (TC highlighted), decks left, bet, shoe result; a badge bumps when its value changes */
+  var lastCnt = {};
   function pHud() {
     var h = $("pcount"); if (!h) return;
     if (filter !== "all" || phase() === 0) { h.hidden = true; $("cntbtn").hidden = true; $("table").classList.remove("hascount"); return; }
-    $("table").classList.add("hascount");
-    var left = Math.max(.5, Math.round(PS.shoe.length / 26) / 2), tc = Math.floor((PS.rc || 0) / left);
-    if (PS.scn && scnOn()) { $("cntbtn").hidden = false; h.hidden = false;   /* the puzzle's running count and decks left are always shown, the TC only with Count: on */
-      h.innerHTML = "Puzzle · RC <b>" + signed(PS.scn.rc) + "</b>" + (hideCnt ? "" : " · TC <b>" + signed(PS.scn.tc) + "</b>") + " · " + PS.scn.left + " decks left" + (cur && cur.stake && !PS.betting ? " · Bet <b>$" + totalStake() + "</b>" : ""); return; }
-    $("cntbtn").hidden = false;
-    h.hidden = false; h.innerHTML = (hideCnt ? "" : "RC <b>" + signed(PS.rc || 0) + "</b> · TC <b>" + signed(tc) + "</b> · ") + left + " decks left" + (cur && cur.stake && !PS.betting ? " · Bet <b>$" + totalStake() + "</b>" : "") + (S.shoeCurN ? " · Shoe <b>" + ((S.shoeCur || 0) >= 0 ? "+" : "−") + "$" + Math.abs(S.shoeCur || 0) + "</b>" : "");
+    $("table").classList.add("hascount"); $("cntbtn").hidden = false; h.hidden = false;
+    var scn = PS.scn && scnOn(), left = scn ? PS.scn.left : Math.max(.5, Math.round(PS.shoe.length / 26) / 2), rc = scn ? PS.scn.rc : (PS.rc || 0), tc = scn ? PS.scn.tc : Math.floor(rc / left);
+    var items = [];
+    if (scn) items.push(["tag", "", "Puzzle"]);
+    if (scn || !hideCnt) items.push(["rc", "RC", signed(rc)]);
+    if (!hideCnt) items.push(["tc", "TC", signed(tc)]);
+    items.push(["dk", "", left + " decks left"]);
+    if (cur && cur.stake && !PS.betting) items.push(["bet", "Bet", "$" + totalStake()]);
+    if (!scn && S.shoeCurN) items.push(["shoe", "Shoe", ((S.shoeCur || 0) >= 0 ? "+" : "−") + "$" + Math.abs(S.shoeCur || 0)]);
+    h.textContent = "";
+    items.forEach(function (x) {
+      var c = el("span", "cb " + x[0]);
+      if (x[1]) { c.appendChild(el("small", "", x[1])); c.appendChild(el("b", "", x[2])); } else c.appendChild(document.createTextNode(x[2]));
+      if (lastCnt[x[0]] != null && lastCnt[x[0]] !== x[2] && (x[0] === "rc" || x[0] === "tc")) c.classList.add("bump");
+      lastCnt[x[0]] = x[2]; h.appendChild(c);
+    });
   }
   function pDraw() { if (!PS.shoe.length) pShoe(); return PS.shoe.pop(); }
   function pTake(test) {           /* first matching card from the top of the shoe */
@@ -3477,7 +3509,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 41;
+  var BUILD = 43;
   $("build").textContent = "v" + BUILD;
   function checkUpdate() {
     if (navigator.onLine === false) return;
