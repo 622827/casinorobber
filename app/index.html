@@ -366,7 +366,7 @@
     body.game header h1 { margin-left: 0; font-size: 22px; }
   }
   /* phones with a short table: no Dealer / You labels and the dealer total tucked under the cards, so the cards can be bigger (owner) */
-  @media (max-width: 520px) { body.game .table.tight .lbl { display: none; } body.game .table.tight .tot.dtot { margin-top: -4px; position: relative; z-index: 3; min-height: 22px; } body.game .fb { height: clamp(84px, 13dvh, 140px); } }
+  @media (max-width: 520px) { body.game .table.tight .lbl { display: none; } body.game .table.tight .tot.dtot { margin-top: 4px; position: relative; z-index: 3; min-height: 22px; } body.game .fb { height: clamp(84px, 13dvh, 140px); } }
   /* phones: smaller count pills, in proportion to the app (owner) */
   @media (max-width: 520px) { .pcount .cb { height: 25px !important; padding: 0 9px !important; gap: 5px; border-radius: 8px; } .pcount .cb small { font-size: 9.5px !important; } .pcount .cb b { font-size: 14px !important; } .pcount .cb.dk, .pcount .cb.tag { font-size: 11.5px !important; } body.game .table.hascount { padding-top: 36px !important; } .chud.pcount { top: 6px; gap: 6px !important; } }
   html.iosweb body.game .wrap { bottom: auto; height: 100lvh; padding-bottom: max(8px, calc(100lvh - 100dvh + 8px)) !important; }   /* iPhone Safari (not the installed app): fill down under the collapsed address bar */
@@ -3669,7 +3669,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 55;
+  var BUILD = 56;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
