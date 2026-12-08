@@ -384,6 +384,7 @@
   .ph .hchip { width: 34px; min-width: 34px; padding: 0; font-weight: 700 !important; letter-spacing: 0; font-variant-numeric: tabular-nums; line-height: 1; } .hands.multi .ph .hchip { width: 30px; min-width: 30px; }
   .ph .hchip .hv { display: inline-flex; align-items: baseline; justify-content: center; } .ph .hchip .hv small { font-size: .72em; margin-right: .5px; }
   .ph .hchip.dchip { margin-left: -6px; }
+  .ph .hchip.halfchip { box-shadow: 0 0 0 2px #e2c47c, 0 0 12px rgba(226, 196, 124, .5); }
   .ph .hchip.wonchip { margin-left: -6px; box-shadow: 0 0 0 2px var(--ok), 0 0 14px rgba(111, 211, 160, .6); }
   .ph .hchip[data-n="3"] { font-size: 8.5px; } .ph .hchip .hv { transform: translateY(.5px); } .ph .hchip[data-n="4"] { font-size: 8px; } .hands.multi .ph .hchip[data-n="3"] { font-size: 8.5px; }
   .ph .hchip.grow { animation: chipgrow .6s cubic-bezier(.3, 1.6, .5, 1); }
@@ -2144,6 +2145,10 @@
       if (st && h.chip && h.ph.contains(h.chip)) {
         var last = h.chip2 && h.ph.contains(h.chip2) ? h.chip2 : h.chip;
         if (u > 0) (u === 2 ? [st, st] : [u * st]).forEach(function (v, k) { var wc = el("span", "hchip wonchip"); chipFace(wc, v); last.parentNode.insertBefore(wc, last.nextSibling); last = wc; setTimeout(function () { chipFly(wc, "win"); }, 0); });
+        else if (h.surr) {   /* surrender: the dealer takes the full stake chip and sends back a chip worth half of it */
+          chipFly(h.chip, "lose");
+          var hc = el("span", "hchip wonchip halfchip"); chipFace(hc, st / 2); h.chip.parentNode.insertBefore(hc, h.chip.nextSibling); setTimeout(function () { chipFly(hc, "win"); }, 0);
+        }
         else if (u < 0) { chipFly(h.chip, "lose"); if (last !== h.chip) chipFly(last, "lose"); }
       }
     });
@@ -3744,7 +3749,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 71;
+  var BUILD = 72;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
