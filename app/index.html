@@ -346,6 +346,12 @@
   @media (max-width: 520px) { .pcount .cb { height: 30px; padding: 0 9px; } .pcount .cb b { font-size: 16px !important; } .pcount .cb.dk { font-size: 12px !important; } }
   @media (min-width: 900px) { .pcount .cb { height: 38px; } .pcount .cb b { font-size: 20px !important; } .pcount .cb.dk, .pcount .cb.tag { font-size: 14px !important; } }
   body.game .table.hascount { padding-top: 48px; }
+  /* phones: the lock note sits up in the header beside the title, so the table gets that row (owner) */
+  header #locknote { flex: 1 1 0; min-width: 140px; margin: 0; padding: 4px 9px; font-size: 11px !important; line-height: 14px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  header #locknote[hidden] { display: none; }
+  header h1 { flex: none; }
+  /* phones: smaller count pills, in proportion to the app (owner) */
+  @media (max-width: 520px) { .pcount .cb { height: 26px !important; padding: 0 8px !important; gap: 5px; border-radius: 8px; } .pcount .cb small { font-size: 9.5px !important; } .pcount .cb b { font-size: 14px !important; } .pcount .cb.dk, .pcount .cb.tag { font-size: 11px !important; } body.game .table.hascount { padding-top: 38px !important; } .chud.pcount { top: 6px; } }
   .pfoot { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
   .pfoot .tot { margin-top: 0 !important; }
   .ph .hchip { flex: none; min-width: 34px; height: 34px; padding: 0 3px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; color: #fff;
@@ -3641,7 +3647,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 49;
+  var BUILD = 50;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
@@ -3673,10 +3679,17 @@
     var cw = Math.max(30, Math.min(118, (h - 100) / 2.8, (w - 40) / 3.2));
     t.style.setProperty("--cw", cw.toFixed(1) + "px");
     /* the player side is round: besides not overflowing, the lowest card must stay clear of the curved rim */
-    function low() { var tb = t.getBoundingClientRect().bottom, m = 0; [].forEach.call(t.querySelectorAll("#player .hand, #player .pc"), function (c) { var r = c.getBoundingClientRect(); if (r.height) m = Math.max(m, r.bottom - (tb - Math.max(22, h * .07))); }); return m > 0; }
+    function low() { var pl = $("player"); if (!pl) return false; var cwNow = parseFloat(t.style.getPropertyValue("--cw")) || cw; return pl.getBoundingClientRect().top + cwNow * 1.4 > t.getBoundingClientRect().bottom - Math.max(22, h * .07); }   /* measured from where your cards start, so it holds before the deal too */
     while ((t.scrollHeight > t.clientHeight + 1 || low()) && cw > 30) { cw -= 2; t.style.setProperty("--cw", cw + "px"); }
     t.classList.toggle("simple", w < 560 || cw < 64);  /* phones always (no flipping between hands), elsewhere only small cards: big rank and suit */
   }
+  function placeLock() {   /* phones: lock note up in the header; wider screens: above the table */
+    var n = $("locknote"), hd = document.querySelector("header"); if (!n || !hd) return;
+    var ph = window.matchMedia && matchMedia("(max-width: 520px)").matches;
+    if (ph && n.parentNode !== hd) hd.appendChild(n);
+    else if (!ph && n.parentNode === hd) $("table").parentNode.insertBefore(n, $("table"));
+  }
+  placeLock(); window.addEventListener("resize", placeLock);
   if (window.ResizeObserver) new ResizeObserver(sizeCards).observe($("table")); else window.addEventListener("resize", sizeCards);
 
   /* ================= START: any Google account may play; stats are per player ================= */
