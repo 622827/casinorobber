@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=20"></script>
+<script src="/i18n.js?v=21"></script>
 <script src="/stats.js?v=2"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -604,6 +604,9 @@
   .who.guest #signout, .gsmall { display: inline-flex; align-items: center; gap: 8px; margin-left: 4px; padding: 8px 14px; border-radius: 999px; border: 0; background: #fff; color: #1f1f1f; font: 600 14px Inter, sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); transition: transform .15s; }
   .who.guest #signout:hover, .gsmall:hover { transform: translateY(-1px); }
   .offer { text-align: center; } .offer p { margin: 0 0 14px; } .offer .gsmall { padding: 12px 20px; font-size: 15px; margin: 4px 0 12px; }
+  .btnnext { display: grid; gap: 2px; width: 100%; margin: 6px 0 12px; padding: 14px 18px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #f7a28a, #e8655b); color: #2a0f0f; font: 700 16px Inter, sans-serif; cursor: pointer; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); }
+  .btnnext small { font-weight: 500; font-size: 13px; opacity: .85; }
+  .offer h4 { margin: 0 0 14px; color: #f0d48a; }
   .offer .later { display: block; margin: 0 auto; border: 0; background: none; color: var(--muted); font-size: 13.5px; cursor: pointer; text-decoration: underline; }
   body:not(.in) .app { display: none; } body.in .lock { display: none; }
   .msg { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; transition: .3s; background: rgba(30, 10, 12, .95); border: 1px solid var(--line); padding: 10px 16px; border-radius: 12px; font-size: 13px; z-index: 50; max-width: 90vw; pointer-events: none; }
@@ -1126,6 +1129,21 @@
   function setPG(g) {
     PG = g; $("pgchip").hidden = !g; $("pgname").textContent = g ? g[3] : "";
   }
+  /* a lesson (group) just became fully right: praise + a button to the next unfinished lesson */
+  function lessonDone(g, m) {
+    if (!$("isheet").hidden) return;
+    var i = GROUPS.indexOf(g), order = GROUPS.slice(i + 1).concat(GROUPS.slice(0, i)), nx = order.filter(function (x) { var d = doneIn(m, x); return d[0] < d[1]; })[0];
+    $("ititle").textContent = "Lesson complete! 🎉"; var b = $("ibody"); b.textContent = ""; b.className = "offer";
+    b.appendChild(el("p", "", "Great job! You played every hand of this lesson right:")); b.appendChild(el("h4", "", g[3]));
+    if (nx) {
+      var go = el("button", "btnnext"); go.type = "button"; go.appendChild(el("span", "", "Next lesson →")); go.appendChild(el("small", "", nx[3]));
+      go.onclick = function () { $("isheet").hidden = true; if (window.crTrack) crTrack("lesson_next", { from: g[0], to: nx[0] }); setFilter("all"); setPG(nx); pHud(); deal(); };
+      b.appendChild(go);
+      var st = el("button", "later", "Stay on this lesson"); st.type = "button"; st.onclick = function () { $("isheet").hidden = true; }; b.appendChild(st);
+    } else { b.appendChild(el("p", "", "That was the last lesson of this step!")); var ok = el("button", "later", "Got it"); ok.type = "button"; ok.onclick = function () { $("isheet").hidden = true; }; b.appendChild(ok); }
+    $("iok").hidden = true; $("isheet").hidden = false; confetti(.8);
+    if (window.crTrack) crTrack("lesson_done", { lesson: g[0], step: phase() + 1 });
+  }
   function showProgress() {
     var ph = phase(), m = ph ? LC() : LV(), tot = doneIn(m);
     $("iok").hidden = false; $("ibody").className = ""; $("ititle").textContent = "Progress";
@@ -1148,7 +1166,9 @@
   }
   function record(key, u, right, chosen) {
     if (key) { var ck = key + "|" + u, c = S.cells[ck] || (S.cells[ck] = [0, 0]); c[0]++; if (!right) c[1]++;
-      var ph0 = phase(); LV()[ck] = right ? 1 : 0; if (cur && cur.shoe) LC()[ck] = right ? 1 : 0;
+      var ph0 = phase(), lm = ph0 ? LC() : LV(), before = right ? GROUPS.filter(function (g) { return inGroup(ck, g) && doneIn(lm, g)[0] < doneIn(lm, g)[1]; }) : [];
+      LV()[ck] = right ? 1 : 0; if (cur && cur.shoe) LC()[ck] = right ? 1 : 0;
+      before.forEach(function (g) { var d = doneIn(lm, g); if (d[0] === d[1]) setTimeout(function () { lessonDone(g, lm); }, 1200); });
       var ph1 = phase(); if (ph1 > ph0) { setTimeout(function () { msg(ph1 === 1 ? "Unlocked: bets and the count!" : "Unlocked: the count deviations!"); confetti(1); }, 600); setTimeout(function () { offerSignIn(true); }, 2600); window.crTrack && crTrack("unlock", { step: ph1 + 1 }); }
       lockNote(); }
     var k = key ? cat(key) : "soft"; S.cats[k][0]++; if (right) S.cats[k][1]++;
@@ -3088,7 +3108,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 30;
+  var BUILD = 31;
   $("build").textContent = "v" + BUILD;
   function checkUpdate() {
     if (navigator.onLine === false) return;
