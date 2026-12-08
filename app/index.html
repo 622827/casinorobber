@@ -28,9 +28,9 @@
      colour lives on the felt, the cards, the clay chips and the move-colour stripes. Signature: the chip inlay (cream disc, gold ring).
      The old variable names are kept and remapped, so existing rules follow the new palette. */
   :root {
-    --u-bg: #150809; --u-bg2: #2a1115; --u-card: #2e1317; --u-raised: #3a191e;   /* burgundy-tinted surfaces that sit on the velvet instead of black slabs (owner) */
-    --u-line: rgba(255, 222, 210, .09); --u-line2: rgba(255, 222, 210, .15);
-    --u-ink: #efe7dc; --u-mut: #b3a79b; --u-dim: #8b8177;
+    --u-bg: #120f10; --u-bg2: #171314; --u-card: #1c1718; --u-raised: #251f20;
+    --u-line: rgba(239, 231, 220, .08); --u-line2: rgba(239, 231, 220, .14);
+    --u-ink: #f7ead2; --u-mut: #e2cfad; --u-dim: #c4af8c;   /* warm cream text, easier to read on the dark surfaces (owner) */
     --u-gold: #e3c57c; --u-gold-hi: #ecd290; --u-gold-ink: #241a0b;
     --u-felt: #1d5e41; --u-felt2: #174d35;
     --u-ease: cubic-bezier(.22, 1, .36, 1);
@@ -50,6 +50,10 @@
     -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased;
   }
   button { font: inherit; color: inherit; }
+  /* owner: semi-bold text everywhere in the app (the big serif titles and the card faces keep their own weights) */
+  body { font-weight: 600; }
+  button, .tabs button, .pill, .seg button, .acts button, .fb, .locknote, .pcount .cb, .lbl, .tot, .score, label, select { font-weight: 600 !important; }
+  .fb .why, .reason, .sheetbox p, .rules, .subq { font-weight: 500 !important; }
   :focus-visible { outline: 2px solid var(--u-gold); outline-offset: 2px; }
   .ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
   .wrap { max-width: 760px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 40px; }
@@ -62,7 +66,7 @@
   header { flex-wrap: wrap; row-gap: 8px; }
   .hbtns + h1 { margin-left: 0; }
   @media (max-width: 560px) { header h1 { font-size: 22px; } .hbtns .fsbtn { display: none; } }
-  .card { padding: 20px; border-radius: 20px; background: rgba(36, 11, 15, .45); border: 1px solid var(--u-line); }
+  .card { padding: 20px; border-radius: 20px; background: rgba(14, 5, 7, .5); border: 1px solid var(--u-line); }
   .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--u-bg2); border: 1px solid var(--u-line); margin-bottom: 16px; }
   .tabs button { border: 0; background: none; padding: 8px 4px; border-radius: 8px; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--u-mut); cursor: pointer; transition: color .15s var(--u-ease), background-color .15s var(--u-ease); }
   .tabs button:hover { color: var(--u-ink); }
@@ -325,7 +329,9 @@
   .pcount .cb.dk { font-size: 13px; font-weight: 500; color: #fbf3de; } .pcount .cb.tag { padding: 4px 8px; font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: rgba(244, 229, 196, .72); background: none; border-style: dashed; }
   .pcount .cb.bump { animation: cntBump .45s cubic-bezier(.2, 1.6, .4, 1); }
   @keyframes cntBump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
-  @media (max-width: 520px) { .pcount .cb.tag { display: none; } .chud.pcount { gap: 4px; } .pcount .cb { padding: 2px 8px; } .pcount .cb b { font-size: 17px; } .pcount .cb.dk { font-size: 12px; } }
+  /* small phones (iPhone SE size): a compact header so the table keeps its room */
+  @media (max-width: 520px) and (max-height: 760px) { body.game .hbtns .ytbtn { font-size: 0; gap: 0; padding: 0 10px; } body.game .hbtns .ytbtn .ico { width: 18px; height: 18px; } body.game .hbtns #crinst { display: none; } header { margin-bottom: 8px; } body.game .wrap { padding-top: max(8px, env(safe-area-inset-top)); } body.game .acts button { padding: 8px 2px 6px; } body.game .acts button small { display: none; } }
+  @media (max-width: 520px) { .pcount .cb.tag, .pcount .cb.bet { display: none; }   /* the bet already shows on the chip by the hand; one row keeps the dealer label and the cards clear */ .chud.pcount { gap: 4px; } .pcount .cb { padding: 2px 8px; } .pcount .cb b { font-size: 17px; } .pcount .cb.dk { font-size: 12px; } }
   @media (min-width: 900px) { .pcount .cb b { font-size: 22px; } .pcount .cb small { font-size: 12px; } .pcount .cb.dk { font-size: 14px; } }
   body.game .table.hascount { padding-top: 48px; }
   .pfoot { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
@@ -1112,15 +1118,36 @@
       return null;
     }
     function hide() { if (!shown) return; $("mhint").hidden = true; if (glow) glow.classList.remove("hintglow"); glow = null; shown = null; }
+    /* rectangles of everything the player may need to read: visible text, cards, chips and controls (not the target itself) */
+    function infoRects(t) {
+      var out = [], tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+      while ((n = tw.nextNode())) {
+        if (!n.nodeValue.trim()) continue; var pe = n.parentElement; if (!pe || pe.closest("#mhint, #tour, script, style") || t.contains(pe)) continue;
+        rg.selectNodeContents(n); [].forEach.call(rg.getClientRects(), function (q) { if (q.width && q.height && q.bottom > 0 && q.top < innerHeight) out.push(q); });
+      }
+      [].forEach.call(document.querySelectorAll(".pc, .chip, .hchip, button, select, input, .cb"), function (e) {
+        if (t.contains(e) || e.closest("#mhint, #tour")) return; var q = e.getBoundingClientRect(); if (q.width && q.height && q.bottom > 0 && q.top < innerHeight && getComputedStyle(e).visibility !== "hidden") out.push(q);
+      });
+      return out;
+    }
+    function overlap(x, y, w, h, list) { var s = 0; list.forEach(function (q) { var ox = Math.min(x + w, q.right) - Math.max(x, q.left), oy = Math.min(y + h, q.bottom) - Math.max(y, q.top); if (ox > 0 && oy > 0) s += ox * oy; }); return s; }
     function show(c) {
       var h = $("mhint"), t = c[1], r = t.getBoundingClientRect(); h.textContent = ""; h.className = "mhint";
       var multi = t.id === "pbet" || t.id === "acts";   /* several choices: glow the whole row, no arrow that could read as a hint to one of them */
-      h.appendChild(mascot("teach")); var bb = el("div", "bub", c[2]); h.appendChild(bb); var ar = el("i", "arr"); if (!multi) h.appendChild(ar);
-      h.hidden = false; var w = h.offsetWidth, hh = h.offsetHeight, below = r.top < hh + 24;
-      if (below) h.classList.add("below");
-      var x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), y = below ? r.bottom + (multi ? 8 : 22) : r.top - hh - (multi ? 6 : 18);
+      h.appendChild(mascot("teach")); var bb = el("div", "bub", c[2]); h.appendChild(bb); var ar = el("i", "arr"); h.appendChild(ar);
+      h.style.left = "0px"; h.style.top = "-999px"; h.hidden = false; var w = h.offsetWidth, hh = h.offsetHeight, gap = multi ? 8 : 22;
+      /* try below, above, left and right of the target and keep the spot that covers the least text or information */
+      var cx = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), cy = Math.max(8, Math.min(innerHeight - hh - 8, r.top + r.height / 2 - hh / 2));
+      var cand = [["below", cx, r.bottom + gap], ["above", cx, r.top - hh - gap], ["left", r.left - w - 12, cy], ["right", r.right + 12, cy]].filter(function (p) {
+        return p[1] >= 4 && p[2] >= 4 && p[1] + w <= innerWidth - 4 && p[2] + hh <= innerHeight - 4; });
+      if (!cand.length) cand = [["below", cx, Math.min(innerHeight - hh - 4, r.bottom + gap)]];
+      var info = infoRects(t), best = null;
+      cand.forEach(function (p, i) { var sc = overlap(p[1], p[2], w, hh, info) + i; if (!best || sc < best.sc) best = { p: p, sc: sc }; });
+      var pos = best.p[0], x = best.p[1], y = best.p[2];
+      h.classList.toggle("below", pos === "below");
       h.style.left = x + "px"; h.style.top = y + "px";
-      if (!multi) ar.style.left = Math.max(10, Math.min(w - 28, r.left + r.width / 2 - x - 9)) + "px"; if (!multi) ar.style.top = below ? "-18px" : (hh + 2) + "px";
+      if (multi || pos === "left" || pos === "right") ar.remove();
+      else { ar.style.left = Math.max(10, Math.min(w - 28, r.left + r.width / 2 - x - 9)) + "px"; ar.style.top = pos === "below" ? "-18px" : (hh + 2) + "px"; }
       t.classList.add("hintglow"); glow = t; shown = c[0]; seen[c[0]] = 1;
       window.crTrack && crTrack("hint", { where: c[0].replace(/[\d.]+$/, "") });
     }
