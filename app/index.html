@@ -283,7 +283,18 @@
   body.game .locknote { margin: -2px 0 6px; padding: 4px 10px; font-size: 11px; line-height: 1.3; }
   .prow { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; width: 100%; padding: 10px 12px; margin: 0 0 8px; border-radius: 12px; border: 1px solid var(--line); background: rgba(20, 6, 8, .32); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
   .prow:hover { border-color: #f0d48a; } .prow b { font-weight: 600; font-size: 13.5px; } .prow small { color: var(--muted); font-size: 12px; text-align: right; }
-  .prow .meter { grid-column: 1 / -1; } .prow.done b::after { content: " ✓"; color: #6fd39a; }
+  .prow .meter { grid-column: 1 / -1; }
+  .prow.done b::after { content: " ✓"; color: #6fd39a; }
+  /* lesson buttons: press + ripple + glow, then the lesson opens */
+  .prow, .btnnext { position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent; transition: transform .14s cubic-bezier(.3, 1.5, .5, 1), border-color .2s, box-shadow .2s, background .2s; }
+  .prow:active, .btnnext:active { transform: scale(.96); }
+  .prow.tap { animation: prowTap .42s cubic-bezier(.3, 1.4, .5, 1); border-color: #f0d48a; background: rgba(240, 212, 138, .14); box-shadow: 0 0 0 2px rgba(240, 212, 138, .45), 0 8px 22px rgba(240, 212, 138, .25); }
+  .btnnext.tap { animation: prowTap .42s cubic-bezier(.3, 1.4, .5, 1); box-shadow: 0 0 0 3px rgba(255, 255, 255, .5), 0 12px 30px rgba(232, 101, 91, .55); }
+  .prow.tap .meter i { animation: meterGlow .42s ease-out; }
+  .tapfx { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: rgba(255, 236, 180, .55); pointer-events: none; animation: tapRipple .5s ease-out forwards; }
+  @keyframes prowTap { 0% { transform: scale(.95); } 45% { transform: scale(1.03); } 100% { transform: scale(1); } }
+  @keyframes tapRipple { from { transform: scale(0); opacity: 1; } to { transform: scale(40); opacity: 0; } }
+  @keyframes meterGlow { 50% { filter: brightness(1.6) drop-shadow(0 0 6px #f0d48a); } }
   .ptot { font: 400 30px "Instrument Serif", serif; color: #f4e5c4; margin: 2px 0 6px; }
   .chips.pbet { margin-top: 10px; flex: none; } .chips.pbet[hidden] { display: none; } .pbet .chip { width: 56px; height: 56px; font-size: 13px; }
   .chud[hidden] { display: none; }
@@ -1137,12 +1148,23 @@
     b.appendChild(el("p", "", "Great job! You played every hand of this lesson right:")); b.appendChild(el("h4", "", g[3]));
     if (nx) {
       var go = el("button", "btnnext"); go.type = "button"; go.appendChild(el("span", "", "Next lesson →")); go.appendChild(el("small", "", nx[3]));
-      go.onclick = function () { $("isheet").hidden = true; if (window.crTrack) crTrack("lesson_next", { from: g[0], to: nx[0] }); setFilter("all"); setPG(nx); pHud(); deal(); };
+      go.onclick = function (ev) { pressFx(go, ev, function () { $("isheet").hidden = true; if (window.crTrack) crTrack("lesson_next", { from: g[0], to: nx[0] }); setFilter("all"); setPG(nx); pHud(); deal(); }); };
       b.appendChild(go);
       var st = el("button", "later", "Stay on this lesson"); st.type = "button"; st.onclick = function () { $("isheet").hidden = true; }; b.appendChild(st);
     } else { b.appendChild(el("p", "", "That was the last lesson of this step!")); var ok = el("button", "later", "Got it"); ok.type = "button"; ok.onclick = function () { $("isheet").hidden = true; }; b.appendChild(ok); }
     $("iok").hidden = true; $("isheet").hidden = false; confetti(.8);
     if (window.crTrack) crTrack("lesson_done", { lesson: g[0], step: phase() + 1 });
+  }
+  /* tap animation on a lesson button, then run the action (instant with reduced motion; ignores double taps) */
+  function pressFx(btn, ev, fn) {
+    if (btn.dataset.busy) return; btn.dataset.busy = 1;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { fn(); delete btn.dataset.busy; return; }
+    var r = btn.getBoundingClientRect(), fx = el("span", "tapfx");
+    var x = ev && ev.clientX ? ev.clientX - r.left : r.width / 2, y = ev && ev.clientY ? ev.clientY - r.top : r.height / 2;
+    fx.style.left = x + "px"; fx.style.top = y + "px"; btn.appendChild(fx);
+    btn.classList.remove("tap"); void btn.offsetWidth; btn.classList.add("tap");
+    if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+    setTimeout(function () { fn(); btn.classList.remove("tap"); fx.remove(); delete btn.dataset.busy; }, 340);
   }
   function showProgress() {
     var ph = phase(), m = ph ? LC() : LV(), tot = doneIn(m);
@@ -1159,7 +1181,7 @@
       r.appendChild(el("b", "", g[3]));
       var sm = el("small"); sm.appendChild(el("span", "", d[0] + "/" + d[1])); if (wrong) { sm.appendChild(document.createTextNode(" · ")); sm.appendChild(el("span", "", wrong + " wrong")); } r.appendChild(sm);
       var me = el("div", "meter"), i = el("i"); i.style.width = Math.round(d[0] / d[1] * 100) + "%"; me.appendChild(i); r.appendChild(me);
-      r.onclick = function () { window.crTrack && crTrack("lesson_start", { lesson: g[0], step: ph + 1 }); $("isheet").hidden = true; if (mode !== "play") tab("play"); setFilter("all"); setPG(g); pHud(); deal(); };
+      r.onclick = function (ev) { pressFx(r, ev, function () { window.crTrack && crTrack("lesson_start", { lesson: g[0], step: ph + 1 }); $("isheet").hidden = true; if (mode !== "play") tab("play"); setFilter("all"); setPG(g); pHud(); deal(); }); };
       b.appendChild(r);
     });
     $("isheet").hidden = false; $("isheet").querySelector(".sheetbox").scrollTop = 0;
@@ -3108,7 +3130,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 32;
+  var BUILD = 33;
   $("build").textContent = "v" + BUILD;
   function checkUpdate() {
     if (navigator.onLine === false) return;
