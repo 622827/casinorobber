@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Casino Robber · Научи стратегију блекџека и бројање карата</title>
-<meta name="description" content="Научи савршену основну стратегију лекцију по лекцију, уз објашњење сваког потеза, а затим Hi-Lo бројање карата. У џепу, чак и ван мреже.">
+<meta name="description" content="Научи савршену основну стратегију лекцију по лекцију, уз Маскираног аса поред себе, а затим бројање карата, величину улога и одступања по count-у. Сваки потез објашњен. У џепу, чак и офлајн.">
 <meta name="theme-color" content="#3a1519">
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://casinorobber.eu/sr/">
 <meta property="og:title" content="Casino Robber · Научи стратегију блекџека и бројање карата">
-<meta property="og:description" content="Научи савршену основну стратегију лекцију по лекцију, уз објашњење сваког потеза, а затим Hi-Lo бројање карата. У џепу, чак и ван мреже.">
+<meta property="og:description" content="Научи савршену основну стратегију лекцију по лекцију, уз Маскираног аса поред себе, а затим бројање карата, величину улога и одступања по count-у. Сваки потез објашњен. У џепу, чак и офлајн.">
 <meta property="og:image" content="https://casinorobber.eu/shots/og-sr.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,13 +54,21 @@
   .phone { position: relative; justify-self: center; width: min(330px, 80vw); aspect-ratio: 390 / 844; border-radius: 44px; padding: 10px; background: linear-gradient(160deg, #2b2b2f, #0d0d10); box-shadow: 0 40px 90px rgba(0, 0, 0, .6), inset 0 0 0 1.5px rgba(255, 255, 255, .08); transform: rotate(3deg); }
   .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 34px; display: block; background: #2a1014; }
   .phone::after { content: ""; position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; border-radius: 999px; background: #0d0d10; }
-  .chipfloat { position: absolute; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font: 800 15px Inter; color: #fff; border: 5px dashed rgba(255, 255, 255, .55); box-shadow: 0 10px 25px rgba(0, 0, 0, .45); animation: bob 5s ease-in-out infinite; }
+  .chipfloat { position: absolute; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; font: 800 14px/1 Inter, sans-serif; letter-spacing: -.02em; color: color-mix(in srgb, var(--c) 85%, #000); isolation: isolate;
+    background: radial-gradient(circle, #efe7d2 0 40%, #c9a75a 41% 44%, var(--c) 45% 66%, rgba(0, 0, 0, .25) 67% 68.5%, transparent 69.5%), repeating-conic-gradient(from -6deg, #e4dcc6 0 12deg, var(--c) 12deg 60deg);
+    border: 0; box-shadow: 0 10px 25px rgba(0, 0, 0, .45); animation: bob 5s ease-in-out infinite; }
   @keyframes bob { 50% { transform: translateY(-12px) rotate(10deg); } }
   /* sections */
   section { padding: 56px 0; }
   h2 { font: 400 clamp(34px, 4.4vw, 50px)/1.1 "Instrument Serif", Georgia, serif; margin: 0 0 10px; }
   h2 em { color: var(--gold); }
   .sub { color: var(--mut); max-width: 640px; margin: 0 0 30px; font-size: 17px; }
+  /* the masked Ace in the hero */
+  .heromasc { position: relative; display: flex; align-items: flex-end; gap: 6px; margin-top: 18px; z-index: 3; animation: mascIn .7s .4s cubic-bezier(.2, 1.3, .4, 1) both; }
+  .heromasc svg { width: 112px; height: 132px; overflow: visible; filter: drop-shadow(0 0 1.5px #f7f1e3) drop-shadow(0 0 12px rgba(255, 226, 160, .5)) drop-shadow(0 8px 12px rgba(0, 0, 0, .5)); }
+  .heromasc .bub { max-width: 300px; margin-bottom: 64px; padding: 10px 13px; border-radius: 14px; border: 2px solid #f0d48a; background: #f7f1e3; color: #2a0f0f; font: 600 13.5px/1.35 Inter, sans-serif; text-align: left; box-shadow: 0 10px 26px rgba(0, 0, 0, .45); position: relative; }
+  .heromasc .bub::before { content: ""; position: absolute; left: -8px; bottom: 16px; border: 8px solid transparent; border-right-color: #f0d48a; border-left: 0; }
+  @keyframes mascIn { from { transform: translateY(30px) scale(.7); opacity: 0; } }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .f { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
   .f .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: rgba(240, 212, 138, .1); margin-bottom: 12px; }
@@ -117,12 +125,68 @@
     .bmc { flex-direction: column; text-align: center; padding: 22px 18px; } .bmc-btn { width: 100%; justify-content: center; }
     .shots { gap: 34px; }
     .chipfloat { display: none; }
+    .heromasc { justify-content: center; } .heromasc svg { width: 84px; height: 99px; } .heromasc .bub { max-width: 150px; font-size: 12.5px; margin-bottom: 52px; }
     nav.top .hidem { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .chipfloat { animation: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .chipfloat, .heromasc { animation: none; } html { scroll-behavior: auto; } }
 </style>
-<script src="/i18n.js?v=23"></script>
+<script src="/i18n.js?v=24"></script>
 <script src="/stats.js?v=3"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -294,19 +358,20 @@
       <div>
         <span class="kicker" data-t="kicker">Бесплатни тренер за блекџек</span>
         <h1 data-t="h1" data-html="">Доста нагађања.<br><em>Опљачкај казино</em> математиком.</h1>
-        <p class="lead" data-t="lead">Научи савршену основну стратегију лекцију по лекцију, уз објашњење сваког потеза, а затим Hi-Lo бројање карата. У џепу, чак и ван мреже.</p>
+        <p class="lead" data-t="lead">Научи савршену основну стратегију лекцију по лекцију, уз Маскираног аса поред себе, а затим бројање карата, величину улога и одступања по count-у. Сваки потез објашњен. У џепу, чак и офлајн.</p>
         <div class="ctas">
           <a class="btn pri" href="/app/" data-t="cta" data-umami-event="cta_play">Играј одмах, бесплатно</a>
           <button class="btn sec" type="button" data-install="" data-t="install">⬇ Инсталирај апликацију</button>
         </div>
         <a class="gbtn" href="/app/?signin" data-umami-event="signin_landing"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg><span data-t="gIn">Пријави се преко Google-а</span></a>
         <div class="note" data-t="note">Регистрација није потребна. Пријави се преко Google-а само ако желиш статистику у облаку и место на ранг листи.</div>
+        <div class="heromasc" aria-hidden="true"><svg viewBox="0 0 100 118" aria-hidden="true"><ellipse cx="50" cy="113" rx="22" ry="3.5" fill="rgba(0,0,0,.3)"></ellipse><g><path d="M41 96 L40 108" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M41 96 L40 108" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><path d="M59 96 L60 108" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M59 96 L60 108" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path></g><path d="M33 108 h9 a2 2 0 0 1 0 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"></path><path d="M58 108 h9 a2 2 0 0 1 1 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"></path><g transform="rotate(-4 50 56)"><rect x="22" y="14" width="56" height="84" rx="8" fill="#f7f1e3" stroke="#1d1a1c" stroke-width="2.4"></rect><rect x="26" y="18" width="48" height="76" rx="5" fill="none" stroke="#d9b45a" stroke-width="1.2"></rect><text x="29" y="30" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#1d1a1c">A</text><path d="M40 21 c-2.6 2.6 -3.5 3.5 -3.5 5.2 a2 2 0 0 0 3.5 .9 l-.9 2.6 h1.8 l-.9 -2.6 a2 2 0 0 0 3.5 -.9 c0 -1.7 -.9 -2.6 -3.5 -5.2z" fill="#1d1a1c"></path><path d="M50 72 c-6 6 -9 8 -9 12 a4.5 4.5 0 0 0 8 2 l-2 6 h6 l-2 -6 a4.5 4.5 0 0 0 8 -2 c0 -4 -3 -6 -9 -12z" fill="#1d1a1c"></path><g class="tie"><path d="M77 41 Q87 39 92 43 Q86 44 82 46 Z" fill="#1d1a1c"></path><path d="M77 45 Q86 47 89 54 Q84 51 79 49 Z" fill="#1d1a1c"></path></g><path d="M22 38 Q50 33 78 38 L78 49 Q66 52 58 47 Q50 44 42 47 Q34 52 22 49 Z" fill="#1d1a1c"></path><g class="eyes"><ellipse cx="38" cy="43.5" rx="6" ry="4.2" fill="#fff"></ellipse><ellipse cx="62" cy="43.5" rx="6" ry="4.2" fill="#fff"></ellipse><circle cx="39" cy="44" r="2.6" fill="#1d1a1c"></circle><circle cx="63" cy="44" r="2.6" fill="#1d1a1c"></circle><path d="M31 40.5 L45 42 M69 40.5 L55 42" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path></g><path d="M43 59 Q51 62 58 57" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"></path></g><g class="arm-l"><path d="M24 62 Q16 70 15 80" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M24 62 Q16 70 15 80" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><circle cx="15" cy="81" r="4.4" fill="#1d1a1c" stroke="#d9b45a" stroke-width="1.4"></circle></g><g class="arm-r"><path d="M76 60 Q86 56 94 50" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M76 60 Q86 56 94 50" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><circle cx="95" cy="49" r="4.4" fill="#1d1a1c" stroke="#d9b45a" stroke-width="1.4"></circle></g></svg><div class="bub" data-t="mascotHi">Здраво! Ја сам Маскирани ас. Корак по корак научићу те да победиш предност казина.</div></div>
       </div>
       <div style="position:relative">
         <div class="phone"><img id="heroimg" src="/shots/en-practice.png" alt="Casino Robber practice screen" width="390" height="844"></div>
-        <div class="chipfloat" style="background:#c9545a;left:2%;top:12%">$5</div>
-        <div class="chipfloat" style="background:#3fa877;right:0;top:46%;animation-delay:-2s">$20</div>
-        <div class="chipfloat" style="background:#1d1a1c;left:8%;bottom:8%;animation-delay:-3.5s">$100</div>
+        <div class="chipfloat" style="--c:#a3262c;left:2%;top:12%">$5</div>
+        <div class="chipfloat" style="--c:#1d6b43;right:0;top:46%;animation-delay:-2s">$20</div>
+        <div class="chipfloat" style="--c:#1a1718;right:6%;bottom:10%;animation-delay:-3.5s;font-size:12px">$100</div>
       </div>
     </header>
 
@@ -315,10 +380,13 @@
       <p class="sub" data-t="fSub">Од прве руке до бројања ципеле од 6 шпилова, корак по корак.</p>
       <div class="grid">
         <div class="f"><div class="ic">🎯</div><h3 data-t="f1h">Савршена основна стратегија</h3><p data-t="f1p">Свака рука се проверава по H17 табели, уз јасно објашњење зашто је тачан потез тачан.</p></div>
+        <div class="f"><div class="ic">🎭</div><h3 data-t="f3h">Водич поред тебе</h3><p data-t="f3p">Маскирани ас те проводи кроз све, показује шта да додирнеш кад запнеш и слави сваку завршену лекцију.</p></div>
+        <div class="f"><div class="ic">📚</div><h3 data-t="f8h">Лекције и напредак</h3><p data-t="f8p">Шест лекција основне стратегије, задатак из бројања у три дела и листа одступања, све на једној страници напретка.</p></div>
         <div class="f"><div class="ic">🧠</div><h3 data-t="f2h">Hi-Lo бројање карата</h3><p data-t="f2p">Карте долазе једна по једна; сваких 10–30 секунди дајеш running count. Споро или брзо, уз низ који треба оборити.</p></div>
-        <div class="f"><div class="ic">📚</div><h3 data-t="f3h">Лекције и напредак</h3><p data-t="f3p">Шест лекција (меке, тврде руке и парови против ниских и високих карата) са страницом напретка. Грешка нестаје чим одговориш тачно.</p></div>
-        <div class="f"><div class="ic">🔓</div><h3 data-t="f4h">Откључавање корак по корак</h3><p data-t="f4p">Одговори тачно на свих 280 руку да откључаш улоге и бројање, а затим одступања по бројању.</p></div>
+        <div class="f"><div class="ic">💰</div><h3 data-t="f4h">Задаци са улозима</h3><p data-t="f4p">Свака рунда даје running count и број преосталих шпилова. Израчунај true count, уложи тачно, па одиграј руку: објашњавам обоје.</p></div>
+        <div class="f"><div class="ic">🔀</div><h3 data-t="f7h">Одступања, једно по једно</h3><p data-t="f7p">Научи Illustrious 18 + Fab 4: свако изнад и испод његовог индекса, уз разлог зашто се потез мења.</p></div>
         <div class="f"><div class="ic">🏆</div><h3 data-t="f5h">Статистика и ранг листа</h3><p data-t="f5p">Види које руке грешиш, прати тачност и бори се за најдужи низ бројања.</p></div>
+        <div class="f"><div class="ic">🎰</div><h3 data-t="f9h">Права казино правила</h3><p data-t="f9p">6 шпилова, делилац вуче на soft 17, касна предаја, дуплирање после дељења, блекџек плаћа 3:2.</p></div>
         <div class="f"><div class="ic">📱</div><h3 data-t="f6h">Ради ван мреже</h3><p data-t="f6p">Инсталирај је на телефон или рачунар. Ради без интернета и синхронизује се кад се вратиш на мрежу.</p></div>
       </div>
     </section>
@@ -327,7 +395,7 @@
       <h2 data-t="sH" data-html="">Погледај је <em>у акцији</em></h2>
       <p class="sub" data-t="sSub">Права правила казина: дилер вуче на мекој 17, касна предаја, дуплирање после дељења, блекџек плаћа 3:2.</p>
       <div class="shots">
-        <div class="shot"><div class="phone"><img src="/shots/en-practice.png" data-shot="practice" alt="" loading="lazy" width="390" height="844"></div><b data-t="s1h">Тренинг</b><span data-t="s1p">Играј руке из праве ципеле, са улозима и бројањем.</span></div>
+        <div class="shot"><div class="phone"><img src="/shots/en-practice.png" data-shot="practice" alt="" loading="lazy" width="390" height="844"></div><b data-t="s1h">Тренинг</b><span data-t="s1p">Задаци са улозима: running count, true count, твој улог, па рука.</span></div>
         <div class="shot"><div class="phone"><img src="/shots/en-count.png" data-shot="count" alt="" loading="lazy" width="390" height="844"></div><b data-t="s2h">Бројање</b><span data-t="s2p">Карта по карта, уз провере бројања сваких 10–30 секунди.</span></div>
         <div class="shot"><div class="phone"><img src="/shots/en-chart.png" data-shot="chart" alt="" loading="lazy" width="390" height="844"></div><b data-t="s3h">Табела</b><span data-t="s3p">Цела табела стратегије. Додирни било које поље да видиш зашто.</span></div>
       </div>
@@ -337,9 +405,9 @@
       <h2 data-t="hH" data-html="">Три корака до <em>предности</em></h2>
       <p class="sub" data-t="hSub">Бројање ради само уз савршену основну стратегију. Зато ту почињеш.</p>
       <div class="steps">
-        <div class="step"><h3 data-t="h1h">Научи потезе</h3><p data-t="h1p">Вежбај док не одиграш тачно сваку руку и не разумеш зашто.</p></div>
-        <div class="step"><h3 data-t="h2h">Броји карте</h3><p data-t="h2p">Одржи Hi-Lo бројање кроз ципелу од 6 шпилова и тачно одговори на сваку проверу.</p></div>
-        <div class="step"><h3 data-t="h3h">Улажи по бројању</h3><p data-t="h3p">Са true count-ом подигни улог кад је ципела на твојој страни.</p></div>
+        <div class="step"><h3 data-t="h1h">Научи потезе</h3><p data-t="h1p">Одиграј сваку руку једном тачно, лекцију по лекцију, и схвати зашто.</p></div>
+        <div class="step"><h3 data-t="h2h">Броји и улажи</h3><p data-t="h2p">Води Hi-Lo count, претвори га у true count и прилагоди улог: вежбе бројања и задаци са улозима.</p></div>
+        <div class="step"><h3 data-t="h3h">Користи одступања</h3><p data-t="h3p">При одређеним count вредностима најбољи потез се мења. Научи Illustrious 18 + Fab 4 и играш као профи.</p></div>
       </div>
     </section>
 

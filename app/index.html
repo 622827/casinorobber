@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=23"></script>
+<script src="/i18n.js?v=24"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -252,7 +252,8 @@
   body.game .kt { flex: 1; min-height: 0; padding: 8px 6px 10px; }
   body.game #kfb { flex: none; height: clamp(100px, 18dvh, 150px); overflow: hidden; margin-top: 8px; padding: 9px 11px; font-size: 13px; line-height: 1.42; }
   body.game #kctl { min-height: 52px; align-items: center; justify-content: center; }
-  body.game .cstage { flex: 1; min-height: 0; padding: 26px 8px 12px; }
+  body.game .cstage { flex: 1; min-height: 0; padding: 8px 8px 12px; }
+  body.game .table.cstage > .chud, .cstage > .chud { position: static; flex: none; width: 100%; }   /* the drill header takes its own row, so a tall drill never runs under it */
   body.game #cfb { flex: none; height: clamp(104px, 19dvh, 160px); overflow: hidden; margin-top: 8px; padding: 9px 11px; font-size: 13px; line-height: 1.42; }
   body.game .bar { margin-bottom: 8px; gap: 6px; flex: none; }
   body.game .seg button { padding: 5px 9px; font-size: 11.5px; }
@@ -349,7 +350,7 @@
 
   /* ---------- card counting ---------- */
   .tabs.t5 { grid-template-columns: repeat(5, 1fr); }
-  .cstage { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; }
+  .cstage { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 10px; } .cstage > .cbody { margin: auto 0; }   /* auto margins: centred, but never pushed above the top when the stage is short */
   .chud { position: absolute; top: 8px; left: 10px; right: 10px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(240, 214, 160, .75); z-index: 2; pointer-events: none; }
   .cbody { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; }
   .deckspot { position: relative; display: flex; gap: 10px; justify-content: center; min-height: calc(var(--cw, 80px) * 1.4 * 1.25); align-items: center; }
@@ -408,6 +409,7 @@
   .tray .bin { width: 34px; height: 78px; border-radius: 4px 4px 6px 6px; border: 2px solid rgba(214, 177, 106, .55); background: rgba(5, 25, 16, .45); position: relative; overflow: hidden; }
   .tray .bin i { position: absolute; left: 2px; right: 2px; bottom: 2px; border-radius: 2px; background: repeating-linear-gradient(0deg, #fbf4ea 0 2px, #d9cbb8 2px 3px); transition: height .5s; }
   .tray .bin::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 12px, rgba(240, 212, 138, .35) 12px 13px); }
+  .ctask:not([hidden]) + .cstage .tray .bin { height: 56px; } .ctask:not([hidden]) + .cstage .bigq { font-size: clamp(20px, 5.4vw, 28px); } .ctask:not([hidden]) + .cstage .cbody { gap: 6px; }   /* room for the task box above */
   .tray small { display: block; text-align: center; font-size: 10px; color: rgba(240, 214, 160, .7); margin-top: 3px; letter-spacing: .08em; text-transform: uppercase; }
   .tcbadge { padding: 4px 12px; border-radius: 999px; background: rgba(240, 212, 138, .9); color: #2a220b; font-weight: 800; font-size: 13px; }
   .fb .ok2 { color: var(--ok); } .fb .no2 { color: var(--bad); }
@@ -3509,8 +3511,15 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 44;
+  var BUILD = 45;
   $("build").textContent = "v" + BUILD;
+  /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
+  (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
+    var now = Date.now(); n = now - t < 900 ? n + 1 : 1; t = now; if (n < 5) return; n = 0;
+    var off = false; try { off = localStorage.getItem("cr_notrack") === "1"; if (off) { localStorage.removeItem("cr_notrack"); localStorage.removeItem("umami.disabled"); } else { localStorage.setItem("cr_notrack", "1"); localStorage.setItem("umami.disabled", "1"); } } catch (e) {}
+    msg(off ? "✓ This device counts in the statistics again." : "✓ This device is now left out of the statistics.", "teach");
+    if (!off) window.crTrack = function () {};
+  }); })();
   function checkUpdate() {
     if (navigator.onLine === false) return;
     fetch("/version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
