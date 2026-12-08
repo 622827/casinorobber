@@ -83,6 +83,27 @@
   .heromasc svg { width: 88px; height: 104px; overflow: visible; flex: none; }
   .heromasc .bub { max-width: 320px; margin-bottom: 48px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); font: 400 15px/22px Inter, sans-serif; position: relative; }
   .heromasc .bub::before { content: ""; position: absolute; left: -6px; bottom: 16px; width: 10px; height: 10px; background: var(--card); border-left: 1px solid var(--line2); border-bottom: 1px solid var(--line2); transform: rotate(45deg); }
+  /* life on the landing (owner's request): clay chips orbit the phone in 3D, passing in front of and behind it; the Ace breathes, blinks and waves now and then */
+  .orbit { position: relative; display: grid; place-items: center; perspective: 1200px; --rx: 230px; --ry: 34px; }
+  .orbit .phone { position: relative; z-index: 2; }
+  .orbit .chipfloat { left: 50%; top: 46%; margin: -32px 0 0 -32px; z-index: 1; will-change: transform; animation: orbit 12s linear infinite; }
+  @keyframes orbit {   /* readable face when passing in front, edge-on at the sides */
+    0%     { transform: translate3d(calc(var(--rx) * -1), 0, 0) rotateY(-90deg) scale(.92); z-index: 3; }
+    25%    { transform: translate3d(0, var(--ry), 140px) rotateY(0deg) scale(1.12); z-index: 3; }
+    49.9%  { z-index: 3; }
+    50%    { transform: translate3d(var(--rx), 0, 0) rotateY(90deg) scale(.92); z-index: 1; }
+    75%    { transform: translate3d(0, calc(var(--ry) * -1), -140px) rotateY(180deg) scale(.74); z-index: 1; }
+    99.9%  { z-index: 1; }
+    100%   { transform: translate3d(calc(var(--rx) * -1), 0, 0) rotateY(270deg) scale(.92); z-index: 3; }
+  }
+  .heromasc svg { animation: aceBreath 4.2s var(--ease) infinite; transform-origin: 50% 100%; }
+  .heromasc svg .eyes { transform-box: fill-box; transform-origin: center; animation: aceBlink 5s 1.5s infinite; }
+  .heromasc svg .arm-r { transform-box: fill-box; transform-origin: 0% 100%; animation: aceWave 7s 2s var(--ease) infinite; }
+  .heromasc svg .tie { transform-box: fill-box; transform-origin: 0% 50%; animation: aceTie 2.6s ease-in-out infinite alternate; }
+  @keyframes aceBreath { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-1.5deg); } }
+  @keyframes aceBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  @keyframes aceWave { 0%, 78%, 100% { transform: rotate(0); } 82% { transform: rotate(-16deg); } 86% { transform: rotate(4deg); } 90% { transform: rotate(-12deg); } 94% { transform: rotate(0); } }
+  @keyframes aceTie { from { transform: rotate(-4deg); } to { transform: rotate(8deg); } }
   /* sections */
   section { padding: 96px 0; border-top: 1px solid var(--line); }
   h2 { font: 400 clamp(36px, 4.4vw, 48px)/1.1 "Instrument Serif", Georgia, serif; margin: 0 0 12px; letter-spacing: -.02em; }
@@ -153,15 +174,38 @@
     section { padding: 64px 0; }
     .bmc { flex-direction: column; align-items: flex-start; } .bmc-btn { width: 100%; justify-content: center; }
     .shot .phone { margin: 0 auto 16px; } .shot { text-align: center; }
-    .chipfloat { display: none; }
+    .orbit { --rx: 150px; --ry: 24px; } .orbit .chipfloat { width: 52px; height: 52px; margin: -26px 0 0 -26px; font-size: 12px; }
     .heromasc svg { width: 72px; height: 85px; } .heromasc .bub { margin-bottom: 40px; font-size: 14px; }
     nav.top .hidem { display: none; }
   }
   @media (max-width: 400px) { .brand img { display: none; } .crsel select { max-width: 84px; text-overflow: ellipsis; } }
-  @media (prefers-reduced-motion: reduce) { .hero { animation: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .orbit .chipfloat, .heromasc svg, .heromasc svg * { animation: none !important; } .orbit .chipfloat:nth-of-type(2) { transform: translateX(150px); } .orbit .chipfloat:nth-of-type(3) { transform: translate(130px, 60px); } .orbit .chipfloat:nth-of-type(4) { display: none; }
+  .hero { animation: none; } html { scroll-behavior: auto; } }
 </style>
 <script src="/i18n.js?v=24"></script>
 <script src="/stats.js?v=3"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -463,10 +507,11 @@
         <div class="note" data-t="note">Nu e nevoie de înregistrare. Conectează-te cu Google doar dacă vrei statisticile în cloud și un loc în clasament.</div>
         <div class="heromasc" aria-hidden="true"><svg viewBox="0 0 100 118" aria-hidden="true"><ellipse cx="50" cy="113" rx="22" ry="3.5" fill="rgba(0,0,0,.3)"></ellipse><g><path d="M41 96 L40 108" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M41 96 L40 108" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><path d="M59 96 L60 108" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M59 96 L60 108" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path></g><path d="M33 108 h9 a2 2 0 0 1 0 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"></path><path d="M58 108 h9 a2 2 0 0 1 1 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"></path><g transform="rotate(-4 50 56)"><rect x="22" y="14" width="56" height="84" rx="8" fill="#f7f1e3" stroke="#1d1a1c" stroke-width="2.4"></rect><rect x="26" y="18" width="48" height="76" rx="5" fill="none" stroke="#d9b45a" stroke-width="1.2"></rect><text x="29" y="30" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#1d1a1c">A</text><path d="M40 21 c-2.6 2.6 -3.5 3.5 -3.5 5.2 a2 2 0 0 0 3.5 .9 l-.9 2.6 h1.8 l-.9 -2.6 a2 2 0 0 0 3.5 -.9 c0 -1.7 -.9 -2.6 -3.5 -5.2z" fill="#1d1a1c"></path><path d="M50 72 c-6 6 -9 8 -9 12 a4.5 4.5 0 0 0 8 2 l-2 6 h6 l-2 -6 a4.5 4.5 0 0 0 8 -2 c0 -4 -3 -6 -9 -12z" fill="#1d1a1c"></path><g class="tie"><path d="M77 41 Q87 39 92 43 Q86 44 82 46 Z" fill="#1d1a1c"></path><path d="M77 45 Q86 47 89 54 Q84 51 79 49 Z" fill="#1d1a1c"></path></g><path d="M22 38 Q50 33 78 38 L78 49 Q66 52 58 47 Q50 44 42 47 Q34 52 22 49 Z" fill="#1d1a1c"></path><g class="eyes"><ellipse cx="38" cy="43.5" rx="6" ry="4.2" fill="#fff"></ellipse><ellipse cx="62" cy="43.5" rx="6" ry="4.2" fill="#fff"></ellipse><circle cx="39" cy="44" r="2.6" fill="#1d1a1c"></circle><circle cx="63" cy="44" r="2.6" fill="#1d1a1c"></circle><path d="M31 40.5 L45 42 M69 40.5 L55 42" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path></g><path d="M43 59 Q51 62 58 57" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"></path></g><g class="arm-l"><path d="M24 62 Q16 70 15 80" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M24 62 Q16 70 15 80" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><circle cx="15" cy="81" r="4.4" fill="#1d1a1c" stroke="#d9b45a" stroke-width="1.4"></circle></g><g class="arm-r"><path d="M76 60 Q86 56 94 50" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M76 60 Q86 56 94 50" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><circle cx="95" cy="49" r="4.4" fill="#1d1a1c" stroke="#d9b45a" stroke-width="1.4"></circle></g></svg><div class="bub" data-t="mascotHi">Întoarcem șansele, de data asta pierde cazinoul.</div></div>
       </div>
-      <div style="position:relative">
+      <div class="orbit">
         <div class="phone" style="transform:rotate(2deg)"><img id="heroimg" src="/shots/en-practice.png" alt="Casino Robber practice screen" width="390" height="844"></div>
-        <div class="chipfloat" style="--c:#1d6b43;right:4%;bottom:14%">$20</div>
-        <div class="chipfloat" style="--c:#1a1718;right:10%;bottom:6%;font-size:12px">$100</div>
+        <div class="chipfloat" style="--c:#a3262c;animation-delay:0s">$5</div>
+        <div class="chipfloat" style="--c:#1d6b43;animation-delay:-4s">$20</div>
+        <div class="chipfloat" style="--c:#1a1718;animation-delay:-8s;font-size:12px">$100</div>
       </div>
     </header>
 
