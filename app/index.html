@@ -369,6 +369,7 @@
   @media (max-width: 520px) { body.game .table.tight .lbl { display: none; } body.game .table.tight .tot.dtot { margin-top: 4px; position: relative; z-index: 3; min-height: 22px; } body.game .fb { height: clamp(84px, 13dvh, 140px); } }
   /* phones: smaller count pills, in proportion to the app (owner) */
   @media (max-width: 520px) { .pcount .cb { height: 25px !important; padding: 0 9px !important; gap: 5px; border-radius: 8px; } .pcount .cb small { font-size: 9.5px !important; } .pcount .cb b { font-size: 14px !important; } .pcount .cb.dk, .pcount .cb.tag { font-size: 11.5px !important; } body.game .table.hascount { padding-top: 36px !important; } .chud.pcount { top: 6px; gap: 6px !important; } }
+  html.iosapp body.game .wrap { bottom: auto; height: var(--apph, 100vh); }
   html.iosweb body.game .wrap { bottom: auto; height: 100lvh; padding-bottom: max(8px, calc(100lvh - 100dvh + 8px)) !important; }   /* iPhone Safari (not the installed app): fill down under the collapsed address bar */
   /* phones: the bottom strip under the feedback goes to the table; only a thin margin above the home bar stays */
   @media (max-width: 520px) { body.game .wrap { padding-bottom: max(4px, calc(env(safe-area-inset-bottom) - 22px)) !important; } }
@@ -3669,7 +3670,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 56;
+  var BUILD = 57;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
@@ -3692,8 +3693,10 @@
   window.addEventListener("pageshow", function (e) { if (e.persisted) checkUpdate(); });
   setInterval(checkUpdate, 5 * 60000); setTimeout(checkUpdate, 3000);
   /* the real visible height (iOS home-screen apps report 100dvh shorter than the screen) */
+  /* iPhone home-screen app: the reported height is short by the status bar, so the app fills the real screen height instead (owner: empty strip at the bottom) */
+  try { if (/iP(hone|od|ad)/.test(navigator.userAgent) && (navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches))) document.documentElement.classList.add("iosapp"); } catch (e) {}
   try { if (/iP(hone|od|ad)/.test(navigator.userAgent) && !navigator.standalone && !(window.matchMedia && matchMedia("(display-mode: standalone)").matches) && CSS.supports("height", "100lvh")) document.documentElement.classList.add("iosweb"); } catch (e) {}
-  function appH() { document.documentElement.style.setProperty("--apph", window.innerHeight + "px"); }
+  function appH() { var ia = document.documentElement.classList.contains("iosapp"), sh = Math.max(screen.height, screen.width) === Math.max(innerHeight, innerWidth) ? 0 : (innerHeight > innerWidth ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width)); document.documentElement.style.setProperty("--apph", (ia && sh > innerHeight ? sh : window.innerHeight) + "px"); }
   appH(); window.addEventListener("resize", appH); if (window.visualViewport) visualViewport.addEventListener("resize", appH);   /* Safari: follow the toolbar collapsing, so no empty strip stays at the bottom */ window.addEventListener("orientationchange", function () { setTimeout(appH, 300); });
   function sizeCards() {
     var t = $("table"); if (!t || !t.clientHeight) return;
