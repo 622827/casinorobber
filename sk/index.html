@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Casino Robber · Nauč sa stratégiu blackjacku a počítanie kariet</title>
 <meta name="description" content="Nauč sa dokonalú základnú stratégiu lekciu po lekcii s maskovaným esom po boku, potom počítanie kariet, výšku stávok a odchýlky podľa countu. Každý ťah vysvetlený. Vo vrecku, aj offline.">
-<meta name="theme-color" content="#3a1519">
+<meta name="theme-color" content="#120f10">
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -17,121 +17,195 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #1a0b0d; --bg2: #2a1014; --card: rgba(255, 255, 255, .04); --line: rgba(240, 212, 138, .18); --gold: #f0d48a; --gold2: #c99a3e; --ink: #f6ead6; --mut: #cdb79a; --felt: #1f6a47; }
+  /* Landing redesigned with unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+     Direction: precise, sly, after hours. World: a casino table at night, felt, clay chips, card stock.
+     Quiet warm-ink chrome; the colour lives on the table in the product view and the clay chips. Signature: the chip inlay. */
+  :root {
+    --bg: #120f10; --bg2: #171314; --card: #1c1718; --raised: #251f20;
+    --line: rgba(239, 231, 220, .08); --line2: rgba(239, 231, 220, .14);
+    --ink: #efe7dc; --mut: #b3a79b; --dim: #8b8177;
+    --gold: #e3c57c; --gold-ink: #241a0b; --felt: #1d5e41; --felt2: #174d35;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: radial-gradient(1200px 700px at 50% -10%, #4a1a21 0%, var(--bg) 60%) fixed, var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: var(--gold); }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-  nav.top { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 400 26px "Instrument Serif", Georgia, serif; }
-  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+  /* navigation: links, language, a quiet sign-in link, one button */
+  nav.top { display: flex; align-items: center; gap: 20px; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); font: 400 26px/1 "Instrument Serif", Georgia, serif; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
   .brand em { color: var(--gold); }
   .sp { flex: 1; }
-  .pill { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: 600 13px Inter, system-ui; cursor: pointer; text-decoration: none; white-space: nowrap; }
-  .pill:hover { border-color: rgba(240, 212, 138, .5); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 26px; border-radius: 14px; font: 700 17px Inter, system-ui; text-decoration: none; cursor: pointer; border: 0; transition: transform .15s, box-shadow .2s; }
-  .btn:active { transform: scale(.97); }
-  .btn.pri { background: linear-gradient(180deg, #ffe3a0, #d6a64a); color: #2a1a0c; box-shadow: 0 10px 30px rgba(214, 166, 74, .35); }
-  .btn.pri:hover { box-shadow: 0 14px 40px rgba(214, 166, 74, .5); }
-  .btn.sec { background: rgba(255, 255, 255, .06); color: var(--ink); border: 1px solid var(--line); }
+  .nl { display: inline-flex; align-items: center; gap: 8px; color: var(--mut); text-decoration: none; font: 500 14px Inter, system-ui; white-space: nowrap; transition: color .15s var(--ease); }
+  .nl:hover { color: var(--ink); }
+  .nl .gmark { width: 16px; height: 16px; }
+  .nbtn { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 8px; background: var(--gold); color: var(--gold-ink); text-decoration: none; font: 500 14px Inter, system-ui; transition: background-color .15s var(--ease); }
+  .nbtn:hover { background: #ecd290; }
   [hidden] { display: none !important; }
-  .crsel { position: relative; display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(240, 212, 138, .3); background: rgba(255, 255, 255, .05); border-radius: 999px; padding: 0 8px 0 10px; color: #f6ead6; font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer; }
-  .crsel select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: inherit; font: inherit; padding: 6px 16px 6px 2px; cursor: pointer; outline: none; }
-  .crsel::after { content: "▾"; position: absolute; right: 9px; pointer-events: none; font-size: 11px; opacity: .8; }
+  .crsel { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 36px; border: 1px solid var(--line2); background: transparent; border-radius: 8px; padding: 0 8px 0 10px; color: var(--mut); font: 500 14px Inter, system-ui, sans-serif; cursor: pointer; transition: border-color .15s var(--ease); }
+  .crsel .ico { width: 16px; height: 16px; }
+  .crsel select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: var(--ink); font: inherit; padding: 0 16px 0 0; cursor: pointer; outline: none; }
+  .crsel::after { content: ""; position: absolute; right: 10px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border-right: 1.5px solid var(--dim); border-bottom: 1.5px solid var(--dim); transform: rotate(45deg); pointer-events: none; }
   .crsel select option { color: #1d1a1c; background: #fbf4ea; }
-  .crsel:focus-within { border-color: rgba(240, 212, 138, .7); }
-  /* hero */
-  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 30px 0 60px; }
-  .kicker { display: inline-block; font: 700 12px Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); background: rgba(240, 212, 138, .08); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
-  h1 { font: 400 clamp(44px, 6.4vw, 78px)/1.02 "Instrument Serif", Georgia, serif; margin: 18px 0 14px; letter-spacing: -.01em; }
-  h1 em { color: var(--gold); }
-  .lead { font-size: 19px; color: var(--mut); max-width: 560px; margin: 0 0 26px; }
+  .crsel:hover, .crsel:focus-within { border-color: rgba(239, 231, 220, .28); }
+  /* buttons: one primary, one secondary */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; font: 500 16px Inter, system-ui; text-decoration: none; cursor: pointer; border: 0; transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease); }
+  .btn:active { transform: scale(.98); }
+  .btn.pri { background: var(--gold); color: var(--gold-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
+  .btn.pri:hover { background: #ecd290; }
+  .btn.sec { background: var(--raised); color: var(--ink); border: 1px solid var(--line2); }
+  .btn.sec:hover { border-color: rgba(239, 231, 220, .28); }
+  /* hero: text left, the live table right */
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 48px 0 96px; animation: rise .5s var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  .kicker { display: block; font: 500 14px Inter; color: var(--gold); margin: 0 0 16px; }
+  h1 { font: 400 clamp(44px, 6.2vw, 72px)/1.04 "Instrument Serif", Georgia, serif; margin: 0 0 24px; letter-spacing: -.02em; }
+  h1 em { color: var(--gold); font-style: normal; }
+  .lead { font-size: 19px; line-height: 30px; color: var(--mut); max-width: 36rem; margin: 0 0 32px; }
   .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-  .note { margin-top: 14px; font-size: 13.5px; color: var(--mut); opacity: .85; }
-  .phone { position: relative; justify-self: center; width: min(330px, 80vw); aspect-ratio: 390 / 844; border-radius: 44px; padding: 10px; background: linear-gradient(160deg, #2b2b2f, #0d0d10); box-shadow: 0 40px 90px rgba(0, 0, 0, .6), inset 0 0 0 1.5px rgba(255, 255, 255, .08); transform: rotate(3deg); }
-  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 34px; display: block; background: #2a1014; }
-  .phone::after { content: ""; position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; border-radius: 999px; background: #0d0d10; }
-  .chipfloat { position: absolute; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; font: 800 14px/1 Inter, sans-serif; letter-spacing: -.02em; color: color-mix(in srgb, var(--c) 85%, #000); isolation: isolate;
+  .note { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--dim); max-width: 36rem; }
+  .gbtn { display: none; }   /* sign-in lives in the navigation as a quiet link */
+  .phone { position: relative; justify-self: center; width: min(320px, 80vw); aspect-ratio: 390 / 844; border-radius: 40px; padding: 8px; background: #0c0b0b; box-shadow: 0 32px 64px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 32px; display: block; background: #2a1014; }
+  .phone::after { content: ""; position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 88px; height: 24px; border-radius: 12px; background: #0c0b0b; }
+  /* two real clay chips resting beside the phone: the only material outside the product view */
+  .chipfloat { position: absolute; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font: 600 14px/1 Inter, sans-serif; color: color-mix(in srgb, var(--c) 85%, #000); font-variant-numeric: tabular-nums;
     background: radial-gradient(circle, #efe7d2 0 40%, #c9a75a 41% 44%, var(--c) 45% 66%, rgba(0, 0, 0, .25) 67% 68.5%, transparent 69.5%), repeating-conic-gradient(from -6deg, #e4dcc6 0 12deg, var(--c) 12deg 60deg);
-    border: 0; box-shadow: 0 10px 25px rgba(0, 0, 0, .45); animation: bob 5s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateY(-12px) rotate(10deg); } }
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 50%, #000), 0 12px 20px rgba(0, 0, 0, .45); }
+  /* the masked Ace: the product's character, said once, under the actions */
+  .heromasc { display: flex; align-items: flex-end; gap: 12px; margin-top: 32px; }
+  .heromasc svg { width: 88px; height: 104px; overflow: visible; flex: none; }
+  .heromasc .bub { max-width: 320px; margin-bottom: 48px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); font: 400 15px/22px Inter, sans-serif; position: relative; }
+  .heromasc .bub::before { content: ""; position: absolute; left: -6px; bottom: 16px; width: 10px; height: 10px; background: var(--card); border-left: 1px solid var(--line2); border-bottom: 1px solid var(--line2); transform: rotate(45deg); }
   /* sections */
-  section { padding: 56px 0; }
-  h2 { font: 400 clamp(34px, 4.4vw, 50px)/1.1 "Instrument Serif", Georgia, serif; margin: 0 0 10px; }
-  h2 em { color: var(--gold); }
-  .sub { color: var(--mut); max-width: 640px; margin: 0 0 30px; font-size: 17px; }
-  /* the masked Ace in the hero */
-  .heromasc { position: relative; display: flex; align-items: flex-end; gap: 6px; margin-top: 18px; z-index: 3; animation: mascIn .7s .4s cubic-bezier(.2, 1.3, .4, 1) both; }
-  .heromasc svg { width: 112px; height: 132px; overflow: visible; filter: drop-shadow(0 0 1.5px #f7f1e3) drop-shadow(0 0 12px rgba(255, 226, 160, .5)) drop-shadow(0 8px 12px rgba(0, 0, 0, .5)); }
-  .heromasc .bub { max-width: 300px; margin-bottom: 64px; padding: 10px 13px; border-radius: 14px; border: 2px solid #f0d48a; background: #f7f1e3; color: #2a0f0f; font: 600 13.5px/1.35 Inter, sans-serif; text-align: left; box-shadow: 0 10px 26px rgba(0, 0, 0, .45); position: relative; }
-  .heromasc .bub::before { content: ""; position: absolute; left: -8px; bottom: 16px; border: 8px solid transparent; border-right-color: #f0d48a; border-left: 0; }
-  @keyframes mascIn { from { transform: translateY(30px) scale(.7); opacity: 0; } }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .f { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-  .f .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: rgba(240, 212, 138, .1); margin-bottom: 12px; }
-  .devtag { display: inline-block; margin-bottom: 12px; padding: 5px 12px; border-radius: 99px; border: 1px solid rgba(240, 212, 138, .45); background: rgba(240, 212, 138, .08); color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
-  .devtag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6fd39a; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 0 rgba(111, 211, 154, .6); animation: pulse 2s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(111, 211, 154, 0); } 100% { box-shadow: 0 0 0 0 rgba(111, 211, 154, 0); } }
-  .f.road { position: relative; border-style: dashed; }
-  .f.road .soon { position: absolute; top: 16px; right: 16px; font-size: 11.5px; font-weight: 600; color: var(--gold); background: rgba(240, 212, 138, .1); padding: 3px 9px; border-radius: 99px; }
-  .gbtn { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 20px; border-radius: 12px; background: #fff; color: #1f1f1f; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .15s; }
-  .gbtn:hover { transform: translateY(-1px); }
-  .gpill { display: inline-flex; align-items: center; gap: 7px; background: #fff !important; color: #1f1f1f !important; border: 0 !important; font-weight: 600; }
-  .bmc { display: flex; align-items: center; gap: 22px; padding: 24px 28px; border-radius: 20px; border: 1px solid rgba(240, 212, 138, .35); background: linear-gradient(135deg, rgba(240, 212, 138, .10), rgba(240, 212, 138, .03)); }
-  .bmc-ic { flex: none; width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; font-size: 30px; background: rgba(255, 221, 0, .14); }
-  .bmc-tx { flex: 1; } .bmc-tx h3 { margin: 0 0 6px; font-size: 19px; color: #f4e5c4; } .bmc-tx p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
-  .bmc-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 12px; background: #ffdd00; color: #1f1a10; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); transition: transform .15s; }
-  .bmc-btn:hover { transform: translateY(-1px); }
-  #support { padding-top: 20px; }
-  .ytbox { position: relative; max-width: 760px; margin: 8px auto 22px; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); background: #000; }
+  section { padding: 96px 0; border-top: 1px solid var(--line); }
+  h2 { font: 400 clamp(36px, 4.4vw, 48px)/1.1 "Instrument Serif", Georgia, serif; margin: 0 0 12px; letter-spacing: -.02em; }
+  h2 em { font-style: normal; color: inherit; }
+  .sub { color: var(--mut); max-width: 40rem; margin: 0 0 48px; font-size: 17px; line-height: 28px; }
+  /* features: a calm three-column list, not nine boxes */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; }
+  .f { padding: 0; }
+  .f .ic { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; color: var(--mut); background: var(--raised); border: 1px solid var(--line); margin-bottom: 16px; }
+  .f h3 { margin: 0 0 8px; font: 500 17px/24px Inter; }
+  .f p { margin: 0; color: var(--mut); font-size: 15px; line-height: 24px; }
+  .devtag { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--mut); font: 500 14px Inter; }
+  .devtag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4cc38a; }
+  #roadmap .grid { gap: 16px; }
+  .f.road { position: relative; padding: 24px; border: 1px dashed var(--line2); border-radius: 16px; }
+  .f.road .soon { position: absolute; top: 24px; right: 24px; font: 400 12px/16px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--dim); }
+  .gpill { display: inline-flex; align-items: center; gap: 8px; }
+  /* support */
+  #support { padding: 48px 0 96px; border-top: 0; }
+  .bmc { display: flex; align-items: center; gap: 24px; padding: 24px; border-radius: 16px; border: 1px solid var(--line2); background: var(--card); }
+  .bmc-ic { flex: none; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: var(--mut); background: var(--raised); border: 1px solid var(--line); }
+  .bmc-ic .ico { width: 22px; height: 22px; }
+  .bmc-tx { flex: 1; } .bmc-tx h3 { margin: 0 0 4px; font: 500 18px/26px Inter; color: var(--ink); } .bmc-tx p { margin: 0; color: var(--mut); font-size: 15px; line-height: 24px; }
+  .bmc-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line2); color: var(--ink); font: 500 15px Inter; text-decoration: none; transition: border-color .15s var(--ease); }
+  .bmc-btn:hover { border-color: rgba(239, 231, 220, .28); }
+  /* video */
+  .ytbox { position: relative; max-width: 760px; margin: 0 auto 24px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line2); background: #000; }
   .ytbox iframe, .ytfacade { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .ytfacade { padding: 0; cursor: pointer; background: #000; }
-  .ytfacade img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: opacity .2s; }
+  .ytfacade img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: opacity .15s var(--ease); }
   .ytfacade:hover img { opacity: 1; }
-  .ytplay { position: absolute; left: 50%; top: 50%; width: 74px; height: 52px; margin: -26px 0 0 -37px; border-radius: 14px; background: #ff0033; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
-  .ytplay::after { content: ""; position: absolute; left: 30px; top: 15px; border-style: solid; border-width: 11px 0 11px 19px; border-color: transparent transparent transparent #fff; }
-  .f h3 { margin: 0 0 6px; font-size: 18px; }
-  .f p { margin: 0; color: var(--mut); font-size: 15px; }
-  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .shot { text-align: center; }
-  .shot .phone { transform: none; width: 100%; max-width: 300px; margin: 0 auto 14px; }
-  .shot b { display: block; font-size: 16px; }
-  .shot span { color: var(--mut); font-size: 14px; }
+  .ytplay { position: absolute; left: 50%; top: 50%; width: 72px; height: 52px; margin: -26px 0 0 -36px; border-radius: 12px; background: #ff0033; }
+  .ytplay::after { content: ""; position: absolute; left: 30px; top: 15px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; }
+  /* screenshots */
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .shot { text-align: left; }
+  .shot .phone { width: 100%; max-width: 280px; margin: 0 0 20px; }
+  .shot b { display: block; font: 500 16px/24px Inter; }
+  .shot span { color: var(--mut); font-size: 14px; line-height: 20px; }
+  /* three steps, numbered with the chip inlay (the signature) */
   .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .step { position: relative; padding: 22px 22px 22px 70px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
-  .step::before { counter-increment: s; content: counter(s); position: absolute; left: 20px; top: 20px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 400 22px "Instrument Serif", serif; background: var(--gold); color: #2a1a0c; }
-  .step h3 { margin: 0 0 4px; font-size: 17px; }
-  .step p { margin: 0; color: var(--mut); font-size: 15px; }
-  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
-  .faq summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-  .faq summary::after { content: "+"; color: var(--gold); font-size: 22px; line-height: 1; }
+  .step { position: relative; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 16px; border-radius: 50%; font: 600 15px/1 Inter; color: #5a1a22; font-variant-numeric: tabular-nums; background: radial-gradient(circle, #efe7d2 0 58%, #c9a75a 60% 66%, transparent 68%); box-shadow: 0 0 0 1px var(--line2); }
+  .step h3 { margin: 0 0 8px; font: 500 17px/24px Inter; }
+  .step p { margin: 0; color: var(--mut); font-size: 15px; line-height: 24px; }
+  /* questions */
+  .faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  .faq summary { cursor: pointer; font: 500 17px/24px Inter; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--dim); font-size: 20px; line-height: 24px; }
   .faq details[open] summary::after { content: "–"; }
-  .faq p { margin: 10px 0 0; color: var(--mut); }
-  .final { text-align: center; padding: 70px 20px; border-radius: 28px; background: radial-gradient(700px 300px at 50% 0%, #2f8a5f33, transparent), linear-gradient(180deg, #1f6a47, #134330); border: 1px solid rgba(240, 212, 138, .3); margin: 20px 0 60px; }
-  .final h2 { margin-bottom: 8px; }
-  .final p { color: #e7f3ea; margin: 0 0 24px; }
-  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--mut); font-size: 14px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
-  footer a { color: var(--mut); }
-  .rg { font-size: 13px; opacity: .8; width: 100%; }
+  .faq p { margin: 12px 0 0; color: var(--mut); font-size: 15px; line-height: 24px; max-width: 44rem; }
+  /* last call: the felt */
+  .final { text-align: center; padding: 80px 24px; border-radius: 20px; background: var(--felt); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 0 0 1px rgba(0, 0, 0, .25); margin: 32px 0 64px; }
+  .final h2 { margin-bottom: 12px; }
+  .final h2 em { color: inherit !important; }
+  .final p { color: #d7e7dc; margin: 0 0 32px; }
+  .final .btn.sec { background: var(--felt2); border-color: rgba(255, 255, 255, .16); color: #fff; }
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--dim); font-size: 14px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  footer a { color: var(--mut); text-decoration: none; } footer a:hover { color: var(--ink); }
+  .rg { font-size: 13px; line-height: 20px; width: 100%; }
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 10px; }
-    .lead { margin-left: auto; margin-right: auto; }
-    .ctas { justify-content: center; }
-    .phone { transform: none; }
+    .wrap { padding: 0 20px; } nav.top { gap: 8px; height: 64px; } .brand { font-size: 22px; white-space: nowrap; gap: 8px; } .brand img { width: 28px; height: 28px; } .crsel .ico { display: none; } .nbtn { padding: 0 12px; }
+    .hero { grid-template-columns: 1fr; gap: 48px; padding: 24px 0 64px; }
+    h1 { font-size: 44px; }
     .grid, .shots, .steps, #roadmap .grid { grid-template-columns: 1fr; }
-    .bmc { flex-direction: column; text-align: center; padding: 22px 18px; } .bmc-btn { width: 100%; justify-content: center; }
-    .shots { gap: 34px; }
+    .grid { gap: 32px; }
+    section { padding: 64px 0; }
+    .bmc { flex-direction: column; align-items: flex-start; } .bmc-btn { width: 100%; justify-content: center; }
+    .shot .phone { margin: 0 auto 16px; } .shot { text-align: center; }
     .chipfloat { display: none; }
-    .heromasc { justify-content: center; } .heromasc svg { width: 84px; height: 99px; } .heromasc .bub { max-width: 150px; font-size: 12.5px; margin-bottom: 52px; }
+    .heromasc svg { width: 72px; height: 85px; } .heromasc .bub { margin-bottom: 40px; font-size: 14px; }
     nav.top .hidem { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .chipfloat, .heromasc { animation: none; } html { scroll-behavior: auto; } }
+  @media (max-width: 400px) { .brand img { display: none; } .crsel select { max-width: 84px; text-overflow: ellipsis; } }
+  @media (prefers-reduced-motion: reduce) { .hero { animation: none; } html { scroll-behavior: auto; } }
 </style>
 <script src="/i18n.js?v=24"></script>
 <script src="/stats.js?v=3"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -369,31 +443,30 @@
     <nav class="top">
       <a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span>Casino <em>Robber</em></span></a>
       <span class="sp"></span>
-      <a class="pill hidem" href="#features" data-t="navF">Funkcie</a>
-      <a class="pill hidem" href="https://www.youtube.com/@CasinoRobberEU" data-umami-event="youtube" target="_blank" rel="noopener" data-t="navYt">▶ Videá</a>
-      <label class="crsel notr" title="Language"><span aria-hidden="true">🌐</span><select id="lang" data-langsel="" aria-label="Language"></select></label>
-      <a class="pill gpill hidem" href="/app/?signin" data-umami-event="signin_landing_nav"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg><span data-t="gIn">Prihlásiť sa cez Google</span></a>
-      <a class="pill" href="/app/" data-t="navPlay" style="background:linear-gradient(180deg,#ffe3a0,#d6a64a);color:#2a1a0c;border:0">Hrať</a>
+      <a class="nl hidem" href="#features" data-t="navF">Funkcie</a>
+      <a class="nl hidem" href="https://www.youtube.com/@CasinoRobberEU" data-umami-event="youtube" target="_blank" rel="noopener" data-t="navYt">Videá</a>
+      <label class="crsel notr" title="Language"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><select id="lang" data-langsel="" aria-label="Language"></select></label>
+      <a class="nl gpill hidem" href="/app/?signin" data-umami-event="signin_landing_nav"><svg class="gmark" viewBox="0 0 48 48" width="16" height="16" aria-hidden="true" style="flex:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg><span data-t="gIn">Prihlásiť sa cez Google</span></a>
+      <a class="nbtn" href="/app/" data-t="navPlay">Hrať</a>
     </nav>
 
     <header class="hero">
       <div>
         <span class="kicker" data-t="kicker">Bezplatný tréner blackjacku</span>
-        <h1 data-t="h1" data-html="">Žiadne hádanie.<br><em>Vykradni kasíno</em> matematikou.</h1>
+        <h1 data-t="h1" data-html="">Žiadne hádanie.<br><em>Vykradni kasíno</em> matematikou</h1>
         <p class="lead" data-t="lead">Nauč sa dokonalú základnú stratégiu lekciu po lekcii s maskovaným esom po boku, potom počítanie kariet, výšku stávok a odchýlky podľa countu. Každý ťah vysvetlený. Vo vrecku, aj offline.</p>
         <div class="ctas">
           <a class="btn pri" href="/app/" data-t="cta" data-umami-event="cta_play">Hrať hneď, zadarmo</a>
-          <button class="btn sec" type="button" data-install="" data-t="install">⬇ Nainštalovať aplikáciu</button>
+          <button class="btn sec" type="button" data-install=""><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg><span data-t="install">Nainštalovať aplikáciu</span></button>
         </div>
         <a class="gbtn" href="/app/?signin" data-umami-event="signin_landing"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg><span data-t="gIn">Prihlásiť sa cez Google</span></a>
         <div class="note" data-t="note">Registrácia nie je potrebná. Cez Google sa prihlás, len keď chceš mať štatistiky v cloude a miesto v rebríčku.</div>
         <div class="heromasc" aria-hidden="true"><svg viewBox="0 0 100 118" aria-hidden="true"><ellipse cx="50" cy="113" rx="22" ry="3.5" fill="rgba(0,0,0,.3)"></ellipse><g><path d="M41 96 L40 108" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M41 96 L40 108" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><path d="M59 96 L60 108" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M59 96 L60 108" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path></g><path d="M33 108 h9 a2 2 0 0 1 0 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"></path><path d="M58 108 h9 a2 2 0 0 1 1 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"></path><g transform="rotate(-4 50 56)"><rect x="22" y="14" width="56" height="84" rx="8" fill="#f7f1e3" stroke="#1d1a1c" stroke-width="2.4"></rect><rect x="26" y="18" width="48" height="76" rx="5" fill="none" stroke="#d9b45a" stroke-width="1.2"></rect><text x="29" y="30" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#1d1a1c">A</text><path d="M40 21 c-2.6 2.6 -3.5 3.5 -3.5 5.2 a2 2 0 0 0 3.5 .9 l-.9 2.6 h1.8 l-.9 -2.6 a2 2 0 0 0 3.5 -.9 c0 -1.7 -.9 -2.6 -3.5 -5.2z" fill="#1d1a1c"></path><path d="M50 72 c-6 6 -9 8 -9 12 a4.5 4.5 0 0 0 8 2 l-2 6 h6 l-2 -6 a4.5 4.5 0 0 0 8 -2 c0 -4 -3 -6 -9 -12z" fill="#1d1a1c"></path><g class="tie"><path d="M77 41 Q87 39 92 43 Q86 44 82 46 Z" fill="#1d1a1c"></path><path d="M77 45 Q86 47 89 54 Q84 51 79 49 Z" fill="#1d1a1c"></path></g><path d="M22 38 Q50 33 78 38 L78 49 Q66 52 58 47 Q50 44 42 47 Q34 52 22 49 Z" fill="#1d1a1c"></path><g class="eyes"><ellipse cx="38" cy="43.5" rx="6" ry="4.2" fill="#fff"></ellipse><ellipse cx="62" cy="43.5" rx="6" ry="4.2" fill="#fff"></ellipse><circle cx="39" cy="44" r="2.6" fill="#1d1a1c"></circle><circle cx="63" cy="44" r="2.6" fill="#1d1a1c"></circle><path d="M31 40.5 L45 42 M69 40.5 L55 42" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path></g><path d="M43 59 Q51 62 58 57" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"></path></g><g class="arm-l"><path d="M24 62 Q16 70 15 80" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M24 62 Q16 70 15 80" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><circle cx="15" cy="81" r="4.4" fill="#1d1a1c" stroke="#d9b45a" stroke-width="1.4"></circle></g><g class="arm-r"><path d="M76 60 Q86 56 94 50" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M76 60 Q86 56 94 50" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><circle cx="95" cy="49" r="4.4" fill="#1d1a1c" stroke="#d9b45a" stroke-width="1.4"></circle></g></svg><div class="bub" data-t="mascotHi">Otočíme šance, tentoraz prehrá kasíno.</div></div>
       </div>
       <div style="position:relative">
-        <div class="phone"><img id="heroimg" src="/shots/en-practice.png" alt="Casino Robber practice screen" width="390" height="844"></div>
-        <div class="chipfloat" style="--c:#a3262c;left:2%;top:12%">$5</div>
-        <div class="chipfloat" style="--c:#1d6b43;right:0;top:46%;animation-delay:-2s">$20</div>
-        <div class="chipfloat" style="--c:#1a1718;right:6%;bottom:10%;animation-delay:-3.5s;font-size:12px">$100</div>
+        <div class="phone" style="transform:rotate(2deg)"><img id="heroimg" src="/shots/en-practice.png" alt="Casino Robber practice screen" width="390" height="844"></div>
+        <div class="chipfloat" style="--c:#1d6b43;right:4%;bottom:14%">$20</div>
+        <div class="chipfloat" style="--c:#1a1718;right:10%;bottom:6%;font-size:12px">$100</div>
       </div>
     </header>
 
@@ -401,15 +474,15 @@
       <h2 data-t="fH" data-html="">Všetko, čo <em>počítač kariet</em> potrebuje</h2>
       <p class="sub" data-t="fSub">Od prvej ruky po počítanie topánky so 6 balíčkami, krok za krokom.</p>
       <div class="grid">
-        <div class="f"><div class="ic">🎯</div><h3 data-t="f1h">Dokonalá základná stratégia</h3><p data-t="f1p">Každá ruka sa kontroluje podľa tabuľky H17 so zrozumiteľným vysvetlením, prečo je správny ťah správny.</p></div>
-        <div class="f"><div class="ic">🎭</div><h3 data-t="f3h">Sprievodca po tvojom boku</h3><p data-t="f3p">Maskované eso ťa prevedie, ukáže, kam ťuknúť, keď sa zasekneš, a oslávi každú dokončenú lekciu.</p></div>
-        <div class="f"><div class="ic">📚</div><h3 data-t="f8h">Lekcie a pokrok</h3><p data-t="f8p">Šesť lekcií základnej stratégie, trojdielna úloha z počítania a zoznam odchýlok, všetko na jednej stránke pokroku.</p></div>
-        <div class="f"><div class="ic">🧠</div><h3 data-t="f2h">Počítanie kariet Hi-Lo</h3><p data-t="f2p">Karty prichádzajú po jednej; každých 10–30 sekúnd zadáš running count. Pomaly alebo rýchlo, so sériou na prekonanie.</p></div>
-        <div class="f"><div class="ic">💰</div><h3 data-t="f4h">Stávkové úlohy</h3><p data-t="f4p">Každé kolo dostaneš running count a počet zostávajúcich balíčkov. Vypočítaj true count, vsaď správne a potom odohraj ruku: oboje vysvetlím.</p></div>
-        <div class="f"><div class="ic">🔀</div><h3 data-t="f7h">Odchýlky, jedna po druhej</h3><p data-t="f7p">Nauč sa Illustrious 18 + Fab 4: každú nad aj pod jej indexom, s dôvodom, prečo sa ťah mení.</p></div>
-        <div class="f"><div class="ic">🏆</div><h3 data-t="f5h">Štatistiky a rebríček</h3><p data-t="f5p">Pozri sa, ktoré ruky kazíš, sleduj presnosť a bojuj o najdlhšiu sériu počítania.</p></div>
-        <div class="f"><div class="ic">🎰</div><h3 data-t="f9h">Skutočné kasínové pravidlá</h3><p data-t="f9p">6 balíčkov, krupiér berie na soft 17, neskoré vzdanie, zdvojenie po rozdelení, blackjack platí 3:2.</p></div>
-        <div class="f"><div class="ic">📱</div><h3 data-t="f6h">Funguje offline</h3><p data-t="f6p">Nainštaluj si ju do telefónu alebo počítača. Beží bez internetu a synchronizuje sa, keď budeš znova online.</p></div>
+        <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div><h3 data-t="f1h">Dokonalá základná stratégia</h3><p data-t="f1p">Každá ruka sa kontroluje podľa tabuľky H17 so zrozumiteľným vysvetlením, prečo je správny ťah správny.</p></div>
+        <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V7h-5a8 8 0 0 0-5 2 8 8 0 0 0-5-2H2Z"></path><path d="M6 11c1.5 0 3 .5 3 2-2 0-3 0-3-2Z"></path><path d="M18 11c-1.5 0-3 .5-3 2 2 0 3 0 3-2Z"></path></svg></div><h3 data-t="f3h">Sprievodca po tvojom boku</h3><p data-t="f3p">Maskované eso ťa prevedie, ukáže, kam ťuknúť, keď sa zasekneš, a oslávi každú dokončenú lekciu.</p></div>
+        <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div><h3 data-t="f8h">Lekcie a pokrok</h3><p data-t="f8p">Šesť lekcií základnej stratégie, trojdielna úloha z počítania a zoznam odchýlok, všetko na jednej stránke pokroku.</p></div>
+        <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16"></path><path d="M4 15h16"></path><path d="M10 3 8 21"></path><path d="M16 3l-2 18"></path></svg></div><h3 data-t="f2h">Počítanie kariet Hi-Lo</h3><p data-t="f2p">Karty prichádzajú po jednej; každých 10–30 sekúnd zadáš running count. Pomaly alebo rýchlo, so sériou na prekonanie.</p></div>
+        <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path><path d="M7 6h1v4"></path><path d="m16.71 13.88.7.71-2.82 2.82"></path></svg></div><h3 data-t="f4h">Stávkové úlohy</h3><p data-t="f4p">Každé kolo dostaneš running count a počet zostávajúcich balíčkov. Vypočítaj true count, vsaď správne a potom odohraj ruku: oboje vysvetlím.</p></div>
+        <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v12"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg></div><h3 data-t="f7h">Odchýlky, jedna po druhej</h3><p data-t="f7p">Nauč sa Illustrious 18 + Fab 4: každú nad aj pod jej indexom, s dôvodom, prečo sa ťah mení.</p></div>
+        <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></div><h3 data-t="f5h">Štatistiky a rebríček</h3><p data-t="f5p">Pozri sa, ktoré ruky kazíš, sleduj presnosť a bojuj o najdlhšiu sériu počítania.</p></div>
+        <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg></div><h3 data-t="f9h">Skutočné kasínové pravidlá</h3><p data-t="f9p">6 balíčkov, krupiér berie na soft 17, neskoré vzdanie, zdvojenie po rozdelení, blackjack platí 3:2.</p></div>
+        <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg></div><h3 data-t="f6h">Funguje offline</h3><p data-t="f6p">Nainštaluj si ju do telefónu alebo počítača. Beží bez internetu a synchronizuje sa, keď budeš znova online.</p></div>
       </div>
     </section>
 
@@ -438,9 +511,9 @@
       <h2 data-t="dH" data-html="">Čo <em>príde ďalej</em></h2>
       <p class="sub" data-t="dSub">Casino Robber sa neustále vyvíja. Tieto funkcie sú na ceste a aplikácia zostáva zadarmo.</p>
       <div class="grid">
-        <div class="f road"><span class="soon" data-t="soon">Čoskoro</span><div class="ic">🃏</div><h3 data-t="d2h">Počítanie pri skutočnom stole</h3><p data-t="d2p">Traja hráči a krupiér, rozdávané v poradí kasína: počítaj každú kartu, ktorú vidíš.</p></div>
-        <div class="f road"><span class="soon" data-t="soon">Čoskoro</span><div class="ic">🎰</div><h3 data-t="d5h">Režim kasína</h3><p data-t="d5p">Plný stôl s botmi, stávkami, poistením a kontrolou countu, ako skutočná topánka od začiatku do konca.</p></div>
-        <div class="f road"><span class="soon" data-t="soon">Čoskoro</span><div class="ic">👥</div><h3 data-t="d6h">Online stôl</h3><p data-t="d6p">Sadni si s priateľmi k jednému stolu a hrajte spolu z rôznych miest.</p></div>
+        <div class="f road"><span class="soon" data-t="soon">Čoskoro</span><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></div><h3 data-t="d2h">Počítanie pri skutočnom stole</h3><p data-t="d2p">Traja hráči a krupiér, rozdávané v poradí kasína: počítaj každú kartu, ktorú vidíš.</p></div>
+        <div class="f road"><span class="soon" data-t="soon">Čoskoro</span><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg></div><h3 data-t="d5h">Režim kasína</h3><p data-t="d5p">Plný stôl s botmi, stávkami, poistením a kontrolou countu, ako skutočná topánka od začiatku do konca.</p></div>
+        <div class="f road"><span class="soon" data-t="soon">Čoskoro</span><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div><h3 data-t="d6h">Online stôl</h3><p data-t="d6p">Sadni si s priateľmi k jednému stolu a hrajte spolu z rôznych miest.</p></div>
       </div>
     </section>
 
@@ -453,17 +526,17 @@
           <span class="ytplay" aria-hidden="true"></span>
         </button>
       </div>
-      <div class="ctas" style="justify-content:center"><a class="btn pri" href="https://www.youtube.com/@CasinoRobberEU" data-umami-event="youtube" target="_blank" rel="noopener" data-t="ytBtn">▶ Pozerať na YouTube</a></div>
+      <div class="ctas" style="justify-content:center"><a class="btn pri" href="https://www.youtube.com/@CasinoRobberEU" data-umami-event="youtube" target="_blank" rel="noopener" data-t="ytBtn">Pozerať na YouTube</a></div>
     </section>
 
     <section id="support">
       <div class="bmc">
-        <div class="bmc-ic" aria-hidden="true">☕</div>
+        <div class="bmc-ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg></div>
         <div class="bmc-tx">
           <h3 data-t="supH">Páči sa ti Casino Robber?</h3>
           <p data-t="supP">Aplikácia je zadarmo a zostane zadarmo: žiadne reklamy, žiadne predplatné. Ak ti pomohla, môžeš vývoj podporiť kávou. Úplne dobrovoľne.</p>
         </div>
-        <a class="bmc-btn" href="https://buy.stripe.com/3cIfZjctVcUrcKm2NB9AA00" target="_blank" rel="noopener" data-umami-event="support_click" data-t="supBtn">☕ Kúp mi kávu</a>
+        <a class="bmc-btn" href="https://buy.stripe.com/3cIfZjctVcUrcKm2NB9AA00" target="_blank" rel="noopener" data-umami-event="support_click" data-t="supBtn">Kúp mi kávu</a>
       </div>
     </section>
 
@@ -477,11 +550,11 @@
     </section>
 
     <div class="final">
-      <h2 data-t="cH" data-html="">Pripravený <em style="color:#ffe3a0">vykradnúť kasíno?</em></h2>
+      <h2 data-t="cH" data-html="">Pripravený <em>vykradnúť kasíno?</em></h2>
       <p data-t="cP">Začni jednou rukou. Trvá to desať sekúnd.</p>
       <div class="ctas" style="justify-content:center">
         <a class="btn pri" href="/app/" data-t="cta" data-umami-event="cta_play">Hrať hneď, zadarmo</a>
-        <button class="btn sec" type="button" data-install="" data-t="install" style="color:#fff">⬇ Nainštalovať aplikáciu</button>
+        <button class="btn sec" type="button" data-install=""><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg><span data-t="install">Nainštalovať aplikáciu</span></button>
       </div>
     </div>
 
