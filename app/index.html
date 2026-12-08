@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=27"></script>
+<script src="/i18n.js?v=28"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -725,6 +725,8 @@
   .hbtns .pill:hover { color: var(--u-ink); }
   .hbtns .pill[hidden] { display: none; }
   .hbtns .ytbtn { text-decoration: none; }
+  .shopbtn .soon { font-size: .68em; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 99px; background: rgba(226, 196, 124, .18); color: #e2c47c; margin-left: 2px; }
+  @media (max-width: 520px) { .shopbtn .shl { display: none; } }
   .hbtns .crinst { color: var(--u-ink); background: var(--u-raised); }
   .crsel { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; border: 1px solid var(--u-line2); background: transparent; border-radius: 8px; padding: 0 8px 0 10px; color: var(--u-mut); font: 500 13px Inter, system-ui, sans-serif; cursor: pointer; transition: border-color .15s var(--u-ease); }
   .crsel select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: var(--u-ink); font: inherit; padding: 0 16px 0 0; cursor: pointer; outline: none; }
@@ -877,6 +879,7 @@
     <a href="/" id="back" class="crhome" title="Casino Robber home">← Home</a>
     <span class="who" id="who" hidden><span id="whoname"></span> · <button type="button" id="signout">Sign out</button></span>
     <span class="hbtns">
+      <button class="pill shopbtn" id="shopbtn" type="button" data-umami-event="shop_soon"><span aria-hidden="true">🛒</span> <span class="shl">Shop</span> <span class="soon">Soon</span></button>
       <button class="pill crinst" id="crinst" type="button" hidden>⬇ Install app</button>
       <button class="pill fsbtn" id="fsbtn" type="button" hidden title="Full screen (F)">⛶ Full screen</button>
       <a class="pill ytbtn notr" href="https://www.youtube.com/@CasinoRobberEU" data-umami-event="youtube_app" target="_blank" rel="noopener" title="Casino Robber EU on YouTube"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>YouTube</a>
@@ -3737,7 +3740,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 67;
+  var BUILD = 68;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
@@ -3789,6 +3792,7 @@
     if (ph && n.parentNode !== hd) hd.appendChild(n);
     else if (!ph && n.parentNode === hd) $("table").parentNode.insertBefore(n, $("table"));
   }
+  $("shopbtn").onclick = function () { msg("Shop: coming soon! Here you'll spend the chips you win at the table."); };   /* placeholder until the shop opens (owner) */
   placeLock(); window.addEventListener("resize", placeLock);
   if (window.ResizeObserver) new ResizeObserver(sizeCards).observe($("table")); else window.addEventListener("resize", sizeCards);
 
