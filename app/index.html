@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=21"></script>
+<script src="/i18n.js?v=22"></script>
 <script src="/stats.js?v=2"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -650,7 +650,7 @@
   body:not(.in) .app { display: none; } body.in .lock { display: none; }
   /* ---------- mascot: the masked Ace ---------- */
   .masc { display: inline-block; width: 64px; height: 76px; flex: none; transform-origin: 50% 100%; }
-  .masc svg { width: 100%; height: 100%; overflow: visible; }
+  .masc svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 1.5px #f7f1e3) drop-shadow(0 0 10px rgba(255, 226, 160, .55)) drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
   .masc.pop { animation: mascPop .5s cubic-bezier(.2, 1.3, .4, 1) both, mascBob 4s .6s ease-in-out infinite; }
   .masc .eyes { transform-origin: 50px 45px; animation: mascBlink 4.2s 1.2s infinite; }
   .masc .arm-r { transform-origin: 76px 60px; } .masc .arm-l { transform-origin: 24px 60px; }
@@ -671,8 +671,10 @@
   /* idle helper: after a few seconds without input the mascot points at what to tap */
   .mhint { position: fixed; z-index: 55; display: flex; align-items: flex-end; gap: 6px; pointer-events: none; animation: viewin .35s ease-out; }
   .mhint[hidden] { display: none; }
-  .mhint .masc { width: 58px; height: 69px; }
-  .mhint .bub { position: relative; max-width: 230px; margin-bottom: 26px; padding: 9px 12px; border-radius: 14px; background: #f7f1e3; color: #2a0f0f; font: 600 13px/1.35 Inter, sans-serif; box-shadow: 0 10px 26px rgba(0, 0, 0, .4); }
+  .mhint .masc { width: 84px; height: 100px; }
+  .mhint::before { content: ""; position: absolute; left: -14px; bottom: -10px; width: 112px; height: 112px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 226, 160, .35), rgba(255, 226, 160, 0) 70%); z-index: -1; }
+  @media (min-width: 900px) { .mhint .masc { width: 100px; height: 119px; } .mhint .bub { font-size: 14.5px; max-width: 260px; } }
+  .mhint .bub { position: relative; max-width: 230px; margin-bottom: 34px; border: 2px solid #f0d48a; padding: 9px 12px; border-radius: 14px; background: #f7f1e3; color: #2a0f0f; font: 600 13px/1.35 Inter, sans-serif; box-shadow: 0 10px 26px rgba(0, 0, 0, .4); }
   .mhint .bub::before { content: ""; position: absolute; left: -6px; bottom: 12px; border: 7px solid transparent; border-right-color: #f7f1e3; border-left: 0; }
   .mhint .arr { position: absolute; width: 0; height: 0; border: 9px solid transparent; border-top: 12px solid #f0d48a; border-bottom: 0; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); animation: hintArr .8s ease-in-out infinite alternate; }
   .mhint.below .arr { border-top: 0; border-bottom: 12px solid #f0d48a; animation-name: hintArrUp; }
@@ -3346,7 +3348,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 39;
+  var BUILD = 40;
   $("build").textContent = "v" + BUILD;
   function checkUpdate() {
     if (navigator.onLine === false) return;
