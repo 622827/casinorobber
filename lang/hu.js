@@ -324,6 +324,16 @@
     "A full deck always adds up to 0, so 1–3 cards are secretly taken out first: the count you give at the end is the opposite of theirs.": "Egy teljes pakli countja mindig 0, ezért előtte 1–3 lapot titokban kiveszünk: a végén megadott count ezeknek az ellentettje.",
     "Tap the card or press Space for the next one.": "Koppints a lapra, vagy nyomd meg a szóközt a következőért.",
     "Lesson complete! 🎉": "Lecke teljesítve! 🎉",
+    "From now on you bet in Practice too: before every round, set your bet from the count. I'll check every bet.": "Mostantól a Gyakorlásban tétekkel is játszol: minden kör előtt a count alapján rakd meg a tétet. Minden tétedet értékelem.",
+    "How much should I bet?": "Mekkora tétet rakjak?",
+    "Round summary:": "Összefoglaló:",
+    "✓ Play: every decision right.": "✓ Játék: minden döntés jó volt.",
+    "✗ Play: there was a mistake, see the hint above.": "✗ Játék: volt egy hiba, lásd a fenti tippet.",
+    "From TC +2 you have the edge, so the bet goes up with the true count.": "TC +2-től te vagy előnyben, ezért a tét a true counttal együtt nő.",
+    "At TC +1 or lower the house still has the edge, so bet the minimum.": "TC +1-nél vagy alatta még a kaszinó van előnyben, ezért a minimumot tedd.",
+    "Puzzle": "Feladvány",
+    "🔒 Unlocks when you complete the count task: Count drill 5 right in a row, True count & bet 10 right in a row and 10 right bets in a row in Practice (All).": "🔒 Akkor nyílik meg, ha teljesíted a számolási feladatot: Lapszámolás 5 helyes egymás után, True count és tét 10 helyes egymás után, és 10 helyes tét egymás után a Gyakorlásban (Mind).",
+
     "Count task complete! The deviations are unlocked. 🎉": "Számolási feladat teljesítve! Feloldva: az eltérések. 🎉",
     "Count task (unlocks the deviations):": "Számolási feladat (ezzel nyílnak meg az eltérések):",
     "You've mastered basic strategy! 🎉": "Az alapstratégiát már nagyon jól tudod! 🎉",
@@ -347,6 +357,7 @@
     "1 shoe played in Practice · All": "1 lejátszott cipő a Gyakorlás · Mind módban"
     };
   var TPL = {
+    ctPb: "Gyakorlás (Mind): 10 helyes tét egymás után ({1}/10)", scnAsk: "Új feladvány: running count {1}, {2} pakli van hátra. Mekkora a tét?", scnCalc: "{1} ÷ {2} hátralévő pakli = TC {3} → ${4} a tét.", lock3b: "🔒 Teljesítsd a számolási feladatot, és feloldódnak az eltérések: {1}/3 kész.",
     ctRun: "Lapszámolás: 5 helyes egymás után ({1}/5)", ctTc: "True count és tét: 10 helyes egymás után ({1}/10)", lock3: "🔒 Teljesítsd a számolási feladatot a Számolás fülön, és feloldódnak az eltérések: {1}/2 kész.", ctProg: "Számolási feladat: {1}/10 egymás után",
     deckBest: "Rekord: {1} mp",
     nowStage: "Most: {T1}",
@@ -438,6 +449,7 @@
       devHead: "<th>Kéz</th><th>Eltérés</th><th>Különben</th>"
     },
     info: {
+      bets: ["Tétek és a count", "<p>Mostantól a Gyakorlás (Mind) valódi 6 paklis cipőből oszt, és <b>minden kör előtt tétet raksz</b>. A helyes tét a counttól függ, és minden tétedet értékelem.</p><h4>Running count és true count</h4><ul><li><b>Running count (RC):</b> a keverés óta látott összes lap Hi-Lo összege: 2–6 = +1, 7–9 = 0, 10–A = −1.</li><li><b>True count (TC):</b> a running count a cipőben maradt paklikra elosztva. <b>TC = RC ÷ hátralévő paklik</b>, lefelé kerekítve. A hátralévő paklikat a kidobott lapok tartójából becsülöd meg.</li><li>Miért fontos: +6 hat hátralévő paklinál csak paklinként +1, vagyis alig több nagy lap. +6 egy hátralévő paklinál paklinként +6, ez már nagy többlet. <b>A tét mindig a true countot követi.</b></li></ul><h4>Mekkora tétet rakj?</h4><table><tr><th>True count</th><th>Tét</th><th>Előnyöd (kb.)</th></tr><tr><td>+1 vagy kevesebb</td><td><b>$5</b></td><td>−0.5% – 0%</td></tr><tr><td>+2</td><td><b>$10</b></td><td>+0.5%</td></tr><tr><td>+3</td><td><b>$20</b></td><td>+1%</td></tr><tr><td>+4</td><td><b>$50</b></td><td>+1.5%</td></tr><tr><td>+5 vagy több</td><td><b>$100</b></td><td>+2%</td></tr></table><p>A cipő elején a kaszinónak kb. 0,5% az előnye. A true count minden +1-e kb. 0,5%-ot hoz át hozzád, így nagyjából TC +2-től te vagy előnyben: ilyenkor emeled a tétet. TC +1-nél vagy alatta, illetve negatív countnál a minimumot tedd.</p><h4>Példa</h4><p>RC +9 és kb. 3 pakli van hátra: 9 ÷ 3 = TC +3, tehát $20 a tét. RC +9 és 6 pakli van hátra: TC +1, tehát csak $5.</p><h4>Hogyan értékelem?</h4><ul><li>Minden tét után látod, jó volt-e, és mennyit kért volna a count.</li><li>A „Count: be” kiírja az RC-t és a TC-t, amíg tanulsz. Kapcsold ki, és fejben vezesd a countot: ez az igazi tudás.</li><li>Számolási feladat: 10 helyes tét egymás után a Gyakorlásban (Mind).</li></ul>"],
       run: ["Hogyan működik a lapszámolás?", "<p>Szia! Itt egy 6 paklis cipőből fogsz lapokat látni, egyesével, mint a kaszinóban. A Hi-Lo rendszerrel fejben adod össze őket: ez a <b>running count</b>.</p>{HL_T}<h4>Így működik</h4><ul><li>Nyomd meg az Indítást: jönnek a lapok. Tanuláshoz válaszd a Lassút, ha már megy, a Gyorsat.</li><li>10–30 másodpercenként megállnak a lapok, és megkérdezem a running countot. A − / + gombokkal add meg.</li><li>Ha jó: ügyes vagy, nő a sorozatod. Ha nem: kiírom az eltérést, és a helyes countról folytatod.</li><li>Ha a cipőt megkeverik, a count újra 0-ról indul.</li></ul><h4>Ranglista</h4><p>A leghosszabb helyes sorozatod és a leghosszabb hibátlan számolási időd felkerül a ranglistára.</p>"],
 
       deck: ["Pakli gyakorlat", "<p>Az alap számolási gyakorlat: egy paklit kapsz lapról lapra, és vezeted a <b>running countot</b>.</p>{HL_T}" +

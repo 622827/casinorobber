@@ -280,6 +280,9 @@
   @keyframes chipgrow { 0% { transform: scale(.4) translateY(-30px); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } }
   .locknote { display: block; width: 100%; margin: -6px 0 10px; padding: 7px 12px; border-radius: 10px; border: 1px dashed rgba(240, 212, 138, .45); background: rgba(240, 212, 138, .07); color: #f0d48a; font: 500 12.5px/1.35 Inter, sans-serif; text-align: left; cursor: pointer; }
   .locknote[hidden], #pgchip[hidden], .ctask[hidden] { display: none; }
+  .betlink { border: 0; background: none; padding: 0; color: #f0d48a; font: inherit; text-decoration: underline; cursor: pointer; }
+  .rsum { display: grid; gap: 3px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); text-align: left; font-size: .92em; animation: celeItem .4s cubic-bezier(.2, 1.3, .4, 1) both; }
+  .rsum i { font-style: normal; } .rsum .ok { color: #6fd39a; } .rsum .no { color: #f29a8a; } .rsum .why { opacity: .85; }
   .ctask { margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; border: 1px dashed rgba(240, 212, 138, .5); background: rgba(240, 212, 138, .07); color: #f0d48a; font: 500 12.5px/1.4 Inter, sans-serif; animation: viewin .3s ease-out; }
   .ctask > b { display: block; margin-bottom: 4px; font-weight: 600; }
   .cttask { display: grid; gap: 6px; margin: 0 auto 14px; max-width: 360px; text-align: left; }
@@ -1151,14 +1154,15 @@
   function CTK() { var c = S.ctask || (S.ctask = {}); c.tc = c.tc || 0; c.tcBest = c.tcBest || 0; return c; }
   function ctRun() { return Math.min(5, (CS().run.streak) || 0); }
   function ctTc() { return Math.min(10, CTK().tcBest); }
-  function countDone() { return ctRun() >= 5 && ctTc() >= 10; }
+  function ctPb() { return Math.min(10, CTK().pbBest || 0); }
+  function countDone() { return ctRun() >= 5 && ctTc() >= 10 && ctPb() >= 10; }
   function ctCheck() {   /* after every count answer: step 2 → 3 when the task is complete */
     var was = S.unl || 0; ctBanner(); if (was !== 1 || !countDone()) return;
     phase(); save(); cLocks(); lockNote(); window.crTrack && crTrack("unlock", { step: 3 });
     setTimeout(function () { msg("Count task complete! The deviations are unlocked. 🎉"); confetti(1); }, 500);
   }
   function ctItems(box) {   /* the two task lines with ✓ / progress */
-    [[ctRun(), 5, "Count drill: 5 right in a row (" + ctRun() + "/5)"], [ctTc(), 10, "True count & bet: 10 right in a row (" + ctTc() + "/10)"]].forEach(function (x) {
+    [[ctRun(), 5, "Count drill: 5 right in a row (" + ctRun() + "/5)"], [ctTc(), 10, "True count & bet: 10 right in a row (" + ctTc() + "/10)"], [ctPb(), 10, "Practice (All): 10 right bets in a row (" + ctPb() + "/10)"]].forEach(function (x) {
       var r = el("div", "ctitem" + (x[0] >= x[1] ? " ok" : "")); r.appendChild(el("i", "", x[0] >= x[1] ? "✓" : "")); r.appendChild(el("span", "", x[2])); box.appendChild(r); });
   }
   function ctBanner() {   /* task box on top of the Count tab while step 2 is open */
@@ -1179,7 +1183,8 @@
     var go = el("button", "btnnext"); go.type = "button"; go.appendChild(el("span", "", "To the Count tab →")); go.appendChild(el("small", "", "When you complete it, the deviations unlock."));
     go.onclick = function (ev) { pressFx(go, ev, function () { celeClose(); window.crTrack && crTrack("count_intro_go"); goCount("run"); setTimeout(function () { offerSignIn(true); }, 4000); }); };
     b.appendChild(go);
-    b.appendChild(el("p", "subnote", "Practice stays open: from now on it deals from a real shoe, with bets and the count."));
+    b.appendChild(el("p", "subnote", "From now on you bet in Practice too: before every round, set your bet from the count. I'll check every bet."));
+    var ls = el("button", "later", "How much should I bet?"); ls.type = "button"; ls.onclick = function () { showInfo("bets"); }; b.appendChild(ls);
     var st = el("button", "later", "Not now"); st.type = "button"; st.onclick = function () { celeClose(); setTimeout(function () { offerSignIn(true); }, 600); }; b.appendChild(st);
     $("iok").hidden = true; $("isheet").hidden = false; $("isheet").querySelector(".sheetbox").scrollTop = 0; confetti(1);
   }
@@ -1195,7 +1200,7 @@
     var n = $("locknote"); if (!n) return; var ph = phase();
     if (mode !== "play" || ph === 2) { n.hidden = true; return; }
     var d = doneIn(LV()); n.hidden = false;
-    n.textContent = ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 Complete the count task in the Count tab and the deviations unlock: " + ((ctRun() >= 5 ? 1 : 0) + (ctTc() >= 10 ? 1 : 0)) + "/2 done.";
+    n.textContent = ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 Complete the count task in the Count tab and the deviations unlock: " + ((ctRun() >= 5 ? 1 : 0) + (ctTc() >= 10 ? 1 : 0) + (ctPb() >= 10 ? 1 : 0)) + "/3 done.";
     var st = !PG && filter === "all" && ph === 0 ? stageOf(LV()) : null;
     if (st) { n.appendChild(document.createTextNode(" ")); n.appendChild(el("b", "", "Now: " + st[1])); }
   }
@@ -1301,12 +1306,14 @@
     msg(S.shoeCurN ? "Shoe finished: " + (r >= 0 ? "+" : "−") + "$" + Math.abs(r) + ". New shoe, count at 0." : "Shuffle! New 6-deck shoe, the count starts at 0.");
   }
   function pShoe() { shoeStart(); PS.shoe = shoe(6); PS.shoe.pop(); /* burn card */ PS.rc = 0; pHud(); }
-  function pSee(c) { if (cur && cur.shoe || PS.dealing) { PS.rc += HL(c); pHud(); } return c; }   /* count every card that is shown face up */
+  function pSee(c) { if (PS.scn) return c; if (cur && cur.shoe || PS.dealing) { PS.rc += HL(c); pHud(); } return c; }   /* count every card that is shown face up */
   function pHud() {
     var h = $("pcount"); if (!h) return;
     if (filter !== "all" || phase() === 0) { h.hidden = true; $("cntbtn").hidden = true; $("table").classList.remove("hascount"); return; }
     $("table").classList.add("hascount");
     var left = Math.max(.5, Math.round(PS.shoe.length / 26) / 2), tc = Math.floor((PS.rc || 0) / left);
+    if (PS.scn && scnOn()) { $("cntbtn").hidden = false; h.hidden = false;   /* the puzzle's running count and decks left are always shown, the TC only with Count: on */
+      h.innerHTML = "Puzzle · RC <b>" + signed(PS.scn.rc) + "</b>" + (hideCnt ? "" : " · TC <b>" + signed(PS.scn.tc) + "</b>") + " · " + PS.scn.left + " decks left" + (cur && cur.stake && !PS.betting ? " · Bet <b>$" + totalStake() + "</b>" : ""); return; }
     $("cntbtn").hidden = false;
     h.hidden = false; h.innerHTML = (hideCnt ? "" : "RC <b>" + signed(PS.rc || 0) + "</b> · TC <b>" + signed(tc) + "</b> · ") + left + " decks left" + (cur && cur.stake && !PS.betting ? " · Bet <b>$" + totalStake() + "</b>" : "") + (S.shoeCurN ? " · Shoe <b>" + ((S.shoeCur || 0) >= 0 ? "+" : "−") + "$" + Math.abs(S.shoeCur || 0) + "</b>" : "");
   }
@@ -1317,10 +1324,19 @@
   }
   function pBetFor(tc) { return tc <= 1 ? 5 : tc === 2 ? 10 : tc === 3 ? 20 : tc === 4 ? 50 : 100; }
   var PSTAKES = [[5, "#c9545a"], [10, "#4a86c9"], [20, "#3fa877"], [50, "#e08a2e"], [100, "#1d1a1c"]];
+  /* step 2 bet puzzle: a fresh running count + decks left for every round, so the bets are varied; the cards don't change it */
+  function scnOn() { return mode === "play" && filter === "all" && phase() === 1; }
+  function newScn() {
+    var left = 0.5 * (2 + rnd(10)), r = Math.random(), tc = r < .3 ? -3 + rnd(4) : r < .5 ? 1 + rnd(2) : 2 + rnd(6);   /* ~70% of puzzles at TC +1..+7 */
+    var rc = Math.round(tc * left + Math.random() * left * .95 - (tc < 0 ? left * .95 : 0));
+    if (Math.floor(rc / left) !== tc) rc = Math.ceil(tc * left);
+    PS.scn = { rc: rc, left: left, tc: Math.floor(rc / left) }; PS.rc = rc;
+  }
   function askBet() {          /* All mode: pick the stake before every round */
     gen++; timers.forEach(clearTimeout); timers = []; stopTimer();
     $("acts").classList.add("hide"); $("next").hidden = true;
-    if (!PS.shoe.length) pShoe(); else if (PS.shoe.length <= PS.cut) { finishShoe(); pShoe(); }   /* shuffle before the bet, so the bet sees the new count */
+    if (scnOn()) { if (PS.shoe.length < 40) { PS.shoe = shoe(6); } newScn(); }
+    else { if (PS.scn) { PS.scn = null; pShoe(); } if (!PS.shoe.length) pShoe(); else if (PS.shoe.length <= PS.cut) { finishShoe(); pShoe(); } }   /* shuffle before the bet, so the bet sees the new count */
     pHud();
     var box = $("pbet"); box.textContent = ""; box.hidden = false;
     PSTAKES.forEach(function (c, k) {
@@ -1328,14 +1344,19 @@
       x.onclick = function () {
         box.hidden = true; PS.stake = c[0];
         var tc = pTC(), want = pBetFor(tc), right = c[0] === want; cRec("bet", right);
+        if (PS.scn) { var q = CTK(); q.pb = right ? (q.pb || 0) + 1 : 0; q.pbBest = Math.max(q.pbBest || 0, q.pb); save(); ctCheck(); lockNote(); window.crTrack && crTrack("bet_puzzle", { ok: right ? "yes" : "no" }); }
         PS.betFb = { ok: right, head: right ? "Bet $" + c[0] + ": right for TC " + signed(tc) + "." : "TC " + signed(tc) + ": the count says bet $" + want + ", you bet $" + c[0] + ".",
-          why: "Bet ramp: TC +1 or less → $5 · +2 → $10 · +3 → $20 · +4 → $50 · +5 or more → $100. The house has about a 0.5% edge at TC 0, and every +1 of true count moves roughly 0.5% to you, so bet big only when the shoe is rich in 10s and aces." };
+          why: "Bet ramp: TC +1 or less → $5 · +2 → $10 · +3 → $20 · +4 → $50 · +5 or more → $100. The house has about a 0.5% edge at TC 0, and every +1 of true count moves roughly 0.5% to you, so bet big only when the shoe is rich in 10s and aces.",
+          calc: PS.scn ? signed(PS.scn.rc) + " ÷ " + PS.scn.left + " decks left = TC " + signed(tc) + " → bet $" + want + "." : "" };
         buzz(right ? 10 : [30, 40, 30]); deal();
       };
       box.appendChild(x);
     });
-    var fb = $("fb"); fb.className = "fb idle"; fb.style.fontSize = ""; fb.textContent = "Place your bet for the next round.";
+    var fb = $("fb"); fb.className = "fb idle"; fb.style.fontSize = "";
+    fb.textContent = PS.scn ? "New puzzle: running count " + signed(PS.scn.rc) + ", " + PS.scn.left + " decks left. Your bet?" : "Place your bet for the next round.";
+    if (PS.scn) { var hl = el("button", "betlink", "How much should I bet?"); hl.type = "button"; hl.onclick = function () { showInfo("bets"); }; fb.appendChild(document.createTextNode(" ")); fb.appendChild(hl); }
     PS.betting = true;
+    if (PS.scn && !S.betSeen) { S.betSeen = 1; save(); setTimeout(function () { if ($("isheet").hidden) showInfo("bets"); }, 400); }
   }
   function deal() {
     var ph = phase(); lockNote();
@@ -1374,7 +1395,7 @@
     var u = val(d);
     if (!useShoe) { do { hole = card(); } while ((u === 11 && val(hole) === 10) || (u === 10 && val(hole) === 11)); }
     var betFb = PS.betFb; PS.betFb = null;
-    cur = { betFb: mode === "play" && useShoe ? betFb : null, d: d, u: u, hole: hole, shoe: useShoe, stake: mode === "play" && useShoe ? PS.stake : 0, hands: [{ cards: p, done: false }], idx: 0, over: false, locked: true, allRight: true };
+    cur = { scn: useShoe && PS.scn ? PS.scn : null, betFb: mode === "play" && useShoe ? betFb : null, d: d, u: u, hole: hole, shoe: useShoe, stake: mode === "play" && useShoe ? PS.stake : 0, hands: [{ cards: p, done: false }], idx: 0, over: false, locked: true, allRight: true };
     pHud();
     cur.pBJ = useShoe && isBJ2(p); cur.dBJ = useShoe && (u === 11 || u === 10) && isBJ2([d, hole]);
     paint();
@@ -1461,7 +1482,7 @@
     return { a: a, key: key, why: why(key, cur.u) + (note ? " " + note : ""), rs: note && a === "H" && key === "H16" ? "Without surrender, hitting 16 against a strong card loses less than standing: standing only wins if the dealer busts." : reason(key, cur.u) };
   }
   /* Practice: basic strategy; in All mode (real shoe) the true count can override it (Illustrious 18 + Fab 4) */
-  function pTC() { var left = Math.max(.5, Math.round(PS.shoe.length / 26) / 2); return Math.floor((PS.rc || 0) / left); }
+  function pTC() { if (PS.scn) return PS.scn.tc; var left = Math.max(.5, Math.round(PS.shoe.length / 26) / 2); return Math.floor((PS.rc || 0) / left); }
   function bestFor(h) {
     var base = basicFor(h);
     if (!cur.shoe || !base.key || phase() < 2) return base;
@@ -1643,7 +1664,7 @@
       h.res = el("div", "res " + cls, txt); h.ph.appendChild(h.res);
     });
     sess.units += net; S.units = (S.units || 0) + net; S.rounds = (S.rounds || 0) + 1;
-    if (st) { sess.dollars = (sess.dollars || 0) + net * st; S.dollars = (S.dollars || 0) + net * st; shoeAdd(net * st); pHud(); }
+    if (st) { sess.dollars = (sess.dollars || 0) + net * st; S.dollars = (S.dollars || 0) + net * st; if (!cur.scn) shoeAdd(net * st); pHud(); }
     save();
     var nb = $("next"); nb.textContent = "";
     nb.appendChild(el("span", "rr " + (net > 0 ? "w" : net < 0 ? "l" : "p"), sg(net) + (st ? amt(net) : Math.abs(net) + (Math.abs(net) === 1 ? " unit" : " units")) + (cur.allRight ? " ✓" : "")));
@@ -1651,6 +1672,15 @@
     $("acts").classList.add("hide");
     if (net > 0) buzz(15);
     score();
+    if (cur.scn && cur.betFb) {   /* puzzle round summary: the bet explained + how the play went */
+      var fb = $("fb"), sm = el("div", "rsum");
+      sm.appendChild(el("b", "", "Round summary:"));
+      var bl = el("span", cur.betFb.ok ? "ok" : "no"); bl.appendChild(el("i", "", cur.betFb.ok ? "✓ " : "✗ ")); bl.appendChild(el("span", "", cur.betFb.head)); sm.appendChild(bl);
+      sm.appendChild(el("span", "", cur.betFb.calc));
+      sm.appendChild(el("span", cur.allRight ? "ok" : "no", cur.allRight ? "✓ Play: every decision right." : "✗ Play: there was a mistake, see the hint above."));
+      if (!cur.betFb.ok) sm.appendChild(el("span", "why", cur.scn.tc >= 2 ? "From TC +2 you have the edge, so the bet goes up with the true count." : "At TC +1 or lower the house still has the edge, so bet the minimum."));
+      fb.insertBefore(sm, fb.firstChild); fitFb();
+    }
     $("next").hidden = false; $("next").focus({ preventScroll: true });
     if (mode === "timed" && cur.allRight) later(deal, 1300);
   }
@@ -1739,7 +1769,7 @@
   $("totbtn").onclick = function () { hideTot = !hideTot; try { localStorage.setItem("bj_hidetot", hideTot ? "1" : "0"); } catch (e) {} applyTot(); msg(hideTot ? "Totals hidden: add up your cards yourself. They show again when the round ends." : "Totals shown."); };
   applyTot(); applyCnt();
   $("filter").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; setFilter(b.dataset.f); setPG(null); pHud(); deal(); });
-  $("progbtn").onclick = showProgress; $("locknote").onclick = function () { if (phase() === 1) goCount(ctRun() >= 5 ? "tc" : "run"); else showProgress(); };
+  $("progbtn").onclick = showProgress; $("locknote").onclick = function () { if (phase() === 1) { if (ctRun() >= 5 && ctTc() >= 10) showInfo("bets"); else goCount(ctRun() >= 5 ? "tc" : "run"); } else showProgress(); };
   $("pgchip").onclick = function () { setPG(null); deal(); };
   $("speed").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; secs = +b.dataset.t;
@@ -2077,7 +2107,7 @@
     var ph = phase(); [].forEach.call($("cmode").children, function (x) { x.classList.toggle("locked", +(x.dataset.step || 0) > ph); });
   }
   $("cmode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return;
-    if (b.classList.contains("locked")) { msg(b.dataset.step === "1" ? "🔒 Unlocks with step 2: answer every hand right in Practice." : "🔒 Unlocks when you complete the count task: Count drill 5 right in a row and True count & bet 10 right in a row."); return; }
+    if (b.classList.contains("locked")) { msg(b.dataset.step === "1" ? "🔒 Unlocks with step 2: answer every hand right in Practice." : "🔒 Unlocks when you complete the count task: Count drill 5 right in a row, True count & bet 10 right in a row and 10 right bets in a row in Practice (All)."); return; }
     cm = b.dataset.m; [].forEach.call($("cmode").children, function (x) { x.classList.toggle("on", x === b); }); cStart(); });
   $("cspeed").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; cspd = +b.dataset.s; [].forEach.call($("cspeed").children, function (x) { x.classList.toggle("on", x === b); }); });
   document.addEventListener("keydown", function (e) {
@@ -3070,6 +3100,7 @@
         "<h4>What to count</h4><ul><li>Every card you see: all players' cards, hits and doubles, the dealer's up card, the hole card when it's turned, and the dealer's draws.</li><li>The count carries over from round to round until the shoe is shuffled (at 75% penetration). After a shuffle it starts again at 0.</li></ul>" +
         "<h4>Check-ins</h4><p>Every few rounds the game stops and asks for the running count. Pause asks at any time.</p>" +
         "<h4>Why it works</h4><p>When many low cards have already been played, the rest of the shoe is rich in 10s and aces, and that favours the player. The running count tracks exactly that surplus.</p>"],
+      bets: ["Bets and the count", "<p>From now on Practice (All) deals from a real 6-deck shoe and you <b>bet before every round</b>. The right bet depends on the count, and I check every bet.</p><h4>Running count vs true count</h4><ul><li><b>Running count (RC):</b> the Hi-Lo total of every card you've seen since the shuffle: 2–6 = +1, 7–9 = 0, 10–A = −1.</li><li><b>True count (TC):</b> the running count per deck still in the shoe. <b>TC = RC ÷ decks left</b>, rounded down. Estimate the decks left from the discard tray.</li><li>Why it matters: +6 with 6 decks left is only +1 per deck, a tiny surplus of high cards. +6 with 1 deck left is +6 per deck, a big one. <b>Bets always follow the true count.</b></li></ul><h4>How much to bet</h4><table><tr><th>True count</th><th>Bet</th><th>Your edge (approx.)</th></tr><tr><td>+1 or less</td><td><b>$5</b></td><td>−0.5% – 0%</td></tr><tr><td>+2</td><td><b>$10</b></td><td>+0.5%</td></tr><tr><td>+3</td><td><b>$20</b></td><td>+1%</td></tr><tr><td>+4</td><td><b>$50</b></td><td>+1.5%</td></tr><tr><td>+5 or more</td><td><b>$100</b></td><td>+2%</td></tr></table><p>Off the top the house has about a 0.5% edge. Every +1 of true count moves roughly 0.5% to you, so from about TC +2 you're the favourite: that's when you raise the bet. At TC +1 or lower, or with a negative count, bet the minimum.</p><h4>Example</h4><p>RC +9 with about 3 decks left: 9 ÷ 3 = TC +3, so bet $20. RC +9 with 6 decks left: TC +1, so only $5.</p><h4>How I check it</h4><ul><li>After every bet you see whether it was right and what the count called for.</li><li>“Count: on” shows the RC and TC while you learn. Switch it off and keep the count in your head: that's the real skill.</li><li>Count task: 10 right bets in a row in Practice (All).</li></ul>"],
       tc: ["True count & bet", "<p>The running count alone is misleading: +6 with 6 decks left is a small surplus of high cards, +6 with 1 deck left is a large one. So you convert it to a <b>true count</b>, the surplus per deck.</p>" +
         "<h4>Formula</h4><p><b>True count = running count ÷ decks left</b>, rounded down (truncating toward 0 is also accepted). Estimate the decks left from the discard tray, to the nearest half deck.</p>" +
         "<h4>Bet ramp (1–8 spread, 6 decks, H17)</h4>" + RAMP_T +
@@ -3206,7 +3237,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 35;
+  var BUILD = 36;
   $("build").textContent = "v" + BUILD;
   function checkUpdate() {
     if (navigator.onLine === false) return;
