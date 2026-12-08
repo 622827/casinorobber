@@ -338,7 +338,7 @@
     "Next: real shoes": "Következik: valódi cipők",
     "From now on Practice (All) deals from a real 6-deck shoe again: you keep the count yourself across the rounds, like in a casino.": "Mostantól a Gyakorlás (Mind) újra valódi 6 paklis cipőből oszt: a countot te vezeted körről körre, mint a kaszinóban.",
     "Let's play →": "Játsszunk →",
-    "Hi! I'm the Masked Ace.": "Szia! Én vagyok a maszkos ász.",
+    "We flip the odds. This time, the house loses.": "Megfordítjuk az esélyeket, most a ház veszít.",
     "I'll teach you to play blackjack so that the edge is on your side, not the casino's. Let me show you around: it takes 20 seconds.": "Megtanítalak úgy blackjackezni, hogy az előny nálad legyen, ne a kaszinónál. Körbevezetlek: 20 másodperc az egész.",
     "Show me →": "Mutasd →",
     "Here you play hands. I check every decision and explain the right play.": "Itt kezeket játszol. Minden döntésedet értékelem, és megmutatom a helyes lépést.",
