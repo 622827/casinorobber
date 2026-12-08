@@ -282,7 +282,7 @@
   .locknote[hidden], #pgchip[hidden], .ctask[hidden] { display: none; }
   .betlink { border: 0; background: none; padding: 0; color: #f0d48a; font: inherit; text-decoration: underline; cursor: pointer; }
   .rsum { display: grid; gap: 3px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); text-align: left; font-size: .92em; animation: celeItem .4s cubic-bezier(.2, 1.3, .4, 1) both; }
-  .rsum i { font-style: normal; } .rsum .ok { color: #6fd39a; } .rsum .no { color: #f29a8a; } .rsum .why { opacity: .85; }
+  .rsum i { font-style: normal; } .rsumh { display: flex; align-items: center; gap: 8px; } .rsumh .masc { width: 34px; height: 40px; margin: -4px 0 -2px; } .rsum .ok { color: #6fd39a; } .rsum .no { color: #f29a8a; } .rsum .why { opacity: .85; }
   .ctask { margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; border: 1px dashed rgba(240, 212, 138, .5); background: rgba(240, 212, 138, .07); color: #f0d48a; font: 500 12.5px/1.4 Inter, sans-serif; animation: viewin .3s ease-out; }
   .ctask > b { display: block; margin-bottom: 4px; font-weight: 600; }
   .cttask { display: grid; gap: 6px; margin: 0 auto 14px; max-width: 360px; text-align: left; }
@@ -648,6 +648,28 @@
   .offer h4 { margin: 0 0 14px; color: #f0d48a; }
   .offer .later { display: block; margin: 0 auto; border: 0; background: none; color: var(--muted); font-size: 13.5px; cursor: pointer; text-decoration: underline; }
   body:not(.in) .app { display: none; } body.in .lock { display: none; }
+  /* ---------- mascot: the masked Ace ---------- */
+  .masc { display: inline-block; width: 64px; height: 76px; flex: none; transform-origin: 50% 100%; }
+  .masc svg { width: 100%; height: 100%; overflow: visible; }
+  .masc.pop { animation: mascPop .6s cubic-bezier(.2, 1.6, .4, 1) both, mascBob 2.6s .7s ease-in-out infinite; }
+  .masc .eyes { transform-origin: 50px 45px; animation: mascBlink 4.2s 1.2s infinite; }
+  .masc .arm-r { transform-origin: 76px 60px; } .masc .arm-l { transform-origin: 24px 60px; }
+  .masc.cheer .arm-r { animation: mascWave .5s .5s ease-in-out 4 alternate; } .masc.cheer .arm-l { animation: mascWaveL .5s .5s ease-in-out 4 alternate; }
+  .masc.happy .arm-r, .masc.teach .arm-r { animation: mascWave .45s .6s ease-in-out 2 alternate; }
+  .masc.cheer { animation: mascPop .6s cubic-bezier(.2, 1.6, .4, 1) both, mascJump .7s .6s ease-in-out 3; }
+  .masc .tie { transform-origin: 80px 42px; animation: mascTie 1.2s ease-in-out infinite alternate; }
+  @keyframes mascPop { 0% { transform: translateY(40px) scale(.4) rotate(-12deg); opacity: 0; } 60% { transform: translateY(-6px) scale(1.08) rotate(4deg); opacity: 1; } 100% { transform: none; } }
+  @keyframes mascBob { 50% { transform: translateY(-3px) rotate(-2deg); } }
+  @keyframes mascJump { 0%, 100% { transform: none; } 40% { transform: translateY(-12px) rotate(-4deg) scale(1.04); } 70% { transform: translateY(0) scaleY(.94); } }
+  @keyframes mascBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  @keyframes mascWave { from { transform: rotate(0); } to { transform: rotate(-24deg); } }
+  @keyframes mascWaveL { from { transform: rotate(0); } to { transform: rotate(24deg); } }
+  @keyframes mascTie { from { transform: rotate(-6deg); } to { transform: rotate(10deg); } }
+  .msg { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; text-align: left; }
+  .msg .masc { width: 58px; height: 69px; margin: -30px 0 -6px; }
+  .imasc { display: flex; justify-content: center; margin: -4px 0 2px; } .imasc[hidden] { display: none; }
+  .imasc .masc { width: 78px; height: 92px; }
+  @media (prefers-reduced-motion: reduce) { .masc, .masc * { animation: none !important; } }
   .msg { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; transition: .3s; background: rgba(30, 10, 12, .95); border: 1px solid var(--line); padding: 10px 16px; border-radius: 12px; font-size: 13px; z-index: 50; max-width: 90vw; pointer-events: none; }
   .msg.on { opacity: 1; transform: translate(-50%, 0); }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -892,6 +914,7 @@
 </div>
 <div class="sheet" id="isheet" hidden>
           <div class="sheetbox info-box">
+            <div class="imasc" id="imasc" hidden></div>
             <div class="gtitle" id="ititle"></div>
             <div id="ibody"></div>
             <button class="next" id="iok" type="button">Got it</button>
@@ -907,7 +930,41 @@
   var LSKEY = "bj_stats_";         /* + uid: separate local cache per player on a shared device */
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
-  var mt; function msg(t) { var m = $("msg"); m.textContent = t; m.classList.add("on"); clearTimeout(mt); mt = setTimeout(function () { m.classList.remove("on"); }, 3600); }
+  /* the masked Ace: an original card character with a bandit mask. moods: happy, cheer, think, sad, teach */
+  function mascSVG(m) {
+    var up = m === "cheer", mouth = m === "cheer" ? '<path d="M41 56 Q50 67 59 56 Z" fill="#7a1f24"/><path d="M44 58 Q50 62 56 58" fill="#e8655b"/>'
+      : m === "sad" ? '<path d="M42 61 Q50 54 58 61" fill="none" stroke="#2a0f0f" stroke-width="2.6" stroke-linecap="round"/>'
+      : m === "think" ? '<path d="M43 59 Q48 57 57 60" fill="none" stroke="#2a0f0f" stroke-width="2.6" stroke-linecap="round"/>'
+      : '<path d="M41 56 Q50 64 59 56" fill="none" stroke="#2a0f0f" stroke-width="2.6" stroke-linecap="round"/>';
+    var pup = m === "think" ? [3, -2] : m === "sad" ? [0, 2] : [0, 0];
+    var armR = up ? 'M76 58 Q88 46 90 34' : m === "teach" || m === "happy" ? 'M76 60 Q88 54 92 44' : 'M76 62 Q86 68 88 76';
+    var armL = up ? 'M24 58 Q12 46 10 34' : m === "think" ? 'M24 62 Q30 70 38 66' : 'M24 62 Q14 68 12 76';
+    var hL = up ? [10, 32] : m === "think" ? [39, 65] : [12, 77], hR = up ? [90, 32] : m === "teach" || m === "happy" ? [92, 43] : [88, 77];
+    return '<svg viewBox="0 0 100 118" aria-hidden="true">' +
+      '<ellipse cx="50" cy="113" rx="24" ry="4" fill="rgba(0,0,0,.28)"/>' +
+      '<path d="M40 96 L38 108" stroke="#2a0f0f" stroke-width="3.5" stroke-linecap="round"/><path d="M60 96 L62 108" stroke="#2a0f0f" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<ellipse cx="35" cy="109" rx="6" ry="3.4" fill="#c9545a"/><ellipse cx="65" cy="109" rx="6" ry="3.4" fill="#c9545a"/>' +
+      '<g class="arm-l"><path d="' + armL + '" fill="none" stroke="#2a0f0f" stroke-width="3.5" stroke-linecap="round"/><circle cx="' + hL[0] + '" cy="' + hL[1] + '" r="5" fill="#fff" stroke="#2a0f0f" stroke-width="2"/></g>' +
+      '<g class="arm-r"><path d="' + armR + '" fill="none" stroke="#2a0f0f" stroke-width="3.5" stroke-linecap="round"/><circle cx="' + hR[0] + '" cy="' + hR[1] + '" r="5" fill="#fff" stroke="#2a0f0f" stroke-width="2"/></g>' +
+      '<g transform="rotate(-5 50 56)"><rect x="22" y="14" width="56" height="84" rx="10" fill="#fbf6ea" stroke="#2a0f0f" stroke-width="2.6"/>' +
+      '<text x="29" y="28" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#1d1a1c">A</text><path d="M42 19 c-3 3 -4 4 -4 6 a2.2 2.2 0 0 0 4 1 l-1 3 h2 l-1 -3 a2.2 2.2 0 0 0 4 -1 c0 -2 -1 -3 -4 -6z" fill="#1d1a1c"/>' +
+      '<path d="M50 74 c-6 6 -9 8 -9 12 a4.5 4.5 0 0 0 8 2 l-2 6 h6 l-2 -6 a4.5 4.5 0 0 0 8 -2 c0 -4 -3 -6 -9 -12z" fill="#1d1a1c"/>' +
+      '<g class="tie"><path d="M77 41 Q88 38 93 44 Q86 44 82 47 Z" fill="#1d1a1c"/><path d="M77 45 Q87 48 90 56 Q84 52 79 50 Z" fill="#1d1a1c"/></g>' +
+      '<path d="M22 38 Q50 32 78 38 L78 50 Q66 54 58 48 Q50 44 42 48 Q34 54 22 50 Z" fill="#1d1a1c"/>' +
+      '<g class="eyes"><ellipse cx="38" cy="44" rx="6.5" ry="5.5" fill="#fff"/><ellipse cx="62" cy="44" rx="6.5" ry="5.5" fill="#fff"/>' +
+      '<circle cx="' + (39 + pup[0]) + '" cy="' + (45 + pup[1]) + '" r="3" fill="#2a0f0f"/><circle cx="' + (63 + pup[0]) + '" cy="' + (45 + pup[1]) + '" r="3" fill="#2a0f0f"/>' +
+      '<circle cx="' + (40 + pup[0]) + '" cy="' + (44 + pup[1]) + '" r="1" fill="#fff"/><circle cx="' + (64 + pup[0]) + '" cy="' + (44 + pup[1]) + '" r="1" fill="#fff"/></g>' +
+      (m === "sad" ? '<path d="M31 37 L43 40 M69 37 L57 40" stroke="#fbf6ea" stroke-width="1.6"/>' : '') +
+      '<circle cx="31" cy="58" r="3.6" fill="#f2a1a1" opacity=".7"/><circle cx="69" cy="58" r="3.6" fill="#f2a1a1" opacity=".7"/>' + mouth +
+      '</g></svg>';
+  }
+  function mascot(m) { var d = el("span", "masc pop " + (m || "happy")); d.innerHTML = mascSVG(m || "happy"); return d; }
+  function sheetMasc(m) { var b = $("imasc"); if (!b) return; b.textContent = ""; b.hidden = !m; if (m) b.appendChild(mascot(m)); }
+  var mt; function msg(t, mood) {
+    var m = $("msg"); m.textContent = "";
+    mood = mood || (/🔒/.test(t) ? "think" : /🎉|^Unlocked|complete|Correct/.test(t) ? "cheer" : "happy");
+    m.appendChild(mascot(mood)); m.appendChild(el("span", "", t));
+    m.classList.add("on"); clearTimeout(mt); mt = setTimeout(function () { m.classList.remove("on"); }, 3600); }
 
   /* ================= STRATEGY (Blackjack Apprenticeship chart, H17 + LS) ================= */
   var UP = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11];              /* 11 = Ace */
@@ -1176,7 +1233,7 @@
   }
   function countIntro() {   /* step 1 done: praise, Practice stays open, send to the Count tab */
     $("isheet").classList.remove("out"); $("isheet").classList.add("cele");
-    $("ititle").textContent = "You've mastered basic strategy! 🎉"; var b = $("ibody"); b.textContent = ""; b.className = "offer cele";
+    sheetMasc("cheer"); $("ititle").textContent = "You've mastered basic strategy! 🎉"; var b = $("ibody"); b.textContent = ""; b.className = "offer cele";
     b.appendChild(el("p", "", "You played every hand right. Now let's perfect the count: that's what gives you the edge over the casino."));
     b.appendChild(el("h4", "", "Your task in the Count tab:"));
     var t = el("div", "cttask"); ctItems(t); b.appendChild(t);
@@ -1211,7 +1268,7 @@
   function lessonDone(g, m) {
     if (!$("isheet").hidden || phase() > 0) return;
     var i = GROUPS.indexOf(g), order = GROUPS.slice(i + 1).concat(GROUPS.slice(0, i)), nx = order.filter(function (x) { var d = doneIn(m, x); return d[0] < d[1]; })[0];
-    $("ititle").textContent = "Lesson complete! 🎉"; var b = $("ibody"); b.textContent = ""; b.className = "offer cele"; $("isheet").classList.remove("out"); $("isheet").classList.add("cele");
+    sheetMasc("cheer"); $("ititle").textContent = "Lesson complete! 🎉"; var b = $("ibody"); b.textContent = ""; b.className = "offer cele"; $("isheet").classList.remove("out"); $("isheet").classList.add("cele");
     b.appendChild(el("p", "", "Great job! You played every hand of this lesson right:")); b.appendChild(el("h4", "", g[3]));
     if (nx) {
       var go = el("button", "btnnext"); go.type = "button"; go.appendChild(el("span", "", "Next lesson →")); go.appendChild(el("small", "", nx[3]));
@@ -1242,7 +1299,7 @@
   }
   function showProgress() {
     var ph = phase(), m = LV(), tot = doneIn(m);
-    $("isheet").classList.remove("cele", "out"); $("iok").hidden = false; $("ibody").className = ""; $("ititle").textContent = "Progress";
+    $("isheet").classList.remove("cele", "out"); sheetMasc(phase() === 1 ? "teach" : null); $("iok").hidden = false; $("ibody").className = ""; $("ititle").textContent = "Progress";
     var b = $("ibody"); b.textContent = "";
     b.appendChild(el("h4", "", ["Step 1 of 3: basic strategy", "Step 2 of 3: the count", "Step 3 of 3: everything unlocked"][ph]));
     b.appendChild(el("p", "", ["Answer every hand correctly once. Then bets and the count unlock, and after that the count-based deviations.", "You've mastered basic strategy. Now perfect the count in the Count tab: when you complete the task, the deviations unlock. Practice stays open.", "Bets, the count and the deviations are all unlocked."][ph]));
@@ -1674,7 +1731,7 @@
     score();
     if (cur.scn && cur.betFb) {   /* puzzle round summary: the bet explained + how the play went */
       var fb = $("fb"), sm = el("div", "rsum");
-      sm.appendChild(el("b", "", "Round summary:"));
+      var good = cur.betFb.ok && cur.allRight, hd = el("div", "rsumh"); hd.appendChild(mascot(good ? "cheer" : cur.betFb.ok || cur.allRight ? "think" : "sad")); hd.appendChild(el("b", "", "Round summary:")); sm.appendChild(hd);
       var bl = el("span", cur.betFb.ok ? "ok" : "no"); bl.appendChild(el("i", "", cur.betFb.ok ? "✓ " : "✗ ")); bl.appendChild(el("span", "", cur.betFb.head)); sm.appendChild(bl);
       sm.appendChild(el("span", "", cur.betFb.calc));
       sm.appendChild(el("span", cur.allRight ? "ok" : "no", cur.allRight ? "✓ Play: every decision right." : "✗ Play: there was a mistake, see the hint above."));
@@ -3116,7 +3173,7 @@
         "<p>“Count: Shown” displays the running and true count while you learn; keep it hidden to practise.</p>" + "<h4>Hi-Lo values</h4>" + HL_T]
     })[k];
   }
-  function showInfo(k) { $("isheet").classList.remove("cele", "out"); $("iok").hidden = false; $("ibody").className = ""; var x = infoHTML(k); $("ititle").textContent = x[0]; $("ibody").innerHTML = x[1]; $("isheet").hidden = false; $("isheet").querySelector(".sheetbox").scrollTop = 0; }
+  function showInfo(k) { $("isheet").classList.remove("cele", "out"); sheetMasc(k === "bets" ? "teach" : null); $("iok").hidden = false; $("ibody").className = ""; var x = infoHTML(k); $("ititle").textContent = x[0]; $("ibody").innerHTML = x[1]; $("isheet").hidden = false; $("isheet").querySelector(".sheetbox").scrollTop = 0; }
   $("iok").onclick = function () { $("isheet").hidden = true; };
   $("isheet").addEventListener("click", function (e) { if (e.target === $("isheet")) $("isheet").hidden = true; });
   $("cinfo").onclick = function () { showInfo(cm); };
@@ -3237,7 +3294,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 36;
+  var BUILD = 37;
   $("build").textContent = "v" + BUILD;
   function checkUpdate() {
     if (navigator.onLine === false) return;
@@ -3311,7 +3368,7 @@
     if (!force && Date.now() - last < 3 * 864e5) return;
     try { localStorage.setItem("cr_offer", String(Date.now())); } catch (e) {}
     window.crTrack && crTrack("signin_offer", { why: force ? "unlock" : "15_decisions" });
-    $("isheet").classList.remove("cele", "out"); $("ititle").textContent = "Save your progress"; var b = $("ibody"); b.textContent = ""; b.className = "offer";
+    $("isheet").classList.remove("cele", "out"); sheetMasc("happy"); $("ititle").textContent = "Save your progress"; var b = $("ibody"); b.textContent = ""; b.className = "offer";
     b.appendChild(el("p", "", "Sign in with Google so your progress is kept in the cloud, works on all your devices and gets you on the leaderboard. Your guest progress comes with you."));
     var g = el("button", "gsmall"); g.type = "button"; g.innerHTML = GSVG; g.appendChild(el("span", "", "Sign in with Google")); g.onclick = function () { window.crTrack && crTrack("signin_click", { from: "offer" }); $("isheet").hidden = true; if (FBX) FBX.signIn(); else location.reload(); }; b.appendChild(g);
     var l = el("button", "later", "Not now"); l.type = "button"; l.onclick = function () { $("isheet").hidden = true; }; b.appendChild(l);
