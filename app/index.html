@@ -744,6 +744,16 @@
     body.game #octl { height: auto; min-height: 96px; }
     body.game .fb, body.game #cfb, body.game #kfb { height: auto; min-height: 0; margin-top: 0; align-self: stretch; grid-row: 4; }
     body.game .acts, body.game .next, body.game .cctl { margin-top: 0; margin-bottom: 10px; }
+    /* practice: the bet chips, the moves and "Next round" sit right under your cards (owner); the side column keeps the filters and the explanation */
+    body.game #v-play.on { grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }
+    body.game #v-play > .table { grid-row: 1 / 4; }
+    body.game #v-play > #pbet, body.game #v-play > #acts, body.game #v-play > #next { grid-column: 1; justify-self: center; width: min(100%, 720px); }
+    body.game #v-play > #pbet { grid-row: 4; margin: 10px 0 0; justify-content: center; }
+    body.game #v-play > #acts { grid-row: 5; margin: 10px 0 0; }
+    body.game #v-play > #next { grid-row: 6; margin: 10px 0 0; }
+    body.game #v-play > .bar { grid-row: 1; } body.game #v-play > .locknote { grid-row: 2; }
+    body.game #v-play > .fb { grid-row: 3 / 6; }
+    body.game #v-play > .keys { grid-row: 6; align-self: end; }
   }
   /* the dealer: tap him and he gets bonked (everyone at the table sees it) */
   .odlr { position: absolute; right: calc(100% + 8px); top: -4px; width: clamp(46px, calc(var(--kw, 50px) * 1.25), 104px); aspect-ratio: 100 / 120; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; }
@@ -3695,7 +3705,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 59;
+  var BUILD = 60;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
