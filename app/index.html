@@ -3108,7 +3108,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 31;
+  var BUILD = 32;
   $("build").textContent = "v" + BUILD;
   function checkUpdate() {
     if (navigator.onLine === false) return;
@@ -3133,7 +3133,7 @@
     var cw = Math.max(30, Math.min(118, (h - 100) / 2.8, (w - 40) / 3.2));
     t.style.setProperty("--cw", cw.toFixed(1) + "px");
     while (t.scrollHeight > t.clientHeight + 1 && cw > 30) { cw -= 2; t.style.setProperty("--cw", cw + "px"); }
-    t.classList.toggle("simple", cw < 64);           /* small cards: big rank and suit instead of crowded pips */
+    t.classList.toggle("simple", w < 560 || cw < 64);  /* phones always (no flipping between hands), elsewhere only small cards: big rank and suit */
   }
   if (window.ResizeObserver) new ResizeObserver(sizeCards).observe($("table")); else window.addEventListener("resize", sizeCards);
 
