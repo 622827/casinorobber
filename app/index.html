@@ -28,8 +28,8 @@
      colour lives on the felt, the cards, the clay chips and the move-colour stripes. Signature: the chip inlay (cream disc, gold ring).
      The old variable names are kept and remapped, so existing rules follow the new palette. */
   :root {
-    --u-bg: #120f10; --u-bg2: #171314; --u-card: #1c1718; --u-raised: #251f20;
-    --u-line: rgba(239, 231, 220, .08); --u-line2: rgba(239, 231, 220, .14);
+    --u-bg: #150809; --u-bg2: #2a1115; --u-card: #2e1317; --u-raised: #3a191e;   /* burgundy-tinted surfaces that sit on the velvet instead of black slabs (owner) */
+    --u-line: rgba(255, 222, 210, .09); --u-line2: rgba(255, 222, 210, .15);
     --u-ink: #efe7dc; --u-mut: #b3a79b; --u-dim: #8b8177;
     --u-gold: #e3c57c; --u-gold-hi: #ecd290; --u-gold-ink: #241a0b;
     --u-felt: #1d5e41; --u-felt2: #174d35;
@@ -62,8 +62,8 @@
   header { flex-wrap: wrap; row-gap: 8px; }
   .hbtns + h1 { margin-left: 0; }
   @media (max-width: 560px) { header h1 { font-size: 22px; } .hbtns .fsbtn { display: none; } }
-  .card { padding: 20px; border-radius: 20px; background: rgba(14, 5, 7, .5); border: 1px solid var(--u-line); }
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--u-bg); border: 1px solid var(--u-line); margin-bottom: 16px; }
+  .card { padding: 20px; border-radius: 20px; background: rgba(36, 11, 15, .45); border: 1px solid var(--u-line); }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--u-bg2); border: 1px solid var(--u-line); margin-bottom: 16px; }
   .tabs button { border: 0; background: none; padding: 8px 4px; border-radius: 8px; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--u-mut); cursor: pointer; transition: color .15s var(--u-ease), background-color .15s var(--u-ease); }
   .tabs button:hover { color: var(--u-ink); }
   .tabs button.on { background: var(--u-gold); color: var(--u-gold-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
@@ -3598,7 +3598,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 46;
+  var BUILD = 47;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
