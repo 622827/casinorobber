@@ -324,6 +324,11 @@
     "A full deck always adds up to 0, so 1–3 cards are secretly taken out first: the count you give at the end is the opposite of theirs.": "Egy teljes pakli countja mindig 0, ezért előtte 1–3 lapot titokban kiveszünk: a végén megadott count ezeknek az ellentettje.",
     "Tap the card or press Space for the next one.": "Koppints a lapra, vagy nyomd meg a szóközt a következőért.",
     "Lesson complete! 🎉": "Lecke teljesítve! 🎉",
+    "Place a bet that matches the count: tap a chip to start the round.": "Tegyél tétet a countnak megfelelően: koppints egy zsetonra, és indul a kör.",
+    "Your move: pick the basic-strategy play.": "Te jössz: válaszd ki az alapstratégia szerinti lépést.",
+    "Tap Next round to continue.": "Koppints a Következő kör gombra a folytatáshoz.",
+    "Tap here to continue.": "Koppints ide a folytatáshoz.",
+
     "From now on you bet in Practice too: before every round, set your bet from the count. I'll check every bet.": "Mostantól a Gyakorlásban tétekkel is játszol: minden kör előtt a count alapján rakd meg a tétet. Minden tétedet értékelem.",
     "How much should I bet?": "Mekkora tétet rakjak?",
     "Round summary:": "Összefoglaló:",
