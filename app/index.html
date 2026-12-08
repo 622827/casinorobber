@@ -350,8 +350,25 @@
   header #locknote { flex: 1 1 0; min-width: 140px; margin: 0; padding: 4px 9px; font-size: 11px !important; line-height: 14px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   header #locknote[hidden] { display: none; }
   header h1 { flex: none; }
+  /* Sign out is a real button (owner), like the other header controls */
+  .who:not(.guest) #signout { display: inline-flex; align-items: center; height: 30px; padding: 0 11px; margin-left: 4px; border-radius: 8px; border: 1px solid rgba(255, 214, 200, .18); background: rgba(92, 32, 40, .55); color: var(--u-ink); font: 600 13px Inter, sans-serif; text-decoration: none; }
+  .who:not(.guest) #signout:hover { background: rgba(112, 40, 49, .65); }
+  /* phones while playing: home, name, sign out, YouTube and language on one row; title + lock note on the next; everything freed goes to the table (owner) */
+  @media (max-width: 520px) {
+    body.game header { column-gap: 6px; row-gap: 6px; margin-bottom: 6px; }
+    body.game header .crhome, body.game .who { font-size: 13px; }
+    body.game .hbtns { margin-left: auto; gap: 6px; flex-wrap: nowrap; }
+    body.game .hbtns .ytbtn { font-size: 0 !important; gap: 0 !important; padding: 0 9px !important; height: 30px; }
+    body.game .hbtns .ytbtn .ico { width: 18px; height: 18px; }
+    body.game .hbtns #crinst, body.game .hbtns .fsbtn { display: none !important; }
+    body.game .crsel { height: 30px; padding: 0 4px 0 8px; gap: 4px; font-size: 13px; }
+    body.game .crsel select { padding-right: 14px; max-width: 86px; }
+    body.game header h1 { margin-left: 0; font-size: 22px; }
+  }
+  /* phones with a short table: no Dealer / You labels and the dealer total tucked under the cards, so the cards can be bigger (owner) */
+  @media (max-width: 520px) { body.game .table.tight .lbl { display: none; } body.game .table.tight .tot.dtot { margin-top: -12px; position: relative; z-index: 3; min-height: 22px; } body.game .fb { height: clamp(84px, 13dvh, 140px); } }
   /* phones: smaller count pills, in proportion to the app (owner) */
-  @media (max-width: 520px) { .pcount .cb { height: 26px !important; padding: 0 8px !important; gap: 5px; border-radius: 8px; } .pcount .cb small { font-size: 9.5px !important; } .pcount .cb b { font-size: 14px !important; } .pcount .cb.dk, .pcount .cb.tag { font-size: 11px !important; } body.game .table.hascount { padding-top: 38px !important; } .chud.pcount { top: 6px; } }
+  @media (max-width: 520px) { .pcount .cb { height: 22px !important; padding: 0 7px !important; gap: 4px; border-radius: 7px; } .pcount .cb small { font-size: 9px !important; } .pcount .cb b { font-size: 12.5px !important; } .pcount .cb.dk, .pcount .cb.tag { font-size: 10.5px !important; } body.game .table.hascount { padding-top: 32px !important; } .chud.pcount { top: 6px; gap: 4px !important; } }
   .pfoot { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
   .pfoot .tot { margin-top: 0 !important; }
   .ph .hchip { flex: none; min-width: 34px; height: 34px; padding: 0 3px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; color: #fff;
@@ -3647,7 +3664,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 51;
+  var BUILD = 53;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
@@ -3671,15 +3688,15 @@
   setInterval(checkUpdate, 5 * 60000); setTimeout(checkUpdate, 3000);
   /* the real visible height (iOS home-screen apps report 100dvh shorter than the screen) */
   function appH() { document.documentElement.style.setProperty("--apph", window.innerHeight + "px"); }
-  appH(); window.addEventListener("resize", appH); window.addEventListener("orientationchange", function () { setTimeout(appH, 300); });
+  appH(); window.addEventListener("resize", appH); if (window.visualViewport) visualViewport.addEventListener("resize", appH);   /* Safari: follow the toolbar collapsing, so no empty strip stays at the bottom */ window.addEventListener("orientationchange", function () { setTimeout(appH, 300); });
   function sizeCards() {
     var t = $("table"); if (!t || !t.clientHeight) return;
     var h = t.clientHeight, w = t.clientWidth;
     t.classList.toggle("tight", h < 400);           /* small screens: drop the table print */
-    var cw = Math.max(30, Math.min(118, (h - 100) / 2.8, (w - 40) / 3.2));
+    var cw = Math.max(30, Math.min(118, (h - 40) / 2.4, (w - 40) / 3.2));   /* start big; the loop below shrinks until everything fits */
     t.style.setProperty("--cw", cw.toFixed(1) + "px");
     /* the player side is round: besides not overflowing, the lowest card must stay clear of the curved rim */
-    function low() { var pl = $("player"); if (!pl) return false; var cwNow = parseFloat(t.style.getPropertyValue("--cw")) || cw; return pl.getBoundingClientRect().top + cwNow * 1.4 > t.getBoundingClientRect().bottom - Math.max(22, h * .07); }   /* measured from where your cards start, so it holds before the deal too */
+    function low() { var pl = $("player"); if (!pl) return false; var cwNow = parseFloat(t.style.getPropertyValue("--cw")) || cw; return pl.getBoundingClientRect().top + cwNow * 1.4 + 44 > t.getBoundingClientRect().bottom - 10; }   /* your cards plus the bet chip / total row below them must stay inside the round rim; measured from where your cards start, so it holds before the deal too */
     while ((t.scrollHeight > t.clientHeight + 1 || low()) && cw > 30) { cw -= 2; t.style.setProperty("--cw", cw + "px"); }
     t.classList.toggle("simple", w < 560 || cw < 64);  /* phones always (no flipping between hands), elsewhere only small cards: big rank and suit */
   }
