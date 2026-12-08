@@ -1452,7 +1452,7 @@
       if (x && typeof x === "object" || y && typeof y === "object") { x = x || {}; y = y || {}; var o = {}; Object.keys(x).concat(Object.keys(y)).forEach(function (k) { o[k] = mx(x[k], y[k]); }); return o; }
       return x !== undefined ? x : y;
     }
-    var m = mx(a, b); m.v = 1; m.units = Math.abs(a.units || 0) >= Math.abs(b.units || 0) ? (a.units || 0) : (b.units || 0); return m;
+    var m = mx(a, b); m.v = 1; m.units = Math.abs(a.units || 0) >= Math.abs(b.units || 0) ? (a.units || 0) : (b.units || 0); m.dollars = Math.abs(a.dollars || 0) >= Math.abs(b.dollars || 0) ? (a.dollars || 0) : (b.dollars || 0); return m;   /* balances can be negative: keep the one that moved more, not the larger number */
   }
   function offlineNote() { setSync(dirty() ? "Offline · progress saved on this device, uploads when you're back online" : "Offline · everything is saved"); }
   var syncing = false;
@@ -2226,8 +2226,8 @@
   }
   function score() {
     var extra = mode === "timed" ? " · Run <b>" + timedRun + "</b> (best " + S.tbest + ")" : " · Streak <b>" + sess.streak + "</b>";
-    var un = sess.units, us = (un > 0 ? "+" : un < 0 ? "−" : "") + Math.abs(un);
-    var money = mode === "play" && filter === "all" && phase() > 0, dl = sess.dollars || 0;
+    var un = S.units || 0, us = (un > 0 ? "+" : un < 0 ? "−" : "") + Math.abs(un);
+    var money = mode === "play" && filter === "all" && phase() > 0, dl = S.dollars || 0;   /* the chip balance is saved (device + account), not reset per visit */
     $("sess").innerHTML = "Decisions <b>" + sess.ok + "/" + sess.n + "</b>" + extra + (money ? " · <b class=\"" + (dl > 0 ? "up" : dl < 0 ? "dn" : "") + "\">" + (dl > 0 ? "+" : dl < 0 ? "−" : "") + "$" + Math.abs(dl).toLocaleString("en-US") + "</b>" : " · Units <b class=\"" + (un > 0 ? "up" : un < 0 ? "dn" : "") + "\">" + us + "</b>");
   }
   var tWait = 0;
@@ -3737,7 +3737,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 65;
+  var BUILD = 67;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
@@ -3768,6 +3768,13 @@
   function sizeCards() {
     var t = $("table"); if (!t || !t.clientHeight) return;
     var h = t.clientHeight, w = t.clientWidth;
+    /* a chip in flight (sliding in from below) must not count as overflow, or the cards shrink to the minimum: measure with every chip at its resting place */
+    var fly = document.getAnimations ? document.getAnimations().filter(function (a) { var x = a.effect && a.effect.target; return x && x.classList && x.classList.contains("hchip"); }) : [];
+    var at = fly.map(function (a) { var c = a.currentTime, run = a.playState === "running"; a.pause(); a.currentTime = a.effect.getComputedTiming().endTime; return [c, run]; });
+    try { fitCw(); } finally { fly.forEach(function (a, i) { a.currentTime = at[i][0]; if (at[i][1]) a.play(); }); }
+  }
+  function fitCw() {
+    var t = $("table"), h = t.clientHeight, w = t.clientWidth;
     t.classList.toggle("tight", h < 400);           /* small screens: drop the table print */
     var cw = Math.max(30, Math.min(118, (h - 40) / 2.4, (w - 40) / 3.2));   /* start big; the loop below shrinks until everything fits */
     t.style.setProperty("--cw", cw.toFixed(1) + "px");
