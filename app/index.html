@@ -615,18 +615,19 @@
       repeating-radial-gradient(circle at 25% 25%, rgba(226, 196, 124, .07) 0 2px, transparent 2px 22px),
       repeating-radial-gradient(circle at 75% 75%, rgba(226, 196, 124, .05) 0 2px, transparent 2px 22px), #2a0f14;
     box-shadow: inset 0 0 80px rgba(0, 0, 0, .55); }
-  .zgrid { position: absolute; left: 16%; right: 8%; top: 7%; bottom: 20%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6% 8%; }
+  .zgrid { position: absolute; left: 16%; right: 8%; top: 8%; bottom: 15%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 5% 8%; }
   .ztbl { position: relative; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 0; }
-  .zfelt { position: relative; width: min(100%, 230px); aspect-ratio: 2 / 1.15; border-radius: 0 0 999px 999px / 0 0 100% 100%;
+  .zfw { display: block; width: min(82%, 200px); container-type: inline-size; }
+  .zfelt { display: block; position: relative; width: 100%; margin-bottom: 17cqw; aspect-ratio: 2 / 1.15; border-radius: 0 0 50% 50% / 0 0 100% 100%;
     background: radial-gradient(ellipse at 50% 0%, #1f7a4f, #0f4a30 75%); border: 5px solid #4a2a16; border-top-width: 7px;
     box-shadow: 0 10px 24px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(240, 212, 138, .25); transition: transform .25s, box-shadow .25s; }
   .ztbl:hover .zfelt, .ztbl:focus-visible .zfelt { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(0, 0, 0, .55), 0 0 0 2px rgba(226, 196, 124, .6); }
   .ztbl:focus-visible { outline: none; }
   .zdlr { position: absolute; left: 50%; top: -13px; width: 22px; height: 14px; margin-left: -11px; border-radius: 50%; background: #1b1b1f; box-shadow: 0 0 0 2px rgba(240, 212, 138, .5); }
   .zdlr::before { content: ""; position: absolute; left: 50%; top: -6px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #2b1d14; }
-  .zsd { position: absolute; width: 18%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px dashed rgba(240, 212, 138, .35); display: grid; place-items: center; }
-  .zsd.on { border-style: solid; border-color: rgba(200, 220, 255, .35); }
-  .zcap { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 8px; font-size: 12px; color: var(--u-mut); text-align: center; }
+  .zsd { position: absolute; width: 11%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px solid rgba(240, 212, 138, .22); background: radial-gradient(circle, #3a1e14, #241009); box-shadow: 0 2px 4px rgba(0, 0, 0, .5); display: grid; place-items: center; }   /* an empty chair */
+  .zsd.on { background: none; border-color: transparent; box-shadow: none; }
+  .zcap { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 0; font-size: 12px; color: var(--u-mut); text-align: center; }
   .zcap b { color: var(--u-ink); font-weight: 600; font-size: 14px; }
   .zstars { display: inline-flex; gap: 3px; } .zstars i { width: 9px; height: 9px; transform: rotate(45deg); background: rgba(239, 231, 220, .16); border-radius: 1px; } .zstars i.on { background: var(--u-gold); }
   .zbarc { position: absolute; left: 2%; top: 10%; bottom: 24%; width: 5%; border-radius: 10px; background: linear-gradient(90deg, #4a2a16, #6b3f20); box-shadow: 0 6px 14px rgba(0, 0, 0, .45); }
@@ -643,9 +644,9 @@
   .zp::before { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -5.5px 0 0 -4.5px; border-radius: 50%; background: var(--h, #2b1d14); box-shadow: inset -1px -1px 0 rgba(0, 0, 0, .25); }
   .zp.walk { transition-property: left, top; transition-timing-function: linear; }
   .zp.up { transform: translate(-50%, -50%) rotate(180deg); }
-  .zsd .zp { position: static; transform: none; }
+  .zsd .zp { position: static; width: 125%; height: auto; aspect-ratio: 18 / 11; flex: none; } .zsd .zp::before { width: 50%; height: auto; aspect-ratio: 1; margin: 0; left: 25%; top: 50%; transform: translateY(-58%); }
   .zsd .zp.sit { animation: zsit .5s ease-out; }
-  @keyframes zsit { from { opacity: 0; transform: scale(.4); } }
+  @keyframes zsit { from { opacity: 0; scale: .4; } }
   .zp.tiny { position: relative; display: inline-block; vertical-align: -1px; width: 13px; height: 8px; margin-right: 4px; transform: none; }
   .zp.tiny::before { width: 6px; height: 6px; margin: -4px 0 0 -3px; }
   .zfnote { margin: 0; text-align: center; }
@@ -2719,7 +2720,7 @@
      Open only for the owner while CASINO_OPEN is false (testing); once open, for everyone who has played every one of the
      280 Practice hands at least once (right or wrong). Chips: $2,500 to start, then $1,000 a day from the cashier on the floor
      ($500 a day from $5,000 up), by the player's local day; they are the Shop's currency later. No hints while playing: a summary after every round. */
-  var CASINO_OPEN = false;
+  var CASINO_OPEN = true;    /* open: everyone who has played all 280 Practice hands once; the owner always */
   var OWNER_H = "b8f95fc5dbf1c21b0105ca43919104c599ac07a0342d8da24abbcec15422c580";   /* SHA-256 of the owner's normalised Google e-mail (not the address itself: this file is public) */
   var ownerOK = false;
   function ownerCheck() {
@@ -2822,7 +2823,9 @@
   function zp(s, cls) {   /* a person seen from above: shoulders + head */
     var p = el("i", "zp" + (cls ? " " + cls : "")); p.style.setProperty("--h", s.hair); p.style.setProperty("--s", s.shirt); return p;
   }
-  var FSEAT = [[86, 40], [72, 74], [50, 88], [28, 74], [14, 40]];   /* seat dots around a floor table (% of the table box), seat 1 on the dealer's left */
+  /* chairs around the curved side of a floor table, just outside the rail (% of the felt box; the felt is the lower half of an ellipse
+     centred on its top edge), seat 1 on the dealer's left; [x, y, angle] — the angle turns the guest to face the table */
+  var FSEAT = [15, 52, 90, 128, 165].map(function (a) { var r = a * Math.PI / 180; return [50 + 61 * Math.cos(r), 114 * Math.sin(r), a - 90]; });
   function czFloor() {
     Z.view = "floor"; zStop(); czRefill();
     $("zfloor").hidden = false; ["zbar", "ztable", "zctl", "zfb"].forEach(function (id) { $(id).hidden = true; });
@@ -2843,11 +2846,11 @@
     var grid = el("div", "zgrid"); room.appendChild(grid);
     ZTB.forEach(function (t) {
       var b = el("button", "ztbl"); b.type = "button"; b.dataset.t = t.i;
-      var felt = el("span", "zfelt"); b.appendChild(felt);
+      var fw = el("span", "zfw"), felt = el("span", "zfelt"); fw.appendChild(felt); b.appendChild(fw);
       felt.appendChild(el("i", "zdlr"));
       t.seats.forEach(function (s, k) {
         var d = el("span", "zsd" + (s ? " on" : "")); d.style.left = FSEAT[k][0] + "%"; d.style.top = FSEAT[k][1] + "%";
-        if (s) d.appendChild(zp(s)); felt.appendChild(d);
+        if (s) d.appendChild(zSeated(s, k)); felt.appendChild(d);
       });
       var cap = el("span", "zcap");
       var nm = el("b", ""); nm.appendChild(el("span", "", "Table")); nm.appendChild(document.createTextNode(" " + (t.i + 1))); cap.appendChild(nm);
@@ -2888,9 +2891,10 @@
       if (bots.length) { var k = pick(bots); t.seats[k] = null; czBotSit(t, true); czFloorSeats(t); }
     }
   }
+  function zSeated(s, k, anim) { var p = zp(s, anim ? "sit" : ""); p.style.transform = "rotate(" + FSEAT[k][2] + "deg)"; return p; }
   function czFloorSeats(t) {
     var b = $("zroom").querySelector('.ztbl[data-t="' + t.i + '"] .zfelt'); if (!b) return;
-    [].forEach.call(b.querySelectorAll(".zsd"), function (d, k) { var s = t.seats[k]; d.className = "zsd" + (s ? " on" : ""); d.textContent = ""; if (s) { var p = zp(s, "sit"); d.appendChild(p); } });
+    [].forEach.call(b.querySelectorAll(".zsd"), function (d, k) { var s = t.seats[k]; d.className = "zsd" + (s ? " on" : ""); d.textContent = ""; if (s) d.appendChild(zSeated(s, k, true)); });
   }
 
   /* ---------- a table ---------- */
@@ -3546,7 +3550,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 74;
+  var BUILD = 75;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
