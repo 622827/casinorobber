@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=30"></script>
+<script src="/i18n.js?v=31"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -660,6 +660,33 @@
   body.game #ztable > .zdealer { z-index: 2; } body.game #ztable > .zboss { z-index: 4; } body.game #ztable > .zbub { z-index: 6; }
   #zseats .oseat .ospot .obet { inset: 0; top: 0; right: 0; }
   .zbar .pill.info { flex: none; }
+  .zt .mini .pc.dbl { transform: translateY(14%) rotate(9deg); margin-left: calc(var(--kw, 50px) * -.52) !important; margin-right: 0; }   /* a double: tilted, not sideways, so the seat keeps its width */
+  body.game #v-casino > #ztable { flex: 1 1 auto; min-height: min(330px, 48dvh); }
+  body.game #v-casino > #zfb { flex: 0 1 auto; min-height: 0; }
+  #ztip .zs { display: none; }
+  .zcage .zlbl { left: auto; right: 0; transform: none; }
+  .zroom .zcage { width: max(6%, 34px); }
+  .zcage { cursor: pointer; padding: 0; color: inherit; font: inherit; transition: box-shadow .3s, transform .2s; }
+  .zcage:hover { transform: translateY(-2px); }
+  .zcage.ready { border-color: #f0d48a; box-shadow: 0 0 0 2px rgba(240, 212, 138, .35), 0 0 22px rgba(240, 212, 138, .45); animation: zcash 1.8s ease-in-out infinite; }
+  @keyframes zcash { 50% { box-shadow: 0 0 0 3px rgba(240, 212, 138, .55), 0 0 30px rgba(240, 212, 138, .7); } }
+  .zcbadge { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); padding: 2px 7px; border-radius: 99px; background: linear-gradient(90deg, #f0d48a, #ffe9a8); color: #2a220b; font-size: 11px; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 8px rgba(0, 0, 0, .4); }
+  .zcbadge.done { background: rgba(20, 6, 8, .8); color: var(--ok); border: 1px solid rgba(111, 211, 160, .4); }
+  .zcbadge:empty { display: none; }
+  .zbal b.zbump { animation: zbump .25s ease-out; display: inline-block; }
+  @keyframes zbump { 40% { transform: scale(1.18); color: #fff; } }
+  @media (max-width: 520px) { .zgrid { left: 15%; right: 15%; } .zcbadge { font-size: 9.5px; padding: 1px 5px; right: -2px; left: auto; transform: none; } }
+  @media (max-width: 520px) {
+    #ztip .zl { display: none; } #ztip .zs { display: inline; }
+    .zbar { gap: 6px; } .zbar .zbal > span { display: none; } .ztname { font-size: 17px; }
+    .zfmeta .ztraffic > span:first-child, .zfmeta .zbal > span { display: none; } .zftitle { font-size: 22px; }
+    #zctl .acts button { font-size: 12px; line-height: 1.15; white-space: normal; overflow: visible; text-overflow: clip; padding: 7px 1px 6px; hyphens: auto; }
+    #zctl .acts button .k { display: none; }
+    #zfb { max-height: 20dvh; font-size: 13px; line-height: 18px; padding-top: 10px; padding-bottom: 10px; }
+    #zctl .zchips { gap: 6px; } #zctl .chip { width: 46px; height: 46px; font-size: 12.5px; }
+    #zctl > button, #zctl .zdeal { height: 42px; }
+    .zroom { min-height: 300px; }
+  }
   .pill.info { justify-content: center; }
   body.incasino header .locknote { display: none !important; }
   @media (max-width: 520px) { .tabs.t5 button { font-size: 12.5px; padding-left: 1px; padding-right: 1px; letter-spacing: -.01em; } #ztable .zdealer { display: none; } }
@@ -1103,7 +1130,7 @@
           <b class="ztname" id="ztname"></b>
           <span class="zbal"><span>Chips</span> <b></b></span>
           <button class="pill" id="zcnt" type="button">Count: off</button>
-          <button class="pill" id="ztip" type="button">Tip the dealer $5</button>
+          <button class="pill" id="ztip" type="button" aria-label="Tip the dealer $5"><span class="zl">Tip the dealer $5</span><span class="zs" aria-hidden="true">🙏 $5</span></button>
           <button class="pill info" id="zinfo" type="button" aria-label="Rules and how it works">i</button>
         </div>
         <div class="table kt zt" id="ztable" hidden>
@@ -2690,8 +2717,8 @@
 
   /* ================= CASINO: a casino floor seen from above, 4 tables, a real 6-deck shoe, $ chips =================
      Open only for the owner while CASINO_OPEN is false (testing); once open, for everyone who has played every one of the
-     280 Practice hands at least once (right or wrong). Chips: $2,500 to start, refilled to $1,000 at the player's local
-     midnight when below that; they are the Shop's currency later. No hints while playing: a summary after every round. */
+     280 Practice hands at least once (right or wrong). Chips: $2,500 to start, then $1,000 a day from the cashier on the floor
+     ($500 a day from $5,000 up), by the player's local day; they are the Shop's currency later. No hints while playing: a summary after every round. */
   var CASINO_OPEN = false;
   var OWNER_H = "b8f95fc5dbf1c21b0105ca43919104c599ac07a0342d8da24abbcec15422c580";   /* SHA-256 of the owner's normalised Google e-mail (not the address itself: this file is public) */
   var ownerOK = false;
@@ -2722,11 +2749,37 @@
   function CZ() { var z = S.cz || (S.cz = { bal: 2500, day: dayKey(), at: Date.now() }); if (typeof z.bal !== "number") z.bal = 2500; return z; }
   function KS() { var c = S.casino || (S.casino = {}); ["rounds", "units", "decN", "decOk", "devN", "devOk", "insN", "insOk", "tips", "won", "lost"].forEach(function (k) { c[k] = c[k] || 0; }); return c; }
   function czMoney(d) { var z = CZ(); z.bal = Math.round((z.bal + d) * 100) / 100; z.at = Date.now(); czBal(); }
-  function czRefill() {   /* local midnight: below $1,000 → back to $1,000 */
-    var z = CZ(), t = dayKey(); if (z.day === t) return;
-    z.day = t; if (z.bal < 1000) { z.bal = 1000; z.at = Date.now(); msg("Midnight refill: your chips are back to $1,000.", "cheer"); }
-    save(); czBal();
+  /* the cashier: once per local day $1,000 in chips ($500 from a balance of $5,000 up), whatever the balance */
+  function czDaily() { return CZ().bal >= 5000 ? 500 : 1000; }
+  function czCanClaim() { return CZ().claim !== dayKey(); }
+  function czCashPaint() {
+    var c = $("zroom") && $("zroom").querySelector(".zcage"); if (!c) return;
+    var ok = czCanClaim(); c.classList.toggle("ready", ok);
+    var b = c.querySelector(".zcbadge"); b.textContent = ok ? "+" + money(czDaily()) : "✓"; b.classList.toggle("done", !ok);
   }
+  function czClaim(btn) {
+    if (!czCanClaim()) { msg("You've already collected today's chips. Come back tomorrow!", "think"); return; }
+    var amt = czDaily(), z = CZ(); z.claim = dayKey(); save(); czCashPaint(); buzz([10, 30, 10]);
+    var from = btn.getBoundingClientRect(), dst = document.querySelector(".zfmeta .zbal b") || document.querySelector(".zbal b"), to = dst.getBoundingClientRect();
+    var n = amt / 100, vals = []; for (var i = 0; i < n; i++) vals.push(100);   /* $100 chips stream from the cage to your stack */
+    var start = z.bal;
+    vals.forEach(function (v, i) {
+      setTimeout(function () {
+        var c = el("span", "hchip zfly"); chipFace(c, v);
+        c.style.left = (from.left + from.width / 2 - 17) + "px"; c.style.top = (from.top + from.height / 2 - 17) + "px"; document.body.appendChild(c);
+        var dx = to.left + to.width / 2 - (from.left + from.width / 2), dy = to.top + to.height / 2 - (from.top + from.height / 2);
+        var fin = function () { c.remove(); czMoney(v); dst.classList.remove("zbump"); void dst.offsetWidth; dst.classList.add("zbump"); if (i === n - 1) { save(); pushBoard(); } };
+        if (c.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          var a = c.animate([{ transform: "translate(0,0) scale(.7)", opacity: 0 }, { transform: "translate(" + dx * .3 + "px," + (dy * .3 - 40) + "px) scale(1.1)", opacity: 1, offset: .35 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.6)", opacity: .9 }], { duration: 650, easing: "cubic-bezier(.4, 0, .5, 1)" });
+          a.onfinish = fin;
+        } else fin();
+      }, i * 90);
+    });
+    void start;
+    setTimeout(function () { msg(amt === 1000 ? "+$1,000 from the cashier. Good luck!" : "+$500 from the cashier. Good luck!", "cheer"); }, n * 90 + 400);
+    window.crTrack && crTrack("casino_cashier", { amt: amt });
+  }
+  function czRefill() { czCashPaint(); }   /* the day may have changed while the page was open: the cashier lights up again */
   function money(n) { var a = Math.abs(n), s = a % 1 ? a.toFixed(2) : a.toLocaleString("en-US"); return (n < 0 ? "−$" : "$") + s; }
   function czBal() { [].forEach.call(document.querySelectorAll(".zbal b"), function (b) { b.textContent = money(CZ().bal); }); }
 
@@ -2784,7 +2837,9 @@
     /* decor: bar on the left, slot machines along the bottom, a cashier cage */
     var bar = el("div", "zbarc"); bar.appendChild(el("span", "zlbl", "Bar")); room.appendChild(bar);
     var slots = el("div", "zslots"); for (var m = 0; m < 9; m++) { var sm = el("span", "zslot"); slots.appendChild(sm); } room.appendChild(slots);
-    var cage = el("div", "zcage"); cage.appendChild(el("span", "zlbl", "Cashier")); room.appendChild(cage);
+    var cage = el("button", "zcage"); cage.type = "button"; cage.setAttribute("aria-label", "Collect your daily chips at the cashier"); cage.title = "Collect your daily chips at the cashier";
+    cage.appendChild(el("span", "zlbl", "Cashier")); cage.appendChild(el("span", "zcbadge")); cage.onclick = function () { czClaim(cage); }; room.appendChild(cage);
+    czCashPaint();
     var grid = el("div", "zgrid"); room.appendChild(grid);
     ZTB.forEach(function (t) {
       var b = el("button", "ztbl"); b.type = "button"; b.dataset.t = t.i;
@@ -2924,8 +2979,8 @@
     var ang = [0, 1, 2, 3, 4].map(function (k) { return 90 - span / 2 + span * k / (n - 1); });
     var best = 24, geo = null;
     for (var w = 84; w >= 24; w -= 1) {
-      var sw = 1.55 * w + 10, sh = 1.4 * w + 34, cy = 34 + 0.7 * w;
-      var rx = Math.min(W / 2 - sw / 2 - 4, W * .42), ry = Hh - cy - sh / 2 - Math.max(16, Hh * .06);
+      var sw = 1.55 * w + 10, sh = 1.4 * w + 46, cy = 34 + 0.7 * w;
+      var rx = Math.min(W / 2 - sw / 2 - 4, W * .42), ry = Hh - cy - sh / 2 - Math.max(22, Hh * .07);
       if (rx <= 0 || ry <= sh * .6) continue;
       var ok = true;
       for (var k = 0; k < n; k++) {
@@ -2951,7 +3006,7 @@
     var st = Z.t.seats[i];
     if (Z.phase !== "bet" && Z.phase !== "idle") return;
     if (!st) {
-      if (CZ().bal < 10) { msg("You need at least $10 to sit down. Your chips are refilled at midnight."); return; }
+      if (CZ().bal < 10) { msg("You need at least $10 to sit down. Collect your daily chips at the cashier."); return; }
       Z.t.seats[i] = { me: true }; Z.sel = i; if (!Z.bet[i]) Z.bet[i] = Z.lastBet || 10; buzz(8);
       czSeatPaint(i); czBets(); window.crTrack && crTrack("casino_sit", { seats: czMine().length });
     } else if (st.me) { Z.sel = i; czBets(); }
@@ -3033,7 +3088,7 @@
   }
   function czHandDom(i) {
     var d = Z.dom[i]; d.row.textContent = ""; d.s.classList.add("has"); d.chip.textContent = "";
-    Z.hands[i].forEach(function (H) { czMakeHand(H); d.row.appendChild(H.d); });
+    Z.hands[i].forEach(function (H) { czMakeHand(H); H.d.classList.toggle("split", Z.hands[i].length > 1); d.row.appendChild(H.d); });
     d.row.classList.toggle("multi", Z.hands[i].length > 1);
   }
   function czMakeHand(H) {
@@ -3249,13 +3304,13 @@
     var t = Z.t;
     t.seats.forEach(function (s, k) { if (s && s.bot && --s.left <= 0) t.seats[k] = null; });
     while (czBots(t) < t.want && czBotSit(t, false) > -1) {}
-    if (CZ().bal < 10 && czMine().length) msg("Out of chips. Your chips are refilled to $1,000 at midnight.", "think");
+    if (CZ().bal < 10 && czMine().length) msg("Out of chips. Collect your daily chips at the cashier on the floor.", "think");
     var mine = czMine(); mine.forEach(function (k) { if (Z.bet[k] > CZ().bal) Z.bet[k] = 0; });
     czBets();
   }
 
   /* ---------- the pit boss: watches big bet jumps and big wins, walks away when you start losing ---------- */
-  var BOSS = [[104, -8, 0], [94, 5, .8], [80, 6, .9], [66, 9, 1], [0, 0, 1.05]];   /* x %, y %, scale for heat 0–4; 4 = behind your seat */
+  var BOSS = [[100, 14, 0], [88, 15, .8], [80, 16, .9], [72, 18, 1], [0, 0, 1.05]];   /* x %, y %, scale for heat 0–4; 4 = behind your seat */
   function zBoss(h, quiet) {
     var b = $("zboss"), t = $("ztable"); if (!b || !t) return;
     var p = BOSS[h] || BOSS[0], x = p[0], y = p[1];
@@ -3364,7 +3419,7 @@
         "<h4>Tables</h4><ul><li>Four tables with five seats each. Table 1: just you and the dealer. Tables 2–4: one, two or three other guests, who come and go.</li><li>More players means more cards to count every round: that is the difficulty.</li><li>You can take several free seats at once.</li></ul>" +
         "<h4>The shoe</h4><ul><li>Six decks of real cards: a card that has been dealt stays gone until the shuffle, so counting works.</li><li>The cut card is placed after 4 to 5½ decks. At the shuffle the count starts again from 0.</li><li>Count every card on the table, the other guests' cards too.</li></ul>" +
         "<h4>Rules</h4><p>The dealer hits soft 17, blackjack pays 3:2, double on any two cards and after a split, late surrender, split up to 4 hands, split aces get one card each. Insurance pays 2:1 (worth taking from TC +3).</p>" +
-        "<h4>Chips</h4><ul><li>You start with $2,500. Bets: $10, $20, $50, $100 or $200 per seat.</li><li>At your local midnight, if you have less than $1,000, you are topped up to $1,000.</li><li>The chips you win here will be spendable in the Shop (coming soon).</li></ul>" +
+        "<h4>Chips</h4><ul><li>You start with $2,500. Bets: $10, $20, $50, $100 or $200 per seat.</li><li>Every day you can collect $1,000 in chips at the cashier on the casino floor (tap it). From $5,000 upwards it is $500 a day.</li><li>The chips you win here will be spendable in the Shop (coming soon).</li></ul>" +
         "<h4>While you play</h4><ul><li>No hints: after every round you get a short summary of your mistakes (basic strategy, deviations, insurance).</li><li>“Count: on” shows the running and true count. Keep it off to practise for real.</li><li>The pit boss watches big jumps in your bets and big wins, and comes closer and closer. In a real casino this is when they ask a counter to leave, so vary your bets and don't stand out. When you start losing, he walks away.</li><li>Tipping the dealer isn't required, but it's appreciated.</li></ul>" +
         "<h4>Hi-Lo values</h4>" + HL_T]
     })[k];
@@ -3491,7 +3546,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 73;
+  var BUILD = 74;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
