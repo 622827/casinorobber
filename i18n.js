@@ -22,7 +22,7 @@
   window.crSetLang = function (l) { try { if (window.crTrack) window.crTrack("lang_change", { to: l, from: lang || "en" }); } catch (e) {} try { localStorage.setItem("cr_lang", l); } catch (e) {}
     if (location.pathname === "/" || location.pathname === "/index.html" || PATHLANG) location.href = l === "en" ? "/?lang=en" : "/" + l + "/";   /* landing: go to that language's own page */
     else location.reload(); };
-  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=29"><\/script>');
+  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=30"><\/script>');
 
   /* language picker: every <select data-langsel> */
   function pickers() {
@@ -113,7 +113,7 @@
     ["betUnits", /^Bet (\d+) units? at TC (.+)\.$/], ["tcBadge", /^True count (\S+)$/],
     ["need", /^Nobody has qualified yet \(minimum: (.+)\)\.$/], ["minAppear", /^Minimum to appear: (.+)\.$/],
     ["lbBasic", /^(\d+)% · (\d+) decisions$/], ["lbDeck", /^(.+) s best · (\d+) correct runs$/], ["lbShoe", /^(.+) best shoe · (\d+) shoes?$/],
-    ["lbErr", /^Couldn't load the leaderboard \((.+)\)\.$/],
+    ["lbErr", /^Couldn't load the leaderboard \((.+)\)\.$/], ["lbChips", /^(.+) · (\d+) casino rounds$/],
     ["youCorrect", /^ You: (\d+)\/(\d+) correct\.$/], ["chartTitle", /^(.+) vs (\S+): (.+)$/], ["chartHead", /^(.+) vs (\S+) → (.+)\. $/],
     ["net", /^Net result: (.+) units over (\d+) rounds \(flat 1-unit bets\)\.(?: Best 6-deck shoe: (.+) \((\d+) shoes?\)\.)?(?: With your own bets \(All\): (.+)\.)?$/],
     ["betAmt", /^Bet \$(.+)$/], ["shoeAmt", /^Shoe ([+−-]\$.+)$/], ["missed", /^ → (.+) · missed (\d+) of (\d+)$/],
