@@ -3767,7 +3767,8 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 83;
+  var BUILD = 84;
+  var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
@@ -3830,8 +3831,12 @@
       var t = ta.value.trim(); if (!t) { msg("Write a few words first."); ta.focus(); return; }
       if (!FBX || !FBX.db) { msg("Couldn't send it. Please try again later."); return; }
       go.disabled = true; go.firstChild.textContent = "Sending…";
-      FBX.Fs.addDoc(FBX.Fs.collection(FBX.db, "bj_feedback"), { text: t.slice(0, 2000), contact: ct.value.trim().slice(0, 200), lang: (document.documentElement.lang || "en").slice(0, 5), build: BUILD, uid: UID === GUEST ? "" : String(UID).slice(0, 64), page: mode, at: Date.now() })
-        .then(function () { b.textContent = ""; sheetMasc("cheer"); b.appendChild(el("p", "", "Thank you! Your message has arrived. 🙏")); var ok = el("button", "later", "Got it"); ok.type = "button"; ok.onclick = function () { $("isheet").hidden = true; }; b.appendChild(ok); window.crTrack && crTrack("feedback_sent"); })
+      var fdoc = { text: t.slice(0, 2000), contact: ct.value.trim().slice(0, 200), lang: (document.documentElement.lang || "en").slice(0, 5), build: BUILD, uid: UID === GUEST ? "" : String(UID).slice(0, 64), page: mode, at: Date.now() };
+      FBX.Fs.addDoc(FBX.Fs.collection(FBX.db, "bj_feedback"), fdoc)
+        .then(function () {
+          /* e-mail notice to the owner (Apps Script web app; best effort, never blocks the thank-you) */
+          try { fetch(FBK_MAIL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(fdoc) }).catch(function () {}); } catch (e) {}
+ b.textContent = ""; sheetMasc("cheer"); b.appendChild(el("p", "", "Thank you! Your message has arrived. 🙏")); var ok = el("button", "later", "Got it"); ok.type = "button"; ok.onclick = function () { $("isheet").hidden = true; }; b.appendChild(ok); window.crTrack && crTrack("feedback_sent"); })
         .catch(function () { go.disabled = false; go.firstChild.textContent = "Send"; msg("Couldn't send it. Please try again later."); });
     };
     $("iok").hidden = true; $("isheet").hidden = false; setTimeout(function () { ta.focus(); }, 50);
