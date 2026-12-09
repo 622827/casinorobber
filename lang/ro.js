@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   window.CR_PACK = {
-    dx: {"Feedback": "Feedback",
+    dx: {"On Slowest this answer doesn't count toward the count task or the leaderboard: switch to Slow or Fast for that.": "Pe Foarte lent acest răspuns nu contează pentru sarcina de numărare și clasament: treci pe Lent sau Rapid.", "Slowest": "Foarte lent", "Feedback": "Feedback",
     "Bug, idea, a rule set you'd like to practise? Write to us, we read every message.": "O eroare, o idee, reguli cu care ai vrea să exersezi? Scrie-ne, citim fiecare mesaj.",
     "Your message": "Mesajul tău",
     "Email or name (optional, if you'd like an answer)": "E-mail sau nume (opțional, dacă vrei un răspuns)",

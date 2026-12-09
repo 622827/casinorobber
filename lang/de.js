@@ -3,7 +3,7 @@
   "use strict";
   function n(u) { return u === 11 ? "Ass" : String(u); }
   window.CR_PACK = {
-    dx: {"Feedback": "Feedback",
+    dx: {"On Slowest this answer doesn't count toward the count task or the leaderboard: switch to Slow or Fast for that.": "Auf „Sehr langsam“ zählt diese Antwort nicht für die Zählaufgabe und die Rangliste: wechsle dafür auf Langsam oder Schnell.", "Slowest": "Sehr langsam", "Feedback": "Feedback",
     "Bug, idea, a rule set you'd like to practise? Write to us, we read every message.": "Fehler, Idee, Regeln, mit denen du üben möchtest? Schreib uns, wir lesen jede Nachricht.",
     "Your message": "Deine Nachricht",
     "Email or name (optional, if you'd like an answer)": "E-Mail oder Name (optional, falls du eine Antwort möchtest)",

@@ -392,6 +392,8 @@
     "Great job! You played every hand of this lesson right:": "Ügyes vagy! Ennek a leckének minden kezét helyesen játszottad:",
     "Next lesson →": "Következő lecke →",
     "Stay on this lesson": "Maradok ennél a leckénél",
+    "Slowest": "Leglassabb",
+    "On Slowest this answer doesn't count toward the count task or the leaderboard: switch to Slow or Fast for that.": "A Leglassabb fokozaton ez a válasz nem számít bele a számolási feladatba és a ranglistába: ehhez válts Lassúra vagy Gyorsra.",
     "Feedback": "Visszajelzés",
     "Bug, idea, a rule set you'd like to practise? Write to us, we read every message.": "Hiba, ötlet, olyan szabály, amivel gyakorolnál? Írj nekünk, minden üzenetet elolvasunk.",
     "Your message": "Üzeneted",

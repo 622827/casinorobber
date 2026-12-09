@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=35"></script>
+<script src="/i18n.js?v=36"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -506,6 +506,7 @@
   .chip.w3, .pbet .chip.w3 { font-size: 11px; letter-spacing: -.04em; }
   .chip.right { outline: 3px solid var(--ok); outline-offset: 2px; } .chip.wrong { outline: 3px solid var(--bad); outline-offset: 2px; }
   .chip[disabled] { cursor: default; }
+  #cfb .cnote { margin-top: 6px; font-size: 13px; color: var(--u-mut); }
   .cctl { margin-top: 8px; display: flex; gap: 8px; flex: none; }
   .cctl > button { flex: 1; height: 48px; border-radius: 10px; border: 1px solid var(--u-line2); background: var(--u-raised); color: var(--u-ink); font-weight: 500; font-size: 15px; cursor: pointer; transition: background-color .15s var(--u-ease), border-color .15s var(--u-ease); }
   .cctl > button:hover:not([disabled]) { border-color: rgba(239, 231, 220, .28); }
@@ -1214,6 +1215,7 @@
           </div>
           <button class="pill info" id="cinfo" type="button" aria-label="Rules and how it works"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>
           <div class="seg" id="cspeed">
+            <button data-s="2000" type="button">Slowest</button>
             <button class="on" data-s="1200" type="button">Slow</button>
             <button data-s="750" type="button">Fast</button>
           </div>
@@ -2519,9 +2521,9 @@
     ctl(bt);
   }
   function runStart() {
-    window.crTrack && crTrack("count_start", { speed: cspd > 900 ? "slow" : "fast" });
+    window.crTrack && crTrack("count_start", { speed: cspd > 1600 ? "slowest" : cspd > 900 ? "slow" : "fast" });
     cReset(); var r = CS().run; if (!r.seen) { r.seen = 1; save(); }
-    RN = { shoe: shoe(6), cut: 78, rc: 0, streak: 0, dealt: 0, live: 0, askAt: 0 };
+    RN = { shoe: shoe(6), cut: 78, rc: 0, streak: 0, fair: 0, slowest: false, dealt: 0, live: 0, askAt: 0 };   /* fair = streak dealt at Slow or faster: only that counts for the task and the leaderboard (owner) */
     runResume();
   }
   function runResume() {
@@ -2536,6 +2538,7 @@
     if (RN.dealt >= RN.askAt) return runAsk();
     if (RN.shoe.length <= RN.cut) { RN.shoe = shoe(6); RN.rc = 0; msg("Shuffle! New 6-deck shoe, the count starts at 0."); }
     var old = RN.spot.firstChild; if (old) { old.classList.add("out"); setTimeout(function () { old.remove(); }, 250); }
+    if (cspd > 1600) RN.slowest = true;
     var c = RN.shoe.pop(), ce = cardEl(c, 0); RN.rc += HL(c); ce.style.animationDuration = Math.min(.4, cspd / 1600) + "s"; RN.spot.appendChild(ce);
     RN.dealt += cspd / 1000; RN.live += cspd / 1000; runHud();
     cLater(runTick, cspd);
@@ -2546,11 +2549,13 @@
     cidle("Use − / + (or arrow keys), then Check.");
     ctl([{ t: "Check", primary: true, on: function () {
       var right = st.val === RN.rc, r = CS().run; r.n++; window.crTrack && crTrack("count_check", { ok: right ? "yes" : "no" });
-      if (right) { r.ok++; RN.streak++; r.streak = Math.max(r.streak || 0, RN.streak); r.secs = Math.max(r.secs || 0, Math.round(RN.live)); }
+      var slowest = RN.slowest; RN.slowest = cspd > 1600;
+      if (right) { r.ok++; RN.streak++; if (!slowest) { RN.fair++; r.streak = Math.max(r.streak || 0, RN.fair); r.secs = Math.max(r.secs || 0, Math.round(RN.live)); } }
       save(); pushBoard(); ctCheck();
       if (right) cfb("Correct: " + signed(RN.rc) + ".", true, "Well done!" + (RN.streak > 1 ? " " + RN.streak + " in a row! 🔥" : ""));
+      if (right && slowest) $("cfb").appendChild(el("div", "cnote", "On Slowest this answer doesn't count toward the count task or the leaderboard: switch to Slow or Fast for that."));
       else cfb("Not quite: it was " + signed(RN.rc) + ", you said " + signed(st.val) + ".", false, "Keep counting from " + signed(RN.rc) + ".");
-      if (!right) { RN.streak = 0; RN.live = 0; }
+      if (!right) { RN.streak = 0; RN.fair = 0; RN.live = 0; }
       if (right && RN.streak % 5 === 0) confetti(.5);
       runHud(); STEP = null;
       ctl([{ t: "Continue →", primary: true, on: runResume }, { t: "Stop", on: function () { runIntro(false); } }]);
@@ -3772,7 +3777,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 85;
+  var BUILD = 86;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
