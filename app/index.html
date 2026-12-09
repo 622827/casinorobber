@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=32"></script>
+<script src="/i18n.js?v=33"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3527,7 +3527,7 @@
         "<h4>The shoe</h4><ul><li>Six decks of real cards: a card that has been dealt stays gone until the shuffle, so counting works.</li><li>The cut card is placed after 4 to 5½ decks. At the shuffle the count starts again from 0.</li><li>Count every card on the table, the other guests' cards too.</li></ul>" +
         "<h4>Rules</h4><p>The dealer hits soft 17, blackjack pays 3:2, double on any two cards and after a split, late surrender, split up to 4 hands, split aces get one card each. Insurance pays 2:1 (worth taking from TC +3).</p>" +
         "<h4>Chips</h4><ul><li>You start with $2,500. Bets: $10, $20, $50, $100 or $200 per seat.</li><li>Every day you can collect $1,000 in chips at the cashier on the casino floor (tap it). From $5,000 upwards it is $500 a day.</li><li>The chips you win here will be spendable in the Shop (coming soon).</li></ul>" +
-        "<h4>While you play</h4><ul><li>No hints: after every round you get a short summary of your mistakes (basic strategy, deviations, insurance).</li><li>“Count: on” shows the running and true count. Keep it off to practise for real.</li><li>The pit boss watches big jumps in your bets and big wins, and comes closer and closer. In a real casino this is when they ask a counter to leave, so vary your bets and don't stand out. When you start losing, he walks away.</li><li>Tipping the dealer isn't required, but it's appreciated.</li></ul>" +
+        "<h4>While you play</h4><ul><li>No hints: after every round you get a short summary of your mistakes (basic strategy, deviations, insurance).</li><li>“Count: on” shows the running and true count. Keep it off to practise for real.</li></ul>" +
         "<h4>Hi-Lo values</h4>" + HL_T]
     })[k];
   }
@@ -3653,7 +3653,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 78;
+  var BUILD = 79;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
