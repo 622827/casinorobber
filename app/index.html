@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=31"></script>
+<script src="/i18n.js?v=32"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -736,6 +736,10 @@
   @keyframes zsitd { from { opacity: 0; scale: .7; } }
   #ztable > .zdl { left: 50%; top: 0; width: calc(var(--av, 48px) * 1.15); height: calc(var(--av, 48px) * 1.15); margin: 0 0 0 calc(var(--av, 48px) * -.575); transform: rotate(calc(180deg + var(--turn, 0deg))); transition: transform .18s ease-out; }
   #zseats .oseat { z-index: 1; }
+  #ztable > .zdl.happy { animation: zhappy 1.2s ease-in-out; }
+  @keyframes zhappy { 15% { scale: 1.12; } 30% { scale: 1; rotate: -8deg; } 45% { rotate: 8deg; } 60% { rotate: -5deg; } 75% { rotate: 0deg; scale: 1.06; } 100% { scale: 1; } }
+  .zheart { position: absolute; z-index: 7; font-size: 18px; pointer-events: none; transform: translate(-50%, -50%); animation: zheart 1.4s ease-out forwards; }
+  @keyframes zheart { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 20% { opacity: 1; transform: translate(-50%, -80%) scale(1.1); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -320%) scale(.9); } }
   #ztable.zt { background: radial-gradient(ellipse at 50% 40%, rgba(120, 30, 40, .28), transparent 75%), repeating-radial-gradient(circle at 30% 30%, rgba(226, 196, 124, .05) 0 2px, transparent 2px 22px), #2a0f14; box-shadow: inset 0 0 60px rgba(0, 0, 0, .5); border-radius: 16px; }
   body.game #ztable > .zfeltbg { position: absolute; z-index: 0; pointer-events: none; border-radius: 0 0 50% 50% / 0 0 100% 100%;
     background: radial-gradient(120% 90% at 50% 18%, #1f7a55 0%, #135a3e 45%, #0b3a28 100%);
@@ -2966,15 +2970,35 @@
     if (Z.phase && Z.phase !== "bet" && Z.phase !== "idle") { msg("Finish this round first."); return; }
     czStandAll(true); czFloor();
   };
+  /* a tip: the chip leaves your hand (or the button), the dealer reaches for it, lights up, bows, hearts float up; the more you
+     tip in a visit, the warmer the thanks */
   $("ztip").onclick = function () {
     if (CZ().bal < 5) { msg("Not enough chips for a tip."); return; }
-    czMoney(-5); KS().tips++; save(); buzz(8);
-    var r = $("ztip").getBoundingClientRect(), d = $("zdm").getBoundingClientRect(), c = el("span", "hchip zfly"); chipFace(c, 5);
+    czMoney(-5); KS().tips++; Z.tips = (Z.tips || 0) + 1; save(); buzz(8);
+    var k = czMine()[0], av = k !== undefined && Z.dom[k] ? Z.dom[k].av : null, src = av || $("ztip"); if (av) zReach(av, 420);
+    var dl = $("zdlr"), r = src.getBoundingClientRect(), d = dl.getBoundingClientRect(), c = el("span", "hchip zfly"); chipFace(c, 5);
     c.style.left = (r.left + r.width / 2 - 17) + "px"; c.style.top = (r.top + r.height / 2 - 17) + "px"; document.body.appendChild(c);
     var dx = d.left + d.width / 2 - (r.left + r.width / 2), dy = d.top + d.height / 2 - (r.top + r.height / 2);
-    if (c.animate) c.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.6)", opacity: .2 }], { duration: 700, easing: "cubic-bezier(.4, 0, .6, 1)" });
-    setTimeout(function () { c.remove(); zSay(pick(["Thank you! 🙏", "Much appreciated!", "Good luck, my friend!", "Very kind of you!"])); }, 650);
+    if (c.animate) c.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + dx * .5 + "px," + (dy * .5 - 30) + "px) scale(1.15)", opacity: 1, offset: .5 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.5)", opacity: .3 }], { duration: 720, easing: "cubic-bezier(.4, 0, .6, 1)" });
+    setTimeout(function () { zDeal(src); }, 420);
+    setTimeout(function () {
+      c.remove();
+      dl.classList.remove("happy"); void dl.offsetWidth; dl.classList.add("happy"); setTimeout(function () { dl.classList.remove("happy"); }, 1300);
+      var n = Z.tips, pool = n >= 5 ? ["My favourite player tonight! ❤️", "You're the best! 😄", "Wow, thank you so much! 🤩"] : n >= 3 ? ["You're the best! 😄", "Wow, thank you so much! 🤩", "Very kind of you!"] : ["Thank you! 🙏", "Much appreciated!", "Good luck, my friend!", "Very kind of you!"];
+      zSay(pick(pool)); zHearts(Math.min(7, 3 + n));
+      if (n >= 5) confetti(.35);
+    }, 700);
   };
+  function zHearts(n) {   /* little hearts and sparkles rise above the dealer */
+    var t = $("ztable"), dl = $("zdlr"); if (!t || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var x = dl.offsetLeft + dl.offsetWidth / 2, y = dl.offsetTop + dl.offsetHeight * .6;
+    for (var i = 0; i < n; i++) (function (i) {
+      setTimeout(function () {
+        var h = el("span", "zheart", pick(["❤️", "💛", "✨", "😊", "💖"])); h.style.left = (x + (Math.random() * 70 - 35)) + "px"; h.style.top = y + "px";
+        h.style.setProperty("--dx", (Math.random() * 40 - 20) + "px"); t.appendChild(h); setTimeout(function () { h.remove(); }, 1500);
+      }, i * 110);
+    })(i);
+  }
   function zSay(t) { var b = $("zbub"); b.textContent = t; b.hidden = false; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); clearTimeout(Z.bubT); Z.bubT = setTimeout(function () { b.hidden = true; }, 2600); }
 
   /* people at the table seen from above: shoulders, head, two arms resting on the rail; .reach stretches the right arm forward */
@@ -3629,7 +3653,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 77;
+  var BUILD = 78;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {

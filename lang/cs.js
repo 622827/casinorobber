@@ -3,7 +3,10 @@
   "use strict";
   function f3(x, a, b, c, r, fr) { var n = Math.abs(x), s = String(r).replace(".", ","); if (n % 1) return s + " " + (fr || c); return s + " " + (n === 1 ? a : n >= 2 && n <= 4 ? b : c); }
   window.CR_PACK = {
-    dx: {"Collect your daily chips at the cashier": "Vyzvedni si denní žetony v pokladně",
+    dx: {"You're the best! 😄": "Jsi nejlepší! 😄",
+    "My favourite player tonight! ❤️": "Můj nejoblíbenější hráč dnešního večera! ❤️",
+    "Wow, thank you so much! 🤩": "Páni, moc děkuji! 🤩",
+    "Collect your daily chips at the cashier": "Vyzvedni si denní žetony v pokladně",
     "You've already collected today's chips. Come back tomorrow!": "Dnešní žetony už máš. Vrať se zítra!",
     "+$1,000 from the cashier. Good luck!": "+$1,000 z pokladny. Hodně štěstí!",
     "+$500 from the cashier. Good luck!": "+$500 z pokladny. Hodně štěstí!",

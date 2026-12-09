@@ -2,7 +2,10 @@
 (function () {
   "use strict";
   window.CR_PACK = {
-    dx: {"Collect your daily chips at the cashier": "Ia-ți jetoanele zilnice de la casierie",
+    dx: {"You're the best! 😄": "Ești cel mai tare! 😄",
+    "My favourite player tonight! ❤️": "Jucătorul meu preferat în seara asta! ❤️",
+    "Wow, thank you so much! 🤩": "Uau, mulțumesc mult! 🤩",
+    "Collect your daily chips at the cashier": "Ia-ți jetoanele zilnice de la casierie",
     "You've already collected today's chips. Come back tomorrow!": "Ți-ai luat deja jetoanele de azi. Revino mâine!",
     "+$1,000 from the cashier. Good luck!": "+$1,000 de la casierie. Mult noroc!",
     "+$500 from the cashier. Good luck!": "+$500 de la casierie. Mult noroc!",

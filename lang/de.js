@@ -3,7 +3,10 @@
   "use strict";
   function n(u) { return u === 11 ? "Ass" : String(u); }
   window.CR_PACK = {
-    dx: {"Collect your daily chips at the cashier": "Hol dir deine Tages-Chips an der Kasse",
+    dx: {"You're the best! 😄": "Du bist der Beste! 😄",
+    "My favourite player tonight! ❤️": "Mein Lieblingsspieler heute Abend! ❤️",
+    "Wow, thank you so much! 🤩": "Wow, vielen, vielen Dank! 🤩",
+    "Collect your daily chips at the cashier": "Hol dir deine Tages-Chips an der Kasse",
     "You've already collected today's chips. Come back tomorrow!": "Deine heutigen Chips hast du schon abgeholt. Komm morgen wieder!",
     "+$1,000 from the cashier. Good luck!": "+$1,000 von der Kasse. Viel Glück!",
     "+$500 from the cashier. Good luck!": "+$500 von der Kasse. Viel Glück!",
