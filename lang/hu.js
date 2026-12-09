@@ -375,7 +375,7 @@
     "From TC +2 you have the edge, so the bet goes up with the true count.": "TC +2-től te vagy előnyben, ezért a tét a true counttal együtt nő.",
     "At TC +1 or lower the house still has the edge, so bet the minimum.": "TC +1-nél vagy alatta még a kaszinó van előnyben, ezért a minimumot tedd.",
     "Puzzle": "Feladvány",
-    "🔒 Unlocks when you complete the count task: Count drill 5 right in a row, True count & bet 10 right in a row and 10 right bets in a row in Practice (All).": "🔒 Akkor nyílik meg, ha teljesíted a számolási feladatot: Lapszámolás 5 helyes egymás után, True count és tét 10 helyes egymás után, és 10 helyes tét egymás után a Gyakorlásban (Mind).",
+    "🔒 Unlocks when you complete the count task: Count drill 3 right in a row, True count & bet 10 right in a row and 10 right bets in a row in Practice (All).": "🔒 Akkor nyílik meg, ha teljesíted a számolási feladatot: Lapszámolás 3 helyes egymás után, True count és tét 10 helyes egymás után, és 10 helyes tét egymás után a Gyakorlásban (Mind).",
 
     "Count task complete! The deviations are unlocked. 🎉": "Számolási feladat teljesítve! Feloldva: az eltérések. 🎉",
     "Count task (unlocks the deviations):": "Számolási feladat (ezzel nyílnak meg az eltérések):",
@@ -387,7 +387,7 @@
     "Practice stays open: from now on it deals from a real shoe, with bets and the count.": "A Gyakorlás nyitva marad: mostantól valódi cipőből oszt, tétekkel és counttal.",
     "Step 2 of 3: the count": "2/3. lépés: a számolás",
     "You've mastered basic strategy. Now perfect the count in the Count tab: when you complete the task, the deviations unlock. Practice stays open.": "Az alapstratégiát már nagyon jól tudod. Most a Számolás fülön tökéletesítsd a számolást: ha teljesíted a feladatot, feloldódnak az eltérések. A Gyakorlás nyitva marad.",
-    "🔒 Unlocks when you complete the count task: Count drill 5 right in a row and True count & bet 10 right in a row.": "🔒 Akkor nyílik meg, ha teljesíted a számolási feladatot: Lapszámolás 5 helyes egymás után és True count és tét 10 helyes egymás után.",
+    "🔒 Unlocks when you complete the count task: Count drill 3 right in a row and True count & bet 10 right in a row.": "🔒 Akkor nyílik meg, ha teljesíted a számolási feladatot: Lapszámolás 3 helyes egymás után és True count és tét 10 helyes egymás után.",
 
     "Great job! You played every hand of this lesson right:": "Ügyes vagy! Ennek a leckének minden kezét helyesen játszottad:",
     "Next lesson →": "Következő lecke →",
@@ -504,7 +504,7 @@
   var TPL = {
     dvLock: "🎓 Megtanult eltérések: {1}/{2}. Koppints a listához.", dvLearned: "Megtanultad: {1} ✓",
     ctPb: "Gyakorlás (Mind): 10 helyes tét egymás után ({1}/10)", scnAsk: "Új feladvány: running count {1}, {2} pakli van hátra. Mekkora a tét?", scnCalc: "{1} ÷ {2} hátralévő pakli = TC {3} → ${4} a tét ({5}× az 5 dolláros minimum).", lock3b: "🔒 Teljesítsd a számolási feladatot, és feloldódnak az eltérések: {1}/3 kész.",
-    ctRun: "Lapszámolás: 5 helyes egymás után ({1}/5)", ctTc: "True count és tét: 10 helyes egymás után ({1}/10)", lock3: "🔒 Teljesítsd a számolási feladatot a Számolás fülön, és feloldódnak az eltérések: {1}/2 kész.", ctProg: "Számolási feladat: {1}/10 egymás után",
+    ctRun: "Lapszámolás: 3 helyes egymás után ({1}/3)", ctTc: "True count és tét: 10 helyes egymás után ({1}/10)", lock3: "🔒 Teljesítsd a számolási feladatot a Számolás fülön, és feloldódnak az eltérések: {1}/2 kész.", ctProg: "Számolási feladat: {1}/10 egymás után",
     deckBest: "Rekord: {1} mp",
     nowStage: "Most: {T1}",
     lock1: "🔒 A tétek és a count akkor nyílnak meg, ha minden kéz jó: {1}/{2}.", lock2: "🔒 Az eltérések akkor nyílnak meg, ha counttal is minden kéz jó: {1}/{2}.", wrongN: "{1} hibás",

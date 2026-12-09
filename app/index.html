@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=36"></script>
+<script src="/i18n.js?v=37"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1655,19 +1655,19 @@
     var p = doneIn(LV())[0] < CELLS.length ? 0 : countDone() ? 2 : 1;
     if (p > (S.unl || 0)) S.unl = p; return S.unl || 0;
   }
-  /* step 2 = the count task in the Count tab: Count drill 5 right in a row + True count & bet 10 rounds right in a row */
+  /* step 2 = the count task in the Count tab: Count drill 3 right in a row + True count & bet 10 rounds right in a row */
   function CTK() { var c = S.ctask || (S.ctask = {}); c.tc = c.tc || 0; c.tcBest = c.tcBest || 0; return c; }
-  function ctRun() { return Math.min(5, (CS().run.streak) || 0); }
+  function ctRun() { return Math.min(3, (CS().run.streak) || 0); }
   function ctTc() { return Math.min(10, CTK().tcBest); }
   function ctPb() { return Math.min(10, CTK().pbBest || 0); }
-  function countDone() { return ctRun() >= 5 && ctTc() >= 10 && ctPb() >= 10; }
+  function countDone() { return ctRun() >= 3 && ctTc() >= 10 && ctPb() >= 10; }
   function ctCheck() {   /* after every count answer: step 2 → 3 when the task is complete */
     var was = S.unl || 0; ctBanner(); if (was !== 1 || !countDone()) return;
     phase(); save(); cLocks(); lockNote(); window.crTrack && crTrack("unlock", { step: 3 });
     setTimeout(function () { if ($("isheet").hidden) devIntro(); else { msg("Count task complete! The deviations are unlocked. 🎉"); confetti(1); } }, 500);
   }
   function ctItems(box) {   /* the two task lines with ✓ / progress */
-    [[ctRun(), 5, "Count drill: 5 right in a row (" + ctRun() + "/5)"], [ctTc(), 10, "True count & bet: 10 right in a row (" + ctTc() + "/10)"], [ctPb(), 10, "Practice (All): 10 right bets in a row (" + ctPb() + "/10)"]].forEach(function (x) {
+    [[ctRun(), 3, "Count drill: 3 right in a row (" + ctRun() + "/3)"], [ctTc(), 10, "True count & bet: 10 right in a row (" + ctTc() + "/10)"], [ctPb(), 10, "Practice (All): 10 right bets in a row (" + ctPb() + "/10)"]].forEach(function (x) {
       var r = el("div", "ctitem" + (x[0] >= x[1] ? " ok" : "")); r.appendChild(el("i", "", x[0] >= x[1] ? "✓" : "")); r.appendChild(el("span", "", x[2])); box.appendChild(r); });
   }
   function ctBanner() {   /* task box on top of the Count tab while step 2 is open */
@@ -1707,7 +1707,7 @@
     if (ph === 2) { n.hidden = false; n.textContent = "🎓 Deviations learned: " + dvCount() + "/" + DVP().length + ". Tap to see them."; return; }
     if (TST) { n.hidden = false; n.textContent = "⚡ Test:"; n.appendChild(document.createTextNode(" " + Math.min(TST.i + 1, TST.cells.length) + "/" + TST.cells.length + " · ")); n.appendChild(el("span", "", "right")); n.appendChild(document.createTextNode(": " + TST.ok)); return; }
     var d = doneIn(LV()); n.hidden = false;
-    n.textContent = ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 Complete the count task in the Count tab and the deviations unlock: " + ((ctRun() >= 5 ? 1 : 0) + (ctTc() >= 10 ? 1 : 0) + (ctPb() >= 10 ? 1 : 0)) + "/3 done.";
+    n.textContent = ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 Complete the count task in the Count tab and the deviations unlock: " + ((ctRun() >= 3 ? 1 : 0) + (ctTc() >= 10 ? 1 : 0) + (ctPb() >= 10 ? 1 : 0)) + "/3 done.";
     var st = !PG && filter === "all" && ph === 0 ? stageOf(LV()) : null;
     if (st) { n.appendChild(document.createTextNode(" ")); n.appendChild(el("b", "", "Now: " + st[1])); }
     if (ph === 0) { n.appendChild(document.createElement("br")); n.appendChild(el("span", "lntest", "⚡ Already know basic strategy? Take the 30-hand test")); }
@@ -1793,7 +1793,7 @@
     b.appendChild(el("p", "", ["Answer every hand correctly once. Then bets and the count unlock, and after that the count-based deviations.", "You've mastered basic strategy. Now perfect the count in the Count tab: when you complete the task, the deviations unlock. Practice stays open.", S.dvDone ? "Bets, the count and the deviations are all unlocked." : "At certain true counts the best play differs from basic strategy. Every round in Practice (All) is a puzzle: play each deviation right above and below its index. Tap one to practise it."][ph]));
     if (ph === 1) { var t = el("div", "cttask"); ctItems(t); b.appendChild(t);
       var go = el("button", "btnnext"); go.type = "button"; go.appendChild(el("span", "", "To the Count tab →")); go.appendChild(el("small", "", "When you complete it, the deviations unlock."));
-      go.onclick = function (ev) { pressFx(go, ev, function () { $("isheet").hidden = true; goCount(ctRun() >= 5 ? "tc" : "run"); }); }; b.appendChild(go); }
+      go.onclick = function (ev) { pressFx(go, ev, function () { $("isheet").hidden = true; goCount(ctRun() >= 3 ? "tc" : "run"); }); }; b.appendChild(go); }
     if (ph === 2) {   /* step 3: the deviations, each learned from both sides of its index */
       var dl = DVP(), dn = dvCount();
       b.appendChild(el("div", "ptot", dn + "/" + dl.length));
@@ -2462,7 +2462,7 @@
   $("totbtn").onclick = function () { hideTot = !hideTot; try { localStorage.setItem("bj_hidetot", hideTot ? "1" : "0"); } catch (e) {} applyTot(); msg(hideTot ? "Totals hidden: add up your cards yourself. They show again when the round ends." : "Totals shown."); };
   applyTot(); applyCnt();
   $("filter").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; setFilter(b.dataset.f); setPG(null); pHud(); deal(); });
-  $("progbtn").onclick = showProgress; $("locknote").onclick = function () { if (TST) return; if (phase() === 0) return testOffer(); if (phase() === 1) { if (ctRun() >= 5 && ctTc() >= 10) showInfo("bets"); else goCount(ctRun() >= 5 ? "tc" : "run"); } else showProgress(); };
+  $("progbtn").onclick = showProgress; $("locknote").onclick = function () { if (TST) return; if (phase() === 0) return testOffer(); if (phase() === 1) { if (ctRun() >= 3 && ctTc() >= 10) showInfo("bets"); else goCount(ctRun() >= 3 ? "tc" : "run"); } else showProgress(); };
   $("pgchip").onclick = function () { setPG(null); deal(); };
   $("speed").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; secs = +b.dataset.t;
@@ -2804,7 +2804,7 @@
     var ph = phase(); [].forEach.call($("cmode").children, function (x) { x.classList.toggle("locked", +(x.dataset.step || 0) > ph); });
   }
   $("cmode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return;
-    if (b.classList.contains("locked")) { msg(b.dataset.step === "1" ? "🔒 Unlocks with step 2: answer every hand right in Practice." : "🔒 Unlocks when you complete the count task: Count drill 5 right in a row, True count & bet 10 right in a row and 10 right bets in a row in Practice (All)."); return; }
+    if (b.classList.contains("locked")) { msg(b.dataset.step === "1" ? "🔒 Unlocks with step 2: answer every hand right in Practice." : "🔒 Unlocks when you complete the count task: Count drill 3 right in a row, True count & bet 10 right in a row and 10 right bets in a row in Practice (All)."); return; }
     cm = b.dataset.m; [].forEach.call($("cmode").children, function (x) { x.classList.toggle("on", x === b); }); cStart(); });
   $("cspeed").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; cspd = +b.dataset.s; [].forEach.call($("cspeed").children, function (x) { x.classList.toggle("on", x === b); }); });
   document.addEventListener("keydown", function (e) {
@@ -3777,7 +3777,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 86;
+  var BUILD = 87;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
