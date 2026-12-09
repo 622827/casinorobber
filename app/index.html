@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=38"></script>
+<script src="/i18n.js?v=39"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -276,6 +276,33 @@
   .worst ol { margin: 12px 0 0; padding-left: 24px; }
   .worst li { font-size: 14px; line-height: 20px; color: var(--u-mut); margin-bottom: 4px; }
   .worst li b { color: var(--u-ink); font-weight: 500; }
+  /* ---------- casino log (Stats): real visits, total and result per hour ---------- */
+  #v-stats .clhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .clcur { display: inline-flex; align-items: center; gap: 6px; font: 400 13px/20px Inter, sans-serif; color: var(--u-dim); }
+  .clcur select, #clog input { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--u-line2); background: rgba(0, 0, 0, .25); color: var(--u-ink); font: 400 14px/20px Inter, sans-serif; }
+  #clog { margin-top: 12px; }
+  #clog .clsum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  #clog .clsum > div { padding: 10px 12px; border-radius: 12px; background: var(--u-raised); border: 1px solid var(--u-line); min-width: 0; }
+  #clog .clsum small { display: block; color: var(--u-dim); font-size: 12px; line-height: 16px; }
+  #clog .clsum b { display: block; font-weight: 600; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  #clog .pos { color: var(--ok); } #clog .neg { color: var(--bad); }
+  #clog svg.clch { display: block; width: 100%; height: 96px; margin-top: 10px; border-radius: 12px; background: var(--u-raised); border: 1px solid var(--u-line); }
+  #clog ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+  #clog li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 10px; padding: 8px 12px; border-radius: 10px; background: var(--u-raised); border: 1px solid var(--u-line); font-size: 14px; line-height: 20px; }
+  #clog li .cln { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #clog li .cld { color: var(--u-dim); font-size: 12px; line-height: 16px; grid-column: 1; }
+  #clog li .clr { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; grid-row: 1 / 3; grid-column: 2; }
+  #clog li .cldel { grid-row: 1 / 3; grid-column: 3; padding: 4px 8px; border: 1px solid var(--u-line2); border-radius: 8px; background: transparent; color: var(--u-dim); font: 400 12px/16px Inter, sans-serif; cursor: pointer; }
+  #clog li .cldel.arm { border-color: var(--bad); color: var(--bad); }
+  #clog .clnote { margin: 8px 0 0; color: var(--u-dim); font-size: 13px; line-height: 20px; }
+  #clog .cladd { margin-top: 10px; width: 100%; padding: 10px 12px; border: 1px dashed rgba(227, 197, 124, .5); border-radius: 10px; background: transparent; color: var(--u-gold); font: 600 14px/20px Inter, sans-serif; cursor: pointer; }
+  #clog form { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--u-raised); border: 1px solid var(--u-line); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #clog form label { display: grid; gap: 4px; font-size: 12px; line-height: 16px; color: var(--u-dim); min-width: 0; } #clog form label.w { grid-column: 1 / -1; }
+  #clog form input { width: 100%; box-sizing: border-box; min-width: 0; } #clog form input:focus, .clcur select:focus { outline: none; border-color: #f0d48a; }
+  #clog form .clbtns { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; }
+  #clog form .clbtns button { padding: 8px 16px; border-radius: 10px; border: 1px solid var(--u-line2); background: transparent; color: var(--u-ink); font: 600 14px/20px Inter, sans-serif; cursor: pointer; }
+  #clog form .clbtns button.primary { background: var(--u-gold); border-color: var(--u-gold); color: var(--u-gold-ink); }
+  #clog form .clerr { grid-column: 1 / -1; margin: 0; color: var(--bad); font-size: 13px; line-height: 18px; }
+  @media (max-width: 420px) { #clog .clsum { grid-template-columns: 1fr 1fr; } }
   .foot { display: flex; align-items: center; gap: 8px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--u-line); font-size: 13px; line-height: 20px; color: var(--u-dim); }
   .ghost { margin-left: auto; flex: none; height: 32px; border: 1px solid var(--u-line2); background: none; border-radius: 8px; padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--u-mut); cursor: pointer; transition: color .15s var(--u-ease), border-color .15s var(--u-ease); }
   .ghost:hover { color: var(--u-ink); border-color: rgba(239, 231, 220, .28); }
@@ -1261,6 +1288,8 @@
         <div class="rows" id="crows"></div>
         <div class="gtitle" hidden>Casino</div>
         <div class="rows" id="krows" hidden></div>
+        <div class="gtitle clhead"><span>Casino log</span><label class="clcur"><span>Currency</span> <select id="clcur"><option value="HUF">Ft</option><option value="EUR">€</option><option value="USD">$</option></select></label></div>
+        <div id="clog"></div>
         <div class="lb"><div class="gtitle">Leaderboard</div>
           <div class="seg" id="lbtabs"><button class="on" data-l="basic" type="button">Basic strategy</button><button data-l="deck" type="button">Deck speed</button><button data-l="chips" type="button" hidden>Casino chips</button><button data-l="streak" type="button">Longest streak</button><button data-l="ctime" type="button">Longest count</button><button data-l="shoe" type="button">Best shoe</button></div>
           <div id="lbody"></div></div>
@@ -3771,6 +3800,7 @@
     });
   }
   $("showmiss").onchange = chart;
+  $("clcur").onchange = function () { S.clogCur = this.value; save(); clogRender(); };
   $("lbtabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; LB.tab = b.dataset.l; [].forEach.call($("lbtabs").children, function (x) { x.classList.toggle("on", x === b); }); if (LB.data) drawBoard(); else loadBoard(true); });
 
   /* ================= STATS VIEW ================= */
@@ -3779,7 +3809,85 @@
     (function step(now) { var f = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - f, 3); node.textContent = Math.round(to * e) + suf; if (f < 1) requestAnimationFrame(step); })(t0);
   }
   function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+  /* ---------- casino log: real casino visits the player writes down (owner) ----------
+     S.clog = [{ d: "YYYY-MM-DD", c: casino, i: taken in, o: came home with, h: hours or 0, t: created }], S.clogCur = HUF/EUR/USD.
+     It lives in S, so it syncs with the account like the rest of the stats. */
+  var clogForm = false, clogArm = null;
+  function clogCur() { if (S.clogCur) return S.clogCur; var l = (document.documentElement.lang || "en").slice(0, 2); return l === "hu" ? "HUF" : l === "en" ? "USD" : "EUR"; }
+  function clogMoney(n, sign) {
+    var l = document.documentElement.lang || "en", t;
+    try { t = new Intl.NumberFormat(l, { style: "currency", currency: clogCur(), minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(Math.abs(n)); } catch (e) { t = Math.round(Math.abs(n)) + " " + clogCur(); }
+    return (sign && n > 0 ? "+" : n < 0 ? "−" : "") + t;
+  }
+  function clogRender() {
+    var box = $("clog"); if (!box) return; box.textContent = "";
+    var sel = $("clcur"); sel.value = clogCur();
+    var L = (S.clog || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.t - b.t; });
+    if (L.length) {
+      var net = 0, hrs = 0, hNet = 0; L.forEach(function (e) { net += e.o - e.i; if (e.h > 0) { hrs += e.h; hNet += e.o - e.i; } });
+      var sum = el("div", "clsum");
+      function cell(lb, val, cls) { var d = el("div"); d.appendChild(el("small", "", lb)); d.appendChild(el("b", cls || "", val)); sum.appendChild(d); }
+      cell("Visits", String(L.length)); cell("Total", clogMoney(net, true), net > 0 ? "pos" : net < 0 ? "neg" : "");
+      var hf = function (x) { try { return (Math.round(x * 10) / 10).toLocaleString(document.documentElement.lang || "en"); } catch (e) { return String(Math.round(x * 10) / 10); } };
+      cell("Hours", hrs ? hf(hrs) : "–"); cell("Per hour", hrs ? clogMoney(hNet / hrs, true) : "–", hrs ? (hNet > 0 ? "pos" : hNet < 0 ? "neg" : "") : "");
+      box.appendChild(sum);
+      if (L.length > 1) {   /* the running total, visit by visit */
+        var pts = [0], run = 0; L.forEach(function (e) { run += e.o - e.i; pts.push(run); });
+        var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), W = 300, H = 96, pad = 10, rg = mx - mn || 1;
+        var X = function (i) { return pad + i * (W - 2 * pad) / (pts.length - 1); }, Y = function (v) { return pad + (mx - v) * (H - 2 * pad) / rg; };
+        var NS = "http://www.w3.org/2000/svg", sv = document.createElementNS(NS, "svg"); sv.setAttribute("class", "clch"); sv.setAttribute("viewBox", "0 0 " + W + " " + H); sv.setAttribute("preserveAspectRatio", "none"); sv.setAttribute("aria-hidden", "true");
+        var z = document.createElementNS(NS, "line"); z.setAttribute("x1", pad); z.setAttribute("x2", W - pad); z.setAttribute("y1", Y(0)); z.setAttribute("y2", Y(0)); z.setAttribute("stroke", "rgba(239,231,220,.25)"); z.setAttribute("stroke-dasharray", "3 4"); z.setAttribute("vector-effect", "non-scaling-stroke"); sv.appendChild(z);
+        var pl = document.createElementNS(NS, "polyline"); pl.setAttribute("points", pts.map(function (v, i) { return X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" "));
+        pl.setAttribute("fill", "none"); pl.setAttribute("stroke", run >= 0 ? "#4cc38a" : "#e5484d"); pl.setAttribute("stroke-width", "2.5"); pl.setAttribute("stroke-linejoin", "round"); pl.setAttribute("vector-effect", "non-scaling-stroke"); sv.appendChild(pl);
+        box.appendChild(sv);
+      }
+      var ul = el("ul");
+      L.slice().reverse().forEach(function (e) {
+        var li = el("li"), r = e.o - e.i;
+        li.appendChild(el("span", "cln", e.c || "–"));
+        var dd = new Date(e.d + "T12:00:00"), ds; try { ds = dd.toLocaleDateString(document.documentElement.lang || "en", { year: "numeric", month: "short", day: "numeric" }); } catch (x) { ds = e.d; }
+        li.appendChild(el("span", "cld", ds + " · " + clogMoney(e.i) + " → " + clogMoney(e.o) + (e.h ? " · " + hf(e.h) + " h" : "")));
+        li.appendChild(el("span", "clr " + (r > 0 ? "pos" : r < 0 ? "neg" : ""), clogMoney(r, true)));
+        var del = el("button", "cldel" + (clogArm === e.t ? " arm" : ""), clogArm === e.t ? "Delete?" : "✕"); del.type = "button"; del.setAttribute("aria-label", "Delete");
+        del.onclick = function () {
+          if (clogArm !== e.t) { clogArm = e.t; clogRender(); setTimeout(function () { if (clogArm === e.t) { clogArm = null; clogRender(); } }, 3000); return; }
+          clogArm = null; S.clog = (S.clog || []).filter(function (x) { return x.t !== e.t; }); save(); clogRender();
+        };
+        li.appendChild(del); ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    } else box.appendChild(el("p", "clnote", "Write down your real casino visits: what you took in and what you came home with. Your total and your result per hour build up here."));
+    if (!clogForm) {
+      var add = el("button", "cladd", "+ Add a visit"); add.type = "button"; add.onclick = function () { clogForm = true; clogRender(); var f = box.querySelector("form input[name=c]"); if (f) f.focus(); }; box.appendChild(add);
+    } else {
+      var f = el("form"); f.noValidate = true;
+      function fld(name, label, type, extra, wide) { var lb = el("label", wide ? "w" : ""); lb.appendChild(el("span", "", label)); var i = document.createElement("input"); i.name = name; i.type = type; Object.keys(extra || {}).forEach(function (k) { i.setAttribute(k, extra[k]); }); lb.appendChild(i); f.appendChild(lb); return i; }
+      var today = new Date(), iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+      var names = []; (S.clog || []).forEach(function (e) { if (e.c && names.indexOf(e.c) < 0) names.push(e.c); });
+      var dl = document.createElement("datalist"); dl.id = "clnames"; names.forEach(function (n) { var o = document.createElement("option"); o.value = n; dl.appendChild(o); }); f.appendChild(dl);
+      fld("c", "Casino", "text", { maxlength: "60", list: "clnames", autocomplete: "off" }, true);
+      fld("d", "Date", "date", { value: iso, max: iso });
+      fld("h", "Hours played", "number", { min: "0", max: "48", step: "0.5", inputmode: "decimal" });
+      fld("i", "Took in", "number", { min: "0", step: "any", inputmode: "decimal" });
+      fld("o", "Came home with", "number", { min: "0", step: "any", inputmode: "decimal" });
+      var err = el("p", "clerr"); err.hidden = true; f.appendChild(err);
+      var bt = el("div", "clbtns"), cn = el("button", "", "Cancel"), sv2 = el("button", "primary", "Save"); cn.type = "button"; sv2.type = "submit"; bt.appendChild(cn); bt.appendChild(sv2); f.appendChild(bt);
+      cn.onclick = function () { clogForm = false; clogRender(); };
+      f.onsubmit = function (ev) {
+        ev.preventDefault();
+        var g = function (n) { return f.querySelector("input[name=" + n + "]").value.trim(); };
+        var vi = parseFloat(g("i").replace(",", ".")), vo = parseFloat(g("o").replace(",", ".")), vh = parseFloat(g("h").replace(",", ".")) || 0, vd = g("d") || iso;
+        if (!(vi >= 0) || !(vo >= 0)) { err.textContent = "Fill in what you took in and what you came home with."; err.hidden = false; return; }
+        S.clog = (S.clog || []).concat([{ d: vd, c: g("c").slice(0, 60), i: Math.round(vi * 100) / 100, o: Math.round(vo * 100) / 100, h: Math.max(0, Math.min(48, Math.round(vh * 10) / 10)), t: Date.now() }]);
+        if (!S.clogCur) S.clogCur = clogCur();
+        clogForm = false; save(); clogRender(); window.crTrack && crTrack("clog_add", { n: S.clog.length });
+      };
+      box.appendChild(f);
+    }
+    box.appendChild(el("p", "clnote", cloud.C ? "Only you can see this. It syncs to your account." : "Saved on this device. Sign in with Google to keep it on all your devices."));
+  }
   function stats() {
+    try { if (!clogForm) clogRender(); } catch (e) {}   /* an open form is not redrawn under the typing */
     count($("k-n"), S.n, ""); if (S.n) count($("k-acc"), pct(S.ok, S.n), "%"); else $("k-acc").textContent = "–";
     count($("k-best"), S.best, ""); count($("k-tbest"), S.tbest, "");
     var rows = $("cats"); rows.textContent = "";
@@ -3818,14 +3926,14 @@
     var b = $("reset");
     if (!b.classList.contains("arm")) { b.classList.add("arm"); b.textContent = "Tap again to reset"; clearTimeout(armT); armT = setTimeout(function () { b.classList.remove("arm"); b.textContent = "Reset stats"; }, 3000); return; }
     clearTimeout(armT); b.classList.remove("arm"); b.textContent = "Reset stats";
-    var keepSynced = S.synced || 0; S = blank(); S.synced = keepSynced; sess = { n: 0, ok: 0, streak: 0, units: 0 }; timedRun = 0; save(); stats(); score(); msg("Stats reset.");
+    var keepSynced = S.synced || 0, keepLog = S.clog, keepCur = S.clogCur; S = blank(); S.synced = keepSynced; if (keepLog) S.clog = keepLog; if (keepCur) S.clogCur = keepCur;   /* the casino log is not a practice stat: reset keeps it */ sess = { n: 0, ok: 0, streak: 0, units: 0 }; timedRun = 0; save(); stats(); score(); msg("Stats reset.");
   };
 
   /* card size follows the table's real height, so the whole game fits one screen */
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 90;
+  var BUILD = 91;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
