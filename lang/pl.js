@@ -3,7 +3,9 @@
   "use strict";
   function f3(x, a, b, c, r, fr) { var n = Math.abs(x), s = String(r).replace(".", ","); if (n % 1) return s + " " + (fr || b); var d = n % 10, h = n % 100; return s + " " + (n === 1 ? a : d >= 2 && d <= 4 && (h < 12 || h > 14) ? b : c); }
   window.CR_PACK = {
-    dx: {"You're the best! 😄": "Jesteś najlepszy! 😄",
+    dx: {"👀 A crowd is gathering to watch you play!": "👀 Zbiera się tłum, żeby patrzeć, jak grasz!",
+    "🤩 Half the casino is watching your table!": "🤩 Pół kasyna patrzy na twój stół!",
+    "You're the best! 😄": "Jesteś najlepszy! 😄",
     "My favourite player tonight! ❤️": "Mój ulubiony gracz tego wieczoru! ❤️",
     "Wow, thank you so much! 🤩": "Wow, bardzo dziękuję! 🤩",
     "Collect your daily chips at the cashier": "Odbierz dzienne żetony w kasie",

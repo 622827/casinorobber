@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=33"></script>
+<script src="/i18n.js?v=34"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -624,7 +624,10 @@
   .zfelt { display: block; position: relative; width: 100%; margin-bottom: 17cqw; aspect-ratio: 2 / 1.15; border-radius: 0 0 50% 50% / 0 0 100% 100%;
     background: radial-gradient(ellipse at 50% 0%, #1f7a4f, #0f4a30 75%); border: 5px solid #4a2a16; border-top-width: 7px;
     box-shadow: 0 10px 24px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(240, 212, 138, .25); transition: transform .25s, box-shadow .25s; }
-  .ztbl:hover .zfelt, .ztbl:focus-visible .zfelt { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(0, 0, 0, .55), 0 0 0 2px rgba(226, 196, 124, .6); }
+  .ztbl { pointer-events: none; } .ztbl .zfelt { pointer-events: auto; cursor: pointer; } .ztbl .zfelt * { pointer-events: none; }   /* only the table itself is clickable */
+  .ztbl:hover .zfelt, .ztbl:focus-visible .zfelt { transform: translateY(-3px) scale(1.04); filter: brightness(1.15); box-shadow: 0 16px 30px rgba(0, 0, 0, .55), 0 0 0 3px #f0d48a, 0 0 34px rgba(240, 212, 138, .65); }
+  .ztbl:hover .zcap b, .ztbl:focus-visible .zcap b { color: #f0d48a; }
+  .ztbl .zcap { transition: transform .25s; } .ztbl:hover .zcap { transform: translateY(2px); }
   .ztbl:focus-visible { outline: none; }
   .zdlr { position: absolute; left: 50%; top: -13px; width: 22px; height: 14px; margin-left: -11px; border-radius: 50%; background: #1b1b1f; box-shadow: 0 0 0 2px rgba(240, 212, 138, .5); }
   .zdlr::before { content: ""; position: absolute; left: 50%; top: -6px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #2b1d14; }
@@ -740,6 +743,10 @@
   @keyframes zsitd { from { opacity: 0; scale: .7; } }
   #ztable > .zdl { left: 50%; top: 0; width: calc(var(--av, 48px) * 1.15); height: calc(var(--av, 48px) * 1.15); margin: 0 0 0 calc(var(--av, 48px) * -.575); transform: rotate(calc(180deg + var(--turn, 0deg))); transition: transform .18s ease-out; }
   #zseats .oseat { z-index: 1; }
+  body.game #ztable > .zspec { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .zsp { opacity: .92; transition: opacity .5s; } .zsp .arm { opacity: .9; }
+  .zsp.zgone { opacity: 0; }
+  .zp.onl { z-index: 2; }
   #ztable > .zdl.happy { animation: zhappy 1.2s ease-in-out; }
   @keyframes zhappy { 15% { scale: 1.12; } 30% { scale: 1; rotate: -8deg; } 45% { rotate: 8deg; } 60% { rotate: -5deg; } 75% { rotate: 0deg; scale: 1.06; } 100% { scale: 1; } }
   .zheart { position: absolute; z-index: 7; font-size: 18px; pointer-events: none; transform: translate(-50%, -50%); animation: zheart 1.4s ease-out forwards; }
@@ -1176,6 +1183,7 @@
             <div class="tot dtot" id="zdt"></div>
           </div>
           <span class="zbub" id="zbub" hidden></span>
+          <div class="zspec" id="zspec" aria-hidden="true"></div>
           <div class="kseats" id="zseats"></div>
           <div class="zboss" id="zboss" aria-hidden="true"><i class="zp boss"></i><small>Pit boss</small></div>
         </div>
@@ -2890,6 +2898,13 @@
       var lvl = el("span", "zstars"); for (var q2 = 0; q2 < 4; q2++) lvl.appendChild(el("i", q2 <= t.i ? "on" : "")); cap.appendChild(lvl);
       cap.appendChild(el("small", "", ["Just you and the dealer", "1 other player", "2 other players", "3 other players"][t.i]));
       b.appendChild(cap);
+      /* onlookers standing behind the chairs, more of them when the casino is busy */
+      var lvF = traffic(), nOn = Math.max(0, Math.min(5, rnd(lvF) + (lvF >= 4 ? 1 : 0) - 1));
+      [200, -20, 35, 145, 62, 118].slice(0, 6).sort(function () { return Math.random() - .5; }).slice(0, nOn).forEach(function (a) {
+        var r = a * Math.PI / 180, o = zp({ hair: pick(HAIR), shirt: pick(SHIRT) }, "still onl");
+        o.style.left = (50 + 76 * Math.cos(r)) + "%"; o.style.top = (142 * Math.sin(r) + (a > 180 || a < 0 ? 30 : 0)) + "%";
+        o.style.transform = "translate(-50%, -50%) rotate(" + (Math.atan2(-Math.sin(r), -Math.cos(r)) * 180 / Math.PI + 90) + "deg)"; felt.appendChild(o);
+      });
       b.onclick = function () { czEnter(t.i); };
       grid.appendChild(b);
     });
@@ -2948,7 +2963,7 @@
     var t = ZTB[i]; Z.t = t; Z.view = "table";
     t.seats.forEach(function (s, k) { if (s && s.me) t.seats[k] = null; });   /* earlier seats of yours were given up when you left */
     while (czBots(t) < t.want && czBotSit(t, true) > -1) {}
-    Z.bet = [0, 0, 0, 0, 0]; Z.sel = -1; Z.heat = 0; Z.hist = []; Z.sess = 0; Z.peak = 0; Z.lose = 0;
+    Z.bet = [0, 0, 0, 0, 0]; Z.sel = -1; Z.heat = 0; Z.hist = []; Z.sess = 0; Z.peak = 0; Z.lose = 0; Z.wst = 0; Z.crowd = 0; $("zspec").textContent = "";
     $("zfloor").hidden = true; ["zbar", "ztable", "zctl", "zfb"].forEach(function (id) { $(id).hidden = false; });
     $("ztname").textContent = ""; $("ztname").appendChild(el("span", "", "Table")); $("ztname").appendChild(document.createTextNode(" " + (i + 1)));
     zBoss(0, true); czBal(); zCnt();
@@ -3105,6 +3120,7 @@
       if (ok) { best = w; g = G; break; }
     }
     if (!g) { best = 24; g = geom(24); g.rx = Math.max(40, g.rx); g.ry = Math.max(40, g.ry); }
+    Z.g = g; zSpecPlace();
     t.style.setProperty("--kw", best + "px"); t.style.setProperty("--av", g.av + "px"); t.classList.toggle("simple", best < 56);
     var f = $("zfelt"); f.style.left = (g.cx - g.Rx) + "px"; f.style.width = (2 * g.Rx) + "px"; f.style.top = g.ftop + "px"; f.style.height = g.Ry + "px";
     var kd = t.querySelector(".kdealer"); if (kd) kd.style.top = (g.ftop + 12) + "px";
@@ -3390,6 +3406,7 @@
       if (net >= 200) confetti(.6);
       if (net > 0) buzz(15);
       czHeat(net);
+      Z.wst = net > 0 ? Z.wst + 1 : net < 0 ? 0 : Z.wst; czCrowd();
     }
     czSummary(net);
     zLater(czAfter, 1700);
@@ -3429,6 +3446,38 @@
     if (CZ().bal < 10 && czMine().length) msg("Out of chips. Collect your daily chips at the cashier on the floor.", "think");
     var mine = czMine(); mine.forEach(function (k) { if (Z.bet[k] > CZ().bal) Z.bet[k] = 0; });
     czBets();
+  }
+
+  /* ---------- onlookers: the more (and the more often) you win, the more guests stand around the table to watch ---------- */
+  var SPOTS = [34, 146, 72, 108, -1, -2, -4, -3];   /* angles around the felt; -1/-2 = by the felt's top corners, -3/-4 = beside the dealer (left one last: the shoe display is there) */
+  function czCrowd() {
+    var want = Math.min(SPOTS.length, Math.floor(Math.max(0, Z.sess) / 250) + Math.min(3, Z.wst));
+    var box = $("zspec"), have = box.children.length;
+    if (want === Z.crowd) return;
+    if (want > Z.crowd) {
+      for (var i = have; i < want; i++) {
+        var st = newBot([]), d = el("div", "zav on zsp"); d.innerHTML = zSvg(st.shirt, st.shirt, st.hair, pick(SKIN)); d.dataset.i = i; box.appendChild(d);
+        d.classList.add("sitdown");
+      }
+      if (Z.crowd < 3 && want >= 3) msg("👀 A crowd is gathering to watch you play!", "cheer");
+      if (Z.crowd < 6 && want >= 6) msg("🤩 Half the casino is watching your table!", "cheer");
+    } else {
+      [].slice.call(box.children, want).forEach(function (d) { d.classList.add("zgone"); setTimeout(function () { d.remove(); }, 600); });
+    }
+    Z.crowd = want; zSpecPlace();
+  }
+  function zSpecPlace() {
+    var g = Z.g, box = $("zspec"), t = $("ztable"); if (!g || !box || !t) return;
+    var W = t.clientWidth, Hh = t.clientHeight, D = Math.PI / 180, sz = g.av * .9;
+    [].forEach.call(box.children, function (d) {
+      var a = SPOTS[+d.dataset.i], x, y;
+      if (a === -1 || a === -2) { x = g.cx + (a === -1 ? -1 : 1) * (g.Rx + g.av * .55); y = g.ftop + g.av * .6; }
+      else if (a < 0) { x = g.cx + (a === -3 ? -1 : 1) * (g.av * 1.7 + 20); y = g.ftop * .55; }
+      else { x = g.cx + (g.Rx + g.av * 1.25) * Math.cos(a * D); y = g.ftop + (g.Ry + g.av * 1.1) * Math.sin(a * D); }
+      x = Math.max(sz / 2 + 2, Math.min(W - sz / 2 - 2, x)); y = Math.max(sz / 2 + 2, Math.min(Hh - sz / 2 - 2, y));
+      d.style.left = x + "px"; d.style.top = y + "px"; d.style.width = d.style.height = sz + "px"; d.style.margin = (-sz / 2) + "px 0 0 " + (-sz / 2) + "px";
+      d.style.setProperty("--rot", (Math.atan2(g.ftop + g.Ry * .3 - y, g.cx - x) / D + 90) + "deg");
+    });
   }
 
   /* ---------- the pit boss: watches big bet jumps and big wins, walks away when you start losing ---------- */
@@ -3668,7 +3717,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 80;
+  var BUILD = 82;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {

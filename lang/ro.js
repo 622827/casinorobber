@@ -2,7 +2,9 @@
 (function () {
   "use strict";
   window.CR_PACK = {
-    dx: {"You're the best! 😄": "Ești cel mai tare! 😄",
+    dx: {"👀 A crowd is gathering to watch you play!": "👀 Se adună lumea să te vadă cum joci!",
+    "🤩 Half the casino is watching your table!": "🤩 Jumătate de cazinou se uită la masa ta!",
+    "You're the best! 😄": "Ești cel mai tare! 😄",
     "My favourite player tonight! ❤️": "Jucătorul meu preferat în seara asta! ❤️",
     "Wow, thank you so much! 🤩": "Uau, mulțumesc mult! 🤩",
     "Collect your daily chips at the cashier": "Ia-ți jetoanele zilnice de la casierie",

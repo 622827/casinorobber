@@ -392,6 +392,8 @@
     "Great job! You played every hand of this lesson right:": "Ügyes vagy! Ennek a leckének minden kezét helyesen játszottad:",
     "Next lesson →": "Következő lecke →",
     "Stay on this lesson": "Maradok ennél a leckénél",
+    "👀 A crowd is gathering to watch you play!": "👀 Gyűlnek a nézők, hogy lássák, hogyan játszol!",
+    "🤩 Half the casino is watching your table!": "🤩 Fél kaszinó a te asztalodat nézi!",
     "You're the best! 😄": "Te vagy a legjobb! 😄",
     "My favourite player tonight! ❤️": "Ma este te vagy a kedvenc játékosom! ❤️",
     "Wow, thank you so much! 🤩": "Hű, nagyon szépen köszönöm! 🤩",

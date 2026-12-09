@@ -3,7 +3,9 @@
   "use strict";
   function n(u) { return u === 11 ? "Ass" : String(u); }
   window.CR_PACK = {
-    dx: {"You're the best! 😄": "Du bist der Beste! 😄",
+    dx: {"👀 A crowd is gathering to watch you play!": "👀 Eine Menge versammelt sich, um dir zuzusehen!",
+    "🤩 Half the casino is watching your table!": "🤩 Das halbe Casino schaut auf deinen Tisch!",
+    "You're the best! 😄": "Du bist der Beste! 😄",
     "My favourite player tonight! ❤️": "Mein Lieblingsspieler heute Abend! ❤️",
     "Wow, thank you so much! 🤩": "Wow, vielen, vielen Dank! 🤩",
     "Collect your daily chips at the cashier": "Hol dir deine Tages-Chips an der Kasse",
