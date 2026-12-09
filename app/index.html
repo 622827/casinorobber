@@ -943,6 +943,11 @@
     body.game #v-play > .table { grid-row: 1 / 4; }
     body.game #v-play > #pbet, body.game #v-play > #acts, body.game #v-play > #next { grid-column: 1; justify-self: center; width: min(100%, 720px); }
     body.game #v-play > #pbet { grid-row: 4; margin: 10px 0 0; justify-content: center; }
+    /* count drills: the answer buttons (Check, Next) sit under the felt, centred, close to the stepper (owner) */
+    body.game #v-count.on { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+    body.game #v-count > .table { grid-row: 1 / 4; }
+    body.game #v-count > #cctl { grid-column: 1; grid-row: 4; justify-self: center; width: min(100%, 520px); margin: 10px 0 0; }
+    body.game #v-count > #cfb { grid-row: 3 / 5; }
     body.game #v-play > #acts { grid-row: 5; margin: 10px 0 0; }
     body.game #v-play > #next { grid-row: 6; margin: 10px 0 0; }
     body.game #v-play > .bar { grid-row: 1; } body.game #v-play > .locknote { grid-row: 2; }
@@ -3767,7 +3772,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 84;
+  var BUILD = 85;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
