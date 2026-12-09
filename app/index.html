@@ -555,6 +555,14 @@
   .kt .pc { --w: var(--kw, 50px); }
   .kt .mini .pc + .pc { margin-left: calc(var(--kw, 50px) * -.52); }
   .kt .mini.crowd .pc + .pc { margin-left: calc(var(--kw, 50px) * -.66); }
+  /* phone casino (simple faces): a covered card shows its big rank in the strip left visible, not under the next card (owner) */
+  #ztable.simple .mini .pc:not(:last-child) .ix.tl { display: none; }
+  #ztable.simple .mini .pc:not(:last-child) .ctr { right: auto; width: calc(var(--w) * .48); }
+  #ztable.simple .mini .pc:not(:last-child) .ctr b { font-size: calc(var(--w) * .44); }
+  #ztable.simple .mini .pc:not(:last-child) .ctr i { font-size: calc(var(--w) * .34); }
+  #ztable.simple .mini.crowd .pc:not(:last-child) .ctr { width: calc(var(--w) * .34); }
+  #ztable.simple .mini.crowd .pc:not(:last-child) .ctr b { font-size: calc(var(--w) * .33); letter-spacing: -.08em; }
+  #ztable.simple .mini.crowd .pc:not(:last-child) .ctr i { font-size: calc(var(--w) * .26); }
   .kdealer .mini .pc + .pc { margin-left: calc(var(--kw, 50px) * -.2); }
   .kseats { position: absolute; inset: 0; }
   .karc { position: absolute; pointer-events: none; border: 1.5px solid rgba(240, 212, 138, .2); border-top: 0; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
@@ -678,8 +686,8 @@
   #zseats .oseat .ospot .obet { inset: 0; top: 0; right: 0; }
   .zbar .pill.info { flex: none; }
   .zt .mini .pc.dbl { transform: translateY(14%) rotate(9deg); margin-left: calc(var(--kw, 50px) * -.52) !important; margin-right: 0; }   /* a double: tilted, not sideways, so the seat keeps its width */
-  body.game #v-casino > #ztable { flex: 1 1 auto; min-height: min(330px, 48dvh); }
-  body.game #v-casino > #zfb { flex: 0 1 auto; min-height: 0; }
+  body.game #v-casino > #ztable { flex: 1 1 0; min-height: min(240px, 34dvh); }   /* the table gives way so the round summary stays readable (owner) */
+  body.game #v-casino > #zfb { flex: 0 0 auto; min-height: 0; max-height: 30dvh; overflow-y: auto; }
   #ztip .zs { display: none; }
   .zcage .zlbl { left: auto; right: 0; transform: none; }
   .zroom .zcage { width: max(6%, 34px); }
@@ -3777,7 +3785,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 87;
+  var BUILD = 88;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
