@@ -3,7 +3,7 @@
   "use strict";
   function f3(x, a, b, c, r, fr) { var n = Math.abs(x), s = String(r).replace(".", ","); if (n % 1) return s + " " + (fr || b); var d = n % 10, h = n % 100; return s + " " + (n === 1 ? a : d >= 2 && d <= 4 && (h < 12 || h > 14) ? b : c); }
   window.CR_PACK = {
-    dx: {"On Slowest this answer doesn't count toward the count task or the leaderboard: switch to Slow or Fast for that.": "Na prędkości Najwolniej ta odpowiedź nie liczy się do zadania liczenia ani do rankingu: przełącz na Wolno lub Szybko.", "Slowest": "Najwolniej", "Feedback": "Opinia",
+    dx: {"Practise it →": "Przećwicz to →", "On Slowest this answer doesn't count toward the count task or the leaderboard: switch to Slow or Fast for that.": "Na prędkości Najwolniej ta odpowiedź nie liczy się do zadania liczenia ani do rankingu: przełącz na Wolno lub Szybko.", "Slowest": "Najwolniej", "Feedback": "Opinia",
     "Bug, idea, a rule set you'd like to practise? Write to us, we read every message.": "Błąd, pomysł, zasady, na których chcesz ćwiczyć? Napisz do nas, czytamy każdą wiadomość.",
     "Your message": "Twoja wiadomość",
     "Email or name (optional, if you'd like an answer)": "E-mail lub imię (opcjonalnie, jeśli chcesz odpowiedź)",

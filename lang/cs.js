@@ -3,7 +3,7 @@
   "use strict";
   function f3(x, a, b, c, r, fr) { var n = Math.abs(x), s = String(r).replace(".", ","); if (n % 1) return s + " " + (fr || c); return s + " " + (n === 1 ? a : n >= 2 && n <= 4 ? b : c); }
   window.CR_PACK = {
-    dx: {"On Slowest this answer doesn't count toward the count task or the leaderboard: switch to Slow or Fast for that.": "Na rychlosti Nejpomaleji se tato odpověď nepočítá do úkolu počítání ani do žebříčku: přepni na Pomalu nebo Rychle.", "Slowest": "Nejpomaleji", "Feedback": "Zpětná vazba",
+    dx: {"Practise it →": "Procvič si to →", "On Slowest this answer doesn't count toward the count task or the leaderboard: switch to Slow or Fast for that.": "Na rychlosti Nejpomaleji se tato odpověď nepočítá do úkolu počítání ani do žebříčku: přepni na Pomalu nebo Rychle.", "Slowest": "Nejpomaleji", "Feedback": "Zpětná vazba",
     "Bug, idea, a rule set you'd like to practise? Write to us, we read every message.": "Chyba, nápad, pravidla, se kterými bys chtěl trénovat? Napiš nám, čteme každou zprávu.",
     "Your message": "Tvoje zpráva",
     "Email or name (optional, if you'd like an answer)": "E-mail nebo jméno (nepovinné, pokud chceš odpověď)",
