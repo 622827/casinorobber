@@ -652,13 +652,16 @@
   .zstars { display: inline-flex; gap: 3px; } .zstars i { width: 9px; height: 9px; transform: rotate(45deg); background: rgba(239, 231, 220, .16); border-radius: 1px; } .zstars i.on { background: var(--u-gold); }
   .zbarc { position: absolute; left: 2%; top: 10%; bottom: 24%; width: 5%; border-radius: 10px; background: linear-gradient(90deg, #4a2a16, #6b3f20); box-shadow: 0 6px 14px rgba(0, 0, 0, .45); }
   .zsm { position: absolute; z-index: 1; width: 4.4%; max-width: 30px; aspect-ratio: 1 / 1.25; transform: translate(-50%, -50%); border-radius: 5px 5px 2px 2px;
-    background: radial-gradient(circle at 50% 38%, #6ad1ff 0 22%, transparent 24%), linear-gradient(#3b2a4a, #1d1426); border-top: 3px solid #e2c47c; box-shadow: 0 0 10px rgba(226, 196, 124, .2), 0 3px 6px rgba(0, 0, 0, .5); animation: zblink 2.6s ease-in-out infinite; }
+    background: radial-gradient(circle at 50% 38%, #6ad1ff 0 22%, transparent 24%), linear-gradient(#3b2a4a, #1d1426); border-top: 3px solid #e2c47c; box-shadow: 0 0 10px rgba(226, 196, 124, .2), 0 3px 6px rgba(0, 0, 0, .5); animation: zblink 2.6s ease-in-out infinite; animation-name: none; }
   .zsm.v { transform: translate(-50%, -50%) rotate(90deg); }
   .zgrid .zsm { width: 9%; max-width: 26px; }
   .zp.slotp { z-index: 2; }
-  .zslot { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(#3b2a4a, #1d1426); border-top: 3px solid #e2c47c; box-shadow: 0 0 10px rgba(226, 196, 124, .18); animation: zblink 2.6s ease-in-out infinite; }
+  .zslot { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(#3b2a4a, #1d1426); border-top: 3px solid #e2c47c; box-shadow: 0 0 10px rgba(226, 196, 124, .18); animation: zblink 2.6s ease-in-out infinite; animation-name: none; position: relative; }
   .zslot:nth-child(2n) { animation-delay: .7s; } .zslot:nth-child(3n) { animation-delay: 1.4s; }
-  @keyframes zblink { 50% { border-top-color: #ff8a6a; box-shadow: 0 0 14px rgba(255, 138, 106, .3); } }
+  /* the blinking light is an overlay that only fades (opacity runs on the GPU): animating the shadow itself repainted the whole floor and made phones lag (owner) */
+  .zsm::after, .zslot::after { content: ""; position: absolute; inset: -3px 0 0; border-radius: inherit; border-top: 3px solid #ff8a6a; box-shadow: 0 0 14px rgba(255, 138, 106, .3); opacity: 0; pointer-events: none; will-change: opacity;
+    animation: zblink 2.6s ease-in-out infinite; animation-delay: inherit; }
+  @keyframes zblink { 50% { opacity: 1; } }
   .zcage { position: absolute; right: 2%; top: 8%; width: 6%; height: 22%; border-radius: 8px; background: repeating-linear-gradient(90deg, #6b5a2a 0 2px, transparent 2px 7px), #1c1410; border: 1px solid rgba(226, 196, 124, .4); }
   .zlbl { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(226, 196, 124, .7); white-space: nowrap; }
   .zbarc .zlbl { top: -18px; }
@@ -674,7 +677,7 @@
   .zp.tiny { position: relative; display: inline-block; vertical-align: -1px; width: 13px; height: 8px; margin-right: 4px; transform: none; }
   .zp.tiny::before { width: 6px; height: 6px; margin: -4px 0 0 -3px; }
   .zfnote { margin: 0; text-align: center; }
-  @media (prefers-reduced-motion: reduce) { .zp.walk { transition: none; } .zslot { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .zp.walk { transition: none; } .zslot::after, .zsm::after, .zcage.ready::after { animation: none; } }
 
   /* ---------- casino table ---------- */
   .zbar { flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -686,15 +689,21 @@
   #zseats .oseat .ospot .obet { inset: 0; top: 0; right: 0; }
   .zbar .pill.info { flex: none; }
   .zt .mini .pc.dbl { transform: translateY(14%) rotate(9deg); margin-left: calc(var(--kw, 50px) * -.52) !important; margin-right: 0; }   /* a double: tilted, not sideways, so the seat keeps its width */
-  body.game #v-casino > #ztable { flex: 1 1 0; min-height: min(240px, 34dvh); }   /* the table gives way so the round summary stays readable (owner) */
-  body.game #v-casino > #zfb { flex: 0 0 auto; min-height: 0; max-height: 30dvh; overflow-y: auto; }
+  body.game #v-casino > #ztable { flex: 1 1 auto; min-height: min(330px, 48dvh); }
+  body.game #v-casino > #zfb { flex: 0 1 auto; min-height: 0; }
+  /* between rounds (no cards out) the table gives way so the round summary stays readable; during a round it keeps its size, so the cards do not jump (owner) */
+  @media not all and (min-width: 1000px) and (min-aspect-ratio: 5/4) and (min-height: 521px) { @media not all and (orientation: landscape) and (max-height: 520px) {
+    body.game #v-casino.zbetween > #ztable { flex: 1 1 0; min-height: min(240px, 34dvh); }
+    body.game #v-casino.zbetween > #zfb { flex: 0 0 auto; max-height: 30dvh; overflow-y: auto; }
+  } }
   #ztip .zs { display: none; }
   .zcage .zlbl { left: auto; right: 0; transform: none; }
   .zroom .zcage { width: max(6%, 34px); }
   .zcage { cursor: pointer; padding: 0; color: inherit; font: inherit; transition: box-shadow .3s, transform .2s; }
   .zcage:hover { transform: translateY(-2px); }
-  .zcage.ready { border-color: #f0d48a; box-shadow: 0 0 0 2px rgba(240, 212, 138, .35), 0 0 22px rgba(240, 212, 138, .45); animation: zcash 1.8s ease-in-out infinite; }
-  @keyframes zcash { 50% { box-shadow: 0 0 0 3px rgba(240, 212, 138, .55), 0 0 30px rgba(240, 212, 138, .7); } }
+  .zcage.ready { border-color: #f0d48a; box-shadow: 0 0 0 2px rgba(240, 212, 138, .35), 0 0 22px rgba(240, 212, 138, .45); }
+  .zcage.ready::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 3px rgba(240, 212, 138, .55), 0 0 30px rgba(240, 212, 138, .7); opacity: 0; pointer-events: none; will-change: opacity; animation: zcash 1.8s ease-in-out infinite; }
+  @keyframes zcash { 50% { opacity: 1; } }
   .zcbadge { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); padding: 2px 7px; border-radius: 99px; background: linear-gradient(90deg, #f0d48a, #ffe9a8); color: #2a220b; font-size: 11px; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 8px rgba(0, 0, 0, .4); }
   .zcbadge.done { background: rgba(20, 6, 8, .8); color: var(--ok); border: 1px solid rgba(111, 211, 160, .4); }
   .zcbadge:empty { display: none; }
@@ -3204,6 +3213,7 @@
     zBoss(Z.heat, true);
   }
   if (window.ResizeObserver) new ResizeObserver(function () { if (Z.view === "table") zSize(); }).observe($("ztable"));
+  addEventListener("resize", function () { Z.ctlH = 0; });
 
   function czSeatClick(i) {
     var st = Z.t.seats[i];
@@ -3221,8 +3231,19 @@
   }
   function czStandAll() { if (!Z.t) return; Z.t.seats.forEach(function (s, k) { if (s && s.me) Z.t.seats[k] = null; }); }
   function czMine() { var a = []; (Z.t ? Z.t.seats : []).forEach(function (s, k) { if (s && s.me) a.push(k); }); return a; }
-  function zfb(nodes, idle) { var fb = $("zfb"); fb.className = "fb" + (idle ? " idle" : ""); fb.textContent = ""; fb.style.fontSize = ""; nodes.forEach(function (n) { fb.appendChild(typeof n === "string" ? el("span", "", n) : n); }); }
-  function zctl() { var c = $("zctl"); c.textContent = ""; return c; }
+  function zfb(nodes, idle) {
+    var vc = $("v-casino"), sum = Z.phase === "bet" || Z.phase === "idle", fb = $("zfb");
+    vc.classList.toggle("zbetween", sum);
+    if (sum) fb.style.height = "";   /* during a round the message box keeps the height of its first line (longer text scrolls), so the table does not resize under the cards */
+    fb.className = "fb" + (idle ? " idle" : "");
+    if (!sum && !fb.style.height && getComputedStyle(vc).display === "flex") { fb.textContent = "\u00a0"; fb.style.height = fb.offsetHeight + "px"; }
+    fb.textContent = ""; fb.style.fontSize = ""; nodes.forEach(function (n) { fb.appendChild(typeof n === "string" ? el("span", "", n) : n); }); }
+  function zctl() {   /* during a round the control row keeps the action buttons' height even while it is empty, so the table (and its cards) do not resize between turns (owner) */
+    var c = $("zctl"), inRound = Z.phase !== "bet" && Z.phase !== "idle", a = c.querySelector(".acts");
+    if (a) Z.ctlH = Math.max(Z.ctlH || 0, c.offsetHeight);
+    c.style.minHeight = inRound && Z.ctlH ? Z.ctlH + "px" : "";
+    c.textContent = ""; return c;
+  }
   function czIdle() {
     Z.phase = "idle"; zctl(); Z.t.seats.forEach(function (s, k) { czSeatPaint(k); });
     zfb(["Tap a free seat to sit down. You can play several seats at once."], true);
@@ -3785,7 +3806,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 88;
+  var BUILD = 89;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
