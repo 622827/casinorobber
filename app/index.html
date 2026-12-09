@@ -643,8 +643,8 @@
   .zbarc .zlbl { top: -18px; }
   .zpeople { position: absolute; inset: 0; pointer-events: none; }
   /* a person from above: shoulders (shirt) with the head (hair) on top */
-  .zp { position: absolute; width: 18px; height: 11px; border-radius: 50%; background: var(--s, #2f3b4c); box-shadow: 0 2px 4px rgba(0, 0, 0, .45); transform: translate(-50%, -50%); }
-  .zp::before { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -5.5px 0 0 -4.5px; border-radius: 50%; background: var(--h, #2b1d14); box-shadow: inset -1px -1px 0 rgba(0, 0, 0, .25); }
+  .zp { position: absolute; width: 24px; height: 15px; border-radius: 50%; background: var(--s, #2f3b4c); box-shadow: 0 2px 4px rgba(0, 0, 0, .45); transform: translate(-50%, -50%); }
+  .zp::before { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -7px 0 0 -6px; border-radius: 50%; background: var(--h, #2b1d14); box-shadow: inset -1px -1px 0 rgba(0, 0, 0, .25); }
   .zp.walk { transition-property: left, top; transition-timing-function: linear; }
   .zp.up { transform: translate(-50%, -50%) rotate(180deg); }
   .zsd .zp { position: static; width: 125%; height: auto; aspect-ratio: 18 / 11; flex: none; } .zsd .zp::before { width: 50%; height: auto; aspect-ratio: 1; margin: 0; left: 25%; top: 50%; transform: translateY(-58%); }
@@ -660,8 +660,8 @@
   .ztname { font: 400 20px/1 "Instrument Serif", Georgia, serif; color: var(--u-ink); margin-right: auto; }
   #zcnt.on { color: var(--u-ink); border-color: rgba(226, 196, 124, .55); }
   body.game #ztable > #zseats { position: absolute; inset: 0; z-index: 1; }
-  body.game #ztable > .zdealer, body.game #ztable > .zboss, body.game #ztable > .zbub { position: absolute; }
-  body.game #ztable > .zdealer { z-index: 2; } body.game #ztable > .zboss { z-index: 4; } body.game #ztable > .zbub { z-index: 6; }
+  body.game #ztable > .zdl, body.game #ztable > .zboss, body.game #ztable > .zbub { position: absolute; }
+  body.game #ztable > .zdl { z-index: 2; } body.game #ztable > .zboss { z-index: 4; } body.game #ztable > .zbub { z-index: 6; }
   #zseats .oseat .ospot .obet { inset: 0; top: 0; right: 0; }
   .zbar .pill.info { flex: none; }
   .zt .mini .pc.dbl { transform: translateY(14%) rotate(9deg); margin-left: calc(var(--kw, 50px) * -.52) !important; margin-right: 0; }   /* a double: tilted, not sideways, so the seat keeps its width */
@@ -693,6 +693,7 @@
   }
   .pill.info { justify-content: center; }
   body.incasino header .locknote { display: none !important; }
+  @media (max-width: 520px) { #ztable .zhud { flex-direction: column; align-items: flex-start; gap: 1px; right: auto; } #ztable .zhud .ztray { margin-bottom: 3px; } }
   @media (max-width: 520px) { .tabs.t5 button { font-size: 12.5px; padding-left: 1px; padding-right: 1px; letter-spacing: -.01em; } #ztable .zdealer { display: none; } }
   #zfb > * { display: block; } #zfb > .zsum { display: flex; } #zfb > .zsum + * { margin-top: 2px; } #zfb .zline { margin-top: 10px; color: var(--u-mut); }
   body.game #ztable > .kdealer { position: absolute; z-index: 2; top: 34px; }
@@ -716,9 +717,29 @@
   .oseat.bot .who { display: inline-flex; align-items: center; }
   .oseat.arrive { animation: zarrive .6s ease-out; }
   @keyframes zarrive { from { opacity: 0; transform: translate(-50%, -30%) scale(.85); } }
-  .oseat .ospot .obet .hchip { width: clamp(26px, calc(var(--kw, 50px) * .46), 40px); min-width: 0; height: clamp(26px, calc(var(--kw, 50px) * .46), 40px); font-size: clamp(8.5px, calc(var(--kw, 50px) * .15), 12px); }
+  .oseat .ospot .obet .hchip { --cs: clamp(26px, calc(var(--kw, 50px) * .46), 40px); }
   .zhc { display: flex; justify-content: center; margin-top: 4px; min-height: 0; }
-  .zhc .hchip { width: clamp(22px, calc(var(--kw, 50px) * .4), 36px); min-width: 0; height: clamp(22px, calc(var(--kw, 50px) * .4), 36px); font-size: clamp(8px, calc(var(--kw, 50px) * .14), 11.5px); }
+  .zhc .hchip { --cs: clamp(24px, calc(var(--kw, 50px) * .42), 38px); }
+  /* casino chips: the value alone, sized to the chip so it stays inside the white inlay */
+  .oseat .hchip, .zhc .hchip, .hchip.zfly { width: var(--cs, 34px); min-width: 0; height: var(--cs, 34px); font-size: calc(var(--cs, 34px) * .36); }
+  .oseat .hchip[data-n="3"], .zhc .hchip[data-n="3"], .hchip.zfly[data-n="3"] { font-size: calc(var(--cs, 34px) * .29); }
+  .oseat .hchip[data-n="4"], .zhc .hchip[data-n="4"], .hchip.zfly[data-n="4"] { font-size: calc(var(--cs, 34px) * .24); }
+  .oseat .hchip[data-n="5"], .zhc .hchip[data-n="5"], .hchip.zfly[data-n="5"] { font-size: calc(var(--cs, 34px) * .2); }
+  .oseat .hchip .hv small, .zhc .hchip .hv small, .hchip.zfly .hv small { display: none; }
+  /* people at the table, seen from above (SVG); the dealer faces the players */
+  .zav { position: absolute; z-index: 0; width: var(--av, 48px); height: var(--av, 48px); margin: calc(var(--av, 48px) / -2) 0 0 calc(var(--av, 48px) / -2); transform: rotate(var(--rot, 0deg)); pointer-events: none; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .5)); }
+  .zav:not(.on):not(.zdl) { display: none; }
+  .zav svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .zav .arm { transition: transform .2s ease-out; transform-box: view-box; }
+  .zav.reach .ar { transform: translate(-3px, -17px); }
+  .zav.sitdown { animation: zsitd .5s ease-out; }
+  @keyframes zsitd { from { opacity: 0; scale: .7; } }
+  #ztable > .zdl { left: 50%; top: 0; width: calc(var(--av, 48px) * 1.15); height: calc(var(--av, 48px) * 1.15); margin: 0 0 0 calc(var(--av, 48px) * -.575); transform: rotate(calc(180deg + var(--turn, 0deg))); transition: transform .18s ease-out; }
+  #zseats .oseat { z-index: 1; }
+  #ztable.zt { background: radial-gradient(ellipse at 50% 40%, rgba(120, 30, 40, .28), transparent 75%), repeating-radial-gradient(circle at 30% 30%, rgba(226, 196, 124, .05) 0 2px, transparent 2px 22px), #2a0f14; box-shadow: inset 0 0 60px rgba(0, 0, 0, .5); border-radius: 16px; }
+  body.game #ztable > .zfeltbg { position: absolute; z-index: 0; pointer-events: none; border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    background: radial-gradient(120% 90% at 50% 18%, #1f7a55 0%, #135a3e 45%, #0b3a28 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 220, 160, .14), inset 0 0 0 7px rgba(10, 30, 20, .55), inset 0 0 0 8px rgba(214, 177, 106, .35), inset 0 20px 60px rgba(0, 0, 0, .35), inset 0 -30px 60px rgba(0, 0, 0, .45), 0 0 0 7px #4a2a16, 0 0 0 9px rgba(214, 177, 106, .35), 0 18px 40px rgba(0, 0, 0, .5); }
   .zhc .hchip.dchip, .zhc .hchip.wonchip { margin-left: -6px; }
   .hh.surr .mini { opacity: .45; }
   .zt .seat .tt.bj { background: linear-gradient(90deg, #f0d48a, #ffe9a8); color: #2a220b; }
@@ -730,6 +751,7 @@
   #zctl .acts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   #zctl > button { height: 46px; }
   #zctl .acts button .k { display: block; font-size: 10px; opacity: .55; margin-top: 2px; }
+  #zctl .acts button { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; hyphens: auto; overflow-wrap: anywhere; }
   #zfb { font-size: 14px; line-height: 20px; flex: none; height: auto; max-height: 34dvh; overflow-y: auto; }
   .zsum { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
   .zsum b.ok { color: var(--ok); } .zsum b.no { color: var(--bad); }
@@ -1139,7 +1161,8 @@
         </div>
         <div class="table kt zt" id="ztable" hidden>
           <div class="chud khud zhud" id="zhud"></div>
-          <i class="zdealer" aria-hidden="true"></i>
+          <div class="zfeltbg" id="zfelt" aria-hidden="true"></div>
+          <div class="zav zdl" id="zdlr" aria-hidden="true"></div>
           <div class="kdealer">
             <div class="mini" id="zdm"></div>
             <div class="tot dtot" id="zdt"></div>
@@ -1953,7 +1976,7 @@
   function chipFace(c, amt) {
     var a = String(Math.round(amt * 100) / 100);
     c.textContent = ""; var hv = el("span", "hv"); hv.appendChild(el("small", "", "$")); hv.appendChild(document.createTextNode(a)); c.appendChild(hv); c.dataset.n = a.length;   /* longer amounts get a smaller figure so it stays inside the inlay */
-    c.style.setProperty("--c", (PSTAKES.filter(function (x) { return x[0] === amt; })[0] || [0, amt >= 100 ? "#1d1a1c" : "#8a5ab8"])[1]);
+    c.style.setProperty("--c", (PSTAKES.filter(function (x) { return x[0] === amt; })[0] || [0, (typeof ZCOL !== "undefined" && ZCOL[amt]) || (amt >= 100 ? "#1d1a1c" : "#8a5ab8")])[1]);
   }
   /* chips move on the table (owner): a new stake slides in from your chip rack below, a lost stake goes to the dealer, a win comes from the dealer to you */
   function chipFly(c, how, dEl, tEl) {
@@ -2954,6 +2977,40 @@
   };
   function zSay(t) { var b = $("zbub"); b.textContent = t; b.hidden = false; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); clearTimeout(Z.bubT); Z.bubT = setTimeout(function () { b.hidden = true; }, 2600); }
 
+  /* people at the table seen from above: shoulders, head, two arms resting on the rail; .reach stretches the right arm forward */
+  var SKIN = ["#f1c9a5", "#e3b089", "#c98d64", "#9a6644", "#f7dcc4"];
+  function zSvg(shirt, sleeve, hair, skin, dealer) {
+    function arm(x) { var hx = x * .8; return '<g class="arm ' + (x > 0 ? "ar" : "al") + '"><path d="M' + x + ' 2 L' + hx + ' -30" stroke="' + sleeve + '" stroke-width="12" stroke-linecap="round"/><circle cx="' + hx + '" cy="-33" r="6.5" fill="' + skin + '"/></g>'; }
+    return '<svg viewBox="-50 -50 100 100" aria-hidden="true">' + arm(-30) + arm(30) +
+      '<ellipse cx="0" cy="6" rx="39" ry="17" fill="' + shirt + '"/>' +
+      (dealer ? '<path d="M-6 -9 L0 -5 L6 -9 L6 -3 L0 -6 L-6 -3 Z" fill="#a3262c"/>' : '') +
+      '<ellipse cx="0" cy="-9" rx="8" ry="5" fill="' + skin + '"/><circle cx="0" cy="3" r="14.5" fill="' + hair + '"/></svg>';
+  }
+  function zPersonFill(av, st) {
+    var key = st ? (st.me ? "me" : st.name + st.shirt) : "";
+    if (av.dataset.k === key) return; av.dataset.k = key; av.classList.toggle("on", !!st);
+    if (!st) { av.innerHTML = ""; return; }
+    if (!st.skin) st.skin = st.me ? SKIN[0] : pick(SKIN);
+    av.innerHTML = st.me ? zSvg("#c9a75a", "#c9a75a", "#2b1d14", st.skin) : zSvg(st.shirt, st.shirt, st.hair, st.skin);
+    av.classList.remove("sitdown"); void av.offsetWidth; av.classList.add("sitdown");
+  }
+  $("zdlr").innerHTML = zSvg("#1b1b1f", "#f4f1ea", "#3a2a1e", SKIN[1], true);
+  function zReach(av, ms) { if (!av) return; av.classList.remove("reach"); void av.offsetWidth; av.classList.add("reach"); clearTimeout(av._rt); av._rt = setTimeout(function () { av.classList.remove("reach"); }, ms || 380); }
+  /* the dealer turns towards where the card (or chip) goes and reaches out */
+  function zDeal(target) {
+    var d = $("zdlr"), t = $("ztable"); if (!d || !t) return;
+    var turn = 0;
+    if (target) { var r = target.getBoundingClientRect(), o = d.getBoundingClientRect(); turn = Math.max(-55, Math.min(55, Math.atan2(r.left + r.width / 2 - (o.left + o.width / 2), r.top + r.height / 2 - (o.top + o.height / 2)) * -180 / Math.PI)); }
+    d.style.setProperty("--turn", turn + "deg"); zReach(d, 300);
+  }
+  /* a chip that leaves the player's hand and lands on the betting spot */
+  function zToss(c, av) {
+    if (!av || !c.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    zReach(av, 420);
+    var r = c.getBoundingClientRect(), a = av.getBoundingClientRect(), dx = a.left + a.width / 2 - (r.left + r.width / 2), dy = a.top + a.height / 2 - (r.top + r.height / 2);
+    c.animate([{ transform: "translate(" + dx + "px," + dy + "px) scale(.6)", opacity: 0 }, { transform: "translate(" + dx * .5 + "px," + (dy * .5 - 14) + "px) scale(1.1)", opacity: 1, offset: .5 }, { transform: "none", opacity: 1 }], { duration: 480, easing: "cubic-bezier(.3, .7, .4, 1)" });
+  }
+
   /* seats on an arc around the dealer (same geometry as the practice table): seat 1 on the dealer's left */
   function czSeatsDom() {
     var box = $("zseats"); box.textContent = ""; Z.dom = [];
@@ -2964,13 +3021,14 @@
       x.type = "button"; x.onclick = function (e) { e.stopPropagation(); czStand(i); };
       s.appendChild(row); s.appendChild(spot); s.appendChild(who); s.appendChild(x);
       s.onclick = function () { czSeatClick(i); };
-      box.appendChild(s); Z.dom[i] = { s: s, row: row, chip: chip, who: who, x: x };
+      var av = el("div", "zav"); box.appendChild(av);
+      box.appendChild(s); Z.dom[i] = { s: s, row: row, chip: chip, who: who, x: x, av: av };
       czSeatPaint(i);
     });
     zSize();
   }
   function czSeatPaint(i) {
-    var d = Z.dom[i], st = Z.t.seats[i]; if (!d) return;
+    var d = Z.dom[i], st = Z.t.seats[i]; if (!d) return; zPersonFill(d.av, st);
     d.s.classList.toggle("free", !st); d.s.classList.toggle("mine", !!(st && st.me)); d.s.classList.toggle("bot", !!(st && st.bot));
     d.s.classList.toggle("sel", Z.sel === i && !!(st && st.me));
     d.who.textContent = "";
@@ -2980,31 +3038,46 @@
     d.x.hidden = !(st && st.me) || !(Z.phase === "bet" || Z.phase === "idle");
     if (st && st.fresh) { delete st.fresh; d.s.classList.remove("arrive"); void d.s.offsetWidth; d.s.classList.add("arrive"); }
   }
+  /* the felt is drawn inside the table box with room around it: the guests sit in front of the rail, the dealer stands behind
+     the straight edge; seats (cards, betting spot) stay on the felt */
   function zSize() {
     var t = $("ztable"); if (!t || !t.clientHeight || !Z.dom.length) return;
     var W = t.clientWidth, Hh = t.clientHeight, n = 5, span = 150, D = Math.PI / 180;
     var ang = [0, 1, 2, 3, 4].map(function (k) { return 90 - span / 2 + span * k / (n - 1); });
-    var best = 24, geo = null;
+    function avOf(w) { return Math.max(40, Math.min(92, w * 1.15)); }
+    function geom(w) {
+      var sw = 1.55 * w + 10, sh = 1.4 * w + 46, av = avOf(w), dav = av * 1.1, ftop = dav * .5, cy = ftop + 12 + 0.7 * w;
+      var Rx = Math.min(W / 2 - av - 6, W * .48);                     /* felt half-width: the side guests need av outside it */
+      var rx = Rx - sw / 2 - 8, Ry = Hh - ftop - av - 6, ry = Ry - (cy - ftop) - sh / 2 - 8;
+      return { sw: sw, sh: sh, av: av, dav: dav, ftop: ftop, cx: W / 2, cy: cy, Rx: Rx, Ry: Ry, rx: rx, ry: ry };
+    }
+    var best = 24, g = null;
     for (var w = 84; w >= 24; w -= 1) {
-      var sw = 1.55 * w + 10, sh = 1.4 * w + 46, cy = 34 + 0.7 * w;
-      var rx = Math.min(W / 2 - sw / 2 - 4, W * .42), ry = Hh - cy - sh / 2 - Math.max(22, Hh * .07);
-      if (rx <= 0 || ry <= sh * .6) continue;
+      var G = geom(w); if (G.rx <= 0 || G.ry <= G.sh * .6) continue;
       var ok = true;
       for (var k = 0; k < n; k++) {
-        var x = rx * Math.cos(ang[k] * D), y = ry * Math.sin(ang[k] * D);
-        if (y - sh / 2 < 0.7 * w + 22 && Math.abs(x) - sw / 2 < 1.3 * w) { ok = false; break; }
-        if (Math.abs(x) + sw / 2 > W / 2 - 2) { ok = false; break; }
+        var x = G.rx * Math.cos(ang[k] * D), y = G.ry * Math.sin(ang[k] * D);
+        if (y - G.sh / 2 < 0.7 * w + 22 && Math.abs(x) - G.sw / 2 < 1.3 * w) { ok = false; break; }
         if (k < n - 1) {
-          var dx = rx * Math.abs(Math.cos(ang[k] * D) - Math.cos(ang[k + 1] * D)), dy = ry * Math.abs(Math.sin(ang[k] * D) - Math.sin(ang[k + 1] * D));
-          if (dx < sw * .94 && dy < sh * .96) { ok = false; break; }
+          var dx = G.rx * Math.abs(Math.cos(ang[k] * D) - Math.cos(ang[k + 1] * D)), dy = G.ry * Math.abs(Math.sin(ang[k] * D) - Math.sin(ang[k + 1] * D));
+          if (dx < G.sw * .94 && dy < G.sh * .96) { ok = false; break; }
         }
       }
-      if (ok) { best = w; geo = { cx: W / 2, cy: cy, rx: rx, ry: ry }; break; }
+      if (ok) { best = w; g = G; break; }
     }
-    if (!geo) { var c0 = 34 + 0.7 * 24; geo = { cx: W / 2, cy: c0, rx: W / 2 - 40, ry: Math.max(40, Hh - c0 - 50) }; }
-    t.style.setProperty("--kw", best + "px"); t.classList.toggle("simple", best < 56);
-    var arc = $("zarc"); if (arc) { arc.style.left = (geo.cx - geo.rx) + "px"; arc.style.top = (geo.cy - geo.ry * .02) + "px"; arc.style.width = (2 * geo.rx) + "px"; arc.style.height = (geo.ry * 1.02) + "px"; }
-    Z.dom.forEach(function (d, k) { var a = ang[k] * D; d.s.style.left = (geo.cx + geo.rx * Math.cos(a)) + "px"; d.s.style.top = (geo.cy + geo.ry * Math.sin(a)) + "px"; });
+    if (!g) { best = 24; g = geom(24); g.rx = Math.max(40, g.rx); g.ry = Math.max(40, g.ry); }
+    t.style.setProperty("--kw", best + "px"); t.style.setProperty("--av", g.av + "px"); t.classList.toggle("simple", best < 56);
+    var f = $("zfelt"); f.style.left = (g.cx - g.Rx) + "px"; f.style.width = (2 * g.Rx) + "px"; f.style.top = g.ftop + "px"; f.style.height = g.Ry + "px";
+    var kd = t.querySelector(".kdealer"); if (kd) kd.style.top = (g.ftop + 12) + "px";
+    var arc = $("zarc"); if (arc) { arc.style.left = (g.cx - g.rx) + "px"; arc.style.top = (g.cy - g.ry * .02) + "px"; arc.style.width = (2 * g.rx) + "px"; arc.style.height = (g.ry * 1.02) + "px"; }
+    Z.dom.forEach(function (d, k) {
+      var a = ang[k] * D, c = Math.cos(a), sn = Math.sin(a);
+      d.s.style.left = (g.cx + g.rx * c) + "px"; d.s.style.top = (g.cy + g.ry * sn) + "px";
+      /* in front of the rail: on the felt's edge, pushed out by half a person, turned to face the dealer */
+      var ex = g.Rx * c, ey = g.Ry * sn, nx = c / g.Rx, ny = sn / g.Ry, nl = Math.sqrt(nx * nx + ny * ny); nx /= nl; ny /= nl;
+      d.av.style.left = (g.cx + ex + nx * g.av * .46) + "px"; d.av.style.top = (g.ftop + ey + ny * g.av * .46) + "px";
+      d.av.style.setProperty("--rot", (Math.atan2(-ny, -nx) / D + 90) + "deg");
+    });
     zBoss(Z.heat, true);
   }
   if (window.ResizeObserver) new ResizeObserver(function () { if (Z.view === "table") zSize(); }).observe($("ztable"));
@@ -3059,7 +3132,7 @@
   }
   function czSpotChip(k, fly) {
     var box = Z.dom[k].chip; box.textContent = ""; var v = Z.bet[k]; if (!v) return;
-    var c = el("span", "hchip"); chipFace(c, v); box.appendChild(c); if (fly) chipFly(c, "in", $("zdm"), $("ztable"));
+    var c = el("span", "hchip"); chipFace(c, v); box.appendChild(c); if (fly) zToss(c, Z.dom[k].av);
   }
 
   /* ---------- a round ---------- */
@@ -3081,15 +3154,15 @@
       if (!st) { Z.hands[i] = []; return; }
       var b = st.me ? Z.bet[i] : pick(st.bets);
       Z.hands[i] = [{ cards: [], bet: b, seat: i, bot: !!st.bot, done: false }];
-      if (st.bot) { Z.bet[i] = 0; d.chip.textContent = ""; var c = el("span", "hchip"); chipFace(c, b); d.chip.appendChild(c); chipFly(c, "in", $("zdm"), $("ztable")); }
+      if (st.bot) { Z.bet[i] = 0; d.chip.textContent = ""; var c = el("span", "hchip"); chipFace(c, b); d.chip.appendChild(c); zToss(c, d.av); }
       czSeatPaint(i);
     });
     Z.dealer = []; Z.hole = null;
     var steps = [];
     [0, 1].forEach(function (pass) {
-      Z.t.seats.forEach(function (st, i) { if (!st) return; steps.push(function () { var H = Z.hands[i][0]; if (pass === 0) czHandDom(i); var c = zDraw(true); H.cards.push(c); H.m.appendChild(cardEl(c, 0)); zTot(H); }); });
-      steps.push(pass === 0 ? function () { var c = zDraw(true); Z.dealer.push(c); $("zdm").appendChild(cardEl(c, 0)); }
-                            : function () { Z.hole = zDraw(false); $("zdm").appendChild(cardEl(Z.hole, 0, true)); });
+      Z.t.seats.forEach(function (st, i) { if (!st) return; steps.push(function () { var H = Z.hands[i][0]; if (pass === 0) czHandDom(i); var c = zDraw(true); H.cards.push(c); H.m.appendChild(cardEl(c, 0)); zTot(H); zDeal(H.m); }); });
+      steps.push(pass === 0 ? function () { var c = zDraw(true); Z.dealer.push(c); $("zdm").appendChild(cardEl(c, 0)); zDeal(null); }
+                            : function () { Z.hole = zDraw(false); $("zdm").appendChild(cardEl(Z.hole, 0, true)); zDeal(null); });
     });
     (function run() { if (steps.length) { steps.shift()(); return zLater(run, 380); } czAfterDeal(); })();
   }
@@ -3105,7 +3178,9 @@
     H.cards.forEach(function (c) { var ce = cardEl(c, 0); ce.classList.add("still"); m.appendChild(ce); });
     zTot(H);
   }
-  function zAddChip(H, v, fly) { var c = el("span", "hchip" + (H.chips.length ? " dchip" : "")); chipFace(c, v); H.cb.appendChild(c); H.chips.push(c); if (fly) chipFly(c, "in", $("zdm"), $("ztable")); }
+  /* payouts are counted out in the table's chips: $200, $100, $50, $20, $10 (+ a $5 for half amounts, e.g. a $10 blackjack pays $10 + $5) */
+  function zBreak(v) { var out = []; [200, 100, 50, 20, 10, 5].forEach(function (d) { while (v >= d - 1e-9) { out.push(d); v -= d; } }); return out; }
+  function zAddChip(H, v, fly) { var c = el("span", "hchip" + (H.chips.length ? " dchip" : "")); chipFace(c, v); H.cb.appendChild(c); H.chips.push(c); if (fly) zToss(c, Z.dom[H.seat] && Z.dom[H.seat].av); }
   function zTot(H) {
     if (!H.tt) return; var r = dTotal(H.cards);
     H.tt.textContent = H.bj ? "BJ" : r.t > 21 ? "Bust" : (r.soft && r.t < 21 ? "S" : "") + r.t;
@@ -3180,7 +3255,7 @@
       var hs = Z.hands[Z.pi]; if (!hs || !hs.length) continue;
       for (; Z.pk < hs.length; Z.pk++) {
         var H = hs[Z.pk]; if (H.done) continue;
-        if (H.cards.length === 1) { var c = zDraw(true); H.cards.push(c); H.m.appendChild(cardEl(c, 0)); zTot(H); return zLater(czNext, 380); }
+        if (H.cards.length === 1) { var c = zDraw(true); H.cards.push(c); H.m.appendChild(cardEl(c, 0)); zTot(H); zDeal(H.m); return zLater(czNext, 380); }
         var r = dTotal(H.cards);
         if (r.t >= 21 || H.aces) { H.done = true; continue; }
         zTurn(Z.pi, Z.pk);
@@ -3196,7 +3271,7 @@
     zLater(function () {
       if (a === "H" || a === "D") {
         if (a === "D") { H.bet *= 2; zAddChip(H, H.bet / 2, true); }
-        var c = zDraw(true); H.cards.push(c); var ce = cardEl(c, 0); if (a === "D") ce.classList.add("dbl"); H.m.appendChild(ce); zTot(H);
+        var c = zDraw(true); H.cards.push(c); var ce = cardEl(c, 0); if (a === "D") ce.classList.add("dbl"); H.m.appendChild(ce); zTot(H); zDeal(H.m);
         if (a === "D" || dTotal(H.cards).t >= 21) H.done = true;
       } else H.done = true;
       zLater(czNext, 300);
@@ -3220,16 +3295,16 @@
     ks.decN++; if (right) ks.decOk++; if (B.dev || B.devSpot) { ks.devN++; if (right) ks.devOk++; }
     if (!right) Z.mis.push({ seat: i, key: B.key, up: val(Z.dealer[0]), a: a, best: B.a, dev: !!B.dev, tc: B.tc, why: B.why });
     save(); buzz(8); zctl();
-    if (a === "H") { var c = zDraw(true); H.cards.push(c); H.m.appendChild(cardEl(c, 0)); zTot(H); if (dTotal(H.cards).t >= 21) H.done = true; }
+    if (a === "H") { var c = zDraw(true); H.cards.push(c); H.m.appendChild(cardEl(c, 0)); zTot(H); zDeal(H.m); if (dTotal(H.cards).t >= 21) H.done = true; }
     else if (a === "S") H.done = true;
-    else if (a === "D") { czMoney(-H.bet); zAddChip(H, H.bet, true); H.bet *= 2; var c2 = zDraw(true); H.cards.push(c2); var ce = cardEl(c2, 0); ce.classList.add("dbl"); H.m.appendChild(ce); zTot(H); H.done = true; }
+    else if (a === "D") { czMoney(-H.bet); zAddChip(H, H.bet, true); H.bet *= 2; var c2 = zDraw(true); H.cards.push(c2); var ce = cardEl(c2, 0); ce.classList.add("dbl"); H.m.appendChild(ce); zTot(H); zDeal(H.m); H.done = true; }
     else if (a === "R") { H.surr = true; H.done = true; H.d.classList.add("surr"); }
     else if (a === "P") {
       czMoney(-H.bet);
       var aces = val(H.cards[0]) === 11, nh = { cards: [H.cards.pop()], bet: H.bet, seat: i, split: true, aces: aces, done: false };
       H.split = true; H.aces = aces; Z.hands[i].splice(Z.pk + 1, 0, nh);
       czHandDom(i); zTurn(i, Z.pk);
-      chipFly(nh.chips[0], "in", $("zdm"), $("ztable"));
+      zToss(nh.chips[0], Z.dom[i].av);
     }
     zLater(czNext, 420);
   }
@@ -3240,7 +3315,7 @@
     (function step() {
       var r = dTotal(Z.dealer);
       dt.textContent = (r.t > 21 ? "Dealer busts" : "Dealer") + " · " + r.t; dt.classList.toggle("bust", r.t > 21); dt.classList.add("on");
-      if (live && (r.t < 17 || (r.t === 17 && r.soft))) { var c = zDraw(true); Z.dealer.push(c); $("zdm").appendChild(cardEl(c, 0)); return zLater(step, 560); }
+      if (live && (r.t < 17 || (r.t === 17 && r.soft))) { var c = zDraw(true); Z.dealer.push(c); $("zdm").appendChild(cardEl(c, 0)); zDeal(null); return zLater(step, 560); }
       zLater(czSettle, 500);
     })();
   }
@@ -3261,10 +3336,11 @@
         else if (p < d) { u = -1; txt = "Lose"; cls = "l"; }
         else { u = 0; txt = "Push"; cls = "p"; }
         var base = H.chips.length > 1 ? H.bet / 2 : H.bet;
+        if (u !== 0) zDeal(H.d);
         H.res = el("span", "rs " + cls, txt); H.d.appendChild(H.res);
         /* chips: a loss flies to the dealer, a win comes from the dealer, surrender sends back half */
-        if (u > 0) { var pays = u === 1.5 ? [base * 1.5] : H.chips.map(function () { return base; }); pays.forEach(function (v) { var wc = el("span", "hchip wonchip"); chipFace(wc, v); H.cb.appendChild(wc); chipFly(wc, "win", dmEl, tEl); }); }
-        else if (u < 0 && H.surr) { chipFly(H.chips[0], "lose", dmEl, tEl); var hc = el("span", "hchip wonchip halfchip"); chipFace(hc, base / 2); H.cb.appendChild(hc); chipFly(hc, "win", dmEl, tEl); }
+        if (u > 0) { var pays = u === 1.5 ? [base * 1.5] : H.chips.map(function () { return base; }); pays.forEach(function (amt) { zBreak(amt).forEach(function (v, n) { var wc = el("span", "hchip wonchip"); chipFace(wc, v); H.cb.appendChild(wc); setTimeout(function () { chipFly(wc, "win", dmEl, tEl); }, n * 90); }); }); }
+        else if (u < 0 && H.surr) { chipFly(H.chips[0], "lose", dmEl, tEl); zBreak(base / 2).forEach(function (v) { var hc = el("span", "hchip wonchip halfchip"); chipFace(hc, v); H.cb.appendChild(hc); chipFly(hc, "win", dmEl, tEl); }); }
         else if (u < 0) H.chips.forEach(function (c) { chipFly(c, "lose", dmEl, tEl); });
         if (st.me) { var win = H.bet * u; net += win; back += H.bet + win; }
       });
@@ -3553,7 +3629,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 76;
+  var BUILD = 77;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
