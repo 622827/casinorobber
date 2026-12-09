@@ -22,6 +22,15 @@ service cloud.firestore {
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
+    // Feedback from the app: anyone may send one short message; nobody can read it from the app (the owner reads it here in the console).
+    match /bj_feedback/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['text', 'contact', 'lang', 'build', 'uid', 'page', 'at'])
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000
+        && request.resource.data.contact is string && request.resource.data.contact.size() <= 200
+        && request.resource.data.at is number;
+      allow read, update, delete: if false;
+    }
+
     // Everything else: closed.
     match /{document=**} {
       allow read, write: if false;

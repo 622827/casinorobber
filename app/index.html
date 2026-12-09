@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=34"></script>
+<script src="/i18n.js?v=35"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -627,6 +627,11 @@
   .ztbl { pointer-events: none; } .ztbl .zfelt { pointer-events: auto; cursor: pointer; } .ztbl .zfelt * { pointer-events: none; }   /* only the table itself is clickable */
   .ztbl:hover .zfelt, .ztbl:focus-visible .zfelt { transform: translateY(-3px) scale(1.04); filter: brightness(1.15); box-shadow: 0 16px 30px rgba(0, 0, 0, .55), 0 0 0 3px #f0d48a, 0 0 34px rgba(240, 212, 138, .65); }
   .ztbl:hover .zcap b, .ztbl:focus-visible .zcap b { color: #f0d48a; }
+  .ztbl.locked .zfelt { filter: grayscale(.55) brightness(.75); } .ztbl.locked:hover .zfelt { filter: grayscale(.4) brightness(.85); box-shadow: 0 16px 30px rgba(0, 0, 0, .55), 0 0 0 3px rgba(240, 212, 138, .5); }
+  .locknote .lntest { display: inline-block; margin-top: 4px; color: #f0d48a; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .offer.fbk textarea, .offer.fbk input { display: block; width: 100%; box-sizing: border-box; margin: 8px 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--u-line2); background: rgba(0, 0, 0, .25); color: var(--u-ink); font: inherit; font-size: 15px; resize: vertical; }
+  .offer.fbk textarea:focus, .offer.fbk input:focus { outline: none; border-color: #f0d48a; }
+  .zlock { color: #f0d48a; font-weight: 600; margin-top: 2px; }
   .ztbl .zcap { transition: transform .25s; } .ztbl:hover .zcap { transform: translateY(2px); }
   .ztbl:focus-visible { outline: none; }
   .zdlr { position: absolute; left: 50%; top: -13px; width: 22px; height: 14px; margin-left: -11px; border-radius: 50%; background: #1b1b1f; box-shadow: 0 0 0 2px rgba(240, 212, 138, .5); }
@@ -911,7 +916,7 @@
   .hbtns .pill[hidden] { display: none; }
   .hbtns .ytbtn { text-decoration: none; }
   .shopbtn .soon { font-size: .68em; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 99px; background: rgba(226, 196, 124, .18); color: #e2c47c; margin-left: 2px; }
-  @media (max-width: 520px) { .shopbtn .shl { display: none; } }
+  @media (max-width: 520px) { .shopbtn .shl, .fbkbtn .shl { display: none; } }
   .hbtns .crinst { color: var(--u-ink); background: var(--u-raised); }
   .crsel { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; border: 1px solid var(--u-line2); background: transparent; border-radius: 8px; padding: 0 8px 0 10px; color: var(--u-mut); font: 500 13px Inter, system-ui, sans-serif; cursor: pointer; transition: border-color .15s var(--u-ease); }
   .crsel select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: var(--u-ink); font: inherit; padding: 0 16px 0 0; cursor: pointer; outline: none; }
@@ -1064,6 +1069,7 @@
     <a href="/" id="back" class="crhome" title="Casino Robber home">← Home</a>
     <span class="who" id="who" hidden><span id="whoname"></span> · <button type="button" id="signout">Sign out</button></span>
     <span class="hbtns">
+      <button class="pill fbkbtn" id="fbkbtn" type="button" aria-label="Feedback"><span aria-hidden="true">💬</span> <span class="shl">Feedback</span></button>
       <button class="pill shopbtn" id="shopbtn" type="button" data-umami-event="shop_soon"><span aria-hidden="true">🛒</span> <span class="shl">Shop</span> <span class="soon">Soon</span></button>
       <button class="pill crinst" id="crinst" type="button" hidden>⬇ Install app</button>
       <button class="pill fsbtn" id="fsbtn" type="button" hidden title="Full screen (F)">⛶ Full screen</button>
@@ -1692,10 +1698,49 @@
     var n = $("locknote"); if (!n) return; var ph = phase();
     if (mode !== "play" || (ph === 2 && S.dvDone)) { n.hidden = true; return; }
     if (ph === 2) { n.hidden = false; n.textContent = "🎓 Deviations learned: " + dvCount() + "/" + DVP().length + ". Tap to see them."; return; }
+    if (TST) { n.hidden = false; n.textContent = "⚡ Test:"; n.appendChild(document.createTextNode(" " + Math.min(TST.i + 1, TST.cells.length) + "/" + TST.cells.length + " · ")); n.appendChild(el("span", "", "right")); n.appendChild(document.createTextNode(": " + TST.ok)); return; }
     var d = doneIn(LV()); n.hidden = false;
     n.textContent = ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 Complete the count task in the Count tab and the deviations unlock: " + ((ctRun() >= 5 ? 1 : 0) + (ctTc() >= 10 ? 1 : 0) + (ctPb() >= 10 ? 1 : 0)) + "/3 done.";
     var st = !PG && filter === "all" && ph === 0 ? stageOf(LV()) : null;
     if (st) { n.appendChild(document.createTextNode(" ")); n.appendChild(el("b", "", "Now: " + st[1])); }
+    if (ph === 0) { n.appendChild(document.createElement("br")); n.appendChild(el("span", "lntest", "⚡ Already know basic strategy? Take the 30-hand test")); }
+  }
+  /* ⚡ placement test for players who already know basic strategy: 30 mixed hands (10 hard, 10 soft, 10 pairs);
+     28 right unlocks bets + count + deviations and every casino table at once (S.skip) */
+  var TST = null;
+  function testOffer() {
+    sheetMasc("teach"); $("ititle").textContent = "Basic strategy test"; var b = $("ibody"); b.textContent = ""; b.className = "offer";
+    b.appendChild(el("p", "", "30 mixed hands: hard, soft and pairs. Get at least 28 right and bets, the count, the deviations and every casino table unlock at once."));
+    var go = el("button", "btnnext"); go.type = "button"; go.appendChild(el("span", "", "Start the test")); go.onclick = function () { $("isheet").hidden = true; testStart(); }; b.appendChild(go);
+    var pr = el("button", "later", "Show my progress"); pr.type = "button"; pr.onclick = function () { $("isheet").hidden = true; showProgress(); }; b.appendChild(pr);
+    $("iok").hidden = true; $("isheet").hidden = false;
+  }
+  function testStart() {
+    function some(ch) { return CELLS.filter(function (ck) { return ck[0] === ch; }).sort(function () { return Math.random() - .5; }).slice(0, 10); }
+    var cells = some("H").concat(some("S"), some("P")).sort(function () { return Math.random() - .5; });
+    setFilter("all"); setPG(null); TST = { cells: cells, i: 0, ok: 0, wait: false };
+    window.crTrack && crTrack("skip_test_start"); lockNote(); deal();
+  }
+  function testAnswer(right) {
+    if (!TST || !TST.wait) return; TST.wait = false; TST.i++; if (right) TST.ok++; lockNote();
+    if (TST.i >= TST.cells.length) { var r = TST; TST = null; setTimeout(function () { testDone(r); }, 900); }
+  }
+  function testDone(r) {
+    var pass = r.ok >= 28, b = $("ibody"); b.textContent = ""; b.className = "offer" + (pass ? " cele" : "");
+    sheetMasc(pass ? "cheer" : "think"); $("ititle").textContent = pass ? "Test passed! 🎉" : "Not quite yet";
+    b.appendChild(el("h4", "", r.ok + " / " + r.cells.length));
+    if (pass) {
+      S.skip = 1; S.unl = Math.max(S.unl || 0, 2); save(); cLocks(); czTab();
+      b.appendChild(el("p", "", "Bets, the count, the deviations and every casino table are unlocked."));
+      var ok = el("button", "btnnext"); ok.type = "button"; ok.appendChild(el("span", "", "Got it")); ok.onclick = function () { $("isheet").hidden = true; lockNote(); deal(); }; b.appendChild(ok);
+      confetti(1);
+    } else {
+      b.appendChild(el("p", "", "28 right answers are needed. Keep practising the lessons; you can retake the test any time."));
+      var again = el("button", "btnnext"); again.type = "button"; again.appendChild(el("span", "", "Retake the test")); again.onclick = function () { $("isheet").hidden = true; testStart(); }; b.appendChild(again);
+      var later = el("button", "later", "Got it"); later.type = "button"; later.onclick = function () { $("isheet").hidden = true; lockNote(); deal(); }; b.appendChild(later);
+    }
+    $("iok").hidden = true; $("isheet").hidden = false; lockNote();
+    window.crTrack && crTrack("skip_test_done", { ok: r.ok, pass: pass ? 1 : 0 });
   }
   function setPG(g) {
     PG = g; $("pgchip").hidden = !g; $("pgname").textContent = g ? g[3] : "";
@@ -1778,13 +1823,14 @@
     if (key) { var ck = key + "|" + u, c = S.cells[ck] || (S.cells[ck] = [0, 0]); c[0]++; if (!right) c[1]++;
       var ph0 = phase(), lm = LV(), before = right ? GROUPS.filter(function (g) { return inGroup(ck, g) && doneIn(lm, g)[0] < doneIn(lm, g)[1]; }) : [];
       LV()[ck] = right ? 1 : 0; if (cur && cur.shoe) LC()[ck] = right ? 1 : 0;
+      if (TST) before = [];
       before.forEach(function (g) { var d = doneIn(lm, g); if (d[0] === d[1]) setTimeout(function () { lessonDone(g, lm); }, 1200); });
       var ph1 = phase(); if (ph1 > ph0) { if (ph1 === 1) setTimeout(function () { if ($("isheet").hidden) countIntro(); else { msg("Unlocked: bets and the count!"); confetti(1); } }, 600); else { setTimeout(function () { msg("Unlocked: the count deviations!"); confetti(1); }, 600); setTimeout(function () { offerSignIn(true); }, 2600); } window.crTrack && crTrack("unlock", { step: ph1 + 1 }); }
       lockNote(); }
     var k = key ? cat(key) : "soft"; S.cats[k][0]++; if (right) S.cats[k][1]++;
     if ((key && best(key, u) === "R") || chosen === "R") { S.cats.surr[0]++; if (right) S.cats.surr[1]++; }
     S.n++; if (right) S.ok++;
-    save();
+    save(); testAnswer(right);
   }
 
   /* ================= GAME ================= */
@@ -1960,7 +2006,7 @@
       } else { var a = pSee(pDraw()); d = pSee(pDraw()); var b = pSee(pDraw()); p = [a, b]; }
       PS.dealing = false; if (tg !== "skip") hole = pDraw();
     } else if (filter === "all") {   /* step 1: the hands still to learn come first */
-      var ck0 = pickCell(LV()); p = handFor(ck0.split("|")[0]); d = cardOfVal(+ck0.split("|")[1]);
+      var ck0 = TST ? TST.cells[TST.i] : pickCell(LV()); if (TST) TST.wait = true; p = handFor(ck0.split("|")[0]); d = cardOfVal(+ck0.split("|")[1]);
     } else if (filter === "weak") { /* filters: infinite deck, just the hands you want to drill */
       var wl = weakList();
       if (!wl.length) { msg("No mistakes recorded yet. Dealing random hands."); setFilter("all"); return deal(); }
@@ -2397,6 +2443,7 @@
     else if (cur && cur.over && (e.key === " " || e.key === "Enter")) { e.preventDefault(); deal(); }
   });
   function setFilter(f) {
+    if (TST && f !== "all") { TST = null; msg("Test cancelled."); }
     filter = f; if (f !== "all") setPG(null);
     [].forEach.call($("filter").children, function (b) { b.classList.toggle("on", b.dataset.f === f); });
   }
@@ -2408,7 +2455,7 @@
   $("totbtn").onclick = function () { hideTot = !hideTot; try { localStorage.setItem("bj_hidetot", hideTot ? "1" : "0"); } catch (e) {} applyTot(); msg(hideTot ? "Totals hidden: add up your cards yourself. They show again when the round ends." : "Totals shown."); };
   applyTot(); applyCnt();
   $("filter").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; setFilter(b.dataset.f); setPG(null); pHud(); deal(); });
-  $("progbtn").onclick = showProgress; $("locknote").onclick = function () { if (phase() === 1) { if (ctRun() >= 5 && ctTc() >= 10) showInfo("bets"); else goCount(ctRun() >= 5 ? "tc" : "run"); } else showProgress(); };
+  $("progbtn").onclick = showProgress; $("locknote").onclick = function () { if (TST) return; if (phase() === 0) return testOffer(); if (phase() === 1) { if (ctRun() >= 5 && ctTc() >= 10) showInfo("bets"); else goCount(ctRun() >= 5 ? "tc" : "run"); } else showProgress(); };
   $("pgchip").onclick = function () { setPG(null); deal(); };
   $("speed").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; secs = +b.dataset.t;
@@ -2776,7 +2823,8 @@
   }
   function seenAll() { var m = LV(); return CELLS.every(function (ck) { return ck in m; }); }
   function seenN() { var m = LV(); return CELLS.filter(function (ck) { return ck in m; }).length; }
-  function czAllowed() { return ownerOK || (CASINO_OPEN && seenAll()); }
+  function czAllowed() { return ownerOK || CASINO_OPEN; }                 /* the casino (table 1) is open to everyone */
+  function czFull() { return ownerOK || (CASINO_OPEN && (seenAll() || S.skip)); }      /* tables 2–4: after every Practice hand once */
   function czTab() {
     var b = document.querySelector('#tabs [data-v="casino"]'); if (!b) return;
     var ok = czAllowed(); b.classList.toggle("locked", !ok);
@@ -2905,7 +2953,9 @@
         o.style.left = (50 + 76 * Math.cos(r)) + "%"; o.style.top = (142 * Math.sin(r) + (a > 180 || a < 0 ? 30 : 0)) + "%";
         o.style.transform = "translate(-50%, -50%) rotate(" + (Math.atan2(-Math.sin(r), -Math.cos(r)) * 180 / Math.PI + 90) + "deg)"; felt.appendChild(o);
       });
-      b.onclick = function () { czEnter(t.i); };
+      var lock = t.i > 0 && !czFull();
+      if (lock) { b.classList.add("locked"); var lk = el("small", "zlock"); lk.appendChild(document.createTextNode("🔒 " + seenN() + "/280")); cap.appendChild(lk); }
+      b.onclick = function () { if (lock) { msg("🔒 Tables 2–4 open once you've played every Practice hand (right or wrong). Table 1 is open to everyone."); return; } czEnter(t.i); };
       grid.appendChild(b);
     });
     /* people: at the bar, at the slots, walking the floor; more of them as the night goes on */
@@ -3717,7 +3767,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 82;
+  var BUILD = 83;
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
   (function () { var n = 0, t = 0; $("build").addEventListener("click", function () {
@@ -3769,6 +3819,23 @@
     if (ph && n.parentNode !== hd) hd.appendChild(n);
     else if (!ph && n.parentNode === hd) $("table").parentNode.insertBefore(n, $("table"));
   }
+  /* 💬 feedback: a short message (+ optional contact) into Firestore bj_feedback (create-only; the owner reads it in the console) */
+  $("fbkbtn").onclick = function () {
+    sheetMasc(null); $("ititle").textContent = "Feedback"; var b = $("ibody"); b.textContent = ""; b.className = "offer fbk";
+    b.appendChild(el("p", "", "Bug, idea, a rule set you'd like to practise? Write to us, we read every message."));
+    var ta = el("textarea"); ta.maxLength = 2000; ta.rows = 5; ta.placeholder = "Your message"; ta.setAttribute("aria-label", "Your message"); b.appendChild(ta);
+    var ct = el("input"); ct.type = "text"; ct.maxLength = 200; ct.placeholder = "Email or name (optional, if you'd like an answer)"; ct.setAttribute("aria-label", "Email or name (optional, if you'd like an answer)"); ct.autocomplete = "email"; b.appendChild(ct);
+    var go = el("button", "btnnext"); go.type = "button"; go.appendChild(el("span", "", "Send")); b.appendChild(go);
+    go.onclick = function () {
+      var t = ta.value.trim(); if (!t) { msg("Write a few words first."); ta.focus(); return; }
+      if (!FBX || !FBX.db) { msg("Couldn't send it. Please try again later."); return; }
+      go.disabled = true; go.firstChild.textContent = "Sending…";
+      FBX.Fs.addDoc(FBX.Fs.collection(FBX.db, "bj_feedback"), { text: t.slice(0, 2000), contact: ct.value.trim().slice(0, 200), lang: (document.documentElement.lang || "en").slice(0, 5), build: BUILD, uid: UID === GUEST ? "" : String(UID).slice(0, 64), page: mode, at: Date.now() })
+        .then(function () { b.textContent = ""; sheetMasc("cheer"); b.appendChild(el("p", "", "Thank you! Your message has arrived. 🙏")); var ok = el("button", "later", "Got it"); ok.type = "button"; ok.onclick = function () { $("isheet").hidden = true; }; b.appendChild(ok); window.crTrack && crTrack("feedback_sent"); })
+        .catch(function () { go.disabled = false; go.firstChild.textContent = "Send"; msg("Couldn't send it. Please try again later."); });
+    };
+    $("iok").hidden = true; $("isheet").hidden = false; setTimeout(function () { ta.focus(); }, 50);
+  };
   $("shopbtn").onclick = function () { msg("Shop: coming soon! You'll spend chips here that you win in the Casino mode, which is also coming soon. Practice is for learning, so it doesn't earn shop chips."); };   /* placeholder until the shop opens (owner) */
   placeLock(); window.addEventListener("resize", placeLock);
   if (window.ResizeObserver) new ResizeObserver(sizeCards).observe($("table")); else window.addEventListener("resize", sizeCards);
