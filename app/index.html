@@ -2634,9 +2634,10 @@
       var slowest = RN.slowest; RN.slowest = cspd > 1600;
       if (right) { r.ok++; RN.streak++; if (!slowest) { RN.fair++; r.streak = Math.max(r.streak || 0, RN.fair); r.secs = Math.max(r.secs || 0, Math.round(RN.live)); } }
       save(); pushBoard(); ctCheck();
-      if (right) cfb("Correct: " + signed(RN.rc) + ".", true, "Well done!" + (RN.streak > 1 ? " " + RN.streak + " in a row! 🔥" : ""));
-      if (right && slowest) $("cfb").appendChild(el("div", "cnote", "On Slowest this answer doesn't count toward the count task or the leaderboard: switch to Slow or Fast for that."));
-      else cfb("Not quite: it was " + signed(RN.rc) + ", you said " + signed(st.val) + ".", false, "Keep counting from " + signed(RN.rc) + ".");
+      if (right) {
+        cfb("Correct: " + signed(RN.rc) + ".", true, "Well done!" + (RN.streak > 1 ? " " + RN.streak + " in a row! 🔥" : ""));
+        if (slowest) $("cfb").appendChild(el("div", "cnote", "On Slowest this answer doesn't count toward the count task or the leaderboard: switch to Slow or Fast for that."));
+      } else cfb("Not quite: it was " + signed(RN.rc) + ", you said " + signed(st.val) + ".", false, "Keep counting from " + signed(RN.rc) + ".");
       if (!right) { RN.streak = 0; RN.fair = 0; RN.live = 0; }
       if (right && RN.streak % 5 === 0) confetti(.5);
       runHud(); STEP = null;
@@ -4021,7 +4022,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 96;
+  var BUILD = 97;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
