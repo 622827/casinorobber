@@ -299,6 +299,22 @@
   #clog form { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--u-raised); border: 1px solid var(--u-line); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   #clog form label { display: grid; gap: 4px; font-size: 12px; line-height: 16px; color: var(--u-dim); min-width: 0; } #clog form label.w { grid-column: 1 / -1; }
   #clog form input, #clog form select { width: 100%; box-sizing: border-box; min-width: 0; } #clog form select:focus, #clog form input:focus, .clcur select:focus { outline: none; border-color: #f0d48a; }
+  #clog .cldl { position: relative; }
+  #clog .cldbtn { width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--u-line2); background: rgba(0, 0, 0, .25); color: var(--u-ink); font: 400 14px/20px Inter, sans-serif; text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #clog .cldbtn[aria-expanded="true"], #clog .cldbtn:focus-visible { outline: none; border-color: #f0d48a; }
+  #clog .clcal { position: absolute; z-index: 30; left: 0; top: calc(100% + 6px); width: 264px; padding: 10px; border-radius: 14px; background: #241618; border: 1px solid rgba(227, 197, 124, .35); box-shadow: 0 18px 40px rgba(0, 0, 0, .55); color: var(--u-ink); }
+  #clog .clcal[hidden] { display: none; }
+  #clog .clch2 { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+  #clog .clch2 b { font: 400 18px/24px "Instrument Serif", serif; color: var(--u-ink); }
+  #clog .clnav { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--u-line2); background: transparent; color: var(--u-gold); font: 600 18px/1 Inter, sans-serif; cursor: pointer; }
+  #clog .clnav:disabled { opacity: .3; cursor: default; }
+  #clog .clgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+  #clog .clgrid small { font-size: 11px; line-height: 22px; color: var(--u-dim); text-transform: uppercase; }
+  #clog .clgrid button { height: 32px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--u-ink); font: 500 13px/1 Inter, sans-serif; cursor: pointer; font-variant-numeric: tabular-nums; }
+  #clog .clgrid button:hover:not(:disabled) { background: rgba(227, 197, 124, .12); }
+  #clog .clgrid button.today { border-color: rgba(227, 197, 124, .6); }
+  #clog .clgrid button.sel { background: var(--u-gold); color: var(--u-gold-ink); font-weight: 700; }
+  #clog .clgrid button:disabled { color: rgba(239, 231, 220, .22); cursor: default; }
   #clog form .clbtns { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; }
   #clog form .clbtns button { padding: 8px 16px; border-radius: 10px; border: 1px solid var(--u-line2); background: transparent; color: var(--u-ink); font: 600 14px/20px Inter, sans-serif; cursor: pointer; }
   #clog form .clbtns button.primary { background: var(--u-gold); border-color: var(--u-gold); color: var(--u-gold-ink); }
@@ -3822,6 +3838,49 @@
     try { t = new Intl.NumberFormat(l, { style: "currency", currency: cur, minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(Math.abs(n)); } catch (e) { t = Math.round(Math.abs(n)) + " " + cur; }
     return (sign && n > 0 ? "+" : n < 0 ? "−" : "") + t;
   }
+  /* the visit's date: our own calendar in the site's colours, not the browser's white one (owner); the value sits in a hidden input as YYYY-MM-DD */
+  function clogDate(f, iso) {
+    var lang = document.documentElement.lang || "en", lb = el("label", "cldl"), hid = document.createElement("input");
+    hid.type = "hidden"; hid.name = "d"; hid.value = iso;
+    var btn = el("button", "cldbtn"); btn.type = "button"; lb.appendChild(el("span", "", "Date")); lb.appendChild(btn); lb.appendChild(hid);
+    var pop = el("div", "clcal"); pop.hidden = true; lb.appendChild(pop);
+    pop.addEventListener("click", function (ev) { ev.preventDefault(); });   /* a click on the calendar must not reach the label (it would toggle the button) */
+    var p2 = function (n) { return String(n).padStart(2, "0"); }, toIso = function (d) { return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); };
+    var fmt = function (v) { try { return new Date(v + "T12:00:00").toLocaleDateString(lang, { year: "numeric", month: "short", day: "numeric" }); } catch (e) { return v; } };
+    var shown = new Date(iso + "T12:00:00"); shown.setDate(1);
+    var sun = /^en/.test(lang);   /* English weeks start on Sunday, the others on Monday */
+    function draw() {
+      pop.textContent = "";
+      var head = el("div", "clch2"), prev = el("button", "clnav", "‹"), next = el("button", "clnav", "›"), ttl;
+      prev.type = next.type = "button"; prev.setAttribute("aria-label", "‹"); next.setAttribute("aria-label", "›");
+      try { ttl = shown.toLocaleDateString(lang, { year: "numeric", month: "long" }); } catch (e) { ttl = shown.getFullYear() + "-" + p2(shown.getMonth() + 1); }
+      var lim = new Date(iso + "T12:00:00"); next.disabled = shown.getFullYear() > lim.getFullYear() || (shown.getFullYear() === lim.getFullYear() && shown.getMonth() >= lim.getMonth());
+      prev.onclick = function (ev) { ev.preventDefault(); shown.setMonth(shown.getMonth() - 1); draw(); };
+      next.onclick = function (ev) { ev.preventDefault(); if (!next.disabled) { shown.setMonth(shown.getMonth() + 1); draw(); } };
+      head.appendChild(prev); head.appendChild(el("b", "", ttl)); head.appendChild(next); pop.appendChild(head);
+      var g = el("div", "clgrid");
+      for (var w = 0; w < 7; w++) { var wd = new Date(2024, 0, (sun ? 7 : 1) + w); var nm; try { nm = wd.toLocaleDateString(lang, { weekday: "narrow" }); } catch (e) { nm = "·"; } g.appendChild(el("small", "", nm)); }
+      var first = (shown.getDay() + (sun ? 0 : 6)) % 7, days = new Date(shown.getFullYear(), shown.getMonth() + 1, 0).getDate();
+      for (var k = 0; k < first; k++) g.appendChild(el("span"));
+      for (var d = 1; d <= days; d++) (function (d) {
+        var v = shown.getFullYear() + "-" + p2(shown.getMonth() + 1) + "-" + p2(d), b = el("button", (v === hid.value ? "sel " : "") + (v === iso ? "today" : ""), String(d));
+        b.type = "button"; b.disabled = v > iso;
+        b.onclick = function (ev) { ev.preventDefault(); hid.value = v; btn.textContent = fmt(v); close(); };
+        g.appendChild(b);
+      })(d);
+      pop.appendChild(g);
+    }
+    function outside(ev) { if (!lb.contains(ev.target)) close(); }
+    function esc(ev) { if (ev.key === "Escape") close(); }
+    function close() { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("pointerdown", outside, true); document.removeEventListener("keydown", esc, true); }
+    btn.setAttribute("aria-expanded", "false"); btn.textContent = fmt(iso);
+    btn.onclick = function (ev) {
+      ev.preventDefault(); if (!pop.hidden) { close(); return; }
+      shown = new Date(hid.value + "T12:00:00"); shown.setDate(1); draw(); pop.hidden = false; btn.setAttribute("aria-expanded", "true");
+      document.addEventListener("pointerdown", outside, true); document.addEventListener("keydown", esc, true);
+    };
+    f.appendChild(lb);
+  }
   function clogRender() {
     var box = $("clog"); if (!box) return; box.textContent = "";
     var ALL = (S.clog || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.t - b.t; });
@@ -3872,7 +3931,7 @@
       var names = []; (S.clog || []).forEach(function (e) { if (e.c && names.indexOf(e.c) < 0) names.push(e.c); });
       var dl = document.createElement("datalist"); dl.id = "clnames"; names.forEach(function (n) { var o = document.createElement("option"); o.value = n; dl.appendChild(o); }); f.appendChild(dl);
       fld("c", "Casino", "text", { maxlength: "60", list: "clnames", autocomplete: "off" }, true);
-      fld("d", "Date", "date", { value: iso, max: iso });
+      clogDate(f, iso);
       fld("h", "Hours played", "number", { min: "0", max: "48", step: "0.5", inputmode: "decimal" });
       fld("i", "Took in", "number", { min: "0", step: "any", inputmode: "decimal" });
       fld("o", "Came home with", "number", { min: "0", step: "any", inputmode: "decimal" });
@@ -3944,7 +4003,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 92;
+  var BUILD = 93;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
