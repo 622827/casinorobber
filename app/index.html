@@ -2230,6 +2230,17 @@
     var t = (r.soft ? "Soft " : "Hard ") + r.t;
     return h.aces && h.cards.length === 2 ? t + " · 1 card" : t;
   }
+  /* split: the two cards slide apart from where they were to their new hands (FLIP), instead of jumping (owner) */
+  function cardRects(row) { return row ? [].map.call(row.children, function (c) { return c.getBoundingClientRect(); }) : []; }
+  function flipFrom(rects, els, ms) {
+    els.forEach(function (e, k) {
+      var a = rects[k], b = e && e.getBoundingClientRect(); if (!a || !b || !b.width || !e.animate) return;
+      var dx = (a.left + a.width / 2) - (b.left + b.width / 2), dy = (a.top + a.height / 2) - (b.top + b.height / 2), sc = a.width / b.width;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sc - 1) < .01) return;
+      var end = getComputedStyle(e).transform; end = end && end !== "none" ? end : "none";
+      try { e.animate([{ transform: "translate(" + dx + "px, " + dy + "px) scale(" + sc + ") " + (end === "none" ? "" : end) }, { transform: end }], { duration: ms || 480, easing: "cubic-bezier(.22, .8, .25, 1)" }); } catch (x) {}
+    });
+  }
   function renderHands() {
     var box = $("player"); box.textContent = "";
     var multi = cur.hands.length > 1;
@@ -2258,7 +2269,9 @@
   }
   function addCard(h, delay) {
     var c = nextCard(); h.cards.push(c);
+    var olds = [].slice.call($("player").querySelectorAll(".pc")), rs = olds.map(function (x) { return x.getBoundingClientRect(); });
     var ce = cardEl(c, delay || 0); h.row.appendChild(ce); crowd(h);
+    flipFrom(rs, olds, 420);   /* cards already on the table glide to their new places (split hands spreading out, crowding) */
     later(function () { h.tot.textContent = handLabel(h); h.tot.classList.toggle("bust", dTotal(h.cards).t > 21); }, 450);
     return c;
   }
@@ -2340,8 +2353,9 @@
       var nh = { cards: [h.cards.pop()], done: false, split: true, aces: aces };
       h.split = true; h.aces = aces;
       cur.hands.splice(cur.idx + 1, 0, nh);
-      renderHands(); if (cur.stake) { cur.hands.forEach(function (x) { if (x === nh) handChip(x, true); }); pHud(); }
-      later(nextDecision, 450);
+      var was = cardRects(h.row);
+      renderHands(); flipFrom(was, [h.row.firstChild, nh.row.firstChild]); if (cur.stake) { cur.hands.forEach(function (x) { if (x === nh) handChip(x, true); }); pHud(); }
+      later(nextDecision, 560);
     }
   }
   function revealHole(dh) {
@@ -3497,10 +3511,11 @@
       czMoney(-H.bet);
       var aces = val(H.cards[0]) === 11, nh = { cards: [H.cards.pop()], bet: H.bet, seat: i, split: true, aces: aces, done: false };
       H.split = true; H.aces = aces; Z.hands[i].splice(Z.pk + 1, 0, nh);
-      czHandDom(i); zTurn(i, Z.pk);
+      var was = cardRects(H.m);
+      czHandDom(i); zTurn(i, Z.pk); flipFrom(was, [H.m.firstChild, nh.m.firstChild]);
       zToss(nh.chips[0], Z.dom[i].av);
     }
-    zLater(czNext, 420);
+    zLater(czNext, a === "P" ? 560 : 420);
   }
   function czDealer() {
     Z.phase = "dealer"; zRevealHole();
@@ -4005,7 +4020,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 94;
+  var BUILD = 95;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
