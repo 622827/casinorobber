@@ -2087,6 +2087,8 @@
       for (var i = 0; i < wl.length; i++) { r -= wl[i].w; if (r <= 0) { pick = wl[i]; break; } }
       var parts = pick.ck.split("|");
       p = handFor(parts[0]); d = cardOfVal(+parts[1]);
+    } else if (filter === "pair") {   /* every pair value equally often: 10, J, Q, K count as one "ten" pair, otherwise tens came up ~16x as often as 7-7 (owner) */
+      p = handFor("P" + (2 + rnd(10))); d = card();
     } else {
       for (var g = 0; g < 500; g++) {
         p = [card(), card()];
@@ -4003,7 +4005,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 93;
+  var BUILD = 94;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
