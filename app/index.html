@@ -1409,6 +1409,7 @@
         return p[1] >= 4 && p[2] >= 4 && p[1] + w <= innerWidth - 4 && p[2] + hh <= innerHeight - 4; });
       for (var sy = 8; sy + hh <= innerHeight - 4; sy += 16) cand.push(["free", cx, sy]);   /* also any free strip on the screen */
       var info = infoRects(t), best = null;
+      cand = cand.filter(function (p) { return overlap(p[1], p[2], w, hh, [{ left: r.left - 4, right: r.right + 4, top: r.top - 4, bottom: r.bottom + 4 }]) === 0; });   /* never on top of the very buttons it points at (owner) */
       cand.forEach(function (p, i) { var sc = overlap(p[1], p[2], w, hh, info) + i * .01; if (!best || sc < best.sc) best = { p: p, sc: sc }; });
       /* nowhere free: never cover text, cards or controls (owner); only the target glows */
       if (!best || best.sc > 60) { h.hidden = true; t.classList.add("hintglow"); glow = t; shown = c[0]; seen[c[0]] = 1; return; }
@@ -4020,7 +4021,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 95;
+  var BUILD = 96;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
