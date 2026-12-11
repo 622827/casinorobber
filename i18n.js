@@ -21,14 +21,55 @@
   document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : lang;
   window.crSetLang = function (l) { try { if (window.crTrack) window.crTrack("lang_change", { to: l, from: lang || "en" }); } catch (e) {} try { localStorage.setItem("cr_lang", l); } catch (e) {}
     if (location.pathname === "/" || location.pathname === "/index.html" || PATHLANG) location.href = l === "en" ? "/?lang=en" : "/" + l + "/";   /* landing: go to that language's own page */
+    else if (/[?&]lang=/.test(location.search)) { try { var u = new URL(location.href); u.searchParams.set("lang", l); location.href = u.toString(); } catch (e) { location.reload(); } }   /* a ?lang= in the address would win over the new choice */
     else location.reload(); };
-  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=40"><\/script>');
+  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=41"><\/script>');
 
-  /* language picker: every <select data-langsel> */
+  /* language picker: every <select data-langsel> becomes a dropdown with flags (owner); the select stays, hidden, as the source of the list */
+  var FLAG = { en: "en.svg", hu: "hu.svg", de: "de.svg", pl: "pl.svg", cs: "cs.svg", sk: "sk.svg", ro: "ro.svg", ru: "ru.svg", sr: "sr.png" };   /* flags: flag-icons, MIT */
+  function flagImg(c) { var i = document.createElement("img"); i.src = "/flags/" + FLAG[c] + "?v=1"; i.alt = ""; i.width = 20; i.height = 15; i.className = "crflg"; i.decoding = "async"; return i; }
+  function pickerCss() {
+    if (document.getElementById("crflcss")) return;
+    var st = document.createElement("style"); st.id = "crflcss";
+    st.textContent = ".crfl{cursor:pointer}.crfl .ico,.crfl>span[aria-hidden]{display:none}.crfl select{display:none!important}" +
+      ".crflb{display:inline-flex;align-items:center;gap:8px;height:100%;min-height:30px;padding:0 18px 0 0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}" +
+      ".crflg{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.18);flex:none}" +
+      ".crfll{position:absolute;z-index:2000;right:0;top:calc(100% + 6px);min-width:180px;max-height:min(70vh,420px);overflow:auto;margin:0;padding:6px;list-style:none;border-radius:12px;background:#241618;border:1px solid rgba(227,197,124,.35);box-shadow:0 18px 40px rgba(0,0,0,.55)}" +
+      ".crfll[hidden]{display:none}.crfll button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:#efe7dc;font:500 14px/20px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}" +
+      ".crfll button:hover,.crfll button:focus-visible{background:rgba(227,197,124,.12);outline:none}.crfll button[aria-current=true]{color:#e3c57c;font-weight:700}" +
+      "@media (max-width:400px){.crflb .crfln{display:none}.crflb{padding-right:14px}}";
+    document.head.appendChild(st);
+  }
   function pickers() {
+    pickerCss();
     [].forEach.call(document.querySelectorAll("select[data-langsel]"), function (s) {
       if (s.options.length < 2) LANGS.forEach(function (l) { var o = document.createElement("option"); o.value = l[0]; o.textContent = l[1]; s.appendChild(o); });
       s.value = lang; s.onchange = function () { window.crSetLang(s.value); };
+      var lb = s.closest(".crsel"); if (!lb || lb.classList.contains("crfl")) return;
+      /* a div, not a label: a label would pass every click inside the list on to its first control */
+      var w = document.createElement("div"); w.className = lb.className + " crfl"; if (lb.title) w.title = lb.title;
+      while (lb.firstChild) w.appendChild(lb.firstChild); lb.parentNode.replaceChild(w, lb);
+      var cur = LANGS.filter(function (l) { return l[0] === lang; })[0] || LANGS[0];
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "crflb"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Language: " + cur[1]);
+      var nm = document.createElement("span"); nm.className = "crfln"; nm.textContent = cur[1];
+      btn.appendChild(flagImg(cur[0])); btn.appendChild(nm); w.appendChild(btn);
+      var ul = document.createElement("ul"); ul.className = "crfll"; ul.setAttribute("role", "listbox"); ul.hidden = true;
+      LANGS.forEach(function (l) {
+        var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "option"); b.setAttribute("lang", l[0]);
+        if (l[0] === lang) { b.setAttribute("aria-current", "true"); b.setAttribute("aria-selected", "true"); }
+        b.appendChild(flagImg(l[0])); var t = document.createElement("span"); t.textContent = l[1]; b.appendChild(t);
+        b.onclick = function (ev) { ev.stopPropagation(); close(); if (l[0] !== lang) window.crSetLang(l[0]); };
+        li.appendChild(b); ul.appendChild(li);
+      });
+      w.appendChild(ul);
+      function out(ev) { if (!w.contains(ev.target)) close(); }
+      function key(ev) {
+        if (ev.key === "Escape") { close(); btn.focus(); return; }
+        if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); var bs = [].slice.call(ul.querySelectorAll("button")), i = bs.indexOf(document.activeElement); i = ev.key === "ArrowDown" ? Math.min(bs.length - 1, i + 1) : Math.max(0, i - 1); bs[i].focus(); }
+      }
+      function close() { ul.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("pointerdown", out, true); document.removeEventListener("keydown", key, true); }
+      function open() { ul.hidden = false; btn.setAttribute("aria-expanded", "true"); document.addEventListener("pointerdown", out, true); document.addEventListener("keydown", key, true); var c = ul.querySelector("[aria-current]"); if (c) c.focus({ preventScroll: true }); }
+      btn.onclick = function (ev) { ev.stopPropagation(); if (ul.hidden) open(); else close(); };
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pickers); else pickers();
