@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=39"></script>
+<script src="/i18n.js?v=40"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -290,10 +290,12 @@
   #clog .pos { color: var(--ok); } #clog .neg { color: var(--bad); }
   #clog svg.clch { display: block; width: 100%; height: 96px; margin-top: 10px; border-radius: 12px; background: var(--u-raised); border: 1px solid var(--u-line); }
   #clog ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
-  #clog li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 10px; padding: 8px 12px; border-radius: 10px; background: var(--u-raised); border: 1px solid var(--u-line); font-size: 14px; line-height: 20px; }
+  #clog li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 4px 10px; padding: 8px 12px; border-radius: 10px; background: var(--u-raised); border: 1px solid var(--u-line); font-size: 14px; line-height: 20px; }
   #clog li .cln { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #clog li .cld { color: var(--u-dim); font-size: 12px; line-height: 16px; grid-column: 1; }
   #clog li .clr { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; grid-row: 1 / 3; grid-column: 2; }
-  #clog li .cldel { grid-row: 1 / 3; grid-column: 3; padding: 4px 8px; border: 1px solid var(--u-line2); border-radius: 8px; background: transparent; color: var(--u-dim); font: 400 12px/16px Inter, sans-serif; cursor: pointer; }
+  #clog li .cledit { grid-row: 1 / 3; grid-column: 3; padding: 4px 8px; border: 1px solid var(--u-line2); border-radius: 8px; background: transparent; color: var(--u-dim); font: 400 12px/16px Inter, sans-serif; cursor: pointer; }
+  #clog li .cledit:hover, #clog li .cldel:hover { color: var(--u-gold); border-color: rgba(227, 197, 124, .5); }
+  #clog li .cldel { grid-row: 1 / 3; grid-column: 4; padding: 4px 8px; border: 1px solid var(--u-line2); border-radius: 8px; background: transparent; color: var(--u-dim); font: 400 12px/16px Inter, sans-serif; cursor: pointer; }
   #clog li .cldel.arm { border-color: var(--bad); color: var(--bad); }
   #clog .clnote { margin: 8px 0 0; color: var(--u-dim); font-size: 13px; line-height: 20px; }
   #clog .cladd { margin-top: 10px; width: 100%; padding: 10px 12px; border: 1px dashed rgba(227, 197, 124, .5); border-radius: 10px; background: transparent; color: var(--u-gold); font: 600 14px/20px Inter, sans-serif; cursor: pointer; }
@@ -3859,9 +3861,9 @@
     return (sign && n > 0 ? "+" : n < 0 ? "−" : "") + t;
   }
   /* the visit's date: our own calendar in the site's colours, not the browser's white one (owner); the value sits in a hidden input as YYYY-MM-DD */
-  function clogDate(f, iso) {
+  function clogDate(f, iso, val) {
     var lang = document.documentElement.lang || "en", lb = el("label", "cldl"), hid = document.createElement("input");
-    hid.type = "hidden"; hid.name = "d"; hid.value = iso;
+    hid.type = "hidden"; hid.name = "d"; hid.value = val || iso;
     var btn = el("button", "cldbtn"); btn.type = "button"; lb.appendChild(el("span", "", "Date")); lb.appendChild(btn); lb.appendChild(hid);
     var pop = el("div", "clcal"); pop.hidden = true; lb.appendChild(pop);
     pop.addEventListener("click", function (ev) { ev.preventDefault(); });   /* a click on the calendar must not reach the label (it would toggle the button) */
@@ -3893,7 +3895,7 @@
     function outside(ev) { if (!lb.contains(ev.target)) close(); }
     function esc(ev) { if (ev.key === "Escape") close(); }
     function close() { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("pointerdown", outside, true); document.removeEventListener("keydown", esc, true); }
-    btn.setAttribute("aria-expanded", "false"); btn.textContent = fmt(iso);
+    btn.setAttribute("aria-expanded", "false"); btn.textContent = fmt(hid.value);
     btn.onclick = function (ev) {
       ev.preventDefault(); if (!pop.hidden) { close(); return; }
       shown = new Date(hid.value + "T12:00:00"); shown.setDate(1); draw(); pop.hidden = false; btn.setAttribute("aria-expanded", "true");
@@ -3901,30 +3903,43 @@
     };
     f.appendChild(lb);
   }
+  /* exchange rates of the visit's day (ECB, via frankfurter.dev, free and keyless): e.fx = { HUF: x, EUR: y, USD: z } per 1 unit of the visit's currency.
+     Fetched once per visit and stored with it, so it syncs and works offline afterwards (owner: totals in one currency). */
+  var clogFxBusy = {};
+  function clogConv(e, amt, to) { var m = clogOf(e); if (m === to) return amt; return e.fx && e.fx[to] ? amt * e.fx[to] : null; }
+  function clogFxFetch(list) {
+    list.forEach(function (e) {
+      var m = clogOf(e), key = e.t + m + e.d; if ((e.fx && e.fx._d === e.d && e.fx._m === m) || clogFxBusy[key]) return; clogFxBusy[key] = 1;
+      var to = ["HUF", "EUR", "USD"].filter(function (x) { return x !== m; }).join(",");
+      fetch("https://api.frankfurter.dev/v1/" + e.d + "?base=" + m + "&symbols=" + to).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.rates) return; var fx = { _d: e.d, _m: m }; fx[m] = 1; Object.keys(j.rates).forEach(function (k) { fx[k] = j.rates[k]; });
+        var x = (S.clog || []).filter(function (y) { return y.t === e.t; })[0]; if (!x || x.d !== e.d || clogOf(x) !== m) return;
+        x.fx = fx; save(); if (!clogForm) clogRender();
+      }).catch(function () {}).then(function () { delete clogFxBusy[key]; });
+    });
+  }
   function clogRender() {
     var box = $("clog"); if (!box) return; box.textContent = "";
     var ALL = (S.clog || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.t - b.t; });
     var used = []; ALL.forEach(function (e) { if (used.indexOf(clogOf(e)) < 0) used.push(clogOf(e)); });
-    var cnt = {}; ALL.forEach(function (e) { cnt[clogOf(e)] = (cnt[clogOf(e)] || 0) + 1; });
-    var charted = used.filter(function (k) { return cnt[k] > 1; });   /* a chart needs two visits in the same currency */
-    var view = charted.indexOf(S.clogView) > -1 ? S.clogView : charted.length ? charted.sort(function (a, b) { return cnt[b] - cnt[a]; })[0] : used.length ? clogOf(ALL[ALL.length - 1]) : clogDef();
-    var sel = $("clcur"); sel.value = view; sel.closest(".clcur").hidden = charted.length < 2;   /* with several currencies it picks the chart's currency */
-    var L = ALL.filter(function (e) { return clogOf(e) === view; });
+    /* everything is counted together in the chosen currency; other currencies are converted at the rate of the visit's day */
+    var view = used.indexOf(S.clogView) > -1 ? S.clogView : used.length ? clogOf(ALL[ALL.length - 1]) : clogDef();
+    var sel = $("clcur"); sel.value = view; sel.closest(".clcur").hidden = used.length < 2;
+    var need = ALL.filter(function (e) { return clogOf(e) !== view && !(e.fx && e.fx._d === e.d && e.fx._m === clogOf(e)); });
+    if (need.length) clogFxFetch(need);
+    var hf = function (x) { try { return (Math.round(x * 10) / 10).toLocaleString(document.documentElement.lang || "en"); } catch (e) { return String(Math.round(x * 10) / 10); } };
     if (ALL.length) {
-      /* visits and hours count every visit; money is never added across currencies, so Total and Per hour get one line per currency (owner) */
-      var hrsAll = 0, by = {}; ALL.forEach(function (e) { var k = clogOf(e), b = by[k] || (by[k] = { net: 0, h: 0, hn: 0 }); b.net += e.o - e.i; if (e.h > 0) { hrsAll += e.h; b.h += e.h; b.hn += e.o - e.i; } });
+      var net = 0, hrs = 0, hNet = 0, miss = false, pts = [0];
+      ALL.forEach(function (e) { var v = clogConv(e, e.o - e.i, view); if (v === null) { miss = true; return; } net += v; pts.push(net); if (e.h > 0) { hrs += e.h; hNet += v; } });
       var sum = el("div", "clsum"), tone = function (v) { return v > 0 ? "pos" : v < 0 ? "neg" : ""; };
-      function cell(lb, lines) { var d = el("div"); d.appendChild(el("small", "", lb)); var b = el("b"); lines.forEach(function (x) { b.appendChild(el("span", x[1] || "", x[0])); }); sum.appendChild(d); d.appendChild(b); }
-      var hf = function (x) { try { return (Math.round(x * 10) / 10).toLocaleString(document.documentElement.lang || "en"); } catch (e) { return String(Math.round(x * 10) / 10); } };
-      cell("Visits", [[String(ALL.length)]]);
-      cell("Total", used.map(function (k) { return [clogMoney(by[k].net, true, k), tone(by[k].net)]; }));
-      cell("Hours", [[hrsAll ? hf(hrsAll) : "–"]]);
-      var ph = used.filter(function (k) { return by[k].h > 0; }).map(function (k) { return [clogMoney(by[k].hn / by[k].h, true, k), tone(by[k].hn)]; });
-      cell("Per hour", ph.length ? ph : [["–"]]);
+      function cell(lb, val, cls) { var d = el("div"); d.appendChild(el("small", "", lb)); d.appendChild(el("b", cls || "", val)); sum.appendChild(d); }
+      cell("Visits", String(ALL.length));
+      cell("Total", miss ? "…" : clogMoney(net, true, view), miss ? "" : tone(net));
+      var hAll = ALL.reduce(function (a, e) { return a + (e.h > 0 ? e.h : 0); }, 0); cell("Hours", hAll ? hf(hAll) : "–");
+      cell("Per hour", miss ? "…" : hrs ? clogMoney(hNet / hrs, true, view) : "–", miss || !hrs ? "" : tone(hNet));
       box.appendChild(sum);
-      if (L.length > 1) {   /* the running total, visit by visit */
-        var pts = [0], run = 0; L.forEach(function (e) { run += e.o - e.i; pts.push(run); });
-        var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), W = 300, H = 96, pad = 10, rg = mx - mn || 1;
+      if (!miss && pts.length > 2) {   /* the running total, visit by visit */
+        var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), W = 300, H = 96, pad = 10, rg = mx - mn || 1, run = net;
         var X = function (i) { return pad + i * (W - 2 * pad) / (pts.length - 1); }, Y = function (v) { return pad + (mx - v) * (H - 2 * pad) / rg; };
         var NS = "http://www.w3.org/2000/svg", sv = document.createElementNS(NS, "svg"); sv.setAttribute("class", "clch"); sv.setAttribute("viewBox", "0 0 " + W + " " + H); sv.setAttribute("preserveAspectRatio", "none"); sv.setAttribute("aria-hidden", "true");
         var z = document.createElementNS(NS, "line"); z.setAttribute("x1", pad); z.setAttribute("x2", W - pad); z.setAttribute("y1", Y(0)); z.setAttribute("y2", Y(0)); z.setAttribute("stroke", "rgba(239,231,220,.25)"); z.setAttribute("stroke-dasharray", "3 4"); z.setAttribute("vector-effect", "non-scaling-stroke"); sv.appendChild(z);
@@ -3932,6 +3947,7 @@
         pl.setAttribute("fill", "none"); pl.setAttribute("stroke", run >= 0 ? "#4cc38a" : "#e5484d"); pl.setAttribute("stroke-width", "2.5"); pl.setAttribute("stroke-linejoin", "round"); pl.setAttribute("vector-effect", "non-scaling-stroke"); sv.appendChild(pl);
         box.appendChild(sv);
       }
+      if (used.length > 1) box.appendChild(el("p", "clnote", miss ? "Loading exchange rates…" : "Other currencies are converted at the exchange rate of the visit's day."));
       var ul = el("ul");
       ALL.slice().reverse().forEach(function (e) {
         var li = el("li"), r = e.o - e.i, cu = clogOf(e);
@@ -3939,6 +3955,9 @@
         var dd = new Date(e.d + "T12:00:00"), ds; try { ds = dd.toLocaleDateString(document.documentElement.lang || "en", { year: "numeric", month: "short", day: "numeric" }); } catch (x) { ds = e.d; }
         li.appendChild(el("span", "cld", ds + " · " + clogMoney(e.i, false, cu) + " → " + clogMoney(e.o, false, cu) + (e.h ? " · " + hf(e.h) + " h" : "")));
         li.appendChild(el("span", "clr " + (r > 0 ? "pos" : r < 0 ? "neg" : ""), clogMoney(r, true, cu)));
+        var ed = el("button", "cledit", "✎"); ed.type = "button"; ed.setAttribute("aria-label", "Edit");
+        ed.onclick = function () { clogForm = e.t; clogArm = null; clogRender(); var fm = box.querySelector("form"); if (fm) { fm.scrollIntoView({ block: "nearest", behavior: "smooth" }); var c0 = fm.querySelector("input[name=c]"); if (c0) c0.focus({ preventScroll: true }); } };
+        li.appendChild(ed);
         var del = el("button", "cldel" + (clogArm === e.t ? " arm" : ""), clogArm === e.t ? "Delete?" : "✕"); del.type = "button"; del.setAttribute("aria-label", "Delete");
         del.onclick = function () {
           if (clogArm !== e.t) { clogArm = e.t; clogRender(); setTimeout(function () { if (clogArm === e.t) { clogArm = null; clogRender(); } }, 3000); return; }
@@ -3952,18 +3971,20 @@
       var add = el("button", "cladd", "+ Add a visit"); add.type = "button"; add.onclick = function () { clogForm = true; clogRender(); var f = box.querySelector("form input[name=c]"); if (f) f.focus(); }; box.appendChild(add);
     } else {
       var f = el("form"); f.noValidate = true;
+      var edit = clogForm === true ? null : (S.clog || []).filter(function (x) { return x.t === clogForm; })[0] || null;   /* editing a saved visit, or a new one */
       function fld(name, label, type, extra, wide) { var lb = el("label", wide ? "w" : ""); lb.appendChild(el("span", "", label)); var i = document.createElement("input"); i.name = name; i.type = type; Object.keys(extra || {}).forEach(function (k) { i.setAttribute(k, extra[k]); }); lb.appendChild(i); f.appendChild(lb); return i; }
       var today = new Date(), iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
       var names = []; (S.clog || []).forEach(function (e) { if (e.c && names.indexOf(e.c) < 0) names.push(e.c); });
       var dl = document.createElement("datalist"); dl.id = "clnames"; names.forEach(function (n) { var o = document.createElement("option"); o.value = n; dl.appendChild(o); }); f.appendChild(dl);
       fld("c", "Casino", "text", { maxlength: "60", list: "clnames", autocomplete: "off" }, true);
-      clogDate(f, iso);
+      clogDate(f, iso, edit ? edit.d : null);
       fld("h", "Hours played", "number", { min: "0", max: "48", step: "0.5", inputmode: "decimal" });
       fld("i", "Took in", "number", { min: "0", step: "any", inputmode: "decimal" });
       fld("o", "Came home with", "number", { min: "0", step: "any", inputmode: "decimal" });
+      if (edit) { var sv0 = function (n, v) { f.querySelector("input[name=" + n + "]").value = v; }; sv0("c", edit.c || ""); sv0("h", edit.h ? String(edit.h) : ""); sv0("i", String(edit.i)); sv0("o", String(edit.o)); }
       var cl = el("label", "w"); cl.appendChild(el("span", "", "Currency")); var cs = document.createElement("select"); cs.name = "m";
       [["HUF", "Ft"], ["EUR", "€"], ["USD", "$"]].forEach(function (x) { var o = document.createElement("option"); o.value = x[0]; o.textContent = x[1]; cs.appendChild(o); });
-      cs.value = ALL.length ? clogOf(ALL[ALL.length - 1]) : clogDef(); cl.appendChild(cs); f.appendChild(cl);
+      cs.value = edit ? clogOf(edit) : ALL.length ? clogOf(ALL[ALL.length - 1]) : clogDef(); cl.appendChild(cs); f.appendChild(cl);
       var err = el("p", "clerr"); err.hidden = true; f.appendChild(err);
       var bt = el("div", "clbtns"), cn = el("button", "", "Cancel"), sv2 = el("button", "primary", "Save"); cn.type = "button"; sv2.type = "submit"; bt.appendChild(cn); bt.appendChild(sv2); f.appendChild(bt);
       cn.onclick = function () { clogForm = false; clogRender(); };
@@ -3974,9 +3995,11 @@
         if (!(vi >= 0) || !(vo >= 0)) { err.textContent = "Fill in what you took in and what you came home with."; err.hidden = false; return; }
         var vm = f.querySelector("select[name=m]").value;
         (S.clog || []).forEach(function (e) { if (!e.m) e.m = clogOf(e); });   /* older visits keep the currency they were shown in */
-        S.clog = (S.clog || []).concat([{ d: vd, c: g("c").slice(0, 60), i: Math.round(vi * 100) / 100, o: Math.round(vo * 100) / 100, h: Math.max(0, Math.min(48, Math.round(vh * 10) / 10)), m: vm, t: Date.now() }]);
-        S.clogView = vm;
-        clogForm = false; save(); clogRender(); window.crTrack && crTrack("clog_add", { n: S.clog.length });
+        var rec = { d: vd, c: g("c").slice(0, 60), i: Math.round(vi * 100) / 100, o: Math.round(vo * 100) / 100, h: Math.max(0, Math.min(48, Math.round(vh * 10) / 10)), m: vm, t: edit ? edit.t : Date.now() };
+        if (edit && edit.fx && edit.d === vd && clogOf(edit) === vm) rec.fx = edit.fx;   /* same day and currency: the stored rate still holds */
+        S.clog = edit ? (S.clog || []).map(function (x) { return x.t === edit.t ? rec : x; }) : (S.clog || []).concat([rec]);
+        if (!edit) S.clogView = vm;
+        clogForm = false; save(); clogRender(); window.crTrack && crTrack(edit ? "clog_edit" : "clog_add", { n: S.clog.length });
       };
       box.appendChild(f);
     }
@@ -4029,7 +4052,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 98;
+  var BUILD = 99;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */

@@ -22,7 +22,7 @@
   window.crSetLang = function (l) { try { if (window.crTrack) window.crTrack("lang_change", { to: l, from: lang || "en" }); } catch (e) {} try { localStorage.setItem("cr_lang", l); } catch (e) {}
     if (location.pathname === "/" || location.pathname === "/index.html" || PATHLANG) location.href = l === "en" ? "/?lang=en" : "/" + l + "/";   /* landing: go to that language's own page */
     else location.reload(); };
-  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=39"><\/script>');
+  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=40"><\/script>');
 
   /* language picker: every <select data-langsel> */
   function pickers() {
