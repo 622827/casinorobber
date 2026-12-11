@@ -285,6 +285,7 @@
   #clog .clsum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   #clog .clsum > div { padding: 10px 12px; border-radius: 12px; background: var(--u-raised); border: 1px solid var(--u-line); min-width: 0; }
   #clog .clsum small { display: block; color: var(--u-dim); font-size: 12px; line-height: 16px; }
+  #clog .clsum b > span { display: block; }
   #clog .clsum b { display: block; font-weight: 600; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   #clog .pos { color: var(--ok); } #clog .neg { color: var(--bad); }
   #clog svg.clch { display: block; width: 100%; height: 96px; margin-top: 10px; border-radius: 12px; background: var(--u-raised); border: 1px solid var(--u-line); }
@@ -3904,16 +3905,22 @@
     var box = $("clog"); if (!box) return; box.textContent = "";
     var ALL = (S.clog || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.t - b.t; });
     var used = []; ALL.forEach(function (e) { if (used.indexOf(clogOf(e)) < 0) used.push(clogOf(e)); });
-    var view = used.indexOf(S.clogView) > -1 ? S.clogView : used.length ? clogOf(ALL[ALL.length - 1]) : clogDef();
-    var sel = $("clcur"); sel.value = view; sel.closest(".clcur").hidden = used.length < 2;
+    var cnt = {}; ALL.forEach(function (e) { cnt[clogOf(e)] = (cnt[clogOf(e)] || 0) + 1; });
+    var charted = used.filter(function (k) { return cnt[k] > 1; });   /* a chart needs two visits in the same currency */
+    var view = charted.indexOf(S.clogView) > -1 ? S.clogView : charted.length ? charted.sort(function (a, b) { return cnt[b] - cnt[a]; })[0] : used.length ? clogOf(ALL[ALL.length - 1]) : clogDef();
+    var sel = $("clcur"); sel.value = view; sel.closest(".clcur").hidden = charted.length < 2;   /* with several currencies it picks the chart's currency */
     var L = ALL.filter(function (e) { return clogOf(e) === view; });
     if (ALL.length) {
-      var net = 0, hrs = 0, hNet = 0; L.forEach(function (e) { net += e.o - e.i; if (e.h > 0) { hrs += e.h; hNet += e.o - e.i; } });
-      var sum = el("div", "clsum");
-      function cell(lb, val, cls) { var d = el("div"); d.appendChild(el("small", "", lb)); d.appendChild(el("b", cls || "", val)); sum.appendChild(d); }
-      cell("Visits", String(L.length)); cell("Total", clogMoney(net, true, view), net > 0 ? "pos" : net < 0 ? "neg" : "");
+      /* visits and hours count every visit; money is never added across currencies, so Total and Per hour get one line per currency (owner) */
+      var hrsAll = 0, by = {}; ALL.forEach(function (e) { var k = clogOf(e), b = by[k] || (by[k] = { net: 0, h: 0, hn: 0 }); b.net += e.o - e.i; if (e.h > 0) { hrsAll += e.h; b.h += e.h; b.hn += e.o - e.i; } });
+      var sum = el("div", "clsum"), tone = function (v) { return v > 0 ? "pos" : v < 0 ? "neg" : ""; };
+      function cell(lb, lines) { var d = el("div"); d.appendChild(el("small", "", lb)); var b = el("b"); lines.forEach(function (x) { b.appendChild(el("span", x[1] || "", x[0])); }); sum.appendChild(d); d.appendChild(b); }
       var hf = function (x) { try { return (Math.round(x * 10) / 10).toLocaleString(document.documentElement.lang || "en"); } catch (e) { return String(Math.round(x * 10) / 10); } };
-      cell("Hours", hrs ? hf(hrs) : "–"); cell("Per hour", hrs ? clogMoney(hNet / hrs, true, view) : "–", hrs ? (hNet > 0 ? "pos" : hNet < 0 ? "neg" : "") : "");
+      cell("Visits", [[String(ALL.length)]]);
+      cell("Total", used.map(function (k) { return [clogMoney(by[k].net, true, k), tone(by[k].net)]; }));
+      cell("Hours", [[hrsAll ? hf(hrsAll) : "–"]]);
+      var ph = used.filter(function (k) { return by[k].h > 0; }).map(function (k) { return [clogMoney(by[k].hn / by[k].h, true, k), tone(by[k].hn)]; });
+      cell("Per hour", ph.length ? ph : [["–"]]);
       box.appendChild(sum);
       if (L.length > 1) {   /* the running total, visit by visit */
         var pts = [0], run = 0; L.forEach(function (e) { run += e.o - e.i; pts.push(run); });
@@ -4022,7 +4029,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 97;
+  var BUILD = 98;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
