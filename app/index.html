@@ -792,11 +792,11 @@
   .zbub { position: absolute; left: calc(50% + 30px); top: 2px; z-index: 6; padding: 4px 10px; border-radius: 12px 12px 12px 2px; background: #fbf4ea; color: #2a1a14; font-size: 12.5px; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .4); }
   .zbub[hidden] { display: none; }
   .zbub.pop { animation: pop .35s cubic-bezier(.3, 1.6, .5, 1); }
-  .zboss { position: absolute; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; opacity: 0; transition: left 1.4s ease-in-out, top 1.4s ease-in-out, transform 1.4s, opacity .8s; }
+  .zboss { position: absolute; z-index: 4; display: flex; flex-direction: row; align-items: center; gap: 5px; transform-origin: 13px 50%; pointer-events: none; opacity: 0; transition: left 1.4s ease-in-out, top 1.4s ease-in-out, transform 1.4s, opacity .8s; }
   .zboss .zp { position: relative; transform: none; width: 26px; height: 16px; --s: #111; --h: #3a3a3a; box-shadow: 0 0 0 2px rgba(255, 255, 255, .15), 0 4px 10px rgba(0, 0, 0, .6); }
   .zboss .zp::before { width: 13px; height: 13px; margin: -7.5px 0 0 -6.5px; }
   .zboss small { font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(240, 214, 160, .75); white-space: nowrap; }
-  .zboss.close small { color: #ff8a7a; }
+  .zboss.close small { color: #ff8a7a; } .zboss.behind small { opacity: 0; }
   .zboss.close .zp { box-shadow: 0 0 0 2px rgba(255, 107, 107, .5), 0 0 16px rgba(255, 107, 107, .4); }
   .oseat.sel .ospot { border-color: #f0d48a; box-shadow: 0 0 0 3px rgba(240, 212, 138, .3), 0 0 22px rgba(240, 212, 138, .35); }
   .oseat.bot .who { display: inline-flex; align-items: center; }
@@ -804,13 +804,15 @@
   @keyframes zarrive { from { opacity: 0; transform: translate(-50%, -30%) scale(.85); } }
   .oseat .ospot .obet .hchip { --cs: clamp(26px, calc(var(--kw, 50px) * .46), 40px); }
   .zhc { display: flex; justify-content: center; margin-top: 4px; min-height: 0; }
+  .zins { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); display: flex; gap: 2px; padding: 2px 4px; border-radius: 999px; border: 1px dashed rgba(240, 212, 138, .75); background: rgba(5, 25, 16, .35); z-index: 3; }
+  .zins .hchip { --cs: clamp(18px, calc(var(--kw, 50px) * .34), 30px); width: var(--cs); height: var(--cs); min-width: 0; font-size: calc(var(--cs) * .36); }
   .zhc .hchip { --cs: clamp(24px, calc(var(--kw, 50px) * .42), 38px); }
   /* casino chips: the value alone, sized to the chip so it stays inside the white inlay */
   .oseat .hchip, .zhc .hchip, .hchip.zfly { width: var(--cs, 34px); min-width: 0; height: var(--cs, 34px); font-size: calc(var(--cs, 34px) * .36); }
-  .oseat .hchip[data-n="3"], .zhc .hchip[data-n="3"], .hchip.zfly[data-n="3"] { font-size: calc(var(--cs, 34px) * .29); }
-  .oseat .hchip[data-n="4"], .zhc .hchip[data-n="4"], .hchip.zfly[data-n="4"] { font-size: calc(var(--cs, 34px) * .24); }
-  .oseat .hchip[data-n="5"], .zhc .hchip[data-n="5"], .hchip.zfly[data-n="5"] { font-size: calc(var(--cs, 34px) * .2); }
-  .oseat .hchip .hv small, .zhc .hchip .hv small, .hchip.zfly .hv small { display: none; }
+  .oseat .hchip[data-n="3"], .zhc .hchip[data-n="3"], .zins .hchip[data-n="3"], .hchip.zfly[data-n="3"] { font-size: calc(var(--cs, 34px) * .29); }
+  .oseat .hchip[data-n="4"], .zhc .hchip[data-n="4"], .zins .hchip[data-n="4"], .hchip.zfly[data-n="4"] { font-size: calc(var(--cs, 34px) * .24); }
+  .oseat .hchip[data-n="5"], .zhc .hchip[data-n="5"], .zins .hchip[data-n="5"], .hchip.zfly[data-n="5"] { font-size: calc(var(--cs, 34px) * .2); }
+  .oseat .hchip .hv small, .zhc .hchip .hv small, .zins .hchip .hv small, .hchip.zfly .hv small { display: none; }
   /* people at the table, seen from above (SVG); the dealer faces the players */
   .zav { position: absolute; z-index: 0; width: var(--av, 48px); height: var(--av, 48px); margin: calc(var(--av, 48px) / -2) 0 0 calc(var(--av, 48px) / -2); transform: rotate(var(--rot, 0deg)); pointer-events: none; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .5)); }
   .zav:not(.on):not(.zdl) { display: none; }
@@ -3273,7 +3275,7 @@
       if (ok) { best = w; g = G; break; }
     }
     if (!g) { best = 24; g = geom(24); g.rx = Math.max(40, g.rx); g.ry = Math.max(40, g.ry); }
-    Z.g = g; zSpecPlace();
+    Z.g = g; zSpecPlace(); if (Z.heat) zBoss(Z.heat, true);
     t.style.setProperty("--kw", best + "px"); t.style.setProperty("--av", g.av + "px"); t.classList.toggle("simple", best < 56);
     var f = $("zfelt"); f.style.left = (g.cx - g.Rx) + "px"; f.style.width = (2 * g.Rx) + "px"; f.style.top = g.ftop + "px"; f.style.height = g.Ry + "px";
     var kd = t.querySelector(".kdealer"); if (kd) kd.style.top = (g.ftop + 12) + "px";
@@ -3400,6 +3402,22 @@
   }
   /* payouts are counted out in the table's chips: $200, $100, $50, $20, $10 (+ a $5 for half amounts, e.g. a $10 blackjack pays $10 + $5) */
   function zBreak(v) { var out = []; [200, 100, 50, 20, 10, 5].forEach(function (d) { while (v >= d - 1e-9) { out.push(d); v -= d; } }); return out; }
+  /* insurance: half of each of your bets goes out in chips on the insurance line, just in front of the cards (owner: the insurance bet must be seen) */
+  function zInsPlace() {
+    czMine().forEach(function (k) {
+      var H = (Z.hands[k] || [])[0]; if (!H || !H.d) return;
+      var box = el("div", "zins"); H.d.appendChild(box); H.ins = [];
+      zBreak(Z.bet[k] / 2).forEach(function (v) { var c = el("span", "hchip"); chipFace(c, v); box.appendChild(c); H.ins.push(c); zToss(c, Z.dom[k] && Z.dom[k].av); });
+    });
+  }
+  function zInsTake() {   /* dealer has no blackjack: the insurance chips go to the dealer */
+    var dm = $("zdm"), t = $("ztable");
+    czMine().forEach(function (k) { var H = (Z.hands[k] || [])[0]; if (!H || !H.ins) return; zDeal(H.ins[0]); H.ins.forEach(function (c) { chipFly(c, "lose", dm, t); }); var box = H.ins[0] && H.ins[0].parentNode; H.ins = null; setTimeout(function () { if (box && box.parentNode) box.remove(); }, 1150); });
+  }
+  function zInsPay() {    /* dealer blackjack: insurance pays 2:1, the winnings come from the dealer next to the insurance chips */
+    var dm = $("zdm"), t = $("ztable");
+    czMine().forEach(function (k) { var H = (Z.hands[k] || [])[0]; if (!H || !H.ins || !H.ins.length) return; var box = H.ins[0].parentNode; zBreak(Z.bet[k]).forEach(function (v) { var w = el("span", "hchip wonchip"); chipFace(w, v); box.appendChild(w); chipFly(w, "win", dm, t); }); });
+  }
   function zAddChip(H, v, fly) { var c = el("span", "hchip" + (H.chips.length ? " dchip" : "")); chipFace(c, v); H.cb.appendChild(c); H.chips.push(c); if (fly) zToss(c, Z.dom[H.seat] && Z.dom[H.seat].av); }
   function zTot(H) {
     if (!H.tt) return; var r = dTotal(H.cards);
@@ -3423,6 +3441,7 @@
       if ((u === 11 || u === 10) && isBJ2([Z.dealer[0], Z.hole])) {
         zRevealHole(); var dt = $("zdt"); dt.textContent = "Dealer blackjack"; dt.classList.add("on", "bust"); Z.dealerBJ = true; return zLater(czSettle, 800);
       }
+      if (Z.ins) { zInsTake(); return zLater(function () { Z.phase = "play"; Z.pi = 0; Z.pk = 0; czNext(); }, 1000); }   /* no blackjack: the dealer takes the insurance first */
       Z.phase = "play"; Z.pi = 0; Z.pk = 0; czNext();
     }
     if (u === 11 && czMine().length) {   /* insurance: one answer for all your hands, half of each bet */
@@ -3434,7 +3453,7 @@
         b.disabled = o[1] && cost > CZ().bal;
         b.onclick = function () {
           var want = tc >= 3, ks = KS(); ks.insN++; if (o[1] === want) ks.insOk++; else Z.mis.push({ ins: true, want: want, tc: tc }); save();
-          Z.ins = o[1]; if (o[1]) czMoney(-cost); zctl(); zLater(peek, 300);
+          Z.ins = o[1]; if (o[1]) { czMoney(-cost); zInsPlace(); } zctl(); zLater(peek, o[1] ? 700 : 300);
         };
         c.appendChild(b);
       });
@@ -3566,7 +3585,7 @@
         if (st.me) { var win = H.bet * u; net += win; back += H.bet + win; }
       });
     });
-    if (Z.ins !== null && Z.ins) { var ib = czMine().reduce(function (t, k) { return t + Z.bet[k] / 2; }, 0); if (dBJ) { back += ib * 3; net += ib * 2; } else net -= ib; }
+    if (Z.ins !== null && Z.ins) { var ib = czMine().reduce(function (t, k) { return t + Z.bet[k] / 2; }, 0); if (dBJ) { back += ib * 3; net += ib * 2; zInsPay(); } else net -= ib; }
     if (czMine().length) {
       czMoney(back); ks.rounds++; ks.units += net; if (net > 0) ks.won += net; else ks.lost -= net; save(); pushBoard();
       if (net >= 200) confetti(.6);
@@ -3664,13 +3683,22 @@
   }
 
   /* ---------- the pit boss: watches big bet jumps and big wins, walks away when you start losing ---------- */
-  var BOSS = [[100, 14, 0], [88, 15, .8], [80, 16, .9], [72, 18, 1], [0, 0, 1.05]];   /* x %, y %, scale for heat 0–4; 4 = behind your seat */
+  /* he never stands on the felt (owner): he walks along the pit, behind the dealer's straight edge, from the far end towards the dealer;
+     at the top heat he stands behind your seat, outside the rail. Positions come from the table geometry (Z.g), so they hold on phones too. */
+  var BOSS_SC = [0, .8, .9, 1, 1.05];
   function zBoss(h, quiet) {
-    var b = $("zboss"), t = $("ztable"); if (!b || !t) return;
-    var p = BOSS[h] || BOSS[0], x = p[0], y = p[1];
-    if (h === 4) { var k = czMine()[0], d = k !== undefined && Z.dom[k]; if (d) { x = (parseFloat(d.s.style.left) / t.clientWidth * 100) + 7; y = (parseFloat(d.s.style.top) / t.clientHeight * 100) - 18; } }
-    b.style.left = x + "%"; b.style.top = y + "%"; b.style.transform = "translate(-50%, -50%) scale(" + p[2] + ")"; b.style.opacity = h ? 1 : 0;
-    b.classList.toggle("close", h >= 3);
+    var b = $("zboss"), t = $("ztable"), g = Z.g; if (!b || !t || !g) return;
+    var W = t.clientWidth, H = t.clientHeight, lw = (b.querySelector("small") || { offsetWidth: 60 }).offsetWidth, maxX = W - lw - 22;
+    var y = Math.max(9, g.ftop * .5), x;
+    if (h === 4) {
+      var k = czMine()[0], d = k !== undefined && Z.dom[k];
+      if (d) { var ax = parseFloat(d.av.style.left), ay = parseFloat(d.av.style.top), vx = ax - g.cx, vy = ay - g.ftop, n = Math.hypot(vx, vy) || 1; x = ax + vx / n * g.av * .9; y = ay + vy / n * g.av * .9; }
+      else h = 3;
+    }
+    if (h !== 4) x = h === 0 ? W + 40 : h === 1 ? g.cx + g.Rx * .85 : h === 2 ? g.cx + g.Rx * .55 : g.cx + g.dav * .75 + 14;
+    x = Math.max(16, Math.min(maxX, x)); y = Math.max(9, Math.min(H - 12, y));
+    b.style.left = x + "px"; b.style.top = y + "px"; b.style.transform = "translate(-13px, -50%) scale(" + (BOSS_SC[h] || 1) + ")"; b.style.opacity = h ? 1 : 0;
+    b.classList.toggle("close", h >= 3); b.classList.toggle("behind", h === 4);   /* right behind you: no label, it would lie on the felt */
     if (quiet) b.style.transitionDuration = "0s"; else b.style.transitionDuration = "";
   }
   function czHeat(net) {
@@ -4059,7 +4087,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 102;
+  var BUILD = 103;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
