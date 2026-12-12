@@ -869,10 +869,19 @@
   /* ---------- landscape phones: table on the left, controls and explanation on the right ---------- */
   @media (orientation: landscape) and (max-height: 520px) {
     body.game .wrap { max-width: none; padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
-    body.game header { position: absolute; top: max(6px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); margin: 0; z-index: 5; gap: 10px; }
+    /* the header had grown (feedback, shop, YouTube, language, sign-in) and no longer fitted in the top-right corner:
+       it now takes one slim row of its own, icons only (owner: it lay over the tabs and the side column) */
+    body.game header { position: static; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin: 0 0 4px; min-height: 0; }
     body.game header h1 { display: none; }
+    body.game header .hbtns { margin-left: auto; flex-wrap: nowrap; gap: 6px; }
+    body.game header .hbtns .shopbtn, body.game header .hbtns #crinst, body.game header .hbtns #fsbtn { display: none !important; }
+    body.game header .hbtns .shl { display: none; }
+    body.game header .pill, body.game header .crsel, body.game header a.pill { height: 28px !important; padding: 0 9px !important; font-size: 12px; }
+    body.game header .hbtns .ytbtn { font-size: 0 !important; gap: 0 !important; }
+    body.game header .crhome, body.game header .who { font-size: 12px; white-space: nowrap; }
+    body.game header .gsmall, body.game header .who.guest #signout { padding: 4px 10px; font-size: 12px; }
     body.game .app > .card { padding: 6px 8px 8px; }
-    body.game .tabs { margin: 0 170px 6px 0; padding: 3px; }
+    body.game .tabs { margin: 0 0 6px; padding: 3px; }
     body.game .tabs button { padding: 5px 2px; font-size: 12px; }
     body.game #v-play.on, body.game #v-count.on, body.game #v-casino.on {
       display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 38%, 380px); grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: 10px; align-content: stretch; }
@@ -941,6 +950,8 @@
   .oseat .mini .pc + .pc { transition: margin .3s ease; }
   .oseat .tt.bj { background: linear-gradient(90deg, #f0d48a, #ffe9a8); color: #2a220b; }
   .oseat .rs[hidden], .oseat .tt[hidden] { display: none; }
+  /* the total (and "Bust") sits on the cards' top corner, never on the chips below them (owner) */
+  .kseats .oseat .hh > .tt { top: -6px; bottom: auto; right: -8px; transform: translateX(25%); }
   .pc.sweep { animation: out .45s cubic-bezier(.5, 0, .9, .4) forwards !important; pointer-events: none; }
   .chip.last { outline: 2px solid rgba(240, 212, 138, .8); outline-offset: 2px; }
   .obets .chip { transition: transform .12s, filter .2s; } .obets .chip:active { transform: scale(.9); }
@@ -4143,7 +4154,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 104;
+  var BUILD = 105;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
