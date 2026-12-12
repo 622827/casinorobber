@@ -2246,6 +2246,7 @@
     });
   }
   function renderHands() {
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { if (typeof sizeCards === "function") sizeCards(); });   /* refit once the new hands are on the table */
     var box = $("player"); box.textContent = "";
     var multi = cur.hands.length > 1;
     box.classList.toggle("multi", multi);
@@ -4052,7 +4053,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 100;
+  var BUILD = 101;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
@@ -4085,7 +4086,8 @@
     var t = $("table"); if (!t || !t.clientHeight) return;
     var h = t.clientHeight, w = t.clientWidth;
     /* a chip in flight (sliding in from below) must not count as overflow, or the cards shrink to the minimum: measure with every chip at its resting place */
-    var fly = document.getAnimations ? document.getAnimations().filter(function (a) { var x = a.effect && a.effect.target; return x && x.classList && x.classList.contains("hchip"); }) : [];
+    /* the same for every card still flying in or gliding (deal, split): their in-between positions used to count as overflow and left the cards tiny (owner) */
+    var fly = document.getAnimations ? document.getAnimations().filter(function (a) { var x = a.effect && a.effect.target; return x && x.nodeType === 1 && (x.classList.contains("hchip") || t.contains(x)) && a.effect.getComputedTiming().endTime !== Infinity; }) : [];
     var at = fly.map(function (a) { var c = a.currentTime, run = a.playState === "running"; a.pause(); a.currentTime = a.effect.getComputedTiming().endTime; return [c, run]; });
     try { fitCw(); } finally { fly.forEach(function (a, i) { a.currentTime = at[i][0]; if (at[i][1]) a.play(); }); }
   }
@@ -4095,7 +4097,7 @@
     var cw = Math.max(30, Math.min(118, (h - 40) / 2.4, (w - 40) / 3.2));   /* start big; the loop below shrinks until everything fits */
     t.style.setProperty("--cw", cw.toFixed(1) + "px");
     /* the player side is round: besides not overflowing, the lowest card must stay clear of the curved rim */
-    function low() { var pl = $("player"); if (!pl) return false; var cwNow = parseFloat(t.style.getPropertyValue("--cw")) || cw; return pl.getBoundingClientRect().top + cwNow * 1.4 + 44 > t.getBoundingClientRect().bottom - 10; }   /* your cards plus the bet chip / total row below them must stay inside the round rim; measured from where your cards start, so it holds before the deal too */
+    function low() { var pl = $("player"); if (!pl || !pl.querySelector(".pc")) return false;   /* no cards yet: an empty row at the bottom said "too low" and shrank the cards to the minimum (owner) */ var cwNow = parseFloat(t.style.getPropertyValue("--cw")) || cw; return pl.getBoundingClientRect().top + cwNow * 1.4 + 44 > t.getBoundingClientRect().bottom - 10; }   /* your cards plus the bet chip / total row below them must stay inside the round rim; measured from where your cards start, so it holds before the deal too */
     while ((t.scrollHeight > t.clientHeight + 1 || low()) && cw > 30) { cw -= 2; t.style.setProperty("--cw", cw + "px"); }
     t.classList.toggle("simple", w < 560 || cw < 64);  /* phones always (no flipping between hands), elsewhere only small cards: big rank and suit */
   }
