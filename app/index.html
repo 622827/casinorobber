@@ -777,6 +777,9 @@
   .pill.info { justify-content: center; }
   body.incasino header .locknote { display: none !important; }
   @media (max-width: 520px) { #ztable .zhud { flex-direction: column; align-items: flex-start; gap: 1px; right: auto; } #ztable .zhud .ztray { margin-bottom: 3px; } }
+  /* room above the felt: the count line runs in one row there, off the felt and the guests (owner) */
+  #ztable.zhtop .zhud { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 4px 12px; right: 12px; font-size: 12px; }
+  #ztable.zhtop .zhud .ztray { margin-bottom: 0; }
   @media (max-width: 520px) { .tabs.t5 button { font-size: 12.5px; padding-left: 1px; padding-right: 1px; letter-spacing: -.01em; } #ztable .zdealer { display: none; } }
   #zfb > .zlearn { display: grid; gap: 1px; width: 100%; margin-top: 8px; padding: 9px 12px; border: 1px solid rgba(227, 197, 124, .45); border-radius: 10px; background: rgba(227, 197, 124, .08); color: var(--u-gold); font: 600 14px/20px Inter, sans-serif; text-align: left; cursor: pointer; }
   #zfb > .zlearn b { font-weight: 600; } #zfb > .zlearn small { color: var(--u-mut); font-weight: 400; font-size: 13px; line-height: 18px; } #zfb > .zlearn:hover { background: rgba(227, 197, 124, .16); }
@@ -831,10 +834,13 @@
   @keyframes zhappy { 15% { scale: 1.12; } 30% { scale: 1; rotate: -8deg; } 45% { rotate: 8deg; } 60% { rotate: -5deg; } 75% { rotate: 0deg; scale: 1.06; } 100% { scale: 1; } }
   .zheart { position: absolute; z-index: 7; font-size: 18px; pointer-events: none; transform: translate(-50%, -50%); animation: zheart 1.4s ease-out forwards; }
   @keyframes zheart { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 20% { opacity: 1; transform: translate(-50%, -80%) scale(1.1); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -320%) scale(.9); } }
-  #ztable.zt { background: radial-gradient(ellipse at 50% 40%, rgba(120, 30, 40, .28), transparent 75%), repeating-radial-gradient(circle at 30% 30%, rgba(226, 196, 124, .05) 0 2px, transparent 2px 22px), #2a0f14; box-shadow: inset 0 0 60px rgba(0, 0, 0, .5); border-radius: 16px; }
+  #ztable.zt { background: radial-gradient(ellipse at 50% 40%, rgba(120, 30, 40, .3), transparent 75%), repeating-radial-gradient(circle at 30% 30%, rgba(226, 196, 124, .022) 0 2px, transparent 2px 26px), #2a0f14; box-shadow: inset 0 0 60px rgba(0, 0, 0, .5); border-radius: 16px; }
   body.game #ztable > .zfeltbg { position: absolute; z-index: 0; pointer-events: none; border-radius: 0 0 50% 50% / 0 0 100% 100%;
-    background: radial-gradient(120% 90% at 50% 18%, #1f7a55 0%, #135a3e 45%, #0b3a28 100%);
-    box-shadow: inset 0 0 0 1px rgba(255, 220, 160, .14), inset 0 0 0 7px rgba(10, 30, 20, .55), inset 0 0 0 8px rgba(214, 177, 106, .35), inset 0 20px 60px rgba(0, 0, 0, .35), inset 0 -30px 60px rgba(0, 0, 0, .45), 0 0 0 7px #4a2a16, 0 0 0 9px rgba(214, 177, 106, .35), 0 18px 40px rgba(0, 0, 0, .5); }
+    /* the lamp over the table, a little cloth grain, and a padded wooden rail with a highlight (owner: more inviting) */
+    background: radial-gradient(70% 60% at 50% 38%, rgba(255, 255, 220, .10), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 18%, #1f7f58 0%, #145c40 45%, #0b3a28 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 220, 160, .16), inset 0 0 0 6px rgba(10, 30, 20, .45), inset 0 0 0 7px rgba(214, 177, 106, .4), inset 0 24px 50px rgba(0, 0, 0, .3), inset 0 -30px 60px rgba(0, 0, 0, .45),
+      0 0 0 3px #2c160b, 0 0 0 9px #5c331a, 0 0 0 10px #7a4826, 0 0 0 12px #3a1d0e, 0 0 0 13px rgba(240, 212, 138, .28), 0 22px 44px rgba(0, 0, 0, .55); }
+  body.game #ztable > .zfeltbg svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
   .zhc .hchip.dchip, .zhc .hchip.wonchip { margin-left: -6px; }
   .hh.surr .mini { opacity: .45; }
   .zt .seat .tt.bj { background: linear-gradient(90deg, #f0d48a, #ffe9a8); color: #2a220b; }
@@ -952,6 +958,11 @@
   .oseat.has .ospot { display: none; }
   .oseat .onum { font: italic 600 max(15px, calc(var(--kw, 50px) * .42)) "Instrument Serif", serif; color: rgba(240, 212, 138, .38); line-height: 1; }
   .oseat.free .ospot { border-style: dashed; }
+  .kseats .oseat.free .onum { display: none; } .kseats .oseat.free .who { display: none; }
+  .kseats .oseat.free .ospot::after { content: "+"; font: 300 calc(var(--kw, 50px) * .62) / 1 Inter, sans-serif; color: rgba(240, 212, 138, .5); }
+  .kseats .oseat.free:hover .ospot::after { color: rgba(240, 212, 138, .95); }
+  .kseats .oseat:not(.free) .onum { display: none; }
+  .kseats .oseat .who { font-size: 10px; padding: 1px 7px; }
   .oseat.free:hover .ospot { border-color: rgba(240, 212, 138, .75); transform: scale(1.06); }
   .oseat.free:hover .onum { color: rgba(240, 212, 138, .8); }
   .oseat.mine .ospot { border: 2px solid rgba(240, 212, 138, .85); box-shadow: 0 0 0 3px rgba(240, 212, 138, .12), 0 0 18px rgba(240, 212, 138, .22), inset 0 2px 8px rgba(0, 0, 0, .25); }
@@ -3138,6 +3149,7 @@
   function zTC() { return Math.floor(Z.rc / zLeft()); }
   function zDraw(up) { var c = Z.shoe.pop(); if (up) Z.rc += HL(c); zHud(); return c; }
   function zHud() {
+    if (Z.discEl && Z.discGeo) { var gn = Math.max(0, Math.min(1, 1 - Z.shoe.length / 312)), dh = Z.discGeo.h * gn; Z.discEl.setAttribute("y", Z.discGeo.y - dh); Z.discEl.setAttribute("height", dh); }
     var h = $("zhud"); if (!h) return; h.textContent = "";
     var left = Z.shoe.length / 52, gone = 6 - left;
     var tray = el("span", "ztray"); tray.setAttribute("aria-hidden", "true"); var fill = el("i"); fill.style.width = (gone / 6 * 100) + "%"; tray.appendChild(fill);
@@ -3244,21 +3256,62 @@
     if (!st) d.who.appendChild(el("span", "", Z.phase === "bet" || Z.phase === "idle" || !Z.phase ? "Sit here" : "Free"));
     else if (st.me) d.who.appendChild(el("span", "", "You"));
     else { d.who.appendChild(zp(st, "tiny")); d.who.appendChild(document.createTextNode(st.name)); }
-    d.x.hidden = !(st && st.me) || !(Z.phase === "bet" || Z.phase === "idle");
+    d.x.hidden = !(st && st.me) || !(Z.phase === "bet" || Z.phase === "idle") || (czMine().length > 1 && Z.sel !== i);   /* one "Stand up" at a time: on the seat you picked (owner: less clutter) */
+    d.s.setAttribute("aria-label", !st ? "Sit here" : st.me ? "You" : st.name);
     if (st && st.fresh) { delete st.fresh; d.s.classList.remove("arrive"); void d.s.offsetWidth; d.s.classList.add("arrive"); }
   }
   /* the felt is drawn inside the table box with room around it: the guests sit in front of the rail, the dealer stands behind
      the straight edge; seats (cards, betting spot) stay on the felt */
+  /* the felt's print, drawn to the table's size: the house rules on arcs, the insurance line, the dealer's chip rack,
+     the shoe on the dealer's left and the discard tray (filling up as the shoe empties) on the right */
+  function zPrint(g, w) {
+    var f = $("zfelt"); if (!f) return;
+    var W2 = 2 * g.Rx, H2 = g.Ry, cx = g.Rx, cyR = g.cy - g.ftop, NS = "http://www.w3.org/2000/svg";
+    var sv = f.querySelector("svg") || f.appendChild(document.createElementNS(NS, "svg")); sv.textContent = "";
+    sv.setAttribute("viewBox", "0 0 " + W2 + " " + H2); sv.setAttribute("width", W2); sv.setAttribute("height", H2);
+    function n(tag, at) { var e = document.createElementNS(NS, tag); Object.keys(at).forEach(function (k) { e.setAttribute(k, at[k]); }); sv.appendChild(e); return e; }
+    function arc(id, k) { var a = g.rx * k, b = g.ry * k; return n("path", { id: id, d: "M " + (cx - a) + " " + cyR + " A " + a + " " + b + " 0 0 0 " + (cx + a) + " " + cyR, fill: "none" }); }
+    var fs = Math.max(7, Math.min(15, g.Rx * .042)), gold = "rgba(240, 212, 138, .5)";
+    function say(id, k, txt, size, op) {
+      arc(id, k); var t = n("text", { "font-size": size, "letter-spacing": size * .22, fill: "rgba(240, 212, 138, " + op + ")", "text-anchor": "middle", "font-family": "Inter, system-ui, sans-serif", "font-weight": "700" });
+      var tp = document.createElementNS(NS, "textPath"); tp.setAttribute("href", "#" + id); tp.setAttribute("startOffset", "50%"); tp.textContent = txt; t.appendChild(tp);
+    }
+    say("zpbj", .74, "BLACKJACK PAYS 3 TO 2", fs * 1.15, .42);
+    [.5, .62].forEach(function (k) { var a = g.rx * k, b = g.ry * k; n("path", { d: "M " + (cx - a) + " " + cyR + " A " + a + " " + b + " 0 0 0 " + (cx + a) + " " + cyR, fill: "none", stroke: gold, "stroke-width": 1, opacity: .7 }); });
+    say("zpins", .575, "INSURANCE PAYS 2 TO 1", fs * .82, .5);
+    say("zph17", .4, "DEALER MUST DRAW TO 16 AND HIT SOFT 17", fs * .62, .3);
+    /* dealer's chip rack: rows of chips seen from above */
+    var rw = Math.min(W2 * .42, w * 5.2), rh = g.rack, rx0 = cx - rw / 2, cols = ["#b3262e", "#2f6db5", "#2f8f5b", "#c8742a", "#1d1a1c", "#7b4bb0"];
+    n("rect", { x: rx0 - 3, y: 3, width: rw + 6, height: rh + 4, rx: 4, fill: "rgba(8, 20, 14, .55)", stroke: "rgba(240, 212, 138, .25)" });
+    var colW = rw / cols.length;
+    cols.forEach(function (c, i) { n("rect", { x: rx0 + i * colW + 1, y: 5, width: colW - 2, height: rh, rx: Math.min(3, colW / 4), fill: c, stroke: "rgba(255, 255, 255, .35)", "stroke-width": .8, "stroke-dasharray": "2 2" }); });
+    /* the shoe (dealer's left = our right) and the discard tray (our left) */
+    var cw = Math.max(16, w * .72), ch = cw * 1.25, y0 = 4;
+    var sx = Math.min(W2 - cw - 10, cx + rw / 2 + cw * .9);
+    n("rect", { x: sx, y: y0, width: cw, height: ch, rx: 4, fill: "#141414", stroke: "rgba(240, 212, 138, .35)" });
+    n("rect", { x: sx + 3, y: y0 + ch * .62, width: cw - 6, height: ch * .3, rx: 2, fill: "#8a2330" });
+    var dx = Math.max(10, cx - rw / 2 - cw * 1.9);
+    n("rect", { x: dx, y: y0, width: cw, height: ch, rx: 4, fill: "rgba(255, 255, 255, .06)", stroke: "rgba(240, 212, 138, .35)" });
+    var gone = Math.max(0, Math.min(1, 1 - Z.shoe.length / 312)), dh = (ch - 6) * gone;
+    Z.discEl = n("rect", { x: dx + 3, y: y0 + ch - 3 - dh, width: cw - 6, height: dh, rx: 1.5, fill: "#efe6d4", opacity: .9 });
+    Z.discGeo = { y: y0 + ch - 3, h: ch - 6 };
+  }
   function zSize() {
     var t = $("ztable"); if (!t || !t.clientHeight || !Z.dom.length) return;
     var W = t.clientWidth, Hh = t.clientHeight, n = 5, span = 150, D = Math.PI / 180;
     var ang = [0, 1, 2, 3, 4].map(function (k) { return 90 - span / 2 + span * k / (n - 1); });
-    function avOf(w) { return Math.max(40, Math.min(92, w * 1.15)); }
+    var tall = Hh > W * .9;   /* a phone held upright */
+    function avOf(w) { return Math.max(tall ? 32 : 40, Math.min(92, w * 1.15)); }
     function geom(w) {
-      var sw = 1.55 * w + 10, sh = 1.4 * w + 46, av = avOf(w), dav = av * 1.1, ftop = dav * .5, cy = ftop + 12 + 0.7 * w;
-      var Rx = Math.min(W / 2 - av - 6, W * .48);                     /* felt half-width: the side guests need av outside it */
-      var rx = Rx - sw / 2 - 8, Ry = Hh - ftop - av - 6, ry = Ry - (cy - ftop) - sh / 2 - 8;
-      return { sw: sw, sh: sh, av: av, dav: dav, ftop: ftop, cx: W / 2, cy: cy, Rx: Rx, Ry: Ry, rx: rx, ry: ry };
+      /* a real blackjack table is a wide half-moon: on a tall phone screen the felt is no deeper than ~1.2x its half-width
+         (it used to stretch into a long U with the seats stacked under each other); the spare height goes above it (owner) */
+      var sw = 1.55 * w + 10, sh = 1.4 * w + 46, av = avOf(w), dav = av * 1.1, rack = Math.max(8, w * .3), ftop = dav * .5;
+      var Rx = Math.min(W / 2 - av * (tall ? .8 : 1) - (tall ? 4 : 6), W * .48);   /* felt half-width: the side guests sit against the rail (upright phone: half over it) */
+      var top0 = tall && Hh > 420 ? 26 : 0;   /* upright phone: a row above the felt for the shoe / count line */
+      var Ry0 = Hh - ftop - av - 6 - top0, Ry = Math.min(Ry0, Rx * 2.2), oy = top0 + Math.max(0, Ry0 - Ry) * .55;
+      ftop += oy; var cy = ftop + 14 + rack + 0.7 * w;
+      var rx = Rx - sw / 2 - 8, ry = Ry - (cy - ftop) - sh / 2 - 8;
+      return { tall: tall, sw: sw, sh: sh, av: av, dav: dav, ftop: ftop, oy: oy, rack: rack, cx: W / 2, cy: cy, Rx: Rx, Ry: Ry, rx: rx, ry: ry };
     }
     var best = 24, g = null;
     for (var w = 84; w >= 24; w -= 1) {
@@ -3278,14 +3331,17 @@
     Z.g = g; zSpecPlace(); if (Z.heat) zBoss(Z.heat, true);
     t.style.setProperty("--kw", best + "px"); t.style.setProperty("--av", g.av + "px"); t.classList.toggle("simple", best < 56);
     var f = $("zfelt"); f.style.left = (g.cx - g.Rx) + "px"; f.style.width = (2 * g.Rx) + "px"; f.style.top = g.ftop + "px"; f.style.height = g.Ry + "px";
-    var kd = t.querySelector(".kdealer"); if (kd) kd.style.top = (g.ftop + 12) + "px";
+    var kd = t.querySelector(".kdealer"); if (kd) kd.style.top = (g.ftop + g.rack + 12) + "px";
+    var dl = $("zdlr"); if (dl) dl.style.top = g.oy + "px"; var bb = $("zbub"); if (bb) bb.style.top = (g.oy + 2) + "px";
+    t.classList.toggle("zhtop", g.oy >= 24);   /* room above the felt: the shoe / count line sits there in one row */
+    zPrint(g, best);
     var arc = $("zarc"); if (arc) { arc.style.left = (g.cx - g.rx) + "px"; arc.style.top = (g.cy - g.ry * .02) + "px"; arc.style.width = (2 * g.rx) + "px"; arc.style.height = (g.ry * 1.02) + "px"; }
     Z.dom.forEach(function (d, k) {
       var a = ang[k] * D, c = Math.cos(a), sn = Math.sin(a);
       d.s.style.left = (g.cx + g.rx * c) + "px"; d.s.style.top = (g.cy + g.ry * sn) + "px";
       /* in front of the rail: on the felt's edge, pushed out by half a person, turned to face the dealer */
       var ex = g.Rx * c, ey = g.Ry * sn, nx = c / g.Rx, ny = sn / g.Ry, nl = Math.sqrt(nx * nx + ny * ny); nx /= nl; ny /= nl;
-      d.av.style.left = (g.cx + ex + nx * g.av * .46) + "px"; d.av.style.top = (g.ftop + ey + ny * g.av * .46) + "px";
+      var po = g.tall ? .3 : .46; d.av.style.left = (g.cx + ex + nx * g.av * po) + "px"; d.av.style.top = (g.ftop + ey + ny * g.av * po) + "px";
       d.av.style.setProperty("--rot", (Math.atan2(-ny, -nx) / D + 90) + "deg");
     });
     zBoss(Z.heat, true);
@@ -3689,7 +3745,7 @@
   function zBoss(h, quiet) {
     var b = $("zboss"), t = $("ztable"), g = Z.g; if (!b || !t || !g) return;
     var W = t.clientWidth, H = t.clientHeight, lw = (b.querySelector("small") || { offsetWidth: 60 }).offsetWidth, maxX = W - lw - 22;
-    var y = Math.max(9, g.ftop * .5), x;
+    var y = Math.max(9, g.ftop - Math.max(9, g.dav * .28)), x;
     if (h === 4) {
       var k = czMine()[0], d = k !== undefined && Z.dom[k];
       if (d) { var ax = parseFloat(d.av.style.left), ay = parseFloat(d.av.style.top), vx = ax - g.cx, vy = ay - g.ftop, n = Math.hypot(vx, vy) || 1; x = ax + vx / n * g.av * .9; y = ay + vy / n * g.av * .9; }
@@ -4087,7 +4143,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 103;
+  var BUILD = 104;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
