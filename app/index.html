@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;</script>
-<script src="/i18n.js?v=41"></script>
+<script src="/i18n.js?v=43"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -438,7 +438,17 @@
   /* real 700 weight (800 is not loaded, the browser faked it and the figure looked warped); fixed round size; long amounts get a smaller "$" so the number stays centred */
   .hchip { width: 34px; min-width: 34px; padding: 0; font-weight: 700 !important; letter-spacing: 0; font-variant-numeric: tabular-nums; line-height: 1; } .hands.multi .ph .hchip { width: 30px; min-width: 30px; }
   .hchip .hv { display: inline-flex; align-items: baseline; justify-content: center; } .hchip .hv small { font-size: .72em; margin-right: .5px; }
-  .hchip.dchip { margin-left: -6px; }
+  .hchip.dchip, .hstk.dchip, .hstk + .hstk { margin-left: -6px; }
+  .hstk { display: inline-flex; flex: none; align-items: center; } .hstk > .hchip + .hchip { margin-left: calc(var(--cs, 34px) * -.16); }   /* a stake = a row of real chips, slightly overlapped */
+  .hstk > .hchip:nth-child(n+2) { box-shadow: -2px 0 4px rgba(0, 0, 0, .35); }
+  /* at the casino table a stake is a real stack: chips on top of each other, the total on a small tag above it */
+  .oseat .hstk, .zhc .hstk { position: relative; }
+  .oseat .hstk > .hchip + .hchip, .zhc .hstk > .hchip + .hchip { margin-left: calc(var(--cs, 34px) * -1); box-shadow: 0 2px 2px rgba(0, 0, 0, .45); }
+  .oseat .hstk > .hchip:nth-child(2), .zhc .hstk > .hchip:nth-child(2) { transform: translateY(-4px); } .oseat .hstk > .hchip:nth-child(3), .zhc .hstk > .hchip:nth-child(3) { transform: translateY(-8px); }
+  .oseat .hstk > .hchip:nth-child(4), .zhc .hstk > .hchip:nth-child(4) { transform: translateY(-12px); } .oseat .hstk > .hchip:nth-child(5), .zhc .hstk > .hchip:nth-child(5) { transform: translateY(-16px); }
+  .oseat .hstk > .hchip:nth-child(n+6), .zhc .hstk > .hchip:nth-child(n+6) { transform: translateY(-20px); }
+  .oseat .hstk:not([data-c="1"])::after, .zhc .hstk:not([data-c="1"])::after { content: "$" attr(data-v); position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: calc(var(--sh, 0px) + 2px); font: 700 10px/1 Inter, sans-serif; color: #f0d48a; background: rgba(0, 0, 0, .7); padding: 2px 4px; border-radius: 6px; white-space: nowrap; pointer-events: none; z-index: 3; }
+  .hstk[data-c="2"] { --sh: 4px; } .hstk[data-c="3"] { --sh: 8px; } .hstk[data-c="4"] { --sh: 12px; } .hstk[data-c="5"] { --sh: 16px; } .hstk[data-c="6"] { --sh: 20px; }
   .hchip.halfchip { box-shadow: 0 0 0 2px #e2c47c, 0 0 12px rgba(226, 196, 124, .5); }
   .hchip.wonchip { margin-left: -6px; box-shadow: 0 0 0 2px var(--ok), 0 0 14px rgba(111, 211, 160, .6); }
   .hchip[data-n="3"] { font-size: 8.5px; } .hchip .hv { transform: translateY(.5px); } .hchip[data-n="4"] { font-size: 8px; } .hands.multi .ph .hchip[data-n="3"] { font-size: 8.5px; }
@@ -500,8 +510,14 @@
   .ptot { font: 400 32px/1.1 "Instrument Serif", serif; color: var(--u-ink); margin: 16px 0 8px; font-variant-numeric: tabular-nums; }
   #ibody > .meter { height: 4px; margin-bottom: 16px; border-radius: 2px; background: var(--u-line); } #ibody > .meter i { border-radius: 2px; background: var(--u-gold); }
   .pbet .chip[disabled] { cursor: default; opacity: .4; } .pbet .chip.right, .pbet .chip.wrong { opacity: 1; outline-offset: 3px; } .pbet .chip.right { outline: 4px solid var(--ok); animation: pop .45s cubic-bezier(.3, 1.6, .5, 1); } .pbet .chip.wrong { outline: 4px solid var(--bad); }
-  .chips.pbet { margin-top: 12px; gap: 12px; flex: none; } .chips.pbet[hidden] { display: none; } .pbet .chip { width: 56px; height: 56px; font-size: 13px; }
-  @media (max-width: 400px) { .chips.pbet { gap: 8px; flex-wrap: nowrap; } .pbet .chip { width: min(56px, calc((100% - 32px) / 5)); height: auto; aspect-ratio: 1; } }   /* small phones: the five bet chips stay on one row, so the table keeps its height */
+  .chips.pbet { margin-top: 12px; gap: 10px; flex: none; flex-direction: column; align-items: center; } .chips.pbet[hidden] { display: none; } .pbet .chip { width: 56px; height: 56px; font-size: 13px; }
+  .pbrow { display: flex; gap: 12px; justify-content: center; } .pbgo { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 42px; flex-wrap: wrap; }
+  .pbstk { display: inline-flex; min-width: 34px; justify-content: flex-end; } .pbamt { font-variant-numeric: tabular-nums; min-width: 4.5em; }
+  .pbclr { border: 1px solid var(--line, rgba(255,255,255,.2)); background: none; color: inherit; font: 600 14px/1 Inter, sans-serif; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+  .pbdeal { font: 700 15px/1 Inter, sans-serif; padding: 11px 22px; border-radius: 10px; border: 0; cursor: pointer; color: var(--u-gold-ink); background: var(--u-gold); }
+  .pbclr[disabled], .pbdeal[disabled] { opacity: .45; cursor: default; }
+  .pbgo.right .pbamt { color: var(--ok); } .pbgo.wrong .pbamt { color: var(--no, #e86a6a); }
+  @media (max-width: 520px) { .chips.pbet { gap: 8px; } .pbrow { gap: 8px; width: 100%; } .pbet .chip { width: min(56px, calc((100% - 32px) / 5)); height: auto; aspect-ratio: 1; } }   /* small phones: the five bet chips stay on one row, so the table keeps its height */
   .chud[hidden] { display: none; }
   /* totals hidden: add up the cards yourself; they reappear when the round is over */
   body.hidetot #player:not(.over) .tot { visibility: hidden; }
@@ -771,7 +787,7 @@
     #zctl .acts button .k { display: none; }
     #zfb { max-height: 20dvh; font-size: 13px; line-height: 18px; padding-top: 10px; padding-bottom: 10px; }
     #zctl .zchips { gap: 6px; } #zctl .chip { width: 46px; height: 46px; font-size: 12.5px; }
-    #zctl > button, #zctl .zdeal { height: 42px; }
+    #zctl > button, #zctl .zdeal, #zctl .zclr { height: 42px; } #zctl .zchips { gap: 5px; } #zctl .chip { width: min(46px, calc((100vw - 52px) / 6)); height: auto; aspect-ratio: 1; }
     .zroom { min-height: 300px; }
   }
   .pill.info { justify-content: center; }
@@ -848,7 +864,9 @@
   #zctl { flex-direction: column; align-items: stretch; gap: 8px; }
   #zctl .zchips { flex-wrap: nowrap; gap: 8px; }
   #zctl .chip.last { outline: 3px solid #f0d48a; outline-offset: 2px; }
-  #zctl .zdeal { width: 100%; }
+  #zctl .zdeal { width: auto; flex: 1; margin-top: 0; }
+  #zctl .zgo { display: flex; gap: 8px; } #zctl .zclr { flex: none; width: auto; margin-top: 0; padding: 0 16px; height: 46px; background: none; color: inherit; border: 1px solid rgba(255, 255, 255, .25); box-shadow: none; }
+  #zctl .zclr[disabled] { opacity: .4; cursor: default; }
   #zctl .acts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   #zctl > button { height: 46px; }
   #zctl .acts button .k { display: block; font-size: 10px; opacity: .55; margin-top: 2px; }
@@ -1408,7 +1426,7 @@
     function ctx() {   /* [key, target, text, wait ms] for the current screen, or null */
       if (!$("isheet").hidden || document.hidden || tourOn()) return null;
       if (mode === "play") {
-        if (vis($("pbet"))) return ["bet" + gen, $("pbet"), "Place a bet that matches the count: tap a chip to start the round.", 5000];
+        if (vis($("pbet"))) return ["bet" + gen, $("pbet"), "Build the bet that matches the count from chips, then tap Deal.", 5000];
         if (cur && !cur.over && !cur.locked && vis($("acts")) && !$("acts").classList.contains("hide")) return ["dec" + gen + "." + cur.idx, $("acts"), "Your move: pick the basic-strategy play.", 5000];
         if (vis($("next"))) return ["next" + gen, $("next"), "Tap Next round to continue.", 10000];
       } else if (mode === "count") {
@@ -1999,8 +2017,10 @@
     for (var i = PS.shoe.length - 1; i >= 0; i--) if (test(val(PS.shoe[i]))) return PS.shoe.splice(i, 1)[0];
     pShoe(); msg("Shuffle! New shoe."); return pTake(test);
   }
-  function pBetFor(tc) { return tc <= 1 ? 5 : tc === 2 ? 10 : tc === 3 ? 20 : tc === 4 ? 50 : 100; }
-  var PSTAKES = [[5, "#a3262c"], [10, "#1d4f91"], [20, "#1d6b43"], [50, "#c0661c"], [100, "#1a1718"]];
+  function pBetFor(tc) { return 10 * Math.max(1, Math.min(7, tc)); }   /* 1–7 spread on a $10 unit: TC ≤ +1 → $10, each +1 TC adds $10, TC +7 or more → $70 */
+  var PSTAKES = [[5, "#a3262c"], [10, "#1d4f91"], [20, "#1d6b43"], [50, "#c0661c"], [100, "#1a1718"]];   /* the table's chips: every bet is built from these (owner) */
+  /* a stake on the table is always a stack of real chips ($5 … $200), never one odd-valued chip */
+  function chipStack(amt, cls) { var w = el("span", "hstk"); w.dataset.v = amt; zBreak(amt).forEach(function (v) { var c = el("span", "hchip" + (cls ? " " + cls : "")); chipFace(c, v); w.appendChild(c); }); w.dataset.c = Math.min(6, w.children.length); return w; }
   /* step 2 bet puzzle: a fresh running count + decks left for every round, so the bets are varied; the cards don't change it */
   function scnOn() { var ph = phase(); return mode === "play" && filter === "all" && (ph === 1 || (ph === 2 && !S.dvDone)); }
   function newScn() {
@@ -2062,27 +2082,38 @@
     else { if (PS.scn) { PS.scn = null; pShoe(); } if (!PS.shoe.length) pShoe(); else if (PS.shoe.length <= PS.cut) { finishShoe(); pShoe(); } }   /* shuffle before the bet, so the bet sees the new count */
     pHud();
     var box = $("pbet"); box.textContent = ""; box.hidden = false; delete box.dataset.done;
+    PS.pend = 0;
+    var row = el("div", "pbrow"), go = el("div", "pbgo"), stk = el("span", "pbstk"), amtEl = el("b", "pbamt"), clr = el("button", "pbclr", "Clear"), dl = el("button", "primary pbdeal", "Deal");
+    clr.type = dl.type = "button"; go.appendChild(stk); go.appendChild(amtEl); go.appendChild(clr); go.appendChild(dl);
+    function pend(add) {
+      stk.textContent = ""; if (PS.pend) stk.appendChild(chipStack(PS.pend));
+      if (add && stk.firstChild && stk.firstChild.lastChild) stk.firstChild.lastChild.classList.add("grow");
+      amtEl.textContent = "Bet $" + PS.pend; dl.disabled = !PS.pend; clr.disabled = !PS.pend;
+    }
     PSTAKES.forEach(function (c, k) {
       var x = el("button", "chip" + (c[0] >= 100 ? " w3" : ""), "$" + c[0]); x.type = "button"; x.style.setProperty("--c", c[1]); x.title = "Bet $" + c[0] + " (key " + (k + 1) + ")";
-      x.onclick = function () {
-        if (box.dataset.done) return; box.dataset.done = "1"; PS.stake = c[0];
-        var tc = pTC(), want = pBetFor(tc), right = c[0] === want; cRec("bet", right);
-        if (PS.scn) { var q = CTK(); q.pb = right ? (q.pb || 0) + 1 : 0; q.pbBest = Math.max(q.pbBest || 0, q.pb); save(); ctCheck(); lockNote(); window.crTrack && crTrack("bet_puzzle", { ok: right ? "yes" : "no" }); }
-        PS.betFb = { ok: right, head: right ? "Bet $" + c[0] + ": right for TC " + signed(tc) + "." : "TC " + signed(tc) + ": the count says bet $" + want + ", you bet $" + c[0] + ".",
-          why: "Bet ramp: TC +1 or less → 1× ($5, minimum) · +2 → 2× ($10) · +3 → 4× ($20) · +4 → 10× ($50) · +5 or more → 20× ($100). The house has about a 0.5% edge at TC 0, and every +1 of true count moves roughly 0.5% to you, so bet big only when the shoe is rich in 10s and aces.",
-          calc: PS.scn ? signed(PS.scn.rc) + " ÷ " + PS.scn.left + " decks left = TC " + signed(tc) + " → bet $" + want + " (" + (want / 5) + "× the $5 minimum)." : "" };
-        /* the bet gets the same instant feedback as a move: green / red chip, table glow, vibration, confetti when right */
-        [].forEach.call(box.children, function (y) { y.disabled = true; if (+y.dataset.v === want) y.classList.add("right"); else if (y === x) y.classList.add("wrong"); });
-        var tb = $("table"); tb.classList.remove("win", "lose"); void tb.offsetWidth; tb.classList.add(right ? "win" : "lose");
-        buzz(right ? 10 : [30, 40, 30]); if (right && want >= 50) confetti(.6);   /* confetti only for the big bets, $50 and $100 */
-        var bf = $("fb"); bf.className = "fb"; bf.textContent = "";
-        bf.appendChild(el("b", right ? "ok" : "no", PS.betFb.head));
-        if (PS.betFb.calc) bf.appendChild(el("span", "why", PS.betFb.calc));
-        var g0 = gen; setTimeout(function () { if (g0 !== gen) return; box.hidden = true; deal(); }, right ? 750 : 1500);
-      };
-      x.dataset.v = c[0];
-      box.appendChild(x);
+      x.onclick = function () { if (box.dataset.done || PS.pend + c[0] > 500) return; PS.pend += c[0]; buzz(6); pend(true); };
+      x.dataset.v = c[0]; row.appendChild(x);
     });
+    clr.onclick = function () { if (box.dataset.done) return; PS.pend = 0; pend(); };
+    dl.onclick = function () {
+      if (box.dataset.done || !PS.pend) return; box.dataset.done = "1"; var stake = PS.pend; PS.stake = stake;
+      var tc = pTC(), want = pBetFor(tc), right = stake === want; cRec("bet", right);
+      if (PS.scn) { var q = CTK(); q.pb = right ? (q.pb || 0) + 1 : 0; q.pbBest = Math.max(q.pbBest || 0, q.pb); save(); ctCheck(); lockNote(); window.crTrack && crTrack("bet_puzzle", { ok: right ? "yes" : "no" }); }
+      PS.betFb = { ok: right, head: right ? "Bet $" + stake + ": right for TC " + signed(tc) + "." : "TC " + signed(tc) + ": the count says bet $" + want + ", you bet $" + stake + ".",
+        why: "Bet ramp: TC +1 or less → 1× ($10, minimum) · +2 → 2× ($20) · +3 → 3× ($30) · +4 → 4× ($40) · +5 → 5× ($50) · +6 → 6× ($60) · +7 or more → 7× ($70). The house has about a 0.5% edge at TC 0, and every +1 of true count moves roughly 0.5% to you, so bet big only when the shoe is rich in 10s and aces.",
+        calc: PS.scn ? signed(PS.scn.rc) + " ÷ " + PS.scn.left + " decks left = TC " + signed(tc) + " → bet $" + want + " (" + (want / 10) + "× the $10 minimum)." : "" };
+      /* the bet gets the same instant feedback as a move: green / red, table glow, vibration, confetti when right */
+      [].forEach.call(row.children, function (y) { y.disabled = true; }); clr.disabled = dl.disabled = true;
+      go.classList.add(right ? "right" : "wrong");
+      var tb = $("table"); tb.classList.remove("win", "lose"); void tb.offsetWidth; tb.classList.add(right ? "win" : "lose");
+      buzz(right ? 10 : [30, 40, 30]); if (right && want >= 50) confetti(.6);   /* confetti only for the big bets */
+      var bf = $("fb"); bf.className = "fb"; bf.textContent = "";
+      bf.appendChild(el("b", right ? "ok" : "no", PS.betFb.head));
+      if (PS.betFb.calc) bf.appendChild(el("span", "why", PS.betFb.calc));
+      var g0 = gen; setTimeout(function () { if (g0 !== gen) return; box.hidden = true; deal(); }, right ? 750 : 1500);
+    };
+    box.appendChild(row); box.appendChild(go); pend();
     var fb = $("fb"); fb.className = "fb idle"; fb.style.fontSize = "";
     fb.textContent = PS.scn ? "New puzzle: running count " + signed(PS.scn.rc) + ", " + PS.scn.left + " decks left. Your bet?" : "Place your bet for the next round.";
     if (PS.scn) { var hl = el("button", "betlink", "How much should I bet?"); hl.type = "button"; hl.onclick = function () { showInfo("bets"); }; fb.appendChild(document.createTextNode(" ")); fb.appendChild(hl); }
@@ -2162,12 +2193,12 @@
     if (!cur || !cur.stake || !h.ph) return;
     var c = h.chip;
     if (!c || !h.ph.contains(c)) {
-      c = h.chip = el("span", "hchip"); chipFace(c, cur.stake);
+      c = h.chip = chipStack(cur.stake);
       var f = el("div", "pfoot"); h.ph.insertBefore(f, h.tot); f.appendChild(c); f.appendChild(h.tot);
       if (!h.placed) { h.placed = 1; chipFly(c, "in"); }
     }
     if (h.doubled && (!h.chip2 || !h.ph.contains(h.chip2))) {
-      var c2 = h.chip2 = el("span", "hchip dchip"); chipFace(c2, cur.stake); c.parentNode.insertBefore(c2, c.nextSibling);
+      var c2 = h.chip2 = chipStack(cur.stake); c.parentNode.insertBefore(c2, c.nextSibling);
       if (!h.placed2) { h.placed2 = 1; chipFly(c2, "in"); }
     }
     pHud();
@@ -2440,10 +2471,10 @@
       /* the money moves as chips beside your stake: a win slides in next to it, a loss takes the stake away */
       if (st && h.chip && h.ph.contains(h.chip)) {
         var last = h.chip2 && h.ph.contains(h.chip2) ? h.chip2 : h.chip;
-        if (u > 0) (u === 2 ? [st, st] : [u * st]).forEach(function (v, k) { var wc = el("span", "hchip wonchip"); chipFace(wc, v); last.parentNode.insertBefore(wc, last.nextSibling); last = wc; setTimeout(function () { chipFly(wc, "win"); }, 0); });
+        if (u > 0) (u === 2 ? [st, st] : [u * st]).forEach(function (v, k) { var wc = chipStack(v, "wonchip"); last.parentNode.insertBefore(wc, last.nextSibling); last = wc; setTimeout(function () { chipFly(wc, "win"); }, 0); });
         else if (h.surr) {   /* surrender: the dealer takes the full stake chip and sends back a chip worth half of it */
           chipFly(h.chip, "lose");
-          var hc = el("span", "hchip wonchip halfchip"); chipFace(hc, st / 2); h.chip.parentNode.insertBefore(hc, h.chip.nextSibling); setTimeout(function () { chipFly(hc, "win"); }, 0);
+          var hc = chipStack(st / 2, "wonchip halfchip"); h.chip.parentNode.insertBefore(hc, h.chip.nextSibling); setTimeout(function () { chipFly(hc, "win"); }, 0);
         }
         else if (u < 0) { chipFly(h.chip, "lose"); if (last !== h.chip) chipFly(last, "lose"); }
       }
@@ -2561,7 +2592,9 @@
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (!document.body.classList.contains("in") || (mode !== "play" && mode !== "timed")) return;
     var k = e.key.toUpperCase();
-    if (PS.betting && /^[1-5]$/.test(e.key)) { e.preventDefault(); var ch = $("pbet").children[+e.key - 1]; if (ch) ch.click(); return; }
+    if (PS.betting && /^[1-5]$/.test(e.key)) { e.preventDefault(); var ch = $("pbet").querySelectorAll(".pbrow .chip")[+e.key - 1]; if (ch) ch.click(); return; }
+    if (PS.betting && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); var dlb = $("pbet").querySelector(".pbdeal"); if (dlb) dlb.click(); return; }
+    if (PS.betting && (e.key === "Backspace" || e.key === "Delete" || e.key === "0")) { e.preventDefault(); var cb = $("pbet").querySelector(".pbclr"); if (cb) cb.click(); return; }
     if (cur && !cur.over && "HSDPR".indexOf(k) > -1 && k.length === 1) { e.preventDefault(); act(k); }
     else if (cur && cur.over && (e.key === " " || e.key === "Enter")) { e.preventDefault(); deal(); }
   });
@@ -2796,8 +2829,8 @@
   }
 
   /* ---------- 3) TRUE COUNT + BET ---------- */
-  var RAMP = [[1, 1], [2, 2], [3, 4], [4, 6], [5, 8]];   /* TC ≤1 → 1 unit … TC 5+ → 8 units (1–8 spread, 6 decks) */
-  function betFor(tc) { if (tc <= 1) return 1; if (tc >= 5) return 8; for (var i = 0; i < RAMP.length; i++) if (RAMP[i][0] === tc) return RAMP[i][1]; return 1; }
+  /* ramp: TC ≤ +1 → 1 unit, each +1 TC adds a unit, TC +7 or more → 7 units (1–7 spread, 6 decks) */
+  function betFor(tc) { return Math.max(1, Math.min(7, tc)); }
   function tray(left) {
     var w = el("div", "tray"), played = 6 - left;
     [["Discards", played], ["Shoe", left]].forEach(function (x) { var g = el("div", ""), bn = el("div", "bin"), f = el("i"); f.style.height = (x[1] / 6 * 100) + "%"; bn.appendChild(f); g.appendChild(bn); g.appendChild(el("small", "", x[0])); w.appendChild(g); });
@@ -2824,8 +2857,8 @@
   function betAsk(tc) {
     var b = body(); hud("Bet", "TC " + signed(tc));
     b.appendChild(el("div", "bigq", "True count " + signed(tc) + ": your bet?"));
-    var ch = el("div", "chips"), COLS = { 1: "#a3262c", 2: "#1d4f91", 4: "#1d6b43", 6: "#5b2c86", 8: "#1a1718" };
-    [1, 2, 4, 6, 8].forEach(function (u) {
+    var ch = el("div", "chips"), COLS = { 1: "#a3262c", 2: "#1d4f91", 3: "#1d6b43", 4: "#0f7c86", 5: "#c0661c", 6: "#5b2c86", 7: "#1a1718" };
+    [1, 2, 3, 4, 5, 6, 7].forEach(function (u) {
       var x = el("button", "chip", String(u)); x.type = "button"; x.style.setProperty("--c", COLS[u]); x.title = u + " unit" + (u > 1 ? "s" : "");
       x.onclick = function () {
         var w = betFor(tc), right = u === w; cRec("bet", right);
@@ -2833,7 +2866,7 @@
         if (phase() === 1 && q.tc > 0 && q.tc < 10) msg("Count task: " + q.tc + "/10 in a row");
         [].forEach.call(ch.children, function (y) { y.disabled = true; if (+y.textContent === w) y.classList.add("right"); else if (y === x) y.classList.add("wrong"); });
         cfb(right ? "Correct: " + w + " unit" + (w > 1 ? "s" : "") + "." : "Bet " + w + " unit" + (w > 1 ? "s" : "") + " at TC " + signed(tc) + ".", right,
-          "Ramp: TC ≤ +1 → 1 · +2 → 2 · +3 → 4 · +4 → 6 · +5 or more → 8.",
+          "Ramp: TC ≤ +1 → 1 · +2 → 2 · +3 → 3 · +4 → 4 · +5 → 5 · +6 → 6 · +7 or more → 7.",
           "Off the top the house has about a 0.5% edge (H17). Each +1 of true count moves roughly 0.5% to you, so around TC +1 the game is even and from +2 you're the favourite. You bet big only when you have the edge, and the minimum when you don't.");
         ctl([{ t: "Next →", primary: true, on: tcStart }]);
       };
@@ -3005,7 +3038,7 @@
   var TRAFFIC = [5, 5, 4, 3, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5];
   var TRAFN = ["", "Quiet", "Calm", "Lively", "Busy", "Packed"];
   function traffic() { return TRAFFIC[new Date().getHours()]; }
-  var ZSTAKES = [10, 20, 50, 100, 200];
+  var ZSTAKES = [5, 10, 20, 50, 100, 200];   /* tap to add a chip to the bet (owner: bets are built from the table's chips) */
   var ZCOL = { 5: "#a3262c", 10: "#1d4f91", 20: "#1d6b43", 50: "#c0661c", 100: "#1a1718", 200: "#6b3fa0" };
   var NAMES = ["Anna", "Bence", "Lukas", "Marta", "Piotr", "Ioana", "Dmitri", "Jana", "Milan", "Sofia", "Tomas", "Eva", "Leo", "Nora", "Viktor", "Klara", "Adam", "Lena", "Mihai", "Zoe", "Hugo", "Ida", "Pavel", "Rita"];
   var HAIR = ["#2b1d14", "#5a3a22", "#a8743c", "#d9b46a", "#1a1a1a", "#7a1f1f", "#bdb7ad", "#3d2b1f"];
@@ -3403,11 +3436,12 @@
     var c = zctl(), ch = el("div", "chips zchips");
     ZSTAKES.forEach(function (v, n) {
       var x = el("button", "chip" + (v >= 100 ? " w3" : ""), "$" + v); x.type = "button"; x.style.setProperty("--c", ZCOL[v]); x.dataset.v = v;
-      x.classList.toggle("last", Z.bet[Z.sel] === v); x.title = (n + 1) + "";
+      x.title = (n + 1) + "";
       x.onclick = function () { czSetBet(v); }; ch.appendChild(x);
     });
     c.appendChild(ch);
-    var go = el("button", "next primary zdeal", "Deal"); go.type = "button"; go.onclick = czDeal; c.appendChild(go);
+    var zr = el("div", "zgo"), clr = el("button", "next zclr", "Clear"); clr.type = "button"; clr.disabled = !Z.bet[Z.sel]; clr.onclick = czClearBet; zr.appendChild(clr);
+    var go = el("button", "next primary zdeal", "Deal"); go.type = "button"; go.onclick = czDeal; zr.appendChild(go); c.appendChild(zr);
     var lines = (Z.sum || []).slice();
     var line = el("span", Z.sum ? "zline" : ""); line.appendChild(el("span", "", "Seat")); line.appendChild(document.createTextNode(" " + (Z.sel + 1) + " · ")); line.appendChild(el("span", "", "bet")); line.appendChild(document.createTextNode(": ")); line.appendChild(el("b", "", money(Z.bet[Z.sel] || 0)));
     lines.push(line);
@@ -3416,12 +3450,15 @@
   }
   function czSetBet(v) {
     var mine = czMine(), other = mine.reduce(function (t, k) { return t + (k === Z.sel ? 0 : Z.bet[k] || 0); }, 0);
-    if (other + v > CZ().bal) { msg("Not enough chips for that bet."); return; }
-    Z.bet[Z.sel] = v; Z.lastBet = v; buzz(6); czSpotChip(Z.sel, true); Z.sum = null; czBets();
+    var nv = (Z.bet[Z.sel] || 0) + v;
+    if (other + nv > CZ().bal) { msg("Not enough chips for that bet."); return; }
+    Z.bet[Z.sel] = nv; Z.lastBet = nv; buzz(6); czSpotChip(Z.sel, true); Z.sum = null; czBets();
+  }
+  function czClearBet() { if (Z.sel < 0) return; Z.bet[Z.sel] = 0; czSpotChip(Z.sel); Z.sum = null; czBets();
   }
   function czSpotChip(k, fly) {
     var box = Z.dom[k].chip; box.textContent = ""; var v = Z.bet[k]; if (!v) return;
-    var c = el("span", "hchip"); chipFace(c, v); box.appendChild(c); if (fly) zToss(c, Z.dom[k].av);
+    var c = chipStack(v); box.appendChild(c); if (fly && c.lastChild) zToss(c.lastChild, Z.dom[k].av);
   }
 
   /* ---------- a round ---------- */
@@ -3443,7 +3480,7 @@
       if (!st) { Z.hands[i] = []; return; }
       var b = st.me ? Z.bet[i] : pick(st.bets);
       Z.hands[i] = [{ cards: [], bet: b, seat: i, bot: !!st.bot, done: false }];
-      if (st.bot) { Z.bet[i] = 0; d.chip.textContent = ""; var c = el("span", "hchip"); chipFace(c, b); d.chip.appendChild(c); zToss(c, d.av); }
+      if (st.bot) { Z.bet[i] = 0; d.chip.textContent = ""; var c = chipStack(b); d.chip.appendChild(c); zToss(c, d.av); }
       czSeatPaint(i);
     });
     Z.dealer = []; Z.hole = null;
@@ -3468,7 +3505,7 @@
     zTot(H);
   }
   /* payouts are counted out in the table's chips: $200, $100, $50, $20, $10 (+ a $5 for half amounts, e.g. a $10 blackjack pays $10 + $5) */
-  function zBreak(v) { var out = []; [200, 100, 50, 20, 10, 5].forEach(function (d) { while (v >= d - 1e-9) { out.push(d); v -= d; } }); return out; }
+  function zBreak(v) { var out = []; [200, 100, 50, 20, 10, 5].forEach(function (d) { while (v >= d - 1e-9) { out.push(d); v -= d; } }); if (v > .009) out.push(Math.round(v * 100) / 100); return out; }
   /* insurance: half of each of your bets goes out in chips on the insurance line, just in front of the cards (owner: the insurance bet must be seen) */
   function zInsPlace() {
     czMine().forEach(function (k) {
@@ -3485,7 +3522,7 @@
     var dm = $("zdm"), t = $("ztable");
     czMine().forEach(function (k) { var H = (Z.hands[k] || [])[0]; if (!H || !H.ins || !H.ins.length) return; var box = H.ins[0].parentNode; zBreak(Z.bet[k]).forEach(function (v) { var w = el("span", "hchip wonchip"); chipFace(w, v); box.appendChild(w); chipFly(w, "win", dm, t); }); });
   }
-  function zAddChip(H, v, fly) { var c = el("span", "hchip" + (H.chips.length ? " dchip" : "")); chipFace(c, v); H.cb.appendChild(c); H.chips.push(c); if (fly) zToss(c, Z.dom[H.seat] && Z.dom[H.seat].av); }
+  function zAddChip(H, v, fly) { var c = chipStack(v); if (H.chips.length) c.classList.add("dchip"); H.cb.appendChild(c); H.chips.push(c); if (fly) zToss(c, Z.dom[H.seat] && Z.dom[H.seat].av); }
   function zTot(H) {
     if (!H.tt) return; var r = dTotal(H.cards);
     H.tt.textContent = H.bj ? "BJ" : r.t > 21 ? "Bust" : (r.soft && r.t < 21 ? "S" : "") + r.t;
@@ -3795,7 +3832,8 @@
     if (mode !== "casino" || Z.view !== "table" || e.metaKey || e.ctrlKey || e.altKey || !$("isheet").hidden) return;
     var k = e.key.toUpperCase();
     if (Z.phase === "play" && Z.wait && "HSDPR".indexOf(k) > -1 && k.length === 1) { e.preventDefault(); czAct(k); return; }
-    if (Z.phase === "bet" && /^[1-5]$/.test(e.key)) { e.preventDefault(); czSetBet(ZSTAKES[+e.key - 1]); return; }
+    if (Z.phase === "bet" && /^[1-6]$/.test(e.key)) { e.preventDefault(); czSetBet(ZSTAKES[+e.key - 1]); return; }
+    if (Z.phase === "bet" && (e.key === "Backspace" || e.key === "Delete" || e.key === "0")) { e.preventDefault(); czClearBet(); return; }
     if (e.key === "Enter") { var p = $("zctl").querySelector("button.primary:not([disabled])"); if (p) { e.preventDefault(); p.click(); } }
   });
   setInterval(function () { if (mode === "casino") czRefill(); }, 60000);
@@ -3840,7 +3878,7 @@
   /* ================= RULES / HOW-IT-WORKS INFO (one per counting mode + casino) ================= */
   function infoHTML(k) {
     var HL_T = "<table><tr><th>Cards</th><th>Hi-Lo value</th><th>Why</th></tr><tr><td>2 3 4 5 6</td><td><b>+1</b></td><td>Low cards help the dealer, who must hit until 17.</td></tr><tr><td>7 8 9</td><td><b>0</b></td><td>Roughly neutral.</td></tr><tr><td>10 J Q K A</td><td><b>−1</b></td><td>High cards help you: more blackjacks (paid 3:2), better doubles, more dealer busts.</td></tr></table>";
-    var RAMP_T = "<table><tr><th>True count</th><th>Bet</th><th>Your edge (approx.)</th></tr><tr><td>+1 or less</td><td>1 unit</td><td>−0.5% to 0%</td></tr><tr><td>+2</td><td>2 units</td><td>+0.5%</td></tr><tr><td>+3</td><td>4 units</td><td>+1%</td></tr><tr><td>+4</td><td>6 units</td><td>+1.5%</td></tr><tr><td>+5 or more</td><td>8 units</td><td>+2% or more</td></tr></table>";
+    var RAMP_T = "<table><tr><th>True count</th><th>Bet</th><th>Your edge (approx.)</th></tr><tr><td>+1 or less</td><td>1 unit</td><td>−0.5% to 0%</td></tr><tr><td>+2</td><td>2 units</td><td>+0.5%</td></tr><tr><td>+3</td><td>3 units</td><td>+1%</td></tr><tr><td>+4</td><td>4 units</td><td>+1.5%</td></tr><tr><td>+5</td><td>5 units</td><td>+2%</td></tr><tr><td>+6</td><td>6 units</td><td>+2.5%</td></tr><tr><td>+7 or more</td><td>7 units</td><td>+3% or more</td></tr></table>";
     var devRows = DEV.map(function (d) { return "<tr><td>" + d.n + "</td><td>" + DNAME[d.a] + " at TC " + signed(d.i) + "+</td><td>" + DNAME[d.b] + "</td></tr>"; }).join("");
     var DEV_T = "<table><tr><th>Hand</th><th>Deviation</th><th>Otherwise</th></tr>" + devRows + "</table>";
     if (HU) { var tx = HU.info(k, { DEV_T: DEV_T }); if (tx) return tx; }
@@ -3855,10 +3893,10 @@
         "<h4>What to count</h4><ul><li>Every card you see: all players' cards, hits and doubles, the dealer's up card, the hole card when it's turned, and the dealer's draws.</li><li>The count carries over from round to round until the shoe is shuffled (at 75% penetration). After a shuffle it starts again at 0.</li></ul>" +
         "<h4>Check-ins</h4><p>Every few rounds the game stops and asks for the running count. Pause asks at any time.</p>" +
         "<h4>Why it works</h4><p>When many low cards have already been played, the rest of the shoe is rich in 10s and aces, and that favours the player. The running count tracks exactly that surplus.</p>"],
-      bets: ["Bets and the count", "<p>From now on you also <b>bet</b> in the Practice tab. For this, the <b>All</b> button must be selected at the top, among the filter buttons (that's the default).</p><p>Every round starts with a <b>puzzle</b>: I give you a running count and how many decks are still left in the shoe. From these you work out the true count and place the matching bet. Then you play the hand, and at the end of the round I evaluate both your bet and your play.</p><p>With the Hard, Pairs, Soft and Mistakes buttons there are no bets: there you only practise the hands.</p><h4>Running count vs true count</h4><ul><li><b>Running count (RC):</b> the Hi-Lo total of every card you've seen since the shuffle: 2–6 = +1, 7–9 = 0, 10–A = −1.</li><li><b>True count (TC):</b> the running count per deck still in the shoe. <b>TC = RC ÷ decks left</b>, rounded down. Estimate the decks left from the discard tray.</li><li>Why it matters: +6 with 6 decks left is only +1 per deck, a tiny surplus of high cards. +6 with 1 deck left is +6 per deck, a big one. <b>Bets always follow the true count.</b></li></ul><h4>How much to bet</h4><table><tr><th>True count</th><th>Bet</th><th>Your edge (approx.)</th></tr><tr><td>+1 or less</td><td><b>$5</b> (1×)</td><td>−0.5% – 0%</td></tr><tr><td>+2</td><td><b>$10</b> (2×)</td><td>+0.5%</td></tr><tr><td>+3</td><td><b>$20</b> (4×)</td><td>+1%</td></tr><tr><td>+4</td><td><b>$50</b> (10×)</td><td>+1.5%</td></tr><tr><td>+5 or more</td><td><b>$100</b> (20×)</td><td>+2%</td></tr></table><p>Off the top the house has about a 0.5% edge. Every +1 of true count moves roughly 0.5% to you, so from about TC +2 you're the favourite: that's when you raise the bet. At TC +1 or lower, or with a negative count, bet the minimum.</p><h4>Example</h4><p>RC +9 with about 3 decks left: 9 ÷ 3 = TC +3, so bet $20. RC +9 with 6 decks left: TC +1, so only $5.</p><h4>How I check it</h4><ul><li>After every bet you see whether it was right and what the count called for.</li><li>“Count: on” shows the RC and TC while you learn. Switch it off and keep the count in your head: that's the real skill.</li><li>Count task: 10 right bets in a row in Practice (All).</li></ul>"],
+      bets: ["Bets and the count", "<p>From now on you also <b>bet</b> in the Practice tab. For this, the <b>All</b> button must be selected at the top, among the filter buttons (that's the default).</p><p>Every round starts with a <b>puzzle</b>: I give you a running count and how many decks are still left in the shoe. From these you work out the true count and place the matching bet. Then you play the hand, and at the end of the round I evaluate both your bet and your play.</p><p>With the Hard, Pairs, Soft and Mistakes buttons there are no bets: there you only practise the hands.</p><h4>Running count vs true count</h4><ul><li><b>Running count (RC):</b> the Hi-Lo total of every card you've seen since the shuffle: 2–6 = +1, 7–9 = 0, 10–A = −1.</li><li><b>True count (TC):</b> the running count per deck still in the shoe. <b>TC = RC ÷ decks left</b>, rounded down. Estimate the decks left from the discard tray.</li><li>Why it matters: +6 with 6 decks left is only +1 per deck, a tiny surplus of high cards. +6 with 1 deck left is +6 per deck, a big one. <b>Bets always follow the true count.</b></li></ul><h4>How much to bet</h4><table><tr><th>True count</th><th>Bet</th><th>Your edge (approx.)</th></tr><tr><td>+1 or less</td><td><b>$10</b> (1×)</td><td>−0.5% – 0%</td></tr><tr><td>+2</td><td><b>$20</b> (2×)</td><td>+0.5%</td></tr><tr><td>+3</td><td><b>$30</b> (3×)</td><td>+1%</td></tr><tr><td>+4</td><td><b>$40</b> (4×)</td><td>+1.5%</td></tr><tr><td>+5</td><td><b>$50</b> (5×)</td><td>+2%</td></tr><tr><td>+6</td><td><b>$60</b> (6×)</td><td>+2.5%</td></tr><tr><td>+7 or more</td><td><b>$70</b> (7×)</td><td>+3%</td></tr></table><p>Off the top the house has about a 0.5% edge. Every +1 of true count moves roughly 0.5% to you, so from about TC +2 you're the favourite: that's when you raise the bet. At TC +1 or lower, or with a negative count, bet the minimum.</p><h4>Example</h4><p>RC +9 with about 3 decks left: 9 ÷ 3 = TC +3, so bet $30. RC +9 with 6 decks left: TC +1, so only $10.</p><h4>How I check it</h4><ul><li>After every bet you see whether it was right and what the count called for.</li><li>“Count: on” shows the RC and TC while you learn. Switch it off and keep the count in your head: that's the real skill.</li><li>Count task: 10 right bets in a row in Practice (All).</li></ul>"],
       tc: ["True count & bet", "<p>The running count alone is misleading: +6 with 6 decks left is a small surplus of high cards, +6 with 1 deck left is a large one. So you convert it to a <b>true count</b>, the surplus per deck.</p>" +
         "<h4>Formula</h4><p><b>True count = running count ÷ decks left</b>, rounded down (truncating toward 0 is also accepted). Estimate the decks left from the discard tray, to the nearest half deck.</p>" +
-        "<h4>Bet ramp (1–8 spread, 6 decks, H17)</h4>" + RAMP_T +
+        "<h4>Bet ramp (1–7 spread, 6 decks, H17)</h4>" + RAMP_T +
         "<p>Off the top the house has about 0.5%. Every +1 of true count moves roughly 0.5% to you, so from around TC +2 you're the favourite. That's when you bet more; otherwise bet the minimum.</p>"],
       dev: ["Deviations", "<p>At certain counts the best play differs from basic strategy. The <b>index</b> is the true count where the play changes: at the index or above, play the deviation; below it, play the other way.</p>" +
         "<h4>Why they exist</h4><ul><li>A high count means more 10s left: hitting stiff hands busts more often, the dealer busts more often, and doubles land on 20–21 more often.</li><li>A low count means fewer 10s: hitting is safer, standing on 12–13 gets worse.</li><li>Insurance is a side bet that only pays when enough 10s remain (TC +3).</li></ul>" +
@@ -4154,7 +4192,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 105;
+  var BUILD = 106;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
