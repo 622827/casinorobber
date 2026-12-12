@@ -361,6 +361,11 @@
   body.game .bar { margin-bottom: 8px; gap: 8px; flex: none; }
   body.game .seg button { padding: 2px 8px; font-size: 12px; }
   body.game .score { font-size: 12px; }
+  /* phones: Count, Progress (icon only) and the session line share one row, so the table gets that row's height and the cards stay big (owner: never smaller than ~60px wide) */
+  @media (max-width: 520px) {
+    body.game #v-play > .bar #progbtn { gap: 0; padding-left: 10px; padding-right: 10px; } body.game #v-play > .bar #progbtn .pbl { display: none; }
+    body.game #v-play > .bar #sess { flex: 1 1 0; min-width: 0; white-space: normal; text-align: right; }
+  }
   body.game .table { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; padding: 10px 8px 12px; }
   body.game .table .arc { position: absolute; left: 50%; top: 50%; width: 82%; max-width: 420px; margin: 0; transform: translate(-50%, -46%); opacity: .3; z-index: 0; }
   body.game .table > :not(.arc):not(.timer):not(.chud) { position: relative; z-index: 1; }
@@ -496,6 +501,7 @@
   #ibody > .meter { height: 4px; margin-bottom: 16px; border-radius: 2px; background: var(--u-line); } #ibody > .meter i { border-radius: 2px; background: var(--u-gold); }
   .pbet .chip[disabled] { cursor: default; opacity: .4; } .pbet .chip.right, .pbet .chip.wrong { opacity: 1; outline-offset: 3px; } .pbet .chip.right { outline: 4px solid var(--ok); animation: pop .45s cubic-bezier(.3, 1.6, .5, 1); } .pbet .chip.wrong { outline: 4px solid var(--bad); }
   .chips.pbet { margin-top: 12px; gap: 12px; flex: none; } .chips.pbet[hidden] { display: none; } .pbet .chip { width: 56px; height: 56px; font-size: 13px; }
+  @media (max-width: 400px) { .chips.pbet { gap: 8px; flex-wrap: nowrap; } .pbet .chip { width: min(56px, calc((100% - 32px) / 5)); height: auto; aspect-ratio: 1; } }   /* small phones: the five bet chips stay on one row, so the table keeps its height */
   .chud[hidden] { display: none; }
   /* totals hidden: add up the cards yourself; they reappear when the round is over */
   body.hidetot #player:not(.over) .tot { visibility: hidden; }
@@ -1187,7 +1193,7 @@
           </div>
           <button class="pill" id="totbtn" type="button" title="Show or hide hand totals">Totals: on</button>
           <button class="pill" id="cntbtn" type="button" title="Show or hide the running and true count">Count: on</button>
-          <button class="pill" id="progbtn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>Progress</button>
+          <button class="pill" id="progbtn" type="button" title="Progress"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg><span class="pbl">Progress</span></button>
           <button class="pill" id="pgchip" type="button" hidden><span id="pgname"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
           <div class="score" id="sess">Session <b>0/0</b> · Streak <b>0</b></div>
         </div>
@@ -4053,7 +4059,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 101;
+  var BUILD = 102;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
