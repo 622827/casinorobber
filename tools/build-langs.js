@@ -7,9 +7,9 @@
 const fs = require("fs"), path = require("path");
 const { JSDOM } = require("jsdom");
 const ROOT = path.join(__dirname, ".."), SITE = "https://casinorobber.eu";
-const LANGS = ["en", "hu", "de", "pl", "cs", "sk", "ro", "ru", "sr"];
+const LANGS = ["en", "hu", "de", "pl", "cs", "sk", "ro", "ru", "sr", "es", "pt", "zh", "zh-hant"];
 const url = (l) => SITE + (l === "en" ? "/" : "/" + l + "/");
-const hl = (l) => (l === "sr" ? "sr-Cyrl" : l);
+const hl = (l) => ({ sr: "sr-Cyrl", pt: "pt-BR", zh: "zh-Hans", "zh-hant": "zh-Hant" }[l] || l);
 const src = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
 function pack(l) {

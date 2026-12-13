@@ -34,9 +34,9 @@ A két projekt közös eredetű (a Steam-játék ennek a kódnak a 2026-12-12-i 
 Ingyenes blackjack-tréner: alapstratégia és Hi-Lo lapszámolás. Statikus oldal GitHub Pagesen, build nincs. A `main` ág az éles oldal (feltöltés után 1–2 perc). Közvetlenül a `main`-re megy minden (a tulajdonos kérte, PR nem kell).
 
 Felépítés:
-- `/index.html` – nyitóoldal (angol), és nyelvenként generált másolata: `/hu/ /de/ /pl/ /cs/ /sk/ /ro/ /ru/ /sr/`.
+- `/index.html` – nyitóoldal (angol), és nyelvenként generált másolata: `/hu/ /de/ /pl/ /cs/ /sk/ /ro/ /ru/ /sr/ /es/ /pt/ /zh/ /zh-hant/`.
 - `/app/index.html` – **a teljes app egyetlen fájlban** (kb. 4400 sor: HTML + CSS + JS). Öt fül: Gyakorlás, Táblázat, Számolás, Kaszinó, Statisztika.
-- `/i18n.js` + `/lang/<kód>.js` – fordítás 9 nyelvre (en az alap; hu, de, pl, cs, sk, ro, ru, sr).
+- `/i18n.js` + `/lang/<kód>.js` – fordítás 13 nyelvre (en az alap; hu, de, pl, cs, sk, ro, ru, sr, es, pt = brazil portugál, zh = egyszerűsített kínai, zh-hant = hagyományos kínai).
 - `/sw.js` – offline működés. `/version.json` – a futó appok ebből tudják, hogy frissíteni kell.
 - `/stats.js` – Umami statisztika. `/install.js` – „Telepítés” gomb és iPhone-útmutató.
 - `/flags/` – zászlók (flag-icons, MIT licenc). `/tools/build-langs.js` – a nyelvi nyitóoldalak generálója.
@@ -47,21 +47,21 @@ Felépítés:
 1. `app/index.html`: `var BUILD = N` eggyel nő.
 2. `version.json`: `{"v":N}` ugyanarra.
 3. `sw.js`: `cr-vN` ugyanarra.
-4. Ha nyelvi fájl vagy `i18n.js` változott: az `i18n.js?v=…` számot **minden** HTML/JS fájlban emeld (jelenleg `v=43`), majd építsd újra a nyelvi oldalakat:
+4. Ha nyelvi fájl vagy `i18n.js` változott: az `i18n.js?v=…` számot **minden** HTML/JS fájlban emeld (jelenleg `v=44`), majd építsd újra a nyelvi oldalakat:
    `npm i --no-save jsdom && node tools/build-langs.js` (ha a jsdom máshol van telepítve: `NODE_PATH=<mappa>/node_modules node tools/build-langs.js`). Ez a `sitemap.xml` dátumait is átírja: vagy commitold, vagy `git checkout sitemap.xml`.
 5. Szintaxis-ellenőrzés (teszt nincs, ez a minimum):
    `node -e 'const s=require("fs").readFileSync("app/index.html","utf8");const re=/<script>([\s\S]*?)<\/script>/g;let m;while(m=re.exec(s))new Function(m[1]);console.log("ok")'` és `node --check i18n.js lang/*.js` (fájlonként).
 6. Feltöltés: `git pull -q --rebase && git -c push.negotiate=true push -q origin main`.
 7. Pár perc múlva ellenőrizd, hogy a `https://casinorobber.eu/version.json` az új számot mutatja, és csak utána mondd, hogy él.
 
-**Jelenlegi állapot (2026-12-13):** BUILD **107**, `cr-v107`, i18n `v=43`. A v102–v107 2026-12-13-án ment ki. Nincs feltöltetlen munka.
+**Jelenlegi állapot (2026-12-13):** BUILD **108**, `cr-v108`, i18n `v=44`. A v102–v108 2026-12-13-án ment ki. Nincs feltöltetlen munka.
 
 A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellnév> <noreply@anthropic.com>` sor és az aktuális munkamenet `Claude-Session:` sora.
 
 ## 5. Kötelező szabályok (a tulajdonos kérései)
 
 - **Soha ne kerüljön a repóba** jelszó, token, bankszámlaszám, a tulajdonos email-címe. A repó nyilvános.
-- **Minden új felületi szöveg mind a 9 nyelven** legyen meg, ugyanabban a kiadásban.
+- **Minden új felületi szöveg mind a 13 nyelven** legyen meg, ugyanabban a kiadásban.
 - **Szöveg nem lóghat ki és nem takarhat el semmit**, egyik nyelven és egyik képernyőméreten sem.
 - **Lapméret (főszabály, 2026-12-12):** a Gyakorlásban a lapok telefonon nem lehetnek kisebbek kb. 59 px szélesnél (393×852-n most 81–87 px). Ha kell a hely, inkább gombokat tegyél át másik sorba.
 - **Tétek:** minden tét valódi zsetonokból áll össze ($5, $10, $20, $50, $100, a Kaszinóban $200 is). Soha ne legyen egyetlen „furcsa értékű” zseton.
@@ -75,6 +75,10 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 **Fordítás (i18n):**
 - Az app angolul van megírva; a `lang/<kód>.js` csomag mondatról mondatra fordít, és a kész oldalt élőben is átírja. Ami `.notr` osztályú elemben vagy `svg`-ben van, azt nem fordítja.
 - A magyar csomag egy szótár: új mondatot a `    "Slowest": "Leglassabb",` sor után szúrj be. A többi csomagban a `dx: {` elejére.
+- Az `es`, `pt`, `zh`, `zh-hant` csomagban (2026-12-13) minden szótári mondat a `dx`-ben van (a `d` lista üres); a `hand.fix` függvény rendezi át a kéznevet (pl. „16 duro”, „硬16”).
+- A `zh-hant` a `zh` csomagból készült OpenCC-vel (`pip install opencc-python-reimplemented`, `s2twp` átalakítás), utána kézi javításokkal (帳號, 「」 idézőjel, 主畫面, Dock, 電子郵件, 營運, 追蹤, 造訪, Android). Új kínai mondatnál ugyanígy: előbb `zh`, abból `zh-hant`.
+- Nyelvkód ↔ oldal nyelve (`HL` az `i18n.js`-ben és `hl` a `tools/build-langs.js`-ben): sr → sr-Cyrl, pt → pt-BR, zh → zh-Hans, zh-hant → zh-Hant. A böngésző nyelvéből a zh-TW/HK/MO a hagyományos, minden más kínai az egyszerűsített oldalt kapja.
+- Megosztási előnézeti kép nyelvenként: `shots/og-<kód>.jpg` (1200×630). Új nyelvnél ezt is el kell készíteni, különben a megosztott link kép nélkül jelenik meg.
 - Számokat tartalmazó mondatokhoz sablonok és reguláris kifejezések vannak az `i18n.js`-ben.
 - A súgólapok szövege `p.info[k]`, benne `{HL_T|RAMP_T|DEV_T}` helyőrzők; a téthúzás táblázata csomagonként a `p.tables.ramp`.
 - Nyelvválasztó: zászlós legördülő (`pickers()` az `i18n.js`-ben), a nyelv az URL `?lang=` paraméterébe is bekerül.
@@ -114,4 +118,4 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 
 ## 10. Verziótörténet röviden (mi mikor került be)
 
-v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét · v107 a tét számolása a „Miért:” dobozban, a tétlecke 3 rossz tét után újra megnyílik, link az összefoglalóban.
+v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét · v107 a tét számolása a „Miért:” dobozban, a tétlecke 3 rossz tét után újra megnyílik, link az összefoglalóban · v108 négy új nyelv: spanyol, brazil portugál, egyszerűsített és hagyományos kínai (app, nyitóoldalak, adatvédelem, telepítési útmutató, megosztási képek); a 7 régebbi nem magyar csomagból hiányzó 7 mondat pótolva.

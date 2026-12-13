@@ -5,28 +5,29 @@
    On the app page (window.CR_DOM = true) every text that appears on screen is translated as it appears. */
 (function () {
   "use strict";
-  var LANGS = [["en", "English"], ["hu", "Magyar"], ["de", "Deutsch"], ["pl", "Polski"], ["cs", "Čeština"], ["sk", "Slovenčina"], ["ro", "Română"], ["ru", "Русский"], ["sr", "Српски"]];
+  var LANGS = [["en", "English"], ["hu", "Magyar"], ["de", "Deutsch"], ["pl", "Polski"], ["cs", "Čeština"], ["sk", "Slovenčina"], ["ro", "Română"], ["ru", "Русский"], ["sr", "Српски"], ["es", "Español"], ["pt", "Português"], ["zh", "简体中文"], ["zh-hant", "繁體中文"]];
+  var HL = { sr: "sr-Cyrl", pt: "pt-BR", zh: "zh-Hans", "zh-hant": "zh-Hant" };   /* the language tag of the page (html lang) */
   var codes = LANGS.map(function (l) { return l[0]; });
   var lang = "";
-  var pm = location.pathname.match(/^\/([a-z]{2})\/(index\.html)?$/), PATHLANG = pm && codes.indexOf(pm[1]) > -1 ? pm[1] : "";   /* landing language folders: /hu/, /de/, … */
-  try { var q = location.search.match(/[?&]lang=([a-z]{2})/); if (q && codes.indexOf(q[1]) > -1) localStorage.setItem("cr_lang", q[1]); if (PATHLANG) localStorage.setItem("cr_lang", PATHLANG); lang = localStorage.getItem("cr_lang") || ""; } catch (e) {}
+  var pm = location.pathname.match(/^\/([a-z]{2}(?:-[a-z]+)?)\/(index\.html)?$/), PATHLANG = pm && codes.indexOf(pm[1]) > -1 ? pm[1] : "";   /* landing language folders: /hu/, /de/, … */
+  try { var q = location.search.match(/[?&]lang=([a-z]{2}(?:-[a-z]+)?)/); if (q && codes.indexOf(q[1]) > -1) localStorage.setItem("cr_lang", q[1]); if (PATHLANG) localStorage.setItem("cr_lang", PATHLANG); lang = localStorage.getItem("cr_lang") || ""; } catch (e) {}
   if (PATHLANG) lang = PATHLANG;
   if (codes.indexOf(lang) < 0) {
-    var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
+    var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map(function (x) { x = String(x).toLowerCase(); return /^zh\b/.test(x) ? (/hant|tw|hk|mo/.test(x) ? "zh-hant" : "zh") : x.slice(0, 2); });   /* Chinese: traditional for Taiwan, Hong Kong, Macau */
     lang = "en"; for (var i = 0; i < nav.length; i++) { var c = nav[i] === "sh" || nav[i] === "bs" ? "sr" : nav[i]; if (codes.indexOf(c) > -1) { lang = c; break; } }
   }
   /* the root landing page sends visitors to their own language's page (search engines crawl in English and stay on /) */
   if ((location.pathname === "/" || location.pathname === "/index.html") && lang !== "en" && !/[?&]lang=/.test(location.search)) { location.replace("/" + lang + "/" + location.hash); return; }
   window.CR_LANG = lang; window.CR_LANGS = LANGS;
-  document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : lang;
+  document.documentElement.lang = HL[lang] || lang;
   window.crSetLang = function (l) { try { if (window.crTrack) window.crTrack("lang_change", { to: l, from: lang || "en" }); } catch (e) {} try { localStorage.setItem("cr_lang", l); } catch (e) {}
     if (location.pathname === "/" || location.pathname === "/index.html" || PATHLANG) location.href = l === "en" ? "/?lang=en" : "/" + l + "/";   /* landing: go to that language's own page */
     else if (/[?&]lang=/.test(location.search)) { try { var u = new URL(location.href); u.searchParams.set("lang", l); location.href = u.toString(); } catch (e) { location.reload(); } }   /* a ?lang= in the address would win over the new choice */
     else location.reload(); };
-  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=43"><\/script>');
+  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=44"><\/script>');
 
   /* language picker: every <select data-langsel> becomes a dropdown with flags (owner); the select stays, hidden, as the source of the list */
-  var FLAG = { en: "en.svg", hu: "hu.svg", de: "de.svg", pl: "pl.svg", cs: "cs.svg", sk: "sk.svg", ro: "ro.svg", ru: "ru.svg", sr: "sr.png" };   /* flags: flag-icons, MIT */
+  var FLAG = { en: "en.svg", hu: "hu.svg", de: "de.svg", pl: "pl.svg", cs: "cs.svg", sk: "sk.svg", ro: "ro.svg", ru: "ru.svg", sr: "sr.png", es: "es.png", pt: "br.svg", zh: "cn.svg", "zh-hant": "tw.svg" };   /* flags: flag-icons, MIT */
   function flagImg(c) { var i = document.createElement("img"); i.src = "/flags/" + FLAG[c] + "?v=1"; i.alt = ""; i.width = 20; i.height = 15; i.className = "crflg"; i.decoding = "async"; return i; }
   function pickerCss() {
     if (document.getElementById("crflcss")) return;
@@ -55,7 +56,7 @@
       btn.appendChild(flagImg(cur[0])); btn.appendChild(nm); w.appendChild(btn);
       var ul = document.createElement("ul"); ul.className = "crfll"; ul.setAttribute("role", "listbox"); ul.hidden = true;
       LANGS.forEach(function (l) {
-        var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "option"); b.setAttribute("lang", l[0]);
+        var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "option"); b.setAttribute("lang", HL[l[0]] || l[0]);
         if (l[0] === lang) { b.setAttribute("aria-current", "true"); b.setAttribute("aria-selected", "true"); }
         b.appendChild(flagImg(l[0])); var t = document.createElement("span"); t.textContent = l[1]; b.appendChild(t);
         b.onclick = function (ev) { ev.stopPropagation(); close(); if (l[0] !== lang) window.crSetLang(l[0]); };
@@ -176,9 +177,10 @@
   function verb(x) { var p = P(), k = String(x).toLowerCase(); return (p && p.verb && p.verb[k]) || x; }
   function hand(l) {
     var p = P(), h = p && p.hand; if (!h) return l;
-    return l.replace(/ \((\d+) cards\)$/, function (m, n) { return " (" + plural(+n, "cards", n) + ")"; }).replace(/ · 1 card$/, " · " + h.oneCard)
+    l = l.replace(/ \((\d+) cards\)$/, function (m, n) { return " (" + plural(+n, "cards", n) + ")"; }).replace(/ · 1 card$/, " · " + h.oneCard)
       .replace(/^Pair of Aces/, h.pairAces).replace(/^21 · split, not BJ/, h.splitNotBJ)
       .replace(/^Hard /, h.hard + " ").replace(/^Soft /, h.soft + " ").replace(/^Pair · /, h.pair + " · ").replace(/^Pair /, h.pair + " ").replace(/^Bust · /, h.bust + " · ");
+    return h.fix ? h.fix(l) : l;   /* a pack can reorder the label (Spanish "16 duro", Chinese "硬16") */
   }
   function plural(n, noun, raw) { var p = P(); return p && p.pl ? p.pl(n, noun, raw != null ? String(raw) : String(n)) : (raw != null ? raw : n) + " " + noun; }
   function tpl(id, g) {
