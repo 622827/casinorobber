@@ -219,6 +219,7 @@
   .fb .why { color: var(--u-mut); display: block; margin-top: 4px; }
   .reason { display: block; margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--u-raised); border: 1px solid var(--u-line); color: var(--u-ink); font-size: 1em; line-height: inherit; }
   .reason b { color: var(--u-gold); font-weight: 500; }
+  .reason .calc { font-weight: 600 !important; } .reason .calc + span { display: block; margin-top: 4px; }   /* the round's own calculation first, the general ramp on its own line below */
   .fb.idle { color: var(--u-dim); display: grid; place-items: center; text-align: center; }
   .next { margin-top: 12px; width: 100%; height: 48px; border: 0; border-radius: 10px; cursor: pointer; font-weight: 500; font-size: 15px; color: var(--u-gold-ink); background: var(--u-gold); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); transition: background-color .15s var(--u-ease); }
   .next:hover { background: var(--u-gold-hi); }
@@ -460,6 +461,7 @@
   .locknote[hidden], #pgchip[hidden], .ctask[hidden] { display: none; }
   .betlink { border: 0; background: none; padding: 0; color: var(--u-gold); font: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
   .rsum { display: grid; gap: 4px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--u-line); text-align: left; font-size: .92em; animation: celeItem .4s cubic-bezier(.2, 1.3, .4, 1) both; }
+  .rsumh { flex-wrap: wrap; } .rsumh .betlink { margin-left: auto; text-align: right; }
   .rsum i { font-style: normal; } .rsumh { display: flex; align-items: center; gap: 8px; } .rsumh b { font-weight: 500; } .rsumh .masc { width: 34px; height: 40px; margin: -4px 0 -2px; } .rsum .ok { color: var(--ok); } .rsum .no { color: var(--bad); } .rsum .why { margin-top: 0; } .rsum.luck { border-bottom: 0; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--u-line); }
   .ctask { margin: 0 0 8px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--u-line2); background: var(--u-raised); color: var(--u-mut); font: 400 13px/18px Inter, sans-serif; font-variant-numeric: tabular-nums; animation: viewin .3s ease-out; }
   .ctask > b { display: block; margin-bottom: 4px; font-weight: 500; color: var(--u-ink); }
@@ -2099,7 +2101,7 @@
     dl.onclick = function () {
       if (box.dataset.done || !PS.pend) return; box.dataset.done = "1"; var stake = PS.pend; PS.stake = stake;
       var tc = pTC(), want = pBetFor(tc), right = stake === want; cRec("bet", right);
-      if (PS.scn) { var q = CTK(); q.pb = right ? (q.pb || 0) + 1 : 0; q.pbBest = Math.max(q.pbBest || 0, q.pb); save(); ctCheck(); lockNote(); window.crTrack && crTrack("bet_puzzle", { ok: right ? "yes" : "no" }); }
+      if (PS.scn) { var q = CTK(); q.pb = right ? (q.pb || 0) + 1 : 0; q.pbBest = Math.max(q.pbBest || 0, q.pb); q.pbMiss = right ? 0 : (q.pbMiss || 0) + 1; save(); ctCheck(); lockNote(); window.crTrack && crTrack("bet_puzzle", { ok: right ? "yes" : "no" }); }
       PS.betFb = { ok: right, head: right ? "Bet $" + stake + ": right for TC " + signed(tc) + "." : "TC " + signed(tc) + ": the count says bet $" + want + ", you bet $" + stake + ".",
         why: "Bet ramp: TC +1 or less → 1× ($10, minimum) · +2 → 2× ($20) · +3 → 3× ($30) · +4 → 4× ($40) · +5 → 5× ($50) · +6 → 6× ($60) · +7 or more → 7× ($70). The house has about a 0.5% edge at TC 0, and every +1 of true count moves roughly 0.5% to you, so bet big only when the shoe is rich in 10s and aces.",
         calc: PS.scn ? signed(PS.scn.rc) + " ÷ " + PS.scn.left + " decks left = TC " + signed(tc) + " → bet $" + want + " (" + (want / 10) + "× the $10 minimum)." : "" };
@@ -2118,7 +2120,8 @@
     fb.textContent = PS.scn ? "New puzzle: running count " + signed(PS.scn.rc) + ", " + PS.scn.left + " decks left. Your bet?" : "Place your bet for the next round.";
     if (PS.scn) { var hl = el("button", "betlink", "How much should I bet?"); hl.type = "button"; hl.onclick = function () { showInfo("bets"); }; fb.appendChild(document.createTextNode(" ")); fb.appendChild(hl); }
     PS.betting = true;
-    if (PS.scn && !S.betSeen) { S.betSeen = 1; save(); setTimeout(function () { if ($("isheet").hidden) showInfo("bets"); }, 400); }
+    /* the bet lesson opens by itself on the first puzzle, and again after 3 wrong bets in a row (then the miss streak starts over) */
+    if (PS.scn && (!S.betSeen || (CTK().pbMiss || 0) >= 3)) { var again = !!S.betSeen; S.betSeen = 1; CTK().pbMiss = 0; save(); if (again) window.crTrack && crTrack("bet_lesson_again"); setTimeout(function () { if ($("isheet").hidden) showInfo("bets"); }, 400); }
   }
   function deal() {
     var ph = phase(); lockNote();
@@ -2363,7 +2366,9 @@
     if (!cur.hadFb && cur.betFb) {   /* show how the bet was judged until the first decision */
       var bf = $("fb"); bf.className = "fb"; bf.textContent = ""; bf.style.fontSize = "";
       bf.appendChild(el("b", cur.betFb.ok ? "ok" : "no", cur.betFb.head));
-      var rz0 = el("span", "reason"); rz0.appendChild(el("b", "", "Why: ")); rz0.appendChild(document.createTextNode(cur.betFb.why)); bf.appendChild(rz0); fitFb();
+      var rz0 = el("span", "reason"); rz0.appendChild(el("b", "", "Why: "));
+      if (cur.betFb.calc) rz0.appendChild(el("span", "calc", cur.betFb.calc));   /* this round's own sum first (RC ÷ decks left = TC → bet), then the general ramp */
+      rz0.appendChild(el("span", "", cur.betFb.why)); bf.appendChild(rz0); fitFb();
       cur.hadFb = true;
     }
     if (!cur.hadFb) { var fb = $("fb"); fb.className = "fb idle"; fb.textContent = mode === "timed" ? "Quick! " + secs + " seconds." : (cur.hands.length > 1 ? "Hand " + (cur.idx + 1) + " of " + cur.hands.length + ": your move." : "Pick the basic-strategy move."); }
@@ -2495,7 +2500,10 @@
       sm.appendChild(el("span", "", cur.betFb.calc));
       sm.appendChild(el("span", cur.allRight ? "ok" : "no", cur.allRight ? "✓ Play: every decision right." : "✗ Play: there was a mistake, see the hint above."));
       if (cur.scn.dev != null) { var dv0 = DEV[cur.scn.dev]; sm.appendChild(el("span", "why", dv0.n + ": " + DNAME[dv0.a].toLowerCase() + " at TC " + signed(dv0.i) + " or higher, otherwise " + DNAME[dv0.b].toLowerCase() + ".")); }
-      if (!cur.betFb.ok) sm.appendChild(el("span", "why", cur.scn.tc >= 2 ? "From TC +2 you have the edge, so the bet goes up with the true count." : "At TC +1 or lower the house still has the edge, so bet the minimum."));
+      if (!cur.betFb.ok) {
+        sm.appendChild(el("span", "why", cur.scn.tc >= 2 ? "From TC +2 you have the edge, so the bet goes up with the true count." : "At TC +1 or lower the house still has the edge, so bet the minimum."));
+        var bl2 = el("button", "betlink", "How much should I bet?"); bl2.type = "button"; bl2.onclick = function () { showInfo("bets"); }; hd.appendChild(bl2);   /* a wrong bet always offers the lesson again: in the header row, so it shows without scrolling */
+      }
       fb.insertBefore(sm, fb.firstChild); fitFb();
     }
     /* lost (or pushed) although every decision was right: a word on why that happens, picked by the hand's situation (owner) */
@@ -4192,7 +4200,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 106;
+  var BUILD = 107;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */

@@ -54,7 +54,7 @@ Felépítés:
 6. Feltöltés: `git pull -q --rebase && git -c push.negotiate=true push -q origin main`.
 7. Pár perc múlva ellenőrizd, hogy a `https://casinorobber.eu/version.json` az új számot mutatja, és csak utána mondd, hogy él.
 
-**Jelenlegi állapot (2026-12-13):** BUILD **106**, `cr-v106`, i18n `v=43`. A v102–v106 2026-12-13-án ment ki. Nincs feltöltetlen munka.
+**Jelenlegi állapot (2026-12-13):** BUILD **107**, `cr-v107`, i18n `v=43`. A v102–v107 2026-12-13-án ment ki. Nincs feltöltetlen munka.
 
 A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellnév> <noreply@anthropic.com>` sor és az aktuális munkamenet `Claude-Session:` sora.
 
@@ -80,6 +80,8 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 - Nyelvválasztó: zászlós legördülő (`pickers()` az `i18n.js`-ben), a nyelv az URL `?lang=` paraméterébe is bekerül.
 
 **Gyakorlás:** `sizeCards()` → `fitCw()` számolja a lapméretet (üres játékossort figyelmen kívül hagy, mérés előtt lezárja az animációkat). A tétválasztó: `pBetFor(tc)`, `PSTAKES`, `chipStack()`; a tét összerakása után „Deal”. Split animáció: `cardRects` + `flipFrom`.
+
+**Tétmagyarázat a Gyakorlásban (`askBet()`):** a tét megítélése a `PS.betFb`-ben van (`head`, `calc` = a kör saját számolása, `why` = az általános téthúzás). A „Miért:” dobozban elöl a `calc`, alatta a `why`. A „Tétek és a count” lecke (`showInfo("bets")`) magától megnyílik az első feladványnál, és újra **3 egymás utáni rossz tét** után (`S.ctask.pbMiss`, megnyitáskor nullázódik). Rossz tétnél a kör végi összefoglaló fejlécében ott a „Mekkora tétet rakjak?” link.
 
 **Számolás fül:** `betFor(tc)` = 1–7 egység; a párgyakorlásnál a 10-es értékű lapok egy csoport.
 
@@ -112,4 +114,4 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 
 ## 10. Verziótörténet röviden (mi mikor került be)
 
-v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét.
+v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét · v107 a tét számolása a „Miért:” dobozban, a tétlecke 3 rossz tét után újra megnyílik, link az összefoglalóban.
