@@ -1,0 +1,115 @@
+# Casino Robber – WEBOLDAL ÉS BÖNGÉSZŐS APP (casinorobber.eu) – átadó és munkarend
+
+Ez a fájl a teljes átadó annak a chatnek, amelyik a **weboldalért és a böngészős appért** felel. 2026-12-13-án készült, amikor a munka két külön chatre vált szét. Mindent tartalmaz, ami a kódból nem olvasható ki. Ha valami itt és a kódban eltér, a kód az igaz: javítsd ezt a fájlt.
+
+## 1. Ki a tulajdonos, és hogyan dolgozz vele
+
+- A tulajdonos **Csikós Máté**. Nem programozó: mindent hétköznapi nyelven magyarázz, szakszó nélkül, vagy magyarázd meg a szakszót.
+- **Magyarul, röviden, bevezető és ismétlés nélkül** válaszolj. Ha kell, rákérdez.
+- Fájlt, dokumentumot csak akkor készíts, ha kifejezetten kéri.
+- Ha egy feladat nagy vagy többféleképp érthető, **előbb kérdezz röviden**, utána dolgozz. Ha sok tokent visz, szólj előre.
+- Ha nem értesz egyet, vagy van jobb megoldás, **mondd meg nyíltan**.
+- „Nem tudom” helyett menj addig, amíg eredményt tudsz mutatni. Amit meg tudsz csinálni helyette, azt csináld meg te (Apps Script szerkesztés, futtatás, telepítés is), ne vele másoltass kódot.
+- Stripe-ban és PayPalon semmit ne hozz létre vagy küldj el kifejezett megerősítés nélkül.
+- Facebook-poszt, üzenetküldés, OAuth-engedély megadása: mindegyikhez külön, kifejezett igen kell.
+- Gyakran telefonról ír, képernyőképpel. A képen látott hibát reprodukáld ugyanazon a méreten (az ő iPhone-ja 393×852).
+
+## 2. Hatáskör – miért felel ez a chat, és miért NEM
+
+**Ez a chat felel:**
+- a `622827/casinorobber` repóért: a casinorobber.eu oldal és a böngészős app (`/app/`), ami telefonra is telepíthető (PWA);
+- a `622827/casinorobber-hu` repóért: a casinorobber.hu domain, ami átirányít a casinorobber.eu/hu/ oldalra;
+- a visszajelzés-emailért (Apps Script), a látogatottsági statisztikáért (Umami) és a Facebook-posztok előkészítéséért.
+
+**Ez a chat NEM nyúl hozzá:**
+- a `622827/casinorobber-steam` repóhoz. Az a **Steam-játék**, külön chat felel érte. Ne olvasd, ne írd, ne másolj belőle. Ha a tulajdonos a Steam-játékról kérdez, mondd meg, hogy az a másik chat dolga.
+- a `622827/csikoscsapat` repóhoz (a csapat belső oldala, más projekt), hacsak a tulajdonos kifejezetten nem kéri.
+- **A kampány (városok, kaszinók meghódítása, sztori, oktató, bolt) csak a Steam-játéké.** A weboldalra nem kerül. Ha a tulajdonos mégis ilyet kér ide, kérdezz vissza, mert ez tudatos döntés volt (2026-12-13).
+- Későbbi App Store / Google Play mobil app: **nincs ennek a chatnek a hatáskörében**, amíg a tulajdonos külön nem dönt róla.
+
+A két projekt közös eredetű (a Steam-játék ennek a kódnak a 2026-12-12-i állapotából ágazott le), de **azóta külön élnek**. Itt javított hiba nem kerül át automatikusan a játékba, és fordítva. Ha egy javítás a másiknak is kellhet, szólj a tulajdonosnak, hogy vigye át a másik chatbe.
+
+## 3. Mi ez a termék
+
+Ingyenes blackjack-tréner: alapstratégia és Hi-Lo lapszámolás. Statikus oldal GitHub Pagesen, build nincs. A `main` ág az éles oldal (feltöltés után 1–2 perc). Közvetlenül a `main`-re megy minden (a tulajdonos kérte, PR nem kell).
+
+Felépítés:
+- `/index.html` – nyitóoldal (angol), és nyelvenként generált másolata: `/hu/ /de/ /pl/ /cs/ /sk/ /ro/ /ru/ /sr/`.
+- `/app/index.html` – **a teljes app egyetlen fájlban** (kb. 4400 sor: HTML + CSS + JS). Öt fül: Gyakorlás, Táblázat, Számolás, Kaszinó, Statisztika.
+- `/i18n.js` + `/lang/<kód>.js` – fordítás 9 nyelvre (en az alap; hu, de, pl, cs, sk, ro, ru, sr).
+- `/sw.js` – offline működés. `/version.json` – a futó appok ebből tudják, hogy frissíteni kell.
+- `/stats.js` – Umami statisztika. `/install.js` – „Telepítés” gomb és iPhone-útmutató.
+- `/flags/` – zászlók (flag-icons, MIT licenc). `/tools/build-langs.js` – a nyelvi nyitóoldalak generálója.
+- `firebase-config.json`, `firestore.rules` – Firebase projekt `casinorobber` (Google-belépés, Firestore EU). A szabályfájl a közzétett szabályok másolata.
+
+## 4. Kiadási szertartás – MINDEN módosításnál
+
+1. `app/index.html`: `var BUILD = N` eggyel nő.
+2. `version.json`: `{"v":N}` ugyanarra.
+3. `sw.js`: `cr-vN` ugyanarra.
+4. Ha nyelvi fájl vagy `i18n.js` változott: az `i18n.js?v=…` számot **minden** HTML/JS fájlban emeld (jelenleg `v=43`), majd építsd újra a nyelvi oldalakat:
+   `npm i --no-save jsdom && node tools/build-langs.js` (ha a jsdom máshol van telepítve: `NODE_PATH=<mappa>/node_modules node tools/build-langs.js`). Ez a `sitemap.xml` dátumait is átírja: vagy commitold, vagy `git checkout sitemap.xml`.
+5. Szintaxis-ellenőrzés (teszt nincs, ez a minimum):
+   `node -e 'const s=require("fs").readFileSync("app/index.html","utf8");const re=/<script>([\s\S]*?)<\/script>/g;let m;while(m=re.exec(s))new Function(m[1]);console.log("ok")'` és `node --check i18n.js lang/*.js` (fájlonként).
+6. Feltöltés: `git pull -q --rebase && git -c push.negotiate=true push -q origin main`.
+7. Pár perc múlva ellenőrizd, hogy a `https://casinorobber.eu/version.json` az új számot mutatja, és csak utána mondd, hogy él.
+
+**Jelenlegi állapot (2026-12-13):** BUILD **106**, `cr-v106`, i18n `v=43`. A v102–v106 2026-12-13-án ment ki. Nincs feltöltetlen munka.
+
+A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellnév> <noreply@anthropic.com>` sor és az aktuális munkamenet `Claude-Session:` sora.
+
+## 5. Kötelező szabályok (a tulajdonos kérései)
+
+- **Soha ne kerüljön a repóba** jelszó, token, bankszámlaszám, a tulajdonos email-címe. A repó nyilvános.
+- **Minden új felületi szöveg mind a 9 nyelven** legyen meg, ugyanabban a kiadásban.
+- **Szöveg nem lóghat ki és nem takarhat el semmit**, egyik nyelven és egyik képernyőméreten sem.
+- **Lapméret (főszabály, 2026-12-12):** a Gyakorlásban a lapok telefonon nem lehetnek kisebbek kb. 59 px szélesnél (393×852-n most 81–87 px). Ha kell a hely, inkább gombokat tegyél át másik sorba.
+- **Tétek:** minden tét valódi zsetonokból áll össze ($5, $10, $20, $50, $100, a Kaszinóban $200 is). Soha ne legyen egyetlen „furcsa értékű” zseton.
+- **Téthúzás (ramp):** $10 az egység. TC +1-ig $10, fölötte minden +1 TC újabb $10, TC +7-től $70 (1:7 szórás). A Számolás fülön ugyanez egységekben (1–7).
+- **Számolás-feladat:** 3 helyes válasz zsinórban kell; a „Leglassabb” sebességen adott válasz nem számít a feladatba és a ranglistába.
+- **Időzített élesítés:** ha a tulajdonos azt mondja, csak adott időpontban menjen ki valami, addig csak helyben commitolj.
+- Kétszer ne csinálj meg fizetős munkát: ha egy eredmény hiányzik, előbb keresd meg.
+
+## 6. Hogyan működik a kód (amit nehéz kiolvasni)
+
+**Fordítás (i18n):**
+- Az app angolul van megírva; a `lang/<kód>.js` csomag mondatról mondatra fordít, és a kész oldalt élőben is átírja. Ami `.notr` osztályú elemben vagy `svg`-ben van, azt nem fordítja.
+- A magyar csomag egy szótár: új mondatot a `    "Slowest": "Leglassabb",` sor után szúrj be. A többi csomagban a `dx: {` elejére.
+- Számokat tartalmazó mondatokhoz sablonok és reguláris kifejezések vannak az `i18n.js`-ben.
+- A súgólapok szövege `p.info[k]`, benne `{HL_T|RAMP_T|DEV_T}` helyőrzők; a téthúzás táblázata csomagonként a `p.tables.ramp`.
+- Nyelvválasztó: zászlós legördülő (`pickers()` az `i18n.js`-ben), a nyelv az URL `?lang=` paraméterébe is bekerül.
+
+**Gyakorlás:** `sizeCards()` → `fitCw()` számolja a lapméretet (üres játékossort figyelmen kívül hagy, mérés előtt lezárja az animációkat). A tétválasztó: `pBetFor(tc)`, `PSTAKES`, `chipStack()`; a tét összerakása után „Deal”. Split animáció: `cardRects` + `flipFrom`.
+
+**Számolás fül:** `betFor(tc)` = 1–7 egység; a párgyakorlásnál a 10-es értékű lapok egy csoport.
+
+**Kaszinó:** minden állapot a `Z` objektumban. `zSize()` számolja az asztal geometriáját (`Z.g`), `zPrint()` rajzolja a filc feliratait, a cipőt és a dobótálcát. A pit boss: `czHeat()` (a tétszórás és a nyeremény alapján 0–4 fokozat), `zBoss()` rajzolja, mindig az osztó mögött jár, soha nem a filcen. Biztosítás: `zInsPlace/zInsTake/zInsPay`. A tét zsetononként adódik össze (`czSetBet`), törölni a „Clear” gombbal lehet. Asztalok: `.ztbl[data-t=N]`, 0-tól számozva. A Kaszinó mindenkinek nyitva van, aki a Gyakorlás mind a 280 kezét egyszer lejátszotta (`CASINO_OPEN`), a tulajdonosnak mindig.
+
+**Statisztika:** kaszinónapló (`S.clog`, bejegyzés: `{d,c,i,o,h,m,t,fx}`), látogatásonként pénznem, az összesítés a látogatás napi árfolyamán (api.frankfurter.dev, EKB-adat), szerkeszthető bejegyzések, saját naptár.
+
+**Mentés:** `localStorage` (`bj_stats_<felhasználó>`), belépve Firestore is. Vendég: `bj_stats_guest`.
+
+## 7. Tesztelés (nincs tesztkészlet)
+
+- Helyi szerver a repó gyökeréből: `python3 -m http.server 8790`.
+- Playwrighttal: a `gstatic|googleapis|umami` kéréseket szakítsd meg. Töltsd fel előre: `localStorage.bj_stats_guest = {"v":1,"skip":1,"unl":2,"cats":{"hard":[0,0],"soft":[0,0],"pair":[0,0],"surr":[0,0]},"cells":{}}` és `cr_tour=1` (hiányos adat hibát dob, ez tesztműtermék). A `.sheet` elemeket rejtsd el. Fület JS-ből válts: `document.querySelector('#tabs [data-v=casino]').click()`.
+- Mindig nézd meg képernyőképen: **393×852** (a tulajdonos telefonja), 375×667, 844×390 (fekvő) és 1440×900.
+- Hosszú Playwright-futás 2 perc után megszakadhat: rövid ciklusokat írj.
+
+## 8. Külső szolgáltatások
+
+- **Visszajelzés-email:** az app a visszajelzést Firestore-ba írja, és elküldi egy Apps Script webalkalmazásnak (`FBK_MAIL` konstans az `app/index.html`-ben), ami emailt küld a tulajdonosnak (óránként legfeljebb 30). A szkript a tulajdonos Google-fiókjában van (script.google.com); a projektazonosítót az átadáskor az indító üzenetben kaptad meg, ide nem írjuk be, mert a repó nyilvános. Módosítás után új verziót kell telepíteni; ezt te csináld.
+- **Umami** (cloud.umami.is, webhely: casinorobber.eu): látogatottság. Utolsó ismert adat (2026-12-09): 19 látogató / 24 óra, átlag 8 perc, főleg Facebookról.
+- **Árfolyam:** api.frankfurter.dev.
+- **Firebase** `casinorobber` projekt: Google-belépés, Firestore (EU).
+
+## 9. Nyitott ügyek
+
+1. **casinorobber.hu – HTTPS kikényszerítése nincs bekapcsolva.** A DNS rendben van (A: 185.199.108–111.153, www CNAME: 622827.github.io). Teendő: a `casinorobber-hu` repó GitHub-beállításaiban Pages → „Enforce HTTPS”. Böngésző kell hozzá (a tulajdonos gépén), vagy ő kapcsolja be.
+2. **Kaszinó tétkezelés:** a tét kör után megmarad, új zseton hozzáadódik, csökkenteni csak törléssel lehet. A tulajdonosnak jeleztem; ha zavarja, minden kör induljon nulláról.
+3. **Facebook-posztok:** egy promókép elkészült és átadtam (1080×1350). További posztfelületek keresését kérte; posztolni csak kifejezett engedéllyel lehet.
+4. A `kampany` ág csak a régi munkamenet gépén létezett, a GitHubra nem került fel. Lezárt: a kampány a Steam-játékban él tovább.
+
+## 10. Verziótörténet röviden (mi mikor került be)
+
+v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét.
