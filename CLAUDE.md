@@ -54,7 +54,7 @@ Felépítés:
 6. Feltöltés: `git pull -q --rebase && git -c push.negotiate=true push -q origin main`.
 7. Pár perc múlva ellenőrizd, hogy a `https://casinorobber.eu/version.json` az új számot mutatja, és csak utána mondd, hogy él.
 
-**Jelenlegi állapot (2026-12-13):** BUILD **109**, `cr-v109`, i18n `v=44`. Utolsó kiadás: v109, 2026-12-15. Nincs feltöltetlen munka.
+**Jelenlegi állapot (2026-12-13):** BUILD **110**, `cr-v110`, i18n `v=44`. Utolsó kiadás: v110, 2026-12-15. Nincs feltöltetlen munka.
 
 A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellnév> <noreply@anthropic.com>` sor és az aktuális munkamenet `Claude-Session:` sora.
 
@@ -67,6 +67,7 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 - **Tétek:** minden tét valódi zsetonokból áll össze. A Gyakorlás tétválasztójában csak $10, $20, $50 van ($5 nincs, mert $10 a minimum tét; $100 nincs, mert a legnagyobb helyes tét $70; 2026-12-15), a Kaszinóban $200 is; $5-ös zseton csak kifizetésnél jelenik meg (pl. blackjack $10-re $15). Soha ne legyen egyetlen „furcsa értékű” zseton.
 - **Téthúzás (ramp):** $10 az egység. TC +1-ig $10, fölötte minden +1 TC újabb $10, TC +7-től $70 (1:7 szórás). A Számolás fülön ugyanez egységekben (1–7).
 - **Számolás-feladat:** 3 helyes válasz zsinórban kell; a „Leglassabb” sebességen adott válasz nem számít a feladatba és a ranglistába.
+- **Az appban (`/app/`) nem lehet nagyítani** (2026-12-15): viewport `maximum-scale=1, user-scalable=no`, `touch-action: pan-x pan-y` a `html`-en, és a fájl elején lévő szkript megfogja a csípést és a dupla koppintást. A nyitóoldalon marad a nagyítás.
 - **Időzített élesítés:** ha a tulajdonos azt mondja, csak adott időpontban menjen ki valami, addig csak helyben commitolj.
 - Kétszer ne csinálj meg fizetős munkát: ha egy eredmény hiányzik, előbb keresd meg.
 
@@ -118,4 +119,4 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 
 ## 10. Verziótörténet röviden (mi mikor került be)
 
-v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét · v107 a tét számolása a „Miért:” dobozban, a tétlecke 3 rossz tét után újra megnyílik, link az összefoglalóban · v108 négy új nyelv: spanyol, brazil portugál, egyszerűsített és hagyományos kínai (app, nyitóoldalak, adatvédelem, telepítési útmutató, megosztási képek); a 7 régebbi nem magyar csomagból hiányzó 7 mondat pótolva · v109 a Gyakorlás tétválasztójából kikerült a $5-ös és a $100-as zseton.
+v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét · v107 a tét számolása a „Miért:” dobozban, a tétlecke 3 rossz tét után újra megnyílik, link az összefoglalóban · v108 négy új nyelv: spanyol, brazil portugál, egyszerűsített és hagyományos kínai (app, nyitóoldalak, adatvédelem, telepítési útmutató, megosztási képek); a 7 régebbi nem magyar csomagból hiányzó 7 mondat pótolva · v109 a Gyakorlás tétválasztójából kikerült a $5-ös és a $100-as zseton · v110 az appban nem lehet nagyítani.
