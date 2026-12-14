@@ -2020,7 +2020,7 @@
     pShoe(); msg("Shuffle! New shoe."); return pTake(test);
   }
   function pBetFor(tc) { return 10 * Math.max(1, Math.min(7, tc)); }   /* 1–7 spread on a $10 unit: TC ≤ +1 → $10, each +1 TC adds $10, TC +7 or more → $70 */
-  var PSTAKES = [[5, "#a3262c"], [10, "#1d4f91"], [20, "#1d6b43"], [50, "#c0661c"], [100, "#1a1718"]];   /* the table's chips: every bet is built from these (owner) */
+  var PSTAKES = [[10, "#1d4f91"], [20, "#1d6b43"], [50, "#c0661c"]];   /* the table's chips: every bet is built from these (owner); no $5 (the minimum bet is $10) and no $100 (the top of the ramp is $70 = 50 + 20) */
   /* a stake on the table is always a stack of real chips ($5 … $200), never one odd-valued chip */
   function chipStack(amt, cls) { var w = el("span", "hstk"); w.dataset.v = amt; zBreak(amt).forEach(function (v) { var c = el("span", "hchip" + (cls ? " " + cls : "")); chipFace(c, v); w.appendChild(c); }); w.dataset.c = Math.min(6, w.children.length); return w; }
   /* step 2 bet puzzle: a fresh running count + decks left for every round, so the bets are varied; the cards don't change it */
@@ -4200,7 +4200,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 108;
+  var BUILD = 109;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
