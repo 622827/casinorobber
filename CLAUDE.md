@@ -113,7 +113,7 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 
 ## 9. Nyitott ügyek
 
-1. **casinorobber.hu – HTTPS kikényszerítése nincs bekapcsolva.** A DNS rendben van (A: 185.199.108–111.153, www CNAME: 622827.github.io). Teendő: a `casinorobber-hu` repó GitHub-beállításaiban Pages → „Enforce HTTPS”. Böngésző kell hozzá (a tulajdonos gépén), vagy ő kapcsolja be.
+1. **casinorobber.hu – HTTPS: lezárva (2026-12-17).** A tanúsítvány beakadt (a domain beállításakor a DNS még nem élt); a GitHub Pages beállításaiban a domain törlése és újraírása után azonnal kiállította (Let's Encrypt), az „Enforce HTTPS” be van kapcsolva. Minden változat (http, www) a https://casinorobber.hu-ra, onnan a casinorobber.eu/hu/-ra visz. Ha újra beakadna, ugyanez a javítás.
 2. **Kaszinó tétkezelés:** a tét kör után megmarad, új zseton hozzáadódik, csökkenteni csak törléssel lehet. A tulajdonosnak jeleztem; ha zavarja, minden kör induljon nulláról.
 3. **Facebook-posztok:** egy promókép elkészült és átadtam (1080×1350). További posztfelületek keresését kérte; posztolni csak kifejezett engedéllyel lehet.
 4. A `kampany` ág csak a régi munkamenet gépén létezett, a GitHubra nem került fel. Lezárt: a kampány a Steam-játékban él tovább.
