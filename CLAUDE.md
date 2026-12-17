@@ -37,6 +37,7 @@ Felépítés:
 - `/index.html` – nyitóoldal (angol), és nyelvenként generált másolata: `/hu/ /de/ /pl/ /cs/ /sk/ /ro/ /ru/ /sr/ /es/ /pt/ /zh/ /zh-hant/`.
 - `/app/index.html` – **a teljes app egyetlen fájlban** (kb. 4400 sor: HTML + CSS + JS). Öt fül: Gyakorlás, Táblázat, Számolás, Kaszinó, Statisztika.
 - `/i18n.js` + `/lang/<kód>.js` – fordítás 13 nyelvre (en az alap; hu, de, pl, cs, sk, ro, ru, sr, es, pt = brazil portugál, zh = egyszerűsített kínai, zh-hant = hagyományos kínai).
+- `/en/index.html` csak átirányít a `/?lang=en` címre (az angol a főoldal), a `/404.html` minden nem létező címet a főoldalra küld.
 - `/sw.js` – offline működés. `/version.json` – a futó appok ebből tudják, hogy frissíteni kell.
 - `/stats.js` – Umami statisztika. `/install.js` – „Telepítés” gomb és iPhone-útmutató.
 - `/flags/` – zászlók (flag-icons, MIT licenc). `/tools/build-langs.js` – a nyelvi nyitóoldalak generálója.
@@ -54,7 +55,7 @@ Felépítés:
 6. Feltöltés: `git pull -q --rebase && git -c push.negotiate=true push -q origin main`.
 7. Pár perc múlva ellenőrizd, hogy a `https://casinorobber.eu/version.json` az új számot mutatja, és csak utána mondd, hogy él.
 
-**Jelenlegi állapot (2026-12-13):** BUILD **110**, `cr-v110`, i18n `v=44`. Utolsó kiadás: v110, 2026-12-15. Nincs feltöltetlen munka.
+**Jelenlegi állapot (2026-12-13):** BUILD **111**, `cr-v111`, i18n `v=44`. Utolsó kiadás: v111, 2026-12-17. Nincs feltöltetlen munka.
 
 A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellnév> <noreply@anthropic.com>` sor és az aktuális munkamenet `Claude-Session:` sora.
 
@@ -119,4 +120,4 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 
 ## 10. Verziótörténet röviden (mi mikor került be)
 
-v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét · v107 a tét számolása a „Miért:” dobozban, a tétlecke 3 rossz tét után újra megnyílik, link az összefoglalóban · v108 négy új nyelv: spanyol, brazil portugál, egyszerűsített és hagyományos kínai (app, nyitóoldalak, adatvédelem, telepítési útmutató, megosztási képek); a 7 régebbi nem magyar csomagból hiányzó 7 mondat pótolva · v109 a Gyakorlás tétválasztójából kikerült a $5-ös és a $100-as zseton · v110 az appban nem lehet nagyítani.
+v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét · v107 a tét számolása a „Miért:” dobozban, a tétlecke 3 rossz tét után újra megnyílik, link az összefoglalóban · v108 négy új nyelv: spanyol, brazil portugál, egyszerűsített és hagyományos kínai (app, nyitóoldalak, adatvédelem, telepítési útmutató, megosztási képek); a 7 régebbi nem magyar csomagból hiányzó 7 mondat pótolva · v109 a Gyakorlás tétválasztójából kikerült a $5-ös és a $100-as zseton · v110 az appban nem lehet nagyítani · v111 a /en/ cím és minden nem létező cím a főoldalra visz (nincs több 404).
