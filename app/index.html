@@ -21,7 +21,7 @@
   document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
   document.addEventListener("wheel", function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 })();</script>
-<script src="/i18n.js?v=44"></script>
+<script src="/i18n.js?v=45"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -796,7 +796,7 @@
     #zctl .acts button .k { display: none; }
     #zfb { max-height: 20dvh; font-size: 13px; line-height: 18px; padding-top: 10px; padding-bottom: 10px; }
     #zctl .zchips { gap: 6px; } #zctl .chip { width: 46px; height: 46px; font-size: 12.5px; }
-    #zctl > button, #zctl .zdeal, #zctl .zclr { height: 42px; } #zctl .zchips { gap: 5px; } #zctl .chip { width: min(46px, calc((100vw - 52px) / 6)); height: auto; aspect-ratio: 1; }
+    #zctl > button, #zctl .zdeal, #zctl .zclr { height: 42px; } #zctl .zclr { padding: 0 12px; } #zctl .zchips { gap: 5px; } #zctl .chip { width: min(46px, calc((100vw - 52px) / 6)); height: auto; aspect-ratio: 1; }
     .zroom { min-height: 300px; }
   }
   .pill.info { justify-content: center; }
@@ -875,6 +875,7 @@
   #zctl .chip.last { outline: 3px solid #f0d48a; outline-offset: 2px; }
   #zctl .zdeal { width: auto; flex: 1; margin-top: 0; }
   #zctl .zgo { display: flex; gap: 8px; } #zctl .zclr { flex: none; width: auto; margin-top: 0; padding: 0 16px; height: 46px; background: none; color: inherit; border: 1px solid rgba(255, 255, 255, .25); box-shadow: none; }
+  #zctl .zrep { white-space: nowrap; }
   #zctl .zclr[disabled] { opacity: .4; cursor: default; }
   #zctl .acts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   #zctl > button { height: 46px; }
@@ -3078,7 +3079,7 @@
   }
   function czBots(t) { return t.seats.filter(function (s) { return s && s.bot; }).length; }
 
-  var Z = { view: "floor", t: null, shoe: [], cut: 0, rc: 0, gen: 0, T: [], phase: "", hands: [], dealer: [], hole: null, bet: [0, 0, 0, 0, 0], sel: -1,
+  var Z = { view: "floor", t: null, shoe: [], cut: 0, rc: 0, gen: 0, T: [], phase: "", hands: [], dealer: [], hole: null, bet: [0, 0, 0, 0, 0], prev: {}, sel: -1,
     show: false, heat: 0, hist: [], sess: 0, peak: 0, lose: 0, mis: [], dom: [], ins: null, walkT: 0 };
   try { Z.show = localStorage.getItem("cr_zshow") === "1"; } catch (e) {}
   function zLater(fn, ms) { var my = Z.gen; Z.T.push(setTimeout(function () { if (my === Z.gen) fn(); }, ms)); }
@@ -3188,7 +3189,7 @@
     var t = ZTB[i]; Z.t = t; Z.view = "table";
     t.seats.forEach(function (s, k) { if (s && s.me) t.seats[k] = null; });   /* earlier seats of yours were given up when you left */
     while (czBots(t) < t.want && czBotSit(t, true) > -1) {}
-    Z.bet = [0, 0, 0, 0, 0]; Z.sel = -1; Z.heat = 0; Z.hist = []; Z.sess = 0; Z.peak = 0; Z.lose = 0; Z.wst = 0; Z.crowd = 0; $("zspec").textContent = "";
+    Z.bet = [0, 0, 0, 0, 0]; Z.prev = {}; Z.sel = -1; Z.heat = 0; Z.hist = []; Z.sess = 0; Z.peak = 0; Z.lose = 0; Z.wst = 0; Z.crowd = 0; $("zspec").textContent = "";
     $("zfloor").hidden = true; ["zbar", "ztable", "zctl", "zfb"].forEach(function (id) { $(id).hidden = false; });
     $("ztname").textContent = ""; $("ztname").appendChild(el("span", "", "Table")); $("ztname").appendChild(document.createTextNode(" " + (i + 1)));
     zBoss(0, true); czBal(); zCnt();
@@ -3413,13 +3414,13 @@
     if (Z.phase !== "bet" && Z.phase !== "idle") return;
     if (!st) {
       if (CZ().bal < 10) { msg("You need at least $10 to sit down. Collect your daily chips at the cashier."); return; }
-      Z.t.seats[i] = { me: true }; Z.sel = i; if (!Z.bet[i]) Z.bet[i] = Z.lastBet || 10; buzz(8);
+      Z.t.seats[i] = { me: true }; Z.sel = i; Z.bet[i] = 0; buzz(8);
       czSeatPaint(i); czBets(); window.crTrack && crTrack("casino_sit", { seats: czMine().length });
     } else if (st.me) { Z.sel = i; czBets(); }
   }
   function czStand(i) {
     if (Z.phase !== "bet" && Z.phase !== "idle") return;
-    Z.t.seats[i] = null; Z.bet[i] = 0; Z.dom[i].chip.textContent = ""; if (Z.sel === i) Z.sel = czMine()[0] === undefined ? -1 : czMine()[0];
+    Z.t.seats[i] = null; Z.bet[i] = 0; delete Z.prev[i]; Z.dom[i].chip.textContent = ""; if (Z.sel === i) Z.sel = czMine()[0] === undefined ? -1 : czMine()[0];
     czSeatPaint(i); czMine().length ? czBets() : czIdle();
   }
   function czStandAll() { if (!Z.t) return; Z.t.seats.forEach(function (s, k) { if (s && s.me) Z.t.seats[k] = null; }); }
@@ -3456,6 +3457,7 @@
     });
     c.appendChild(ch);
     var zr = el("div", "zgo"), clr = el("button", "next zclr", "Clear"); clr.type = "button"; clr.disabled = !Z.bet[Z.sel]; clr.onclick = czClearBet; zr.appendChild(clr);
+    var rep = el("button", "next zclr zrep", "Repeat bet"); rep.type = "button"; rep.disabled = !mine.some(function (k) { return Z.prev[k]; }); rep.onclick = czRepeatBet; zr.appendChild(rep);
     var go = el("button", "next primary zdeal", "Deal"); go.type = "button"; go.onclick = czDeal; zr.appendChild(go); c.appendChild(zr);
     var lines = (Z.sum || []).slice();
     var line = el("span", Z.sum ? "zline" : ""); line.appendChild(el("span", "", "Seat")); line.appendChild(document.createTextNode(" " + (Z.sel + 1) + " · ")); line.appendChild(el("span", "", "bet")); line.appendChild(document.createTextNode(": ")); line.appendChild(el("b", "", money(Z.bet[Z.sel] || 0)));
@@ -3467,9 +3469,16 @@
     var mine = czMine(), other = mine.reduce(function (t, k) { return t + (k === Z.sel ? 0 : Z.bet[k] || 0); }, 0);
     var nv = (Z.bet[Z.sel] || 0) + v;
     if (other + nv > CZ().bal) { msg("Not enough chips for that bet."); return; }
-    Z.bet[Z.sel] = nv; Z.lastBet = nv; buzz(6); czSpotChip(Z.sel, true); Z.sum = null; czBets();
+    Z.bet[Z.sel] = nv; buzz(6); czSpotChip(Z.sel, true); Z.sum = null; czBets();
   }
   function czClearBet() { if (Z.sel < 0) return; Z.bet[Z.sel] = 0; czSpotChip(Z.sel); Z.sum = null; czBets();
+  }
+  /* every round starts from zero (owner); one tap puts the previous round's base bets (before double, split, insurance) back on the same seats */
+  function czRepeatBet() {
+    var mine = czMine(), tot = mine.reduce(function (t, k) { return t + (Z.prev[k] || 0); }, 0);
+    if (Z.phase !== "bet" || !tot) return;
+    if (tot > CZ().bal) { msg("Not enough chips for these bets."); return; }
+    buzz(6); mine.forEach(function (k) { Z.bet[k] = Z.prev[k] || 0; czSpotChip(k, true); }); Z.sum = null; czBets();
   }
   function czSpotChip(k, fly) {
     var box = Z.dom[k].chip; box.textContent = ""; var v = Z.bet[k]; if (!v) return;
@@ -3486,6 +3495,7 @@
     if (Z.shoe.length <= Z.cut) czShuffle(false);
     zStop(); Z.phase = "deal"; Z.sum = null; Z.mis = []; Z.ins = null; Z.dealerBJ = false;
     czMoney(-tot); Z.roundBets = mine.map(function (k) { return Z.bet[k]; });
+    Z.prev = {}; mine.forEach(function (k) { Z.prev[k] = Z.bet[k]; });
     $("zdm").textContent = ""; var dt = $("zdt"); dt.className = "tot dtot"; dt.textContent = "";
     zctl(); zfb(["Dealing… keep counting."], true);
     /* bots: bet, sometimes one leaves after the round (see czAfter) */
@@ -3765,7 +3775,7 @@
     t.seats.forEach(function (s, k) { if (s && s.bot && --s.left <= 0) t.seats[k] = null; });
     while (czBots(t) < t.want && czBotSit(t, false) > -1) {}
     if (CZ().bal < 10 && czMine().length) msg("Out of chips. Collect your daily chips at the cashier on the floor.", "think");
-    var mine = czMine(); mine.forEach(function (k) { if (Z.bet[k] > CZ().bal) Z.bet[k] = 0; });
+    czMine().forEach(function (k) { Z.bet[k] = 0; });   /* the next round's betting opens with nothing on the felt */
     czBets();
   }
 
@@ -4207,7 +4217,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 111;
+  var BUILD = 112;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */

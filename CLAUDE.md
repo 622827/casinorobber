@@ -48,14 +48,14 @@ Felépítés:
 1. `app/index.html`: `var BUILD = N` eggyel nő.
 2. `version.json`: `{"v":N}` ugyanarra.
 3. `sw.js`: `cr-vN` ugyanarra.
-4. Ha nyelvi fájl vagy `i18n.js` változott: az `i18n.js?v=…` számot **minden** HTML/JS fájlban emeld (jelenleg `v=44`), majd építsd újra a nyelvi oldalakat:
+4. Ha nyelvi fájl vagy `i18n.js` változott: az `i18n.js?v=…` számot **minden** HTML/JS fájlban emeld (jelenleg `v=45`), majd építsd újra a nyelvi oldalakat:
    `npm i --no-save jsdom && node tools/build-langs.js` (ha a jsdom máshol van telepítve: `NODE_PATH=<mappa>/node_modules node tools/build-langs.js`). Ez a `sitemap.xml` dátumait is átírja: vagy commitold, vagy `git checkout sitemap.xml`.
 5. Szintaxis-ellenőrzés (teszt nincs, ez a minimum):
    `node -e 'const s=require("fs").readFileSync("app/index.html","utf8");const re=/<script>([\s\S]*?)<\/script>/g;let m;while(m=re.exec(s))new Function(m[1]);console.log("ok")'` és `node --check i18n.js lang/*.js` (fájlonként).
 6. Feltöltés: `git pull -q --rebase && git -c push.negotiate=true push -q origin main`.
 7. Pár perc múlva ellenőrizd, hogy a `https://casinorobber.eu/version.json` az új számot mutatja, és csak utána mondd, hogy él.
 
-**Jelenlegi állapot (2026-12-13):** BUILD **111**, `cr-v111`, i18n `v=44`. Utolsó kiadás: v111, 2026-12-17. Nincs feltöltetlen munka.
+**Jelenlegi állapot (2026-12-22):** BUILD **112**, `cr-v112`, i18n `v=45`. Utolsó kiadás: v112, 2026-12-23. Nincs feltöltetlen munka.
 
 A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellnév> <noreply@anthropic.com>` sor és az aktuális munkamenet `Claude-Session:` sora.
 
@@ -91,7 +91,7 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 
 **Számolás fül:** `betFor(tc)` = 1–7 egység; a párgyakorlásnál a 10-es értékű lapok egy csoport.
 
-**Kaszinó:** minden állapot a `Z` objektumban. `zSize()` számolja az asztal geometriáját (`Z.g`), `zPrint()` rajzolja a filc feliratait, a cipőt és a dobótálcát. A pit boss: `czHeat()` (a tétszórás és a nyeremény alapján 0–4 fokozat), `zBoss()` rajzolja, mindig az osztó mögött jár, soha nem a filcen. Biztosítás: `zInsPlace/zInsTake/zInsPay`. A tét zsetononként adódik össze (`czSetBet`), törölni a „Clear” gombbal lehet. Asztalok: `.ztbl[data-t=N]`, 0-tól számozva. A Kaszinó mindenkinek nyitva van, aki a Gyakorlás mind a 280 kezét egyszer lejátszotta (`CASINO_OPEN`), a tulajdonosnak mindig.
+**Kaszinó:** minden állapot a `Z` objektumban. `zSize()` számolja az asztal geometriáját (`Z.g`), `zPrint()` rajzolja a filc feliratait, a cipőt és a dobótálcát. A pit boss: `czHeat()` (a tétszórás és a nyeremény alapján 0–4 fokozat), `zBoss()` rajzolja, mindig az osztó mögött jár, soha nem a filcen. Biztosítás: `zInsPlace/zInsTake/zInsPay`. A tét zsetononként adódik össze (`czSetBet`), törölni a „Clear” gombbal lehet. **Minden kör nulláról indul** (tulajdonos, 2026-12-22): a `czAfter` nullázza a saját helyek tétjét, leüléskor sincs előre feltett zseton. Az „Előző tét” gomb (`czRepeatBet`) a `Z.prev`-ből teszi vissza az előző kör alaptétjeit (duplázás, split, biztosítás nélkül) ugyanazokra a helyekre; felállás (`czStand`) és asztalelhagyás törli. A zseton csak osztáskor (`czDeal`) vonódik le, ezért a nullázás nem érinti az egyenleget. Asztalok: `.ztbl[data-t=N]`, 0-tól számozva. A Kaszinó mindenkinek nyitva van, aki a Gyakorlás mind a 280 kezét egyszer lejátszotta (`CASINO_OPEN`), a tulajdonosnak mindig.
 
 **Statisztika:** kaszinónapló (`S.clog`, bejegyzés: `{d,c,i,o,h,m,t,fx}`), látogatásonként pénznem, az összesítés a látogatás napi árfolyamán (api.frankfurter.dev, EKB-adat), szerkeszthető bejegyzések, saját naptár.
 
@@ -114,10 +114,10 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 ## 9. Nyitott ügyek
 
 1. **casinorobber.hu – HTTPS: lezárva (2026-12-17).** A tanúsítvány beakadt (a domain beállításakor a DNS még nem élt); a GitHub Pages beállításaiban a domain törlése és újraírása után azonnal kiállította (Let's Encrypt), az „Enforce HTTPS” be van kapcsolva. Minden változat (http, www) a https://casinorobber.hu-ra, onnan a casinorobber.eu/hu/-ra visz. Ha újra beakadna, ugyanez a javítás.
-2. **Kaszinó tétkezelés:** a tét kör után megmarad, új zseton hozzáadódik, csökkenteni csak törléssel lehet. A tulajdonosnak jeleztem; ha zavarja, minden kör induljon nulláról.
+2. **Kaszinó tétkezelés: lezárva (v112, 2026-12-22).** Minden kör nulláról indul, „Előző tét” gombbal.
 3. **Facebook-posztok:** egy promókép elkészült és átadtam (1080×1350). További posztfelületek keresését kérte; posztolni csak kifejezett engedéllyel lehet.
 4. A `kampany` ág csak a régi munkamenet gépén létezett, a GitHubra nem került fel. Lezárt: a kampány a Steam-játékban él tovább.
 
 ## 10. Verziótörténet röviden (mi mikor került be)
 
-v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét · v107 a tét számolása a „Miért:” dobozban, a tétlecke 3 rossz tét után újra megnyílik, link az összefoglalóban · v108 négy új nyelv: spanyol, brazil portugál, egyszerűsített és hagyományos kínai (app, nyitóoldalak, adatvédelem, telepítési útmutató, megosztási képek); a 7 régebbi nem magyar csomagból hiányzó 7 mondat pótolva · v109 a Gyakorlás tétválasztójából kikerült a $5-ös és a $100-as zseton · v110 az appban nem lehet nagyítani · v111 a /en/ cím és minden nem létező cím a főoldalra visz (nincs több 404).
+v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét · v107 a tét számolása a „Miért:” dobozban, a tétlecke 3 rossz tét után újra megnyílik, link az összefoglalóban · v108 négy új nyelv: spanyol, brazil portugál, egyszerűsített és hagyományos kínai (app, nyitóoldalak, adatvédelem, telepítési útmutató, megosztási képek); a 7 régebbi nem magyar csomagból hiányzó 7 mondat pótolva · v109 a Gyakorlás tétválasztójából kikerült a $5-ös és a $100-as zseton · v110 az appban nem lehet nagyítani · v111 a /en/ cím és minden nem létező cím a főoldalra visz (nincs több 404) · v112 a Kaszinóban minden kör nulláról indul, „Előző tét” gomb a Törlés és az Osztás között.

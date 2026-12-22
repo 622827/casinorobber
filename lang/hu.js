@@ -393,6 +393,7 @@
     "Next lesson →": "Következő lecke →",
     "Stay on this lesson": "Maradok ennél a leckénél",
     "Slowest": "Leglassabb",
+    "Repeat bet": "Előző tét",
     "Clear": "Törlés",
     "Build the bet that matches the count from chips, then tap Deal.": "Rakd ki zsetonokból a countnak megfelelő tétet, majd koppints az Osztásra.",
     "Loading exchange rates…": "Árfolyamok betöltése…",

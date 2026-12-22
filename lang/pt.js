@@ -5,6 +5,7 @@
   window.CR_PACK = {
     d: [],
     dx: {
+      "Repeat bet": "Repetir aposta",
       "Practice": "Prática",
       "Chart": "Tabela",
       "Count": "Contagem",

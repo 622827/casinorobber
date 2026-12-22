@@ -24,7 +24,7 @@
     if (location.pathname === "/" || location.pathname === "/index.html" || PATHLANG) location.href = l === "en" ? "/?lang=en" : "/" + l + "/";   /* landing: go to that language's own page */
     else if (/[?&]lang=/.test(location.search)) { try { var u = new URL(location.href); u.searchParams.set("lang", l); location.href = u.toString(); } catch (e) { location.reload(); } }   /* a ?lang= in the address would win over the new choice */
     else location.reload(); };
-  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=44"><\/script>');
+  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=45"><\/script>');
 
   /* language picker: every <select data-langsel> becomes a dropdown with flags (owner); the select stays, hidden, as the source of the list */
   var FLAG = { en: "en.svg", hu: "hu.svg", de: "de.svg", pl: "pl.svg", cs: "cs.svg", sk: "sk.svg", ro: "ro.svg", ru: "ru.svg", sr: "sr.png", es: "es.png", pt: "br.svg", zh: "cn.svg", "zh-hant": "tw.svg" };   /* flags: flag-icons, MIT */
