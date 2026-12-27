@@ -1224,6 +1224,10 @@
   @media (prefers-reduced-motion: reduce) { .mhint .arr, .hintglow { animation: none; } }
   .msg { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); opacity: 0; transition: .3s; background: var(--u-raised); border: 1px solid var(--u-line2); border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); color: var(--u-ink); font-size: 14px; line-height: 20px; z-index: 50; max-width: min(90vw, 440px); pointer-events: none; }
   .msg.on { opacity: 1; transform: translate(-50%, 0); }
+  .shfx { position: absolute !important; inset: 0; z-index: 9; overflow: hidden; border-radius: inherit; cursor: pointer; }
+  .shc { position: absolute; left: 50%; top: 50%; width: var(--sw); height: calc(var(--sw) * 1.4); margin: calc(var(--sw) * -.7) 0 0 calc(var(--sw) * -.5); border-radius: calc(var(--sw) * .09); border: calc(var(--sw) * .04) solid #fbf4ea; box-shadow: 0 1px 2px rgba(0, 0, 0, .35); will-change: transform;
+    background: repeating-linear-gradient(45deg, rgba(255, 210, 160, .16) 0 2px, transparent 2px 9px), repeating-linear-gradient(-45deg, rgba(255, 210, 160, .16) 0 2px, transparent 2px 9px), linear-gradient(160deg, #8a2d35, #561a20); }
+  .shc::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(45deg); border: 1.5px solid rgba(240, 200, 120, .75); background: #5a1a20; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -2041,21 +2045,40 @@
   function pDraw() { if (!PS.shoe.length) pShoe(); return PS.shoe.pop(); }
   function pTake(test) {           /* first matching card from the top of the shoe */
     for (var i = PS.shoe.length - 1; i >= 0; i--) if (test(val(PS.shoe[i]))) return PS.shoe.splice(i, 1)[0];
+    if (PS.scn) { var x; do { x = card(); } while (!test(val(x))); return x; }   /* a puzzle keeps its own shoe */
     pShoe(); msg("Shuffle! New shoe."); return pTake(test);
   }
   function pBetFor(tc) { return 10 * Math.max(1, Math.min(7, tc)); }   /* 1–7 spread on a $10 unit: TC ≤ +1 → $10, each +1 TC adds $10, TC +7 or more → $70 */
   var PSTAKES = [[10, "#1d4f91"], [20, "#1d6b43"], [50, "#c0661c"]];   /* the table's chips: every bet is built from these (owner); no $5 (the minimum bet is $10) and no $100 (the top of the ramp is $70 = 50 + 20) */
   /* a stake on the table is always a stack of real chips ($5 … $200), never one odd-valued chip */
   function chipStack(amt, cls) { var w = el("span", "hstk"); w.dataset.v = amt; zBreak(amt).forEach(function (v) { var c = el("span", "hchip" + (cls ? " " + cls : "")); chipFace(c, v); w.appendChild(c); }); w.dataset.c = Math.min(6, w.children.length); return w; }
-  /* step 2 bet puzzle: a fresh running count + decks left for every round, so the bets are varied; the cards don't change it */
+  /* step 2 bet puzzle: a fresh running count + decks left for every round, so the bets are varied; the cards come from a shoe with exactly that count (scnShoe) */
   function scnOn() { var ph = phase(); return mode === "play" && filter === "all" && (ph === 1 || (ph === 2 && !S.dvDone)); }
   function newScn() {
-    var left = 0.5 * (2 + rnd(10)), r = Math.random(), tc = r < .3 ? -3 + rnd(4) : r < .5 ? 1 + rnd(2) : 2 + rnd(6);   /* ~70% of puzzles at TC +1..+7 */
-    var rc = Math.round(tc * left + Math.random() * left * .95 - (tc < 0 ? left * .95 : 0));
-    if (Math.floor(rc / left) !== tc) rc = Math.ceil(tc * left);
-    PS.scn = { rc: rc, left: left, tc: Math.floor(rc / left) }; PS.rc = rc;
+    var r = Math.random(), tc = r < .3 ? -3 + rnd(4) : r < .5 ? 1 + rnd(2) : 2 + rnd(6);   /* ~70% of puzzles at TC +1..+7 */
+    PS.scn = scnFor(tc); PS.rc = PS.scn.rc;
     if (phase() === 2) dvScn();
+    PS.shoe = scnShoe(PS.scn.rc, PS.scn.left);
   }
+  /* decks left and running count for a wanted true count; only pairs a 6-deck shoe can realistically reach (a count of +25 with one deck gone does not happen) */
+  function scnFor(tc) {
+    for (;;) {
+      var left = 0.5 * (2 + rnd(10)), rc = Math.round(tc * left + Math.random() * left * .95 - (tc < 0 ? left * .95 : 0));
+      if (Math.floor(rc / left) !== tc) rc = Math.ceil(tc * left);
+      var n = left * 52, sd = Math.sqrt(.77 * n * (312 - n) / 312);
+      if (Math.abs(rc) <= 2.6 * sd || left === 1) return { rc: rc, left: left, tc: Math.floor(rc / left) };
+    }
+  }
+  /* the rest of a 6-deck shoe at that point: `left` decks whose cards add up to minus the running count (+10 = ten more high cards than low ones still inside) */
+  function scnShoe(rc, left) {
+    var a = shoe(6), n = Math.round(left * 52), rem = a.slice(0, n), out = a.slice(n), sum = rem.reduce(function (t, c) { return t + HL(c); }, 0);
+    for (var g = 0; sum !== -rc && g < 20000; g++) {
+      var i = rnd(rem.length), j = rnd(out.length), d = HL(out[j]) - HL(rem[i]);
+      if (Math.abs(sum + d + rc) < Math.abs(sum + rc)) { var t = rem[i]; rem[i] = out[j]; out[j] = t; sum += d; }
+    }
+    return rem;
+  }
+  function scnPull(c) { for (var i = PS.shoe.length - 1; i >= 0; i--) if (val(PS.shoe[i]) === val(c)) return PS.shoe.splice(i, 1)[0]; return c; }   /* a set hand comes out of that same shoe */
   /* ---------- step 3: deviations learning path (puzzle rounds steered to a deviation, either side of its index) ---------- */
   function DVP() {   /* the deviations Practice can deal: no insurance (Count tab / Casino) and no "no surrender" variants (only after a hit or split) */
     if (!DVP.l) DVP.l = DEV.map(function (d, i) { return i; }).filter(function (i) { var d = DEV[i]; return d.k !== "INS" && !/no surrender/i.test(DEV0[i]); });
@@ -2076,9 +2099,8 @@
     var list = DVP(), todo = list.filter(function (i) { return !dvOk(i); }), i = PS.dvFocus != null ? PS.dvFocus : null;
     if (i == null) { if (Math.random() > .75) return; i = (todo.length ? todo : list)[rnd((todo.length ? todo : list).length)]; }
     var d = DEV[i], x = DVL()[i] || {}, side = !x.a && x.b ? "a" : !x.b && x.a ? "b" : Math.random() < .5 ? "a" : "b";
-    var tc = side === "a" ? d.i + rnd(3) : d.i - 1 - rnd(3), left = 0.5 * (2 + rnd(10));
-    var rc = Math.round(tc * left + Math.random() * left * .95 - (tc < 0 ? left * .95 : 0)); if (Math.floor(rc / left) !== tc) rc = Math.ceil(tc * left);
-    PS.scn = { rc: rc, left: left, tc: Math.floor(rc / left), dev: i }; PS.rc = rc;
+    var tc = side === "a" ? d.i + rnd(3) : d.i - 1 - rnd(3), q = scnFor(tc);
+    q.dev = i; PS.scn = q; PS.rc = q.rc;
   }
   function devIntro() {   /* step 2 done: introduce the deviations path */
     $("isheet").classList.remove("out"); $("isheet").classList.add("cele"); sheetMasc("cheer");
@@ -2101,6 +2123,29 @@
     var ok = el("button", "btnnext"); ok.type = "button"; ok.appendChild(el("span", "", "Let's play →")); ok.onclick = function (ev) { pressFx(ok, ev, function () { celeClose(); PS.scn = null; pShoe(); deal(); }); }; b.appendChild(ok);
     $("iok").hidden = true; $("isheet").hidden = false; confetti(1.4);
   }
+  /* the riffle shuffle of the channel's videos: two half decks run into each other, get squared up and go to the shoe. Tap = skip. Returns false when nothing is shown (reduced motion, or one has just been shown) */
+  var SHF = null, shfAt = 0;
+  function shufStop() { if (SHF) { clearTimeout(SHF.t); SHF.box.remove(); SHF = null; } }
+  function shuffleFx(host, then) {
+    shufStop();
+    var w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h || !host.animate || Date.now() - shfAt < 400 || matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    var N = 22, D = 1900, cw = Math.max(44, Math.min(96, w * .17, h * .24)), box = el("div", "shfx"), at = function (ms) { return Math.min(1, ms / D); };
+    box.style.setProperty("--sw", cw + "px");
+    for (var i = 0; i < N; i++) (function (i) {
+      var sd = i % 2 ? 1 : -1, k = i >> 1, c = el("i", "shc"), x = sd * cw * 1.04, y = cw * .12 - k * cw * .022, t = 260 + i * 38, jx = (i * 37 % 17 - 8) * cw / 110, jr = (i * 53 % 11 - 5) * .9, top = -i * cw * .011, j;
+      function T(x, y, r, s) { return "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + r + "deg) scale(" + (s || 1) + ")"; }
+      c.style.zIndex = i;
+      c.animate([{ transform: T(0, top, 0), opacity: 0, offset: 0 }, { transform: T(0, top, 0), opacity: 1, offset: at(70), easing: "ease-out" }, { transform: T(x, y, sd * 9), offset: at(240) }, { transform: T(x, y, sd * 9), offset: at(t), easing: "ease-in-out" },
+        { transform: T(x * .5, (y + top) / 2 - cw * .2, sd * 4), offset: at(t + 45), easing: "ease-in-out" }, { transform: T(jx, top, jr), offset: at(t + 100) }, { transform: T(jx, top, jr), offset: at(1240), easing: "ease-in-out" }, { transform: T(0, top, 0), offset: at(1420) }, { transform: T(0, top, 0), opacity: 1, offset: at(1560), easing: "ease-in" },
+        { transform: T(w * .36, -h * .36, 14, .5), opacity: 0, offset: 1 }], { duration: D, fill: "both" });
+      box.appendChild(c);
+    })(i);
+    host.appendChild(box);
+    function end() { shufStop(); shfAt = Date.now(); then(); }
+    box.onclick = end; SHF = { box: box, t: setTimeout(end, D) };
+    return true;
+  }
   /* the dealer clears the table before a new bet is asked (owner): your cards first, then the dealer's, all to the discard side; your chips go back to you */
   function clearTable(then) {
     var tb = $("table"), t = tb.getBoundingClientRect(), quiet = matchMedia("(prefers-reduced-motion: reduce)").matches || !tb.animate || !t.width;
@@ -2120,11 +2165,16 @@
     var g0 = gen; setTimeout(function () { if (g0 === gen && mode === "play" && filter === "all") done(); }, 420 + (cards.length - 1) * step);
   }
   function askBet() {          /* All mode: pick the stake before every round */
+    shufStop();
     gen++; timers.forEach(clearTimeout); timers = []; stopTimer();
     if ($("player").querySelector(".pc") || $("dealer").querySelector(".pc")) return clearTable(askBet);
-    $("acts").classList.add("hide"); $("next").hidden = true;
-    if (scnOn()) { if (PS.shoe.length < 40) { PS.shoe = shoe(6); } newScn(); }
-    else { if (PS.scn) { PS.scn = null; pShoe(); } if (!PS.shoe.length) pShoe(); else if (PS.shoe.length <= PS.cut) { finishShoe(); pShoe(); } }   /* shuffle before the bet, so the bet sees the new count */
+    $("acts").style.visibility = $("next").style.visibility = ""; $("acts").classList.add("hide"); $("next").hidden = true;
+    if (scnOn()) newScn();
+    else {
+      var fresh = true;
+      if (PS.scn) { PS.scn = null; pShoe(); } else if (!PS.shoe.length) pShoe(); else if (PS.shoe.length <= PS.cut) { finishShoe(); pShoe(); } else fresh = false;
+      if (fresh && shuffleFx($("table"), askBet)) return;
+    }   /* shuffle before the bet, so the bet sees the new count */
     pHud();
     var box = $("pbet"); box.textContent = ""; box.hidden = false; delete box.dataset.done;
     PS.pend = 0;
@@ -2173,11 +2223,11 @@
     var p, d, hole, useShoe = filter === "all" && ph > 0;
     if (useShoe) {                 /* All (after step 1): real 6-deck shoe, casino order */
       if (!PS.shoe.length) pShoe();
-      else if (PS.shoe.length <= PS.cut) { pShoe(); msg("Shuffle! New 6-deck shoe."); }
+      else if (!PS.scn && PS.shoe.length <= PS.cut) { pShoe(); msg("Shuffle! New 6-deck shoe."); }
       var tg = PG ? (PS.cellOnce && inGroup(PS.cellOnce, PG) ? PS.cellOnce : pickCell(LV())) : null; PS.cellOnce = null;   /* cellOnce: the exact hand missed in the Casino comes first */
       if (PS.scn && PS.scn.dev != null) {   /* deviation puzzle: exactly that hand vs that up card, no dealer blackjack */
-        var dd = DEV[PS.scn.dev]; p = devHand(dd); d = cardOfVal(dd.u);
-        do { hole = card(); } while ((dd.u === 11 && val(hole) === 10) || (dd.u === 10 && val(hole) === 11));
+        var dd = DEV[PS.scn.dev]; p = devHand(dd).map(scnPull); d = scnPull(cardOfVal(dd.u));
+        do { if (hole) PS.shoe.unshift(hole); hole = pDraw(); } while ((dd.u === 11 && val(hole) === 10) || (dd.u === 10 && val(hole) === 11));
         tg = "skip";
       }
       PS.dealing = true;
@@ -2577,7 +2627,7 @@
   function paint() {
     gen++; timers.forEach(clearTimeout); timers = []; stopTimer();
     var dh = $("dealer"), ph = $("player"), tb = $("table");
-    $("acts").style.visibility = $("next").style.visibility = "";
+    shufStop(); $("acts").style.visibility = $("next").style.visibility = "";
     dh.textContent = ""; ph.textContent = ""; ph.classList.remove("multi", "over"); tb.classList.remove("win", "lose"); dh.classList.remove("revealed", "many"); $("dtot").className = "tot dtot"; $("dtot").textContent = "";
     var h = cur.hands[0], box = el("div", "ph act"), row = el("div", "hand");
     box.appendChild(row); ph.appendChild(box); h.ph = box; h.row = row;
@@ -2678,7 +2728,7 @@
   function shoe(decks) { var a = []; for (var d = 0; d < decks; d++) for (var s = 0; s < 4; s++) for (var r = 0; r < 13; r++) a.push({ r: RANKS[r], s: SUITS[s] }); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var cm = "run", cspd = 1200, cgen = 0, CT = [];
   function cLater(fn, ms) { var my = cgen; CT.push(setTimeout(function () { if (my === cgen) fn(); }, ms)); }
-  function cReset() { cgen++; CT.forEach(clearTimeout); CT = []; }
+  function cReset() { if (SHF) shufStop(); cgen++; CT.forEach(clearTimeout); CT = []; }
   function signed(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n); }
   function cfb(head, ok, rest, why) {
     var fb = $("cfb"); fb.className = "fb"; fb.textContent = ""; fb.style.fontSize = "";
@@ -2725,7 +2775,8 @@
     window.crTrack && crTrack("count_start", { speed: cspd > 1600 ? "slowest" : cspd > 900 ? "slow" : "fast" });
     cReset(); var r = CS().run; if (!r.seen) { r.seen = 1; save(); }
     RN = { shoe: shoe(6), cut: 78, rc: 0, streak: 0, fair: 0, slowest: false, dealt: 0, live: 0, askAt: 0 };   /* fair = streak dealt at Slow or faster: only that counts for the task and the leaderboard (owner) */
-    runResume();
+    body(); runHud(); cidle("Count each card: 2–6 = +1 · 7–9 = 0 · 10–A = −1."); ctl([{ t: "Stop", on: function () { runIntro(false); } }]);
+    if (!shuffleFx($("cstage"), runResume)) runResume();
   }
   function runResume() {
     var b = body(); RN.spot = el("div", "deckspot"); b.appendChild(RN.spot);
@@ -3119,7 +3170,7 @@
     show: false, heat: 0, hist: [], sess: 0, peak: 0, lose: 0, mis: [], dom: [], ins: null, walkT: 0 };
   try { Z.show = localStorage.getItem("cr_zshow") === "1"; } catch (e) {}
   function zLater(fn, ms) { var my = Z.gen; Z.T.push(setTimeout(function () { if (my === Z.gen) fn(); }, ms)); }
-  function zStop() { Z.gen++; Z.T.forEach(clearTimeout); Z.T = []; }
+  function zStop() { shufStop(); Z.gen++; Z.T.forEach(clearTimeout); Z.T = []; }
 
   /* ---------- floor view ---------- */
   function zp(s, cls) {   /* a person seen from above: shoulders + head */
@@ -3247,7 +3298,7 @@
     var dealt = 4 + Math.random() * 1.5;   /* the cut card: reshuffle after 4–5.5 of the 6 decks */
     Z.cut = Math.round(312 - dealt * 52); Z.cutD = Math.round(dealt * 2) / 2;
     if (!first) msg("Shuffle! A new shoe: the count starts again from 0.", "teach");
-    zHud();
+    zHud(); shuffleFx($("ztable"), function () {});
   }
   function zLeft() { return Math.max(.5, Math.round(Z.shoe.length / 26) / 2); }
   function zTC() { return Math.floor(Z.rc / zLeft()); }
@@ -3561,7 +3612,6 @@
     if (mine.some(function (k) { return !Z.bet[k]; })) { msg("Put a bet on each of your seats."); return; }
     if (tot > CZ().bal) { msg("Not enough chips for these bets."); return; }
     czRefill();
-    if (Z.shoe.length <= Z.cut) czShuffle(false);
     zStop(); Z.phase = "deal"; Z.sum = null; Z.mis = []; Z.ins = null; Z.dealerBJ = false;
     czMoney(-tot); Z.roundBets = mine.map(function (k) { return Z.bet[k]; });
     Z.prev = {}; mine.forEach(function (k) { Z.prev[k] = Z.bet[k]; });
@@ -3845,6 +3895,7 @@
     while (czBots(t) < t.want && czBotSit(t, false) > -1) {}
     if (CZ().bal < 10 && czMine().length) msg("Out of chips. Collect your daily chips at the cashier on the floor.", "think");
     czMine().forEach(function (k) { Z.bet[k] = 0; });   /* the next round's betting opens with nothing on the felt */
+    if (Z.shoe.length <= Z.cut) czShuffle(false);   /* the cut card came out: shuffle before the bets, so they are placed on the new count */
     czBets();
   }
 
@@ -4013,7 +4064,7 @@
   var COUNT_ON = true;    /* false hides the Count tab; the old drills (deck, table, TC, deviations) stay hidden via body.nocount */
   document.body.classList.add("nocount"); if (!COUNT_ON) $("tabs").className = "tabs t4";
   function tab(v) {
-    $("zbub").hidden = true;
+    $("zbub").hidden = true; shufStop();
     if (v === "count" && !COUNT_ON) v = "play";
     if (v === "casino" && !czAllowed()) { czLockedMsg(); return; }
     document.body.classList.toggle("incasino", v === "casino");
@@ -4027,7 +4078,7 @@
       $("speed").hidden = v !== "timed"; $("timer").hidden = v !== "timed";
       if (changed) { timedRun = 0; sess.streak = 0; }
       score();
-      if (changed || !cur || cur.over) deal(); else if (v === "timed" && !cur.locked) startTimer();
+      if (changed || !cur || cur.over) { PS.betting = false; deal(); } else if (v === "timed" && !cur.locked) startTimer();
     } else if (v === "casino") { mode = v; czOpen(); }
     else if (v === "count") { var was = mode; mode = v; if (was !== "count") cStart(); }
     else { mode = v; if (v === "chart") chart(); else stats(); }
@@ -4287,7 +4338,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 116;
+  var BUILD = 117;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
@@ -4403,10 +4454,11 @@
     applyImport();
     if (document.body.classList.contains("in")) { refreshViews(); return; }
     window.crTrack && crTrack("app_open", { mode: (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone ? "installed" : "browser", user: UID === GUEST ? "guest" : "signed_in" });
-    document.body.classList.add("in", "game"); sizeCards(); score(); deal();
+    document.body.classList.add("in", "game"); sizeCards(); score();
+    $("acts").style.visibility = "hidden"; var shf = shuffleFx($("table"), deal); if (!shf) deal();   /* the first deal of a visit starts with a shuffle (owner) */
     var seenTour = S.tour; try { seenTour = seenTour || localStorage.getItem("cr_tour"); } catch (e) {}
     if (!seenTour && !doneIn(LV())[0] && !/[?&]signin\b/.test(location.search)) setTimeout(function () {   /* checked again: a signed-in player's cloud progress may have arrived meanwhile */
-      if ($("isheet").hidden && !tourOn() && !S.tour && !S.n && !doneIn(LV())[0]) tour(); }, UID === GUEST ? 1100 : 2200);
+      if ($("isheet").hidden && !tourOn() && !S.tour && !S.n && !doneIn(LV())[0]) tour(); }, (UID === GUEST ? 1100 : 2200) + (shf ? 1900 : 0));
   }
   var GSVG = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   /* guests are offered a sign-in: after 15 decisions (at most every 3 days) and when something unlocks */
