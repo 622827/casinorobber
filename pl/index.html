@@ -2,21 +2,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Casino Robber · Naucz się strategii blackjacka i liczenia kart</title>
-<meta name="description" content="Naucz się doskonałej strategii podstawowej lekcja po lekcji, z zamaskowanym asem u boku, potem liczenia kart, doboru stawek i odstępstw według countu. Każdy ruch wyjaśniony. W kieszeni, nawet offline.">
+<meta name="description" content="Naucz się doskonałej strategii podstawowej lekcja po lekcji, ze Spade'em u boku, potem liczenia kart, doboru stawek i odstępstw według countu. Każdy ruch wyjaśniony. W kieszeni, nawet offline.">
 <meta name="theme-color" content="#2f1115">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Casino Robber","alternateName":"casinorobber.eu","url":"https://casinorobber.eu/"},{"@type":"Organization","name":"Casino Robber","url":"https://casinorobber.eu/","logo":"https://casinorobber.eu/icons/icon-512.png","sameAs":["https://www.youtube.com/@CasinoRobberEU"]}]}</script>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
-<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Casino Robber","alternateName":"casinorobber.eu","url":"https://casinorobber.eu/"},{"@type":"Organization","name":"Casino Robber","url":"https://casinorobber.eu/","logo":"https://casinorobber.eu/icons/icon-512.png?v=2","sameAs":["https://www.youtube.com/@CasinoRobberEU"]}]}</script>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=2">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=2">
 <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Casino Robber">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://casinorobber.eu/pl/">
 <meta property="og:title" content="Casino Robber · Naucz się strategii blackjacka i liczenia kart">
-<meta property="og:description" content="Naucz się doskonałej strategii podstawowej lekcja po lekcji, z zamaskowanym asem u boku, potem liczenia kart, doboru stawek i odstępstw według countu. Każdy ruch wyjaśniony. W kieszeni, nawet offline.">
+<meta property="og:description" content="Naucz się doskonałej strategii podstawowej lekcja po lekcji, ze Spade'em u boku, potem liczenia kart, doboru stawek i odstępstw według countu. Każdy ruch wyjaśniony. W kieszeni, nawet offline.">
 <meta property="og:image" content="https://casinorobber.eu/shots/og-pl.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,7 @@
   /* navigation: links, language, a quiet sign-in link, one button */
   nav.top { display: flex; align-items: center; gap: 20px; height: 72px; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); font: 400 26px/1 "Instrument Serif", Georgia, serif; }
-  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .brand img { width: 34px; height: 34px; }
   .brand em { color: var(--gold); }
   .sp { flex: 1; }
   .nl { display: inline-flex; align-items: center; gap: 8px; color: var(--mut); text-decoration: none; font: 500 14px Inter, system-ui; white-space: nowrap; transition: color .15s var(--ease); }
@@ -82,12 +82,12 @@
   .chipfloat { position: absolute; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font: 600 14px/1 Inter, sans-serif; color: color-mix(in srgb, var(--c) 85%, #000); font-variant-numeric: tabular-nums;
     background: radial-gradient(circle, #efe7d2 0 40%, #c9a75a 41% 44%, var(--c) 45% 66%, rgba(0, 0, 0, .25) 67% 68.5%, transparent 69.5%), repeating-conic-gradient(from -6deg, #e4dcc6 0 12deg, var(--c) 12deg 60deg);
     box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 50%, #000), 0 12px 20px rgba(0, 0, 0, .45); }
-  /* the masked Ace: the product's character, said once, under the actions */
-  .heromasc { display: flex; align-items: flex-end; gap: 12px; margin-top: 32px; }
-  .heromasc svg { width: 88px; height: 104px; overflow: visible; flex: none; }
-  .heromasc .bub { max-width: 320px; margin-bottom: 48px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); font: 400 15px/22px Inter, sans-serif; position: relative; }
+  /* Spade, the helper: the product's character, said once, under the actions */
+  .heromasc { display: flex; align-items: flex-end; gap: 14px; margin-top: 40px; }
+  .heromasc img { width: 110px; height: 132px; flex: none; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45)); }
+  .heromasc .bub { max-width: 320px; margin-bottom: 44px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); font: 400 15px/22px Inter, sans-serif; position: relative; }
   .heromasc .bub::before { content: ""; position: absolute; left: -6px; bottom: 16px; width: 10px; height: 10px; background: var(--card); border-left: 1px solid var(--line2); border-bottom: 1px solid var(--line2); transform: rotate(45deg); }
-  /* life on the landing (owner's request): the clay chips rest around the phone and float softly; the Ace breathes, blinks and waves now and then */
+  /* life on the landing (owner's request): the clay chips rest around the phone and float softly; Spade breathes */
   .orbit { position: relative; display: grid; place-items: center; perspective: 900px; }
   .orbit .phone { position: relative; z-index: 1; }
   /* the chips rest around the phone and float softly, each tilted so its thickness shows */
@@ -105,14 +105,8 @@
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35); }
   .chipfloat .fr { transform: translateZ(4px); }
   .chipfloat .bk { transform: rotateY(180deg) translateZ(4px); }
-  .heromasc svg { animation: aceBreath 4.2s var(--ease) infinite; transform-origin: 50% 100%; }
-  .heromasc svg .eyes { transform-box: fill-box; transform-origin: center; animation: aceBlink 5s 1.5s infinite; }
-  .heromasc svg .arm-r { transform-box: fill-box; transform-origin: 0% 100%; animation: aceWave 7s 2s var(--ease) infinite; }
-  .heromasc svg .tie { transform-box: fill-box; transform-origin: 0% 50%; animation: aceTie 2.6s ease-in-out infinite alternate; }
-  @keyframes aceBreath { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-1.5deg); } }
-  @keyframes aceBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
-  @keyframes aceWave { 0%, 78%, 100% { transform: rotate(0); } 82% { transform: rotate(-16deg); } 86% { transform: rotate(4deg); } 90% { transform: rotate(-12deg); } 94% { transform: rotate(0); } }
-  @keyframes aceTie { from { transform: rotate(-4deg); } to { transform: rotate(8deg); } }
+  .heromasc img { animation: breath 4.2s var(--ease) infinite; transform-origin: 50% 100%; }
+  @keyframes breath { 50% { transform: translateY(-3px); } }
   /* sections */
   section { padding: 96px 0; border-top: 1px solid var(--line); }
   h2 { font: 400 clamp(36px, 4.4vw, 48px)/1.1 "Instrument Serif", Georgia, serif; margin: 0 0 12px; letter-spacing: -.02em; }
@@ -122,6 +116,7 @@
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; }
   .f { padding: 0; }
   .f .ic { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; color: var(--mut); background: var(--raised); border: 1px solid var(--line); margin-bottom: 16px; }
+  .f .ic.pic { border: 0; background: none; } .f .ic img { display: block; }
   .f h3 { margin: 0 0 8px; font: 500 17px/24px Inter; }
   .f p { margin: 0; color: var(--mut); font-size: 15px; line-height: 24px; }
   .devtag { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--mut); font: 500 14px Inter; }
@@ -184,15 +179,75 @@
     .bmc { flex-direction: column; align-items: flex-start; } .bmc-btn { width: 100%; justify-content: center; }
     .shot .phone { margin: 0 auto 16px; } .shot { text-align: center; }
     .orbit .chipfloat { width: 52px; height: 52px; --fs: 12px; }
-    .heromasc svg { width: 72px; height: 85px; } .heromasc .bub { margin-bottom: 40px; font-size: 14px; }
+    .heromasc { gap: 12px; margin-top: 32px; } .heromasc img { width: 88px; height: 106px; } .heromasc .bub { margin-bottom: 34px; font-size: 14px; }
     nav.top .hidem { display: none; }
   }
   @media (max-width: 400px) { .brand img { display: none; } .crsel select { max-width: 84px; text-overflow: ellipsis; } }
-  @media (prefers-reduced-motion: reduce) { .orbit .chipfloat, .heromasc svg, .heromasc svg * { animation: none !important; }
+  @media (prefers-reduced-motion: reduce) { .orbit .chipfloat, .heromasc img { animation: none !important; }
   .hero { animation: none; } html { scroll-behavior: auto; } }
 </style>
-<script src="/i18n.js?v=45"></script>
+<script src="/i18n.js?v=46"></script>
 <script src="/stats.js?v=3"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -786,7 +841,7 @@
 <body>
   <div class="wrap">
     <nav class="top">
-      <a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span>Casino <em>Robber</em></span></a>
+      <a class="brand" href="/"><img src="/icons/favicon-96.png?v=2" alt=""><span>Casino <em>Robber</em></span></a>
       <span class="sp"></span>
       <a class="nl hidem" href="#features" data-t="navF">Funkcje</a>
       <a class="nl hidem" href="https://www.youtube.com/@CasinoRobberEU" data-umami-event="youtube" target="_blank" rel="noopener" data-t="navYt">Filmy</a>
@@ -799,17 +854,17 @@
       <div>
         <span class="kicker" data-t="kicker">Darmowy trener blackjacka</span>
         <h1 data-t="h1" data-html="">Koniec ze zgadywaniem.<br><em>Okradnij kasyno</em> matematyką</h1>
-        <p class="lead" data-t="lead">Naucz się doskonałej strategii podstawowej lekcja po lekcji, z zamaskowanym asem u boku, potem liczenia kart, doboru stawek i odstępstw według countu. Każdy ruch wyjaśniony. W kieszeni, nawet offline.</p>
+        <p class="lead" data-t="lead">Naucz się doskonałej strategii podstawowej lekcja po lekcji, ze Spade'em u boku, potem liczenia kart, doboru stawek i odstępstw według countu. Każdy ruch wyjaśniony. W kieszeni, nawet offline.</p>
         <div class="ctas">
           <a class="btn pri" href="/app/" data-t="cta" data-umami-event="cta_play">Graj teraz, za darmo</a>
           <button class="btn sec" type="button" data-install=""><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg><span data-t="install">Zainstaluj aplikację</span></button>
         </div>
         <a class="gbtn" href="/app/?signin" data-umami-event="signin_landing"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg><span data-t="gIn">Zaloguj się przez Google</span></a>
         <div class="note" data-t="note">Rejestracja niepotrzebna. Zaloguj się przez Google tylko, jeśli chcesz mieć statystyki w chmurze i miejsce w rankingu.</div>
-        <div class="heromasc" aria-hidden="true"><svg viewBox="0 0 100 118" aria-hidden="true"><ellipse cx="50" cy="113" rx="22" ry="3.5" fill="rgba(0,0,0,.3)"></ellipse><g><path d="M41 96 L40 108" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M41 96 L40 108" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><path d="M59 96 L60 108" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M59 96 L60 108" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path></g><path d="M33 108 h9 a2 2 0 0 1 0 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"></path><path d="M58 108 h9 a2 2 0 0 1 1 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"></path><g transform="rotate(-4 50 56)"><rect x="22" y="14" width="56" height="84" rx="8" fill="#f7f1e3" stroke="#1d1a1c" stroke-width="2.4"></rect><rect x="26" y="18" width="48" height="76" rx="5" fill="none" stroke="#d9b45a" stroke-width="1.2"></rect><text x="29" y="30" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#1d1a1c">A</text><path d="M40 21 c-2.6 2.6 -3.5 3.5 -3.5 5.2 a2 2 0 0 0 3.5 .9 l-.9 2.6 h1.8 l-.9 -2.6 a2 2 0 0 0 3.5 -.9 c0 -1.7 -.9 -2.6 -3.5 -5.2z" fill="#1d1a1c"></path><path d="M50 72 c-6 6 -9 8 -9 12 a4.5 4.5 0 0 0 8 2 l-2 6 h6 l-2 -6 a4.5 4.5 0 0 0 8 -2 c0 -4 -3 -6 -9 -12z" fill="#1d1a1c"></path><g class="tie"><path d="M77 41 Q87 39 92 43 Q86 44 82 46 Z" fill="#1d1a1c"></path><path d="M77 45 Q86 47 89 54 Q84 51 79 49 Z" fill="#1d1a1c"></path></g><path d="M22 38 Q50 33 78 38 L78 49 Q66 52 58 47 Q50 44 42 47 Q34 52 22 49 Z" fill="#1d1a1c"></path><g class="eyes"><ellipse cx="38" cy="43.5" rx="6" ry="4.2" fill="#fff"></ellipse><ellipse cx="62" cy="43.5" rx="6" ry="4.2" fill="#fff"></ellipse><circle cx="39" cy="44" r="2.6" fill="#1d1a1c"></circle><circle cx="63" cy="44" r="2.6" fill="#1d1a1c"></circle><path d="M31 40.5 L45 42 M69 40.5 L55 42" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path></g><path d="M43 59 Q51 62 58 57" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"></path></g><g class="arm-l"><path d="M24 62 Q16 70 15 80" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M24 62 Q16 70 15 80" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><circle cx="15" cy="81" r="4.4" fill="#1d1a1c" stroke="#d9b45a" stroke-width="1.4"></circle></g><g class="arm-r"><path d="M76 60 Q86 56 94 50" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"></path><path d="M76 60 Q86 56 94 50" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"></path><circle cx="95" cy="49" r="4.4" fill="#1d1a1c" stroke="#d9b45a" stroke-width="1.4"></circle></g></svg><div class="bub" data-t="mascotHi">Odwracamy szanse, tym razem przegrywa kasyno.</div></div>
+        <div class="heromasc"><img src="/img/spade-cheer.svg" alt="Spade" width="110" height="132"><div class="bub" data-t="mascotHi">Odwracamy szanse, tym razem przegrywa kasyno.</div></div>
       </div>
       <div class="orbit">
-        <div class="phone" style="transform:rotate(2deg)"><img id="heroimg" src="/shots/en-practice.png" alt="Casino Robber practice screen" width="390" height="844"></div>
+        <div class="phone" style="transform:rotate(2deg)"><img id="heroimg" src="/shots/en-practice.webp" data-alt="s1h" alt="Casino Robber – Trening" width="390" height="844"></div>
         <div class="chipfloat" style="left:4%;top:14%;--d:0s;--t:-18deg;--c:#a3262c"><i class="ed" style="--z:-3px"></i><i class="ed" style="--z:-2px"></i><i class="ed" style="--z:-1px"></i><i class="ed" style="--z:0px"></i><i class="ed" style="--z:1px"></i><i class="ed" style="--z:2px"></i><i class="ed" style="--z:3px"></i><b class="fc fr">$5</b><b class="fc bk">$5</b></div>
         <div class="chipfloat" style="right:-2%;top:46%;--d:-2.2s;--t:14deg;--c:#1d6b43"><i class="ed" style="--z:-3px"></i><i class="ed" style="--z:-2px"></i><i class="ed" style="--z:-1px"></i><i class="ed" style="--z:0px"></i><i class="ed" style="--z:1px"></i><i class="ed" style="--z:2px"></i><i class="ed" style="--z:3px"></i><b class="fc fr">$20</b><b class="fc bk">$20</b></div>
         <div class="chipfloat" style="right:8%;bottom:10%;--d:-4.1s;--t:-10deg;--c:#1a1718;--fs:12px"><i class="ed" style="--z:-3px"></i><i class="ed" style="--z:-2px"></i><i class="ed" style="--z:-1px"></i><i class="ed" style="--z:0px"></i><i class="ed" style="--z:1px"></i><i class="ed" style="--z:2px"></i><i class="ed" style="--z:3px"></i><b class="fc fr">$100</b><b class="fc bk">$100</b></div>
@@ -821,7 +876,7 @@
       <p class="sub" data-t="fSub">Od pierwszego rozdania do liczenia buta 6 talii, krok po kroku.</p>
       <div class="grid">
         <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div><h3 data-t="f1h">Idealna strategia podstawowa</h3><p data-t="f1p">Każda ręka sprawdzana z tabelą H17, z jasnym wyjaśnieniem, dlaczego dobry ruch jest dobry.</p></div>
-        <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V7h-5a8 8 0 0 0-5 2 8 8 0 0 0-5-2H2Z"></path><path d="M6 11c1.5 0 3 .5 3 2-2 0-3 0-3-2Z"></path><path d="M18 11c-1.5 0-3 .5-3 2 2 0 3 0 3-2Z"></path></svg></div><h3 data-t="f3h">Przewodnik u twojego boku</h3><p data-t="f3p">Zamaskowany as oprowadza cię, pokazuje, co stuknąć, gdy utkniesz, i świętuje każdą ukończoną lekcję.</p></div>
+        <div class="f"><div class="ic pic"><img src="/icons/icon.svg?v=2" alt="Spade" width="36" height="36"></div><h3 data-t="f3h">Przewodnik u twojego boku</h3><p data-t="f3p">Spade oprowadza cię, pokazuje, co stuknąć, gdy utkniesz, i świętuje każdą ukończoną lekcję.</p></div>
         <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div><h3 data-t="f8h">Lekcje i postępy</h3><p data-t="f8p">Sześć lekcji strategii podstawowej, trzyczęściowe zadanie z liczenia i lista odstępstw, wszystko na jednej stronie postępów.</p></div>
         <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16"></path><path d="M4 15h16"></path><path d="M10 3 8 21"></path><path d="M16 3l-2 18"></path></svg></div><h3 data-t="f2h">Liczenie kart Hi-Lo</h3><p data-t="f2p">Karty pojawiają się po jednej; co 10–30 sekund podajesz running count. Wolno lub szybko, z serią do pobicia.</p></div>
         <div class="f"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path><path d="M7 6h1v4"></path><path d="m16.71 13.88.7.71-2.82 2.82"></path></svg></div><h3 data-t="f4h">Zadania ze stawkami</h3><p data-t="f4p">Każda runda daje running count i liczbę pozostałych talii. Policz true count, postaw właściwą stawkę i zagraj rękę: wyjaśniam jedno i drugie.</p></div>
@@ -836,9 +891,9 @@
       <h2 data-t="sH" data-html="">Zobacz, jak <em>działa</em></h2>
       <p class="sub" data-t="sSub">Prawdziwe zasady kasyna: krupier dobiera na miękkie 17, późne poddanie, podwojenie po podziale, blackjack płaci 3:2.</p>
       <div class="shots">
-        <div class="shot"><div class="phone"><img src="/shots/en-practice.png" data-shot="practice" alt="" loading="lazy" width="390" height="844"></div><b data-t="s1h">Trening</b><span data-t="s1p">Zadania ze stawkami: running count, true count, twoja stawka, potem ręka.</span></div>
-        <div class="shot"><div class="phone"><img src="/shots/en-count.png" data-shot="count" alt="" loading="lazy" width="390" height="844"></div><b data-t="s2h">Liczenie</b><span data-t="s2p">Karta po karcie, ze sprawdzaniem countu co 10–30 sekund.</span></div>
-        <div class="shot"><div class="phone"><img src="/shots/en-chart.png" data-shot="chart" alt="" loading="lazy" width="390" height="844"></div><b data-t="s3h">Tabela</b><span data-t="s3p">Pełna tabela strategii. Stuknij dowolne pole, aby zobaczyć dlaczego.</span></div>
+        <div class="shot"><div class="phone"><img src="/shots/en-practice.webp" data-shot="practice" data-alt="s1h" alt="Casino Robber – Trening" loading="lazy" width="390" height="844"></div><b data-t="s1h">Trening</b><span data-t="s1p">Zadania ze stawkami: running count, true count, twoja stawka, potem ręka.</span></div>
+        <div class="shot"><div class="phone"><img src="/shots/en-count.webp" data-shot="count" data-alt="s2h" alt="Casino Robber – Liczenie" loading="lazy" width="390" height="844"></div><b data-t="s2h">Liczenie</b><span data-t="s2p">Karta po karcie, ze sprawdzaniem countu co 10–30 sekund.</span></div>
+        <div class="shot"><div class="phone"><img src="/shots/en-chart.webp" data-shot="chart" data-alt="s3h" alt="Casino Robber – Tabela" loading="lazy" width="390" height="844"></div><b data-t="s3h">Tabela</b><span data-t="s3p">Pełna tabela strategii. Stuknij dowolne pole, aby zobaczyć dlaczego.</span></div>
       </div>
     </section>
 
@@ -925,7 +980,7 @@
     if (e.hasAttribute("data-html")) e.innerHTML = HU[k]; else e.textContent = HU[k];
   });
   if (hu && HU.title) document.title = HU.title;
-  [].forEach.call(document.querySelectorAll("img[data-shot], #heroimg"), function (i) { var s = i.dataset.shot || "practice"; i.src = "/shots/" + (window.CR_LANG === "hu" ? "hu" : "en") + "-" + s + ".png"; });
+  [].forEach.call(document.querySelectorAll("img[data-shot], #heroimg"), function (i) { var s = i.dataset.shot || "practice"; i.src = "/shots/" + (window.CR_LANG === "hu" ? "hu" : "en") + "-" + s + ".webp"; });
 
   document.getElementById("yr").textContent = new Date().getFullYear();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});

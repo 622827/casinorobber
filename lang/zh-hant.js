@@ -262,7 +262,7 @@
       "From now on Practice (All) deals from a real 6-deck shoe again: you keep the count yourself across the rounds, like in a casino.": "從現在起，「練習（全部）」重新從真實的6副牌牌靴發牌：你要自己一局一局地記住計數，就像在賭場裡一樣。",
       "Let's play →": "開始玩 →",
       "We flip the odds. This time, the house loses.": "我們把勝算翻過來。這一次，輸的是賭場。",
-      "I'll teach you to play blackjack so that the edge is on your side, not the casino's. Let me show you around: it takes 20 seconds.": "我來教你玩21點，讓優勢站在你這邊，而不是賭場那邊。我帶你看一圈：只要20秒。",
+      "I'm Spade. I'll teach you to play blackjack so that the edge is on your side, not the casino's. Let me show you around: it takes 20 seconds.": "我是Spade。我來教你玩21點，讓優勢站在你這邊，而不是賭場那邊。我帶你看一圈：只要20秒。",
       "Show me →": "帶我看看 →",
       "Here you play hands. I check every decision and explain the right play.": "在這裡打牌。我會檢查每個決定，並解釋正確的打法。",
       "The whole basic strategy on one page. Peek when you need to, but try to play from memory.": "整套基本策略都在這一頁。需要時可以看一眼，但儘量憑記憶來打。",
@@ -625,5 +625,5 @@
       desk: ["在 <b>Chrome</b> 或 <b>Edge</b> 中開啟頁面。", "點選位址列最右邊的安裝圖示。", "確認。它會像普通程式一樣開啟。"],
       copy: "複製連結", copied: "連結已複製", close: "關閉" }
   };
-  Object.assign(window.CR_PACK.landing, {lead: "一課一課學會完美的基本策略，蒙面A全程陪著你，然後學習算牌、下注大小和按計數的偏離打法。每個打法都有講解。裝在口袋裡，離線也能用。", mascotHi: "我們把勝算翻過來。這一次，輸的是賭場。", f3h: "身邊的夥伴", f3p: "蒙面A帶你熟悉一切，卡住時告訴你該點哪裡，每完成一課都為你慶祝。", f8h: "課程與進度", f8p: "六節基本策略課、一個分三部分的算牌任務，以及偏離打法列表，全都在一個進度頁上。", f4h: "下注題目", f4p: "每局給你一個流水數和剩餘副數。算出真數，下對注，然後打這手牌：兩部分都有講解。", f7h: "偏離打法，一個一個學", f7p: "學會 Illustrious 18 + Fab 4：每一個都在指數之上和之下練習，並講清打法為什麼改變。", f9h: "真實的賭場規則", f9p: "6副牌，莊家軟17要牌，可延遲投降，分牌後可加倍，黑傑克賠3:2。", s1p: "下注題目：流水數、真數、你的下注，然後打這手牌。", h1p: "一課一課地把每手牌都打對一次，並且明白為什麼。", h2h: "算牌並下注", h2p: "堅持Hi-Lo計數，換算成真數，並調整下注：算牌練習加下注題目。", h3h: "運用偏離打法", h3p: "在某些計數下，最佳打法會改變。學會 Illustrious 18 + Fab 4，你就能像職業玩家一樣打牌。"});
+  Object.assign(window.CR_PACK.landing, {lead: "一課一課學會完美的基本策略，Spade全程陪著你，然後學習算牌、下注大小和按計數的偏離打法。每個打法都有講解。裝在口袋裡，離線也能用。", mascotHi: "我們把勝算翻過來。這一次，輸的是賭場。", f3h: "身邊的夥伴", f3p: "Spade帶你熟悉一切，卡住時告訴你該點哪裡，每完成一課都為你慶祝。", f8h: "課程與進度", f8p: "六節基本策略課、一個分三部分的算牌任務，以及偏離打法列表，全都在一個進度頁上。", f4h: "下注題目", f4p: "每局給你一個流水數和剩餘副數。算出真數，下對注，然後打這手牌：兩部分都有講解。", f7h: "偏離打法，一個一個學", f7p: "學會 Illustrious 18 + Fab 4：每一個都在指數之上和之下練習，並講清打法為什麼改變。", f9h: "真實的賭場規則", f9p: "6副牌，莊家軟17要牌，可延遲投降，分牌後可加倍，黑傑克賠3:2。", s1p: "下注題目：流水數、真數、你的下注，然後打這手牌。", h1p: "一課一課地把每手牌都打對一次，並且明白為什麼。", h2h: "算牌並下注", h2p: "堅持Hi-Lo計數，換算成真數，並調整下注：算牌練習加下注題目。", h3h: "運用偏離打法", h3p: "在某些計數下，最佳打法會改變。學會 Illustrious 18 + Fab 4，你就能像職業玩家一樣打牌。"});
 })();

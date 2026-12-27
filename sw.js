@@ -1,10 +1,12 @@
 /* Casino Robber – offline support for the whole site.
    Pages: network first (updates arrive at once), cache when offline. Assets, Firebase SDK, fonts: cache first, refreshed in the background.
    Firestore / Google sign-in traffic is never cached. */
-var VERSION = "cr-v112";
+var VERSION = "cr-v113";
 var CORE = [
   "/", "/app/", "/privacy.html", "/firebase-config.json", "/favicon.ico", "/manifest.json",
-  "/i18n.js", "/install.js", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png",
+  "/i18n.js", "/install.js", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-96.png", "/icons/icon.svg",
+  "/img/spade-happy.svg", "/img/spade-cheer.svg", "/img/spade-think.svg", "/img/spade-sad.svg", "/img/spade-teach.svg",
+  "/img/spade-cheer-face.svg", "/img/spade-think-face.svg", "/img/spade-sad-face.svg", "/img/vera.svg",
   "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js",
   "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js",
   "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"

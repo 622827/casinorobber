@@ -8,10 +8,10 @@
 <meta name="description" content="Learn blackjack basic strategy and Hi-Lo card counting. Practice, casino table with real shoe, online play with friends. Free, works offline.">
 <meta property="og:title" content="Blackjack Trainer">
 <meta name="description" content="Learn blackjack basic strategy hand by hand.">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
-<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=2">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=2">
 <link rel="manifest" href="/manifest.json">
 <script>window.CR_DOM = true;
 /* the app must not zoom (owner, 2026-12-15): iPhone ignores user-scalable=no in Safari, so pinch and double-tap are also stopped here and with touch-action in the CSS */
@@ -21,9 +21,9 @@
   document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
   document.addEventListener("wheel", function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 })();</script>
-<script src="/i18n.js?v=45"></script>
+<script src="/i18n.js?v=46"></script>
 <script src="/stats.js?v=3"></script>
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Casino Robber">
 <meta name="theme-color" content="#2f1115">
@@ -469,7 +469,7 @@
   .betlink { border: 0; background: none; padding: 0; color: var(--u-gold); font: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
   .rsum { display: grid; gap: 4px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--u-line); text-align: left; font-size: .92em; animation: celeItem .4s cubic-bezier(.2, 1.3, .4, 1) both; }
   .rsumh { flex-wrap: wrap; } .rsumh .betlink { margin-left: auto; text-align: right; }
-  .rsum i { font-style: normal; } .rsumh { display: flex; align-items: center; gap: 8px; } .rsumh b { font-weight: 500; } .rsumh .masc { width: 34px; height: 40px; margin: -4px 0 -2px; } .rsum .ok { color: var(--ok); } .rsum .no { color: var(--bad); } .rsum .why { margin-top: 0; } .rsum.luck { border-bottom: 0; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--u-line); }
+  .rsum i { font-style: normal; } .rsumh { display: flex; align-items: center; gap: 8px; } .rsumh b { font-weight: 500; } .rsumh .masc { width: 38px; height: 38px; margin: -4px 0 -2px; } .rsum .ok { color: var(--ok); } .rsum .no { color: var(--bad); } .rsum .why { margin-top: 0; } .rsum.luck { border-bottom: 0; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--u-line); }
   .ctask { margin: 0 0 8px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--u-line2); background: var(--u-raised); color: var(--u-mut); font: 400 13px/18px Inter, sans-serif; font-variant-numeric: tabular-nums; animation: viewin .3s ease-out; }
   .ctask > b { display: block; margin-bottom: 4px; font-weight: 500; color: var(--u-ink); }
   .cttask { display: grid; gap: 8px; margin: 0 auto 16px; max-width: 400px; text-align: left; }
@@ -664,7 +664,7 @@
   .sheetbox { width: min(520px, 100%); max-height: 92dvh; overflow: auto; padding: 24px 20px max(20px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: var(--u-card); border: 1px solid var(--u-line2); border-bottom: 0; color: var(--u-ink); animation: viewin .3s ease-out; }
   @media (min-width: 700px) { .sheet { place-items: center; padding: 24px; } .sheetbox { border-radius: 20px; border-bottom: 1px solid var(--u-line2); max-height: 86dvh; padding: 24px; box-shadow: 0 24px 64px rgba(0, 0, 0, .5); } }
   #isheet #ititle { margin: 0 0 12px; font: 400 28px/1.15 "Instrument Serif", Georgia, serif; color: var(--u-ink); }
-  #isheet .sheetbox:has(#ibody.offer) { text-align: center; }   /* celebration and sign-in sheets: mascot, title and text share one centre line */
+  #isheet .sheetbox:has(#ibody.offer) { text-align: center; }   /* celebration and sign-in sheets: Spade, title and text share one centre line */
   #isheet #iok { margin-top: 20px; height: 48px; border-radius: 10px; background: var(--u-raised); border: 1px solid var(--u-line2); box-shadow: none; color: var(--u-ink); font: 500 15px Inter, sans-serif; }
   #isheet #iok:hover { border-color: rgba(239, 231, 220, .28); }
   #isheet button:focus-visible { outline: 2px solid var(--u-gold); outline-offset: 2px; }
@@ -762,8 +762,8 @@
   .ztname { font: 400 20px/1 "Instrument Serif", Georgia, serif; color: var(--u-ink); margin-right: auto; }
   #zcnt.on { color: var(--u-ink); border-color: rgba(226, 196, 124, .55); }
   body.game #ztable > #zseats { position: absolute; inset: 0; z-index: 1; }
-  body.game #ztable > .zdl, body.game #ztable > .zboss, body.game #ztable > .zbub { position: absolute; }
-  body.game #ztable > .zdl { z-index: 2; } body.game #ztable > .zboss { z-index: 4; } body.game #ztable > .zbub { z-index: 6; }
+  body.game #ztable > .zdl, body.game #ztable > .zboss { position: absolute; }
+  body.game #ztable > .zdl { z-index: 2; } body.game #ztable > .zboss { z-index: 4; }
   #zseats .oseat .ospot .obet { inset: 0; top: 0; right: 0; }
   .zbar .pill.info { flex: none; }
   .zt .mini .pc.dbl { transform: translateY(14%) rotate(9deg); margin-left: calc(var(--kw, 50px) * -.52) !important; margin-right: 0; }   /* a double: tilted, not sideways, so the seat keeps its width */
@@ -796,7 +796,7 @@
     #zctl .acts button .k { display: none; }
     #zfb { max-height: 20dvh; font-size: 13px; line-height: 18px; padding-top: 10px; padding-bottom: 10px; }
     #zctl .zchips { gap: 6px; } #zctl .chip { width: 46px; height: 46px; font-size: 12.5px; }
-    #zctl > button, #zctl .zdeal, #zctl .zclr { height: 42px; } #zctl .zclr { padding: 0 12px; } #zctl .zchips { gap: 5px; } #zctl .chip { width: min(46px, calc((100vw - 52px) / 6)); height: auto; aspect-ratio: 1; }
+    #zctl > button, #zctl .zdeal, #zctl .zclr { height: 42px; } #zctl .zclr { padding: 0 12px; } #zctl .zchips { gap: 5px; } #zctl .chip { width: min(46px, calc((100vw - 48px) / 5)); height: auto; aspect-ratio: 1; }
     .zroom { min-height: 300px; }
   }
   .pill.info { justify-content: center; }
@@ -817,7 +817,8 @@
   .ztray { position: relative; width: 70px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: visible; }
   .ztray i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, #c9a75a, #f0d48a); transition: width .4s; }
   .ztray .zcut { position: absolute; top: -3px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: #ff6b6b; }
-  .zbub { position: absolute; left: calc(50% + 30px); top: 2px; z-index: 6; padding: 4px 10px; border-radius: 12px 12px 12px 2px; background: #fbf4ea; color: #2a1a14; font-size: 12.5px; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .4); }
+  .zbub { position: fixed; z-index: 6; display: flex; align-items: center; gap: 7px; width: max-content; padding: 3px 11px 3px 4px; border-radius: 21px; background: #fbf4ea; color: #2a1a14; font-size: 12.5px; line-height: 15px; font-weight: 600; text-align: left; box-shadow: 0 4px 12px rgba(0, 0, 0, .4); pointer-events: none; }
+  .zbub img { display: block; width: 34px; height: 34px; flex: none; } .zbt { display: block; min-width: 0; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; } .zbt > * { display: block; } .zbt b { color: #8f2436; font-size: 11px; line-height: 13px; font-weight: 700; letter-spacing: .02em; }
   .zbub[hidden] { display: none; }
   .zbub.pop { animation: pop .35s cubic-bezier(.3, 1.6, .5, 1); }
   .zboss { position: absolute; z-index: 4; display: flex; flex-direction: row; align-items: center; gap: 5px; transform-origin: 13px 50%; pointer-events: none; opacity: 0; transition: left 1.4s ease-in-out, top 1.4s ease-in-out, transform 1.4s, opacity .8s; }
@@ -875,7 +876,7 @@
   #zctl .chip.last { outline: 3px solid #f0d48a; outline-offset: 2px; }
   #zctl .zdeal { width: auto; flex: 1; margin-top: 0; }
   #zctl .zgo { display: flex; gap: 8px; } #zctl .zclr { flex: none; width: auto; margin-top: 0; padding: 0 16px; height: 46px; background: none; color: inherit; border: 1px solid rgba(255, 255, 255, .25); box-shadow: none; }
-  #zctl .zrep { white-space: nowrap; }
+  #zctl .zgo > .zclr { flex: 0 1 auto; min-width: 0; padding-left: 10px; padding-right: 10px; line-height: 1.15; } #zctl .zgo > .zdeal { flex: 1 0 auto; padding-left: 10px; padding-right: 10px; }   /* long words (ru, de, es): the two side buttons give way, Deal never leaves the row */
   #zctl .zclr[disabled] { opacity: .4; cursor: default; }
   #zctl .acts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   #zctl > button { height: 46px; }
@@ -1140,32 +1141,25 @@
   .btnnext small { font-weight: 400; font-size: 13px; line-height: 20px; color: rgba(36, 26, 11, .75); }
   .offer h4 { margin: 0 0 16px; color: var(--u-gold); font: 500 17px/24px Inter, sans-serif; } .offer.cele > h4 { color: transparent; }
   body:not(.in) .app { display: none; } body.in .lock { display: none; }
-  /* ---------- mascot: the masked Ace ---------- */
-  .masc { display: inline-block; width: 64px; height: 76px; flex: none; transform-origin: 50% 100%; }
-  .masc svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 1.5px #f7f1e3) drop-shadow(0 0 10px rgba(255, 226, 160, .55)) drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
+  /* ---------- helper: Spade (img/spade-<mood>.svg, 320 x 384; "-face" = the head alone, square) ---------- */
+  .masc { display: inline-block; width: 64px; height: 77px; flex: none; transform-origin: 50% 100%; }
+  .masc img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .45)); }
   .masc.pop { animation: mascPop .5s cubic-bezier(.2, 1.3, .4, 1) both, mascBob 4s .6s ease-in-out infinite; }
-  .masc .eyes { transform-origin: 50px 45px; animation: mascBlink 4.2s 1.2s infinite; }
-  .masc .arm-r { transform-origin: 76px 60px; } .masc .arm-l { transform-origin: 24px 60px; }
-  .masc.cheer .arm-r { animation: mascWave .35s .5s ease-in-out 2 alternate; }
-  .masc .tie { transform-origin: 80px 42px; animation: mascTie 2.4s ease-in-out infinite alternate; }
+  .masc.cheer img { transform-origin: 50% 100%; animation: mascCheer .35s .5s ease-in-out 2 alternate; }
   @keyframes mascPop { 0% { transform: translateY(24px) scale(.7); opacity: 0; } 70% { transform: translateY(-3px) scale(1.02); opacity: 1; } 100% { transform: none; } }
   @keyframes mascBob { 50% { transform: translateY(-1.5px); } }
-  @keyframes mascJump { 0%, 100% { transform: none; } 40% { transform: translateY(-12px) rotate(-4deg) scale(1.04); } 70% { transform: translateY(0) scaleY(.94); } }
-  @keyframes mascBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
-  @keyframes mascWave { from { transform: rotate(0); } to { transform: rotate(-12deg); } }
-  @keyframes mascWaveL { from { transform: rotate(0); } to { transform: rotate(24deg); } }
-  @keyframes mascTie { from { transform: rotate(-3deg); } to { transform: rotate(6deg); } }
+  @keyframes mascCheer { to { transform: rotate(4deg); } }
   .msg { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 12px; text-align: left; }
-  .msg .masc { width: 58px; height: 69px; margin: -30px 0 -6px; }
+  .msg .masc { width: 58px; height: 70px; margin: -30px 0 -6px; }
   .imasc { display: flex; justify-content: center; margin: -4px 0 4px; } .imasc[hidden] { display: none; }
-  .imasc .masc { width: 78px; height: 92px; }
+  .imasc .masc { width: 78px; height: 94px; }
   @media (prefers-reduced-motion: reduce) { .masc, .masc * { animation: none !important; } }
-  /* ---------- first-visit tour with the masked Ace ---------- */
+  /* ---------- first-visit tour with Spade ---------- */
   .tour { position: fixed; inset: 0; z-index: 70; } .tour[hidden] { display: none; }
   .tspot { position: fixed; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(12, 10, 10, .74), 0 0 0 2px var(--u-gold); transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease; pointer-events: none; }
   .tcard { position: fixed; width: min(360px, calc(100vw - 24px)); padding: 16px; border-radius: 16px; background: var(--u-card); border: 1px solid var(--u-line2); box-shadow: 0 24px 48px rgba(0, 0, 0, .5); color: var(--u-ink); transition: left .35s ease, top .35s ease; animation: celeItem .4s cubic-bezier(.2, 1.3, .4, 1) both; }
   .tcard .trow { display: flex; gap: 12px; align-items: flex-start; }
-  .tcard .masc { width: 70px; height: 83px; margin-top: -30px; }
+  .tcard .masc { width: 70px; height: 84px; margin-top: -30px; }
   .tcard h4 { margin: 0 0 4px; color: var(--u-ink); font: 500 16px/24px Inter, sans-serif; } .tcard p { margin: 0; color: var(--u-mut); font-size: 14px; line-height: 20px; }
   .tcard .tbtns { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
   .tcard .tdots { display: flex; gap: 6px; } .tcard .tdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(239, 231, 220, .2); } .tcard .tdots i.on { background: var(--u-ink); }
@@ -1174,13 +1168,13 @@
   .tcard .tskip { height: 40px; padding: 0 4px; border: 0; background: none; color: var(--u-mut); font: 500 14px Inter, sans-serif; cursor: pointer; }
   .tcard .tskip:hover { color: var(--u-ink); }
   .tcard button:focus-visible { outline: 2px solid var(--u-gold); outline-offset: 2px; }
-  /* idle helper: after a few seconds without input the mascot points at what to tap */
+  /* idle helper: after a few seconds without input Spade points at what to tap */
   .mhint { position: fixed; z-index: 55; display: flex; align-items: flex-end; gap: 6px; pointer-events: none; animation: viewin .35s ease-out; }
   .mhint[hidden] { display: none; }
-  .mhint .masc { width: 84px; height: 100px; }
+  .mhint .masc { width: 84px; height: 101px; }
   .mhint .bub { position: relative; max-width: 240px; margin-bottom: 32px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--u-line2); background: var(--u-card); color: var(--u-ink); font: 400 14px/20px Inter, sans-serif; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); }
   .mhint .bub::before { content: ""; position: absolute; left: -6px; bottom: 16px; width: 10px; height: 10px; background: var(--u-card); border-left: 1px solid var(--u-line2); border-bottom: 1px solid var(--u-line2); transform: rotate(45deg); }
-  @media (min-width: 900px) { .mhint .masc { width: 100px; height: 119px; } .mhint .bub { font-size: 15px; line-height: 22px; max-width: 280px; } }
+  @media (min-width: 900px) { .mhint .masc { width: 100px; height: 120px; } .mhint .bub { font-size: 15px; line-height: 22px; max-width: 280px; } }
   .mhint .arr { position: absolute; width: 0; height: 0; border: 9px solid transparent; border-top: 12px solid var(--u-gold); border-bottom: 0; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); animation: hintArr .8s ease-in-out infinite alternate; }
   .mhint.below .arr { border-top: 0; border-bottom: 12px solid var(--u-gold); animation-name: hintArrUp; }
   @keyframes hintArr { from { transform: translateY(0); } to { transform: translateY(7px); } }
@@ -1318,7 +1312,6 @@
             <div class="mini" id="zdm"></div>
             <div class="tot dtot" id="zdt"></div>
           </div>
-          <span class="zbub" id="zbub" hidden></span>
           <div class="zspec" id="zspec" aria-hidden="true"></div>
           <div class="kseats" id="zseats"></div>
           <div class="zboss" id="zboss" aria-hidden="true"><i class="zp boss"></i><small>Pit boss</small></div>
@@ -1389,6 +1382,7 @@
         </div>
 <div class="msg" id="msg" role="status"></div>
 <div class="mhint" id="mhint" hidden></div>
+<span class="zbub" id="zbub" hidden><img src="/img/vera.svg" alt="" width="34" height="34"><span class="zbt"><b class="notr">Vera</b><span id="zbubt"></span></span></span>   <!-- Vera's speech bubble at the casino table; outside the table box, which clips -->
 <div class="tour" id="tour" hidden><div class="tspot" id="tspot"></div><div class="tcard" id="tcard"></div></div>
 
 <script src="/install.js"></script>
@@ -1399,37 +1393,15 @@
   var LSKEY = "bj_stats_";         /* + uid: separate local cache per player on a shared device */
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
-  /* the masked Ace: an original card character with a bandit mask. moods: happy, cheer, think, sad, teach */
-  function mascSVG(m) {   /* a cool, confident card: slanted eyes, smirk, gold-edged card, restrained poses */
-    var mouth = m === "cheer" ? '<path d="M42 58 Q50 64 59 57" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"/>'
-      : m === "sad" ? '<path d="M43 61 Q50 58 57 61" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"/>'
-      : m === "think" ? '<path d="M44 60 L56 59" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"/>'
-      : '<path d="M43 59 Q51 62 58 57" fill="none" stroke="#1d1a1c" stroke-width="2.4" stroke-linecap="round"/>';
-    var look = m === "think" ? [2, -1] : m === "sad" ? [0, 1.5] : [1, 0];
-    var lid = m === "sad" ? "M31 40 L45 43 M69 40 L55 43" : m === "cheer" ? "" : "M31 40.5 L45 42 M69 40.5 L55 42";   /* lowered lids: calm, sure of itself */
-    var armR = m === "cheer" ? 'M76 58 Q86 50 88 38' : m === "teach" ? 'M76 60 Q86 56 94 50' : 'M76 62 Q84 70 85 80';
-    var armL = m === "think" ? 'M24 62 Q30 72 40 66' : 'M24 62 Q16 70 15 80';
-    var hL = m === "think" ? [41, 65] : [15, 81], hR = m === "cheer" ? [88, 36] : m === "teach" ? [95, 49] : [85, 81];
-    var Lb = function (d) { return '<path d="' + d + '" fill="none" stroke="#f7f1e3" stroke-width="5.6" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"/>'; };
-    var G = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="4.4" fill="#1d1a1c" stroke="#d9b45a" stroke-width="1.4"/>'; };
-    return '<svg viewBox="0 0 100 118" aria-hidden="true">' +
-      '<ellipse cx="50" cy="113" rx="22" ry="3.5" fill="rgba(0,0,0,.3)"/>' +
-      '<g>' + Lb("M41 96 L40 108") + Lb("M59 96 L60 108") + '</g>' +
-      '<path d="M33 108 h9 a2 2 0 0 1 0 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"/><path d="M58 108 h9 a2 2 0 0 1 1 4 h-10 z" fill="#1d1a1c" stroke="#f7f1e3" stroke-width="1.2"/>' +
-            '<g transform="rotate(-4 50 56)"><rect x="22" y="14" width="56" height="84" rx="8" fill="#f7f1e3" stroke="#1d1a1c" stroke-width="2.4"/>' +
-      '<rect x="26" y="18" width="48" height="76" rx="5" fill="none" stroke="#d9b45a" stroke-width="1.2"/>' +
-      '<text x="29" y="30" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#1d1a1c">A</text><path d="M40 21 c-2.6 2.6 -3.5 3.5 -3.5 5.2 a2 2 0 0 0 3.5 .9 l-.9 2.6 h1.8 l-.9 -2.6 a2 2 0 0 0 3.5 -.9 c0 -1.7 -.9 -2.6 -3.5 -5.2z" fill="#1d1a1c"/>' +
-      '<path d="M50 72 c-6 6 -9 8 -9 12 a4.5 4.5 0 0 0 8 2 l-2 6 h6 l-2 -6 a4.5 4.5 0 0 0 8 -2 c0 -4 -3 -6 -9 -12z" fill="#1d1a1c"/>' +
-      '<g class="tie"><path d="M77 41 Q87 39 92 43 Q86 44 82 46 Z" fill="#1d1a1c"/><path d="M77 45 Q86 47 89 54 Q84 51 79 49 Z" fill="#1d1a1c"/></g>' +
-      '<path d="M22 38 Q50 33 78 38 L78 49 Q66 52 58 47 Q50 44 42 47 Q34 52 22 49 Z" fill="#1d1a1c"/>' +
-      '<g class="eyes"><ellipse cx="38" cy="43.5" rx="6" ry="4.2" fill="#fff"/><ellipse cx="62" cy="43.5" rx="6" ry="4.2" fill="#fff"/>' +
-      '<circle cx="' + (38 + look[0]) + '" cy="' + (44 + look[1]) + '" r="2.6" fill="#1d1a1c"/><circle cx="' + (62 + look[0]) + '" cy="' + (44 + look[1]) + '" r="2.6" fill="#1d1a1c"/>' +
-      (lid ? '<path d="' + lid + '" stroke="#1d1a1c" stroke-width="3" stroke-linecap="round"/>' : '') + '</g>' +
-      mouth + '</g>' + '<g class="arm-l">' + Lb(armL) + G(hL[0], hL[1]) + '</g><g class="arm-r">' + Lb(armR) + G(hR[0], hR[1]) + '</g>' + '</svg>';
+  function trNow(t) { return window.CR && CR.tr ? CR.tr(t) : t; }   /* boxes that are placed by their size need the translated text before they are measured (the live translation comes a moment later) */
+  /* Spade, the helper (the host of the YouTube channel): one still drawing per mood, happy | cheer | think | sad | teach; face = the head alone, for small places (cheer, think, sad) */
+  function mascot(m, face) {
+    m = m || "happy"; var d = el("span", "masc pop " + m), i = el("img");
+    i.src = "/img/spade-" + m + (face ? "-face" : "") + ".svg"; i.alt = "Spade"; i.decoding = "sync"; i.draggable = false; d.appendChild(i); return d;
   }
-  function mascot(m) { var d = el("span", "masc pop " + (m || "happy")); d.innerHTML = mascSVG(m || "happy"); return d; }
+  setTimeout(function () { ["happy", "cheer", "think", "sad", "teach", "cheer-face", "think-face", "sad-face"].forEach(function (m) { new Image().src = "/img/spade-" + m + ".svg"; }); new Image().src = "/img/vera.svg"; }, 1500);   /* so the first message does not pop up without its picture */
 
-  /* ---------- idle helper: the masked Ace points at the next thing to tap ---------- */
+  /* ---------- idle helper: Spade points at the next thing to tap ---------- */
   (function () {
     var last = Date.now(), shown = null, seen = {}, glow = null;
     function vis(e) { if (!e || e.hidden) return false; var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== "hidden"; }
@@ -1462,7 +1434,7 @@
     function show(c) {
       var h = $("mhint"), t = c[1], r = t.getBoundingClientRect(); h.textContent = ""; h.className = "mhint";
       var multi = t.id === "pbet" || t.id === "acts";   /* several choices: glow the whole row, no arrow that could read as a hint to one of them */
-      h.appendChild(mascot("teach")); var bb = el("div", "bub", c[2]); h.appendChild(bb); var ar = el("i", "arr"); h.appendChild(ar);
+      h.appendChild(mascot("teach")); var bb = el("div", "bub", trNow(c[2])); h.appendChild(bb); var ar = el("i", "arr"); h.appendChild(ar);
       h.style.left = "0px"; h.style.top = "-999px"; h.hidden = false; var w = h.offsetWidth, hh = h.offsetHeight, gap = multi ? 8 : 22;
       /* try below, above, left and right of the target and keep the spot that covers the least text or information */
       var cx = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), cy = Math.max(8, Math.min(innerHeight - hh - 8, r.top + r.height / 2 - hh / 2));
@@ -1493,9 +1465,9 @@
     }, 500);
   })();
 
-  /* ---------- first-visit tour: the masked Ace shows the tabs, then the first hand ---------- */
+  /* ---------- first-visit tour: Spade shows the tabs, then the first hand ---------- */
   var TOUR = [
-    [null, "We flip the odds. This time, the house loses.", "I'll teach you to play blackjack so that the edge is on your side, not the casino's. Let me show you around: it takes 20 seconds.", "Show me →"],
+    [null, "We flip the odds. This time, the house loses.", "I'm Spade. I'll teach you to play blackjack so that the edge is on your side, not the casino's. Let me show you around: it takes 20 seconds.", "Show me →"],
     ['#tabs [data-v="play"]', "Practice", "Here you play hands. I check every decision and explain the right play.", "Next →"],
     ['#tabs [data-v="chart"]', "Chart", "The whole basic strategy on one page. Peek when you need to, but try to play from memory.", "Next →"],
     ['#tabs [data-v="count"]', "Count", "Card counting drills. They come into play once your basic strategy is solid.", "Next →"],
@@ -1520,14 +1492,16 @@
     sp.style.left = (r.left - pad) + "px"; sp.style.top = (r.top - pad) + "px"; sp.style.width = (r.width + pad * 2) + "px"; sp.style.height = (r.height + pad * 2) + "px";
     c.textContent = ""; c.style.animation = "none"; void c.offsetWidth; c.style.animation = "";
     var row = el("div", "trow"); row.appendChild(mascot(tourAt === 0 ? "happy" : tourAt === TOUR.length - 1 ? "cheer" : "teach"));
-    var tx = el("div"); tx.appendChild(el("h4", "", st[1])); tx.appendChild(el("p", "", st[2])); row.appendChild(tx); c.appendChild(row);
+    var tx = el("div"); tx.appendChild(el("h4", "", trNow(st[1]))); tx.appendChild(el("p", "", trNow(st[2]))); row.appendChild(tx); c.appendChild(row);
     var bt = el("div", "tbtns"), dots = el("div", "tdots"); TOUR.forEach(function (x, i) { dots.appendChild(el("i", i === tourAt ? "on" : "")); });
     var right = el("div"); right.style.cssText = "display:flex;gap:12px;align-items:center";
     if (tourAt < TOUR.length - 1) { var sk = el("button", "tskip", "Skip"); sk.type = "button"; sk.onclick = function () { tourEnd(true); }; right.appendChild(sk); }
     var go = el("button", "tgo", st[3]); go.type = "button"; go.onclick = tourNext; right.appendChild(go);
     bt.appendChild(dots); bt.appendChild(right); c.appendChild(bt);
     var w = c.offsetWidth, h = c.offsetHeight, x = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)), y;
-    if (!t) y = Math.max(40, innerHeight / 2 - h / 2); else if (r.bottom + 18 + h + 30 < innerHeight) y = r.bottom + 18 + 30; else y = Math.max(12, r.top - h - 18);
+    if (!t) y = Math.max(40, innerHeight / 2 - h / 2); else if (r.bottom + 18 + h + 30 < innerHeight) y = r.bottom + 18 + 30;
+    else if (r.top - h - 18 < 20 && r.left - w - 18 >= 12) { x = r.left - w - 18; y = Math.max(20, Math.min(innerHeight - h - 12, r.top + r.height / 2 - h / 2)); }   /* a low, wide screen: beside the target, not on top of it */
+    else y = Math.max(20, r.top - h - 18);
     c.style.left = x + "px"; c.style.top = y + "px";
     setTimeout(function () { try { go.focus({ preventScroll: true }); } catch (e) {} }, 50);
   }
@@ -2503,7 +2477,7 @@
     score();
     if (cur.scn && cur.betFb) {   /* puzzle round summary: the bet explained + how the play went */
       var fb = $("fb"), sm = el("div", "rsum");
-      var good = cur.betFb.ok && cur.allRight, hd = el("div", "rsumh"); hd.appendChild(mascot(good ? "cheer" : cur.betFb.ok || cur.allRight ? "think" : "sad")); hd.appendChild(el("b", "", "Round summary:")); sm.appendChild(hd);
+      var good = cur.betFb.ok && cur.allRight, hd = el("div", "rsumh"); hd.appendChild(mascot(good ? "cheer" : cur.betFb.ok || cur.allRight ? "think" : "sad", true)); hd.appendChild(el("b", "", "Round summary:")); sm.appendChild(hd);
       var bl = el("span", cur.betFb.ok ? "ok" : "no"); bl.appendChild(el("i", "", cur.betFb.ok ? "✓ " : "✗ ")); bl.appendChild(el("span", "", cur.betFb.head)); sm.appendChild(bl);
       sm.appendChild(el("span", "", cur.betFb.calc));
       sm.appendChild(el("span", cur.allRight ? "ok" : "no", cur.allRight ? "✓ Play: every decision right." : "✗ Play: there was a mistake, see the hint above."));
@@ -3054,7 +3028,7 @@
   var TRAFFIC = [5, 5, 4, 3, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5];
   var TRAFN = ["", "Quiet", "Calm", "Lively", "Busy", "Packed"];
   function traffic() { return TRAFFIC[new Date().getHours()]; }
-  var ZSTAKES = [5, 10, 20, 50, 100, 200];   /* tap to add a chip to the bet (owner: bets are built from the table's chips) */
+  var ZSTAKES = [10, 20, 50, 100, 200];   /* tap to add a chip to the bet (owner: bets are built from the table's chips); no $5: that chip only pays out halves (blackjack 3:2, surrender, insurance) */
   var ZCOL = { 5: "#a3262c", 10: "#1d4f91", 20: "#1d6b43", 50: "#c0661c", 100: "#1a1718", 200: "#6b3fa0" };
   var NAMES = ["Anna", "Bence", "Lukas", "Marta", "Piotr", "Ioana", "Dmitri", "Jana", "Milan", "Sofia", "Tomas", "Eva", "Leo", "Nora", "Viktor", "Klara", "Adam", "Lena", "Mihai", "Zoe", "Hugo", "Ida", "Pavel", "Rita"];
   var HAIR = ["#2b1d14", "#5a3a22", "#a8743c", "#d9b46a", "#1a1a1a", "#7a1f1f", "#bdb7ad", "#3d2b1f"];
@@ -3093,7 +3067,7 @@
      centred on its top edge), seat 1 on the dealer's left; [x, y, angle] — the angle turns the guest to face the table */
   var FSEAT = [15, 52, 90, 128, 165].map(function (a) { var r = a * Math.PI / 180; return [50 + 61 * Math.cos(r), 114 * Math.sin(r), a - 90]; });
   function czFloor() {
-    Z.view = "floor"; zStop(); czRefill();
+    Z.view = "floor"; $("zbub").hidden = true; zStop(); czRefill();
     $("zfloor").hidden = false; ["zbar", "ztable", "zctl", "zfb"].forEach(function (id) { $(id).hidden = true; });
     var lv = traffic(), head = $("zfhead"); head.textContent = "";
     var h1 = el("div", "zftitle"); h1.appendChild(el("span", "", "The Robber's Casino")); head.appendChild(h1);
@@ -3256,15 +3230,40 @@
       }, i * 110);
     })(i);
   }
-  function zSay(t) { var b = $("zbub"); b.textContent = t; b.hidden = false; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); clearTimeout(Z.bubT); Z.bubT = setTimeout(function () { b.hidden = true; }, 2600); }
+  function zSay(t) {   /* Vera speaks */
+    var b = $("zbub"); $("zbubt").textContent = trNow(t); b.hidden = false; zBubPlace(); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); clearTimeout(Z.bubT); Z.bubT = setTimeout(function () { b.hidden = true; }, 2600); }
+  /* the bubble stands beside the dealer, wraps when the table is narrow, and takes the spot that covers no card, chip or bet; among those the one that hides the least of the count line and the guests */
+  function zBubPlace() {
+    var b = $("zbub"), t = $("ztable"), g = Z.g; if (!g) return;
+    var W = t.clientWidth, o = t.getBoundingClientRect(), side = g.dav * .5 + 9, room = W / 2 - side - 5, best = null;
+    function rects(sel) { return [].map.call(document.querySelectorAll(sel), function (e) { var q = e.getBoundingClientRect(); return { l: q.left - o.left - 2, r: q.right - o.left + 2, t: q.top - o.top - 2, b: q.bottom - o.top + 2 }; }).filter(function (q) { return q.r - q.l > 5; }); }
+    var hard = rects("#ztable .pc, #ztable .hchip, #ztable .zins, #ztable .tot.on, #ztable .tt, #ztable .hh, #ztable .ospot, #zbar > *, #tabs, #zctl"), soft = rects("#zhud > *, .zboss.close, .zboss small, #ztable .zav.on");
+    function hit(l, y, w, h, q) { var x = Math.min(l + w, q.r) - Math.max(l, q.l), z = Math.min(y + h, q.b) - Math.max(y, q.t); return x > 0 && z > 0 ? x * z : 0; }
+    [room, Math.min(room, 150), Math.min(room, 122)].forEach(function (mw, n) {
+      b.style.maxWidth = mw + "px"; b.style.left = "0px"; var w = b.offsetWidth, h = b.offsetHeight, x = b.querySelector(".zbt"); x = x.scrollWidth > x.clientWidth + 1 ? 1e5 : 0;   /* a long word would stick out */
+      [g.cx + side, g.cx - side - w].forEach(function (l, k) {
+        for (var y = -52; y <= g.ftop + g.rack + 60; y += 3) {   /* above the table too: on a low phone the free strip beside the tip button is the only place */
+          var sc = x + Math.abs(y - g.oy - 2) * .5 + k * 6 + n * 4 + (l < 2 || l + w > W - 2 || o.top + y < 4 ? 1e5 : 0);
+          hard.forEach(function (q) { sc += hit(l, y, w, h, q) * 100; }); soft.forEach(function (q) { sc += hit(l, y, w, h, q) * .2; });
+          if (!best || sc < best.sc) best = { sc: sc, l: l, y: y, mw: mw };
+        }
+      });
+    });
+    b.style.maxWidth = best.mw + "px"; b.style.left = (o.left + best.l) + "px"; b.style.top = (o.top + best.y) + "px";
+  }
 
   /* people at the table seen from above: shoulders, head, two arms resting on the rail; .reach stretches the right arm forward */
   var SKIN = ["#f1c9a5", "#e3b089", "#c98d64", "#9a6644", "#f7dcc4"];
-  function zSvg(shirt, sleeve, hair, skin, dealer) {
+  function zSvg(shirt, sleeve, hair, skin, vera) {
     function arm(x) { var hx = x * .8; return '<g class="arm ' + (x > 0 ? "ar" : "al") + '"><path d="M' + x + ' 2 L' + hx + ' -30" stroke="' + sleeve + '" stroke-width="12" stroke-linecap="round"/><circle cx="' + hx + '" cy="-33" r="6.5" fill="' + skin + '"/></g>'; }
+    if (vera) return '<svg viewBox="-50 -50 100 100" aria-hidden="true">' + arm(-30) + arm(30) +   /* Vera: white shirt, black waistcoat, burgundy bow, chin-length wine-red hair */
+      '<ellipse cx="0" cy="6" rx="39" ry="17" fill="' + shirt + '"/><path d="M-22 -8 Q-27 6 -22 20 Q0 25 22 20 Q27 6 22 -8 L6 -11 L0 -7 L-6 -11 Z" fill="#17151e"/>' +
+      '<path d="M0 -14 L-10 -19 L-10 -9 Z M0 -14 L10 -19 L10 -9 Z" fill="#8f2436" stroke="#5c1422" stroke-width=".8"/>' +
+      '<ellipse cx="0" cy="-8" rx="9" ry="5.500" fill="' + skin + '"/>' +
+      '<path d="M0 -11 C10 -12 17 -5 17.500 3 C18 13 11 19.500 0 19.500 C-11 19.500 -18 13 -17.500 3 C-17 -5 -10 -12 0 -11 Z" fill="' + hair + '" stroke="#3d0e18" stroke-width="1"/>' +
+      '<path d="M4 -10 Q-1 4 2 18" fill="none" stroke="#4d1220" stroke-width="1.3"/><path d="M-11 -3 Q-14 5 -9 13 M10 -4 Q14 4 11 11" fill="none" stroke="#b5485c" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></svg>';
     return '<svg viewBox="-50 -50 100 100" aria-hidden="true">' + arm(-30) + arm(30) +
       '<ellipse cx="0" cy="6" rx="39" ry="17" fill="' + shirt + '"/>' +
-      (dealer ? '<path d="M-6 -9 L0 -5 L6 -9 L6 -3 L0 -6 L-6 -3 Z" fill="#a3262c"/>' : '') +
       '<ellipse cx="0" cy="-9" rx="8" ry="5" fill="' + skin + '"/><circle cx="0" cy="3" r="14.5" fill="' + hair + '"/></svg>';
   }
   function zPersonFill(av, st) {
@@ -3275,7 +3274,7 @@
     av.innerHTML = st.me ? zSvg("#c9a75a", "#c9a75a", "#2b1d14", st.skin) : zSvg(st.shirt, st.shirt, st.hair, st.skin);
     av.classList.remove("sitdown"); void av.offsetWidth; av.classList.add("sitdown");
   }
-  $("zdlr").innerHTML = zSvg("#1b1b1f", "#f4f1ea", "#3a2a1e", SKIN[1], true);
+  $("zdlr").innerHTML = zSvg("#f4efe6", "#f4efe6", "#7d1f33", "#f0c8a6", true);
   function zReach(av, ms) { if (!av) return; av.classList.remove("reach"); void av.offsetWidth; av.classList.add("reach"); clearTimeout(av._rt); av._rt = setTimeout(function () { av.classList.remove("reach"); }, ms || 380); }
   /* the dealer turns towards where the card (or chip) goes and reaches out */
   function zDeal(target) {
@@ -3392,7 +3391,7 @@
     t.style.setProperty("--kw", best + "px"); t.style.setProperty("--av", g.av + "px"); t.classList.toggle("simple", best < 56);
     var f = $("zfelt"); f.style.left = (g.cx - g.Rx) + "px"; f.style.width = (2 * g.Rx) + "px"; f.style.top = g.ftop + "px"; f.style.height = g.Ry + "px";
     var kd = t.querySelector(".kdealer"); if (kd) kd.style.top = (g.ftop + g.rack + 12) + "px";
-    var dl = $("zdlr"); if (dl) dl.style.top = g.oy + "px"; var bb = $("zbub"); if (bb) bb.style.top = (g.oy + 2) + "px";
+    var dl = $("zdlr"); if (dl) dl.style.top = g.oy + "px"; if (!$("zbub").hidden) zBubPlace();
     t.classList.toggle("zhtop", g.oy >= 24);   /* room above the felt: the shoe / count line sits there in one row */
     zPrint(g, best);
     var arc = $("zarc"); if (arc) { arc.style.left = (g.cx - g.rx) + "px"; arc.style.top = (g.cy - g.ry * .02) + "px"; arc.style.width = (2 * g.rx) + "px"; arc.style.height = (g.ry * 1.02) + "px"; }
@@ -3857,7 +3856,7 @@
     if (mode !== "casino" || Z.view !== "table" || e.metaKey || e.ctrlKey || e.altKey || !$("isheet").hidden) return;
     var k = e.key.toUpperCase();
     if (Z.phase === "play" && Z.wait && "HSDPR".indexOf(k) > -1 && k.length === 1) { e.preventDefault(); czAct(k); return; }
-    if (Z.phase === "bet" && /^[1-6]$/.test(e.key)) { e.preventDefault(); czSetBet(ZSTAKES[+e.key - 1]); return; }
+    if (Z.phase === "bet" && +e.key >= 1 && +e.key <= ZSTAKES.length) { e.preventDefault(); czSetBet(ZSTAKES[+e.key - 1]); return; }
     if (Z.phase === "bet" && (e.key === "Backspace" || e.key === "Delete" || e.key === "0")) { e.preventDefault(); czClearBet(); return; }
     if (e.key === "Enter") { var p = $("zctl").querySelector("button.primary:not([disabled])"); if (p) { e.preventDefault(); p.click(); } }
   });
@@ -3944,6 +3943,7 @@
   var COUNT_ON = true;    /* false hides the Count tab; the old drills (deck, table, TC, deviations) stay hidden via body.nocount */
   document.body.classList.add("nocount"); if (!COUNT_ON) $("tabs").className = "tabs t4";
   function tab(v) {
+    $("zbub").hidden = true;
     if (v === "count" && !COUNT_ON) v = "play";
     if (v === "casino" && !czAllowed()) { czLockedMsg(); return; }
     document.body.classList.toggle("incasino", v === "casino");
@@ -4217,7 +4217,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 112;
+  var BUILD = 113;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */

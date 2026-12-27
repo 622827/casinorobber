@@ -262,7 +262,7 @@
       "From now on Practice (All) deals from a real 6-deck shoe again: you keep the count yourself across the rounds, like in a casino.": "从现在起，“练习（全部）”重新从真实的6副牌牌靴发牌：你要自己一局一局地记住计数，就像在赌场里一样。",
       "Let's play →": "开始玩 →",
       "We flip the odds. This time, the house loses.": "我们把胜算翻过来。这一次，输的是赌场。",
-      "I'll teach you to play blackjack so that the edge is on your side, not the casino's. Let me show you around: it takes 20 seconds.": "我来教你玩21点，让优势站在你这边，而不是赌场那边。我带你看一圈：只要20秒。",
+      "I'm Spade. I'll teach you to play blackjack so that the edge is on your side, not the casino's. Let me show you around: it takes 20 seconds.": "我是Spade。我来教你玩21点，让优势站在你这边，而不是赌场那边。我带你看一圈：只要20秒。",
       "Show me →": "带我看看 →",
       "Here you play hands. I check every decision and explain the right play.": "在这里打牌。我会检查每个决定，并解释正确的打法。",
       "The whole basic strategy on one page. Peek when you need to, but try to play from memory.": "整套基本策略都在这一页。需要时可以看一眼，但尽量凭记忆来打。",
@@ -625,5 +625,5 @@
       desk: ["在 <b>Chrome</b> 或 <b>Edge</b> 中打开页面。", "点击地址栏最右边的安装图标。", "确认。它会像普通程序一样打开。"],
       copy: "复制链接", copied: "链接已复制", close: "关闭" }
   };
-  Object.assign(window.CR_PACK.landing, {lead: "一课一课学会完美的基本策略，蒙面A全程陪着你，然后学习算牌、下注大小和按计数的偏离打法。每个打法都有讲解。装在口袋里，离线也能用。", mascotHi: "我们把胜算翻过来。这一次，输的是赌场。", f3h: "身边的伙伴", f3p: "蒙面A带你熟悉一切，卡住时告诉你该点哪里，每完成一课都为你庆祝。", f8h: "课程与进度", f8p: "六节基本策略课、一个分三部分的算牌任务，以及偏离打法列表，全都在一个进度页上。", f4h: "下注题目", f4p: "每局给你一个流水数和剩余副数。算出真数，下对注，然后打这手牌：两部分都有讲解。", f7h: "偏离打法，一个一个学", f7p: "学会 Illustrious 18 + Fab 4：每一个都在指数之上和之下练习，并讲清打法为什么改变。", f9h: "真实的赌场规则", f9p: "6副牌，庄家软17要牌，可延迟投降，分牌后可加倍，黑杰克赔3:2。", s1p: "下注题目：流水数、真数、你的下注，然后打这手牌。", h1p: "一课一课地把每手牌都打对一次，并且明白为什么。", h2h: "算牌并下注", h2p: "坚持Hi-Lo计数，换算成真数，并调整下注：算牌练习加下注题目。", h3h: "运用偏离打法", h3p: "在某些计数下，最佳打法会改变。学会 Illustrious 18 + Fab 4，你就能像职业玩家一样打牌。"});
+  Object.assign(window.CR_PACK.landing, {lead: "一课一课学会完美的基本策略，Spade全程陪着你，然后学习算牌、下注大小和按计数的偏离打法。每个打法都有讲解。装在口袋里，离线也能用。", mascotHi: "我们把胜算翻过来。这一次，输的是赌场。", f3h: "身边的伙伴", f3p: "Spade带你熟悉一切，卡住时告诉你该点哪里，每完成一课都为你庆祝。", f8h: "课程与进度", f8p: "六节基本策略课、一个分三部分的算牌任务，以及偏离打法列表，全都在一个进度页上。", f4h: "下注题目", f4p: "每局给你一个流水数和剩余副数。算出真数，下对注，然后打这手牌：两部分都有讲解。", f7h: "偏离打法，一个一个学", f7p: "学会 Illustrious 18 + Fab 4：每一个都在指数之上和之下练习，并讲清打法为什么改变。", f9h: "真实的赌场规则", f9p: "6副牌，庄家软17要牌，可延迟投降，分牌后可加倍，黑杰克赔3:2。", s1p: "下注题目：流水数、真数、你的下注，然后打这手牌。", h1p: "一课一课地把每手牌都打对一次，并且明白为什么。", h2h: "算牌并下注", h2p: "坚持Hi-Lo计数，换算成真数，并调整下注：算牌练习加下注题目。", h3h: "运用偏离打法", h3p: "在某些计数下，最佳打法会改变。学会 Illustrious 18 + Fab 4，你就能像职业玩家一样打牌。"});
 })();

@@ -41,7 +41,7 @@
   function sheet(build) {
     addCss(); close();
     ov = el("div", "crov notr"); var b = el("div", "crbox"); ov.appendChild(b);
-    var hd = el("div", "crhead"); var im = el("img"); im.src = "/icons/icon-192.png"; im.alt = ""; hd.appendChild(im); hd.appendChild(el("h3", "", TX.title)); b.appendChild(hd);
+    var hd = el("div", "crhead"); var im = el("img"); im.src = "/icons/icon-192.png?v=2"; im.alt = ""; hd.appendChild(im); hd.appendChild(el("h3", "", TX.title)); b.appendChild(hd);
     build(b);
     ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
     document.body.appendChild(ov);

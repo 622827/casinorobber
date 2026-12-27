@@ -38,7 +38,8 @@ for (const l of LANGS) {
   if (l === "en") { heads(doc, "en", null, null); fs.writeFileSync(path.join(ROOT, "index.html"), dom.serialize()); continue; }
   const L = pack(l).landing;
   doc.querySelectorAll("[data-t]").forEach((e) => { const v = L[e.dataset.t]; if (v == null) return; if (e.hasAttribute("data-html")) e.innerHTML = v; else e.textContent = v; });
-  if (l === "hu") doc.querySelectorAll("img[data-shot]").forEach((i) => { i.src = "/shots/hu-" + i.dataset.shot + ".png"; });
+  doc.querySelectorAll("img[data-alt]").forEach((i) => { const v = L[i.dataset.alt]; if (v) i.alt = "Casino Robber – " + plain(v); });   /* screenshots: the tab's name in the page's language */
+  if (l === "hu") doc.querySelectorAll("img[data-shot], #heroimg").forEach((i) => { i.src = "/shots/hu-" + (i.dataset.shot || "practice") + ".webp"; });
   heads(doc, l, L.title, plain(L.lead || ""));
   fs.mkdirSync(path.join(ROOT, l), { recursive: true });
   fs.writeFileSync(path.join(ROOT, l, "index.html"), dom.serialize());

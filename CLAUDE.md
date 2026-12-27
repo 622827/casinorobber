@@ -40,6 +40,8 @@ Felépítés:
 - `/en/index.html` csak átirányít a `/?lang=en` címre (az angol a főoldal), a `/404.html` minden nem létező címet a főoldalra küld.
 - `/sw.js` – offline működés. `/version.json` – a futó appok ebből tudják, hogy frissíteni kell.
 - `/stats.js` – Umami statisztika. `/install.js` – „Telepítés” gomb és iPhone-útmutató.
+- `/img/` – a figurák kész, kicsi SVG-képei: `spade-<hangulat>.svg` (happy, cheer, think, sad, teach), `spade-<hangulat>-face.svg` (csak a fej, kis helyre), `vera.svg` (Vera arcképe). `/icons/` – appikon és böngésző-ikon: Spade a csatorna profilképéről.
+- `/shots/` – a nyitóoldal képernyőképei (`en-` és `hu-`, `practice|chart|count`, WebP) és a megosztási képek (`og-<kód>.jpg`).
 - `/flags/` – zászlók (flag-icons, MIT licenc). `/tools/build-langs.js` – a nyelvi nyitóoldalak generálója.
 - `firebase-config.json`, `firestore.rules` – Firebase projekt `casinorobber` (Google-belépés, Firestore EU). A szabályfájl a közzétett szabályok másolata.
 
@@ -48,14 +50,14 @@ Felépítés:
 1. `app/index.html`: `var BUILD = N` eggyel nő.
 2. `version.json`: `{"v":N}` ugyanarra.
 3. `sw.js`: `cr-vN` ugyanarra.
-4. Ha nyelvi fájl vagy `i18n.js` változott: az `i18n.js?v=…` számot **minden** HTML/JS fájlban emeld (jelenleg `v=45`), majd építsd újra a nyelvi oldalakat:
+4. Ha nyelvi fájl vagy `i18n.js` változott: az `i18n.js?v=…` számot **minden** HTML/JS fájlban emeld (jelenleg `v=46`), majd építsd újra a nyelvi oldalakat:
    `npm i --no-save jsdom && node tools/build-langs.js` (ha a jsdom máshol van telepítve: `NODE_PATH=<mappa>/node_modules node tools/build-langs.js`). Ez a `sitemap.xml` dátumait is átírja: vagy commitold, vagy `git checkout sitemap.xml`.
 5. Szintaxis-ellenőrzés (teszt nincs, ez a minimum):
    `node -e 'const s=require("fs").readFileSync("app/index.html","utf8");const re=/<script>([\s\S]*?)<\/script>/g;let m;while(m=re.exec(s))new Function(m[1]);console.log("ok")'` és `node --check i18n.js lang/*.js` (fájlonként).
 6. Feltöltés: `git pull -q --rebase && git -c push.negotiate=true push -q origin main`.
 7. Pár perc múlva ellenőrizd, hogy a `https://casinorobber.eu/version.json` az új számot mutatja, és csak utána mondd, hogy él.
 
-**Jelenlegi állapot (2026-12-22):** BUILD **112**, `cr-v112`, i18n `v=45`. Utolsó kiadás: v112, 2026-12-23. Nincs feltöltetlen munka.
+**Jelenlegi állapot (2026-12-27):** BUILD **113**, `cr-v113`, i18n `v=46`. Az ikonok hivatkozása `?v=2`: ha az ikon rajza változik, ezt a számot is emeld (oldalak, `manifest.json`, `install.js`).
 
 A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellnév> <noreply@anthropic.com>` sor és az aktuális munkamenet `Claude-Session:` sora.
 
@@ -64,8 +66,9 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 - **Soha ne kerüljön a repóba** jelszó, token, bankszámlaszám, a tulajdonos email-címe. A repó nyilvános.
 - **Minden új felületi szöveg mind a 13 nyelven** legyen meg, ugyanabban a kiadásban.
 - **Szöveg nem lóghat ki és nem takarhat el semmit**, egyik nyelven és egyik képernyőméreten sem.
+- **Spade magyaráz, Vera oszt** (tulajdonos, 2026-12-27): a segítő mindenhol Spade (a YouTube-csatorna házigazdája: bordó zakó, fekete garbó, ász jelvény), az osztó Vera (bordó haj, fehér ing, fekete mellény, bordó csokornyakkendő). Harmadik karaktert ne vezess be. A két nevet egyik nyelven sem fordítjuk és nem írjuk át (szerbül, oroszul, kínaiul sem), legfeljebb ragozzuk. Új figurát ne rajzolj: a rajz forrása a tulajdonos gépén a `blackjack-csatorna/animacio/motor-2026-12` mappa (`art/art.js`, `people.js`, `dealer.js`); a 100 KB-os forrás nem kerül a repóba, csak a belőle készült kis SVG-k (lásd 6. pont). Ha nem egyértelmű, Spade vagy Vera legyen-e valahol, kérdezd meg a tulajdonost.
 - **Lapméret (főszabály, 2026-12-12):** a Gyakorlásban a lapok telefonon nem lehetnek kisebbek kb. 59 px szélesnél (393×852-n most 81–87 px). Ha kell a hely, inkább gombokat tegyél át másik sorba.
-- **Tétek:** minden tét valódi zsetonokból áll össze. A Gyakorlás tétválasztójában csak $10, $20, $50 van ($5 nincs, mert $10 a minimum tét; $100 nincs, mert a legnagyobb helyes tét $70; 2026-12-15), a Kaszinóban $200 is; $5-ös zseton csak kifizetésnél jelenik meg (pl. blackjack $10-re $15). Soha ne legyen egyetlen „furcsa értékű” zseton.
+- **Tétek:** minden tét valódi zsetonokból áll össze. A Gyakorlás tétválasztójában csak $10, $20, $50 van ($5 nincs, mert $10 a minimum tét; $100 nincs, mert a legnagyobb helyes tét $70; 2026-12-15), a Kaszinóban $10, $20, $50, $100, $200. **$5-ös zseton egyik tétválasztóban sincs** (tulajdonos, 2026-12-27): csak a fél összegek miatt létezik, vagyis a blackjack ($10-re $15) és a feladás kifizetésénél, meg a biztosításnál (a tét fele) jelenik meg. A borravaló gombja $5 marad. Soha ne legyen egyetlen „furcsa értékű” zseton.
 - **Téthúzás (ramp):** $10 az egység. TC +1-ig $10, fölötte minden +1 TC újabb $10, TC +7-től $70 (1:7 szórás). A Számolás fülön ugyanez egységekben (1–7).
 - **Számolás-feladat:** 3 helyes válasz zsinórban kell; a „Leglassabb” sebességen adott válasz nem számít a feladatba és a ranglistába.
 - **Az appban (`/app/`) nem lehet nagyítani** (2026-12-15): viewport `maximum-scale=1, user-scalable=no`, `touch-action: pan-x pan-y` a `html`-en, és a fájl elején lévő szkript megfogja a csípést és a dupla koppintást. A nyitóoldalon marad a nagyítás.
@@ -84,6 +87,14 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 - Számokat tartalmazó mondatokhoz sablonok és reguláris kifejezések vannak az `i18n.js`-ben.
 - A súgólapok szövege `p.info[k]`, benne `{HL_T|RAMP_T|DEV_T}` helyőrzők; a téthúzás táblázata csomagonként a `p.tables.ramp`.
 - Nyelvválasztó: zászlós legördülő (`pickers()` az `i18n.js`-ben), a nyelv az URL `?lang=` paraméterébe is bekerül.
+
+**Spade (segítő):** `mascot(hangulat, fej)` teszi ki a képet (`/img/spade-….svg`); minden hely ezt hívja: túra, lapok (`sheetMasc`), üzenetek (`msg`), várakozás közbeni segítő (`#mhint`), kör-összefoglaló (itt csak a fej). A méretre helyezett dobozok szövegét a `trNow()` előre lefordítja, különben az angol szöveg méretével számolnának.
+
+**Vera (osztó):** a Kaszinó asztalánál felülről látszik (`zSvg(…, true)`), amikor megszólal (`zSay`), a buborékban ott az arcképe és a neve. A buborék (`#zbub`) az asztalon kívül van a kódban, mert az asztal levágná; a `zBubPlace()` olyan helyet keres neki, ahol nem takar lapot, zsetont, tétet és gombot.
+
+**A figurák képeinek újragyártása:** a forrásfájlokat (`art.js`, `people.js`, `dealer.js`) egy böngészőlapba kell tölteni ebben a sorrendben; `CRArt._sp` adja a darabokat (`spadeWear`, `moodFace`, `spadeBrows`, `hand`, `acePin`), ebből áll össze a medál előtti mellkép (viewBox `-160 -146 320 384`, a medál közepe 0,92, sugara 138). Utána svgo, fájlonként egyedi azonosítókkal, és csak az eredmény kerül az `/img/` mappába. Az ikon ugyanígy: 180 px-től a teljes profilkép a CR táblával, 96 px alatt csak az arc; a maskable ikonon a medál 0,84-szeres, hogy a biztonsági körben maradjon.
+
+**Képernyőképek a nyitóoldalra:** 390×844-es ablak, kétszeres felbontás (780×1688), WebP 88-as minőség, angolul és magyarul; a Kaszinó fülről ne készüljön.
 
 **Gyakorlás:** `sizeCards()` → `fitCw()` számolja a lapméretet (üres játékossort figyelmen kívül hagy, mérés előtt lezárja az animációkat). A tétválasztó: `pBetFor(tc)`, `PSTAKES`, `chipStack()`; a tét összerakása után „Deal”. Split animáció: `cardRects` + `flipFrom`.
 
@@ -120,4 +131,4 @@ A commit üzenet végére mindig kerüljön a `Co-Authored-By: Claude <modellné
 
 ## 10. Verziótörténet röviden (mi mikor került be)
 
-v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét · v107 a tét számolása a „Miért:” dobozban, a tétlecke 3 rossz tét után újra megnyílik, link az összefoglalóban · v108 négy új nyelv: spanyol, brazil portugál, egyszerűsített és hagyományos kínai (app, nyitóoldalak, adatvédelem, telepítési útmutató, megosztási képek); a 7 régebbi nem magyar csomagból hiányzó 7 mondat pótolva · v109 a Gyakorlás tétválasztójából kikerült a $5-ös és a $100-as zseton · v110 az appban nem lehet nagyítani · v111 a /en/ cím és minden nem létező cím a főoldalra visz (nincs több 404) · v112 a Kaszinóban minden kör nulláról indul, „Előző tét” gomb a Törlés és az Osztás között.
+v84 visszajelzés-email · v85–87 Számolás: gombok a filc alatt, „Leglassabb” sebesség, 3 zsinórban · v88–89 Kaszinó telefonon: takart lapok, olvasható összegzés, stabil asztalmagasság · v90 „Gyakorold →” gomb a kaszinó-összegzésben · v91–93, v98–99 kaszinónapló (pénznem, árfolyam, szerkesztés) · v94 párgyakorlás · v95 folyamatos split-animáció · v96 a tipp nem takarja a gombokat · v97 hibás „Nem egészen” javítva · v100 zászlós nyelvválasztó · v101–102 nagyobb lapok telefonon · v103 biztosítási zsetonok, pit boss az asztal mögött · v104 új kaszinóasztal · v105 fekvő nézet, Bust-felirat · v106 új téthúzás, zsetonokból rakott tét · v107 a tét számolása a „Miért:” dobozban, a tétlecke 3 rossz tét után újra megnyílik, link az összefoglalóban · v108 négy új nyelv: spanyol, brazil portugál, egyszerűsített és hagyományos kínai (app, nyitóoldalak, adatvédelem, telepítési útmutató, megosztási képek); a 7 régebbi nem magyar csomagból hiányzó 7 mondat pótolva · v109 a Gyakorlás tétválasztójából kikerült a $5-ös és a $100-as zseton · v110 az appban nem lehet nagyítani · v111 a /en/ cím és minden nem létező cím a főoldalra visz (nincs több 404) · v112 a Kaszinóban minden kör nulláról indul, „Előző tét” gomb a Törlés és az Osztás között · v113 Spade a segítő a maszkos kártyafigura helyett (app, nyitóoldal, ikonok, megosztási képek, 13 nyelv), Vera az osztó arcképpel a buborékban, $5-ös zseton kikerült a Kaszinó tétválasztójából, új képernyőképek WebP-ben.
