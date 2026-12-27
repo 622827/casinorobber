@@ -38,6 +38,7 @@ Felépítés:
 - `/app/index.html` – **a teljes app egyetlen fájlban** (kb. 4400 sor: HTML + CSS + JS). Öt fül: Gyakorlás, Táblázat, Számolás, Kaszinó, Statisztika.
 - `/i18n.js` + `/lang/<kód>.js` – fordítás 13 nyelvre (en az alap; hu, de, pl, cs, sk, ro, ru, sr, es, pt = brazil portugál, zh = egyszerűsített kínai, zh-hant = hagyományos kínai).
 - `/en/index.html` csak átirányít a `/?lang=en` címre (az angol a főoldal), a `/404.html` minden nem létező címet a főoldalra küld.
+- `/yt/` – rövid cím a YouTube-csatorna kitűzött kommentjeihez: az appra visz, `utm_source=youtube&utm_medium=comment` jelöléssel (Umami → UTM). Ne töröld, kint van a videók alatt.
 - `/sw.js` – offline működés. `/version.json` – a futó appok ebből tudják, hogy frissíteni kell.
 - `/stats.js` – Umami statisztika. `/install.js` – „Telepítés” gomb és iPhone-útmutató.
 - `/img/` – a figurák kész, kicsi SVG-képei: `spade-<hangulat>.svg` (happy, cheer, think, sad, teach), `spade-<hangulat>-face.svg` (csak a fej, kis helyre), `vera.svg` (Vera arcképe). `/icons/` – appikon és böngésző-ikon: Spade a csatorna profilképéről.
