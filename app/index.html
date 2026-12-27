@@ -715,6 +715,7 @@
   .ztbl:hover .zfelt, .ztbl:focus-visible .zfelt { transform: translateY(-3px) scale(1.04); filter: brightness(1.15); box-shadow: 0 16px 30px rgba(0, 0, 0, .55), 0 0 0 3px #f0d48a, 0 0 34px rgba(240, 212, 138, .65); }
   .ztbl:hover .zcap b, .ztbl:focus-visible .zcap b { color: #f0d48a; }
   .ztbl.locked .zfelt { filter: grayscale(.55) brightness(.75); } .ztbl.locked:hover .zfelt { filter: grayscale(.4) brightness(.85); box-shadow: 0 16px 30px rgba(0, 0, 0, .55), 0 0 0 3px rgba(240, 212, 138, .5); }
+  .locknote .lnshort { display: none; }
   .locknote .lntest { display: inline-block; margin-top: 4px; color: #f0d48a; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .offer.fbk textarea, .offer.fbk input { display: block; width: 100%; box-sizing: border-box; margin: 8px 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--u-line2); background: rgba(0, 0, 0, .25); color: var(--u-ink); font: inherit; font-size: 15px; resize: vertical; }
   .offer.fbk textarea:focus, .offer.fbk input:focus { outline: none; border-color: #f0d48a; }
@@ -895,6 +896,33 @@
     body.game #v-casino > #zctl { grid-row: 2; }
     body.game #v-casino > #zfb { grid-row: 3 / 5; overflow-y: auto; }
   }
+  /* ---------- short upright phones (iPhone SE; any iPhone in Safari with its bars showing): the cards keep their size, everything around them gets slimmer ---------- */
+  @media (max-width: 520px) and (max-height: 760px) {
+    body.game header { row-gap: 5px; margin-bottom: 5px; } body.game header h1 { order: 1; } body.game header #locknote { order: 2; } body.game header .hbtns { order: 3; } body.game header .shopbtn { display: none; }
+    body.game:not(.incasino) header:has(#locknote:not([hidden])) h1 { display: none; }   /* practice: the learned-deviations note takes the title's place */
+    body.game header #locknote { padding: 3px 8px; line-height: 13px; min-width: 190px; -webkit-line-clamp: 6; }
+    body.game:not(.incasino) header:has(#locknote:not([hidden]):not(.passive)) .crhome { width: 15px; overflow: hidden; }   /* the first two stages: one row of buttons, then the note across the whole width */
+    body.game:not(.incasino) header:has(#locknote:not([hidden]):not(.passive)) .hbtns { order: 1; } body.game header #locknote:not(.passive) { flex: 1 0 100%; }
+    body.game header #locknote .lnnow { display: none; } body.game header #locknote .lntest { margin-top: 1px; }
+    body.game header { column-gap: 5px; } body.game .hbtns { gap: 5px; } body.game header .who.guest #signout { font-size: 11px; padding: 0 6px; gap: 4px; letter-spacing: -.01em; } .who.guest #signout svg { width: 14px; height: 14px; }
+    body.game .app > .card { padding: 6px 8px 8px; } body.game .tabs { margin-bottom: 6px; padding: 3px; } body.game .tabs.t5 { grid-template-columns: repeat(5, auto); gap: 0; } body.game .tabs button { padding: 4px 3px; font-size: 12px; min-width: 0; }   /* columns as wide as their words */
+    body.game .who.guest { font-size: 0; } body.game .who.guest #whoname { display: none; } body.game .who.guest #signout { font-size: 12.5px; margin-left: 0; }   /* the sign-in button already says you are a guest */
+    body.game #v-play > .bar { row-gap: 5px; column-gap: 6px; margin-bottom: 6px; flex-wrap: wrap; } body.game #v-play > .bar .pill { height: 28px; padding: 0 9px; font-size: 12px; } body.game #v-play > .bar #progbtn { padding: 0 9px; }
+    body.game #v-play > .bar #filter { flex: 1 1 100%; justify-content: space-between; padding: 1px; } body.game #v-play > .bar #filter button { padding: 2px 6px; } body.game #v-play > .bar #sess { font-size: 11.5px; line-height: 14px; }
+    body.game #cfb, body.game #kfb { height: clamp(60px, 11dvh, 84px); } body.game .rrules { gap: 4px; width: 78%; margin-left: auto; margin-right: auto; } body.game .rrules .rr { height: 34px; padding: 0 12px; } body.game .rrules .rr b { font-size: 20px; line-height: 24px; }
+    body.game #table { justify-content: space-between; padding-top: 12px; padding-bottom: 20px; } body.game #table:has(#player.multi) { padding-bottom: 52px; }   /* split hands reach out to the sides, where the rim curves up */
+    body.game #v-play > .fb { height: clamp(56px, 11dvh, 84px); margin-top: 6px; padding: 6px 10px; } body.game #v-play > .acts, body.game #v-play > .next { margin-top: 6px; }
+    .chips.pbet { margin-top: 6px; gap: 6px; position: relative; } .pbrow { align-self: flex-start; width: auto; gap: 8px; } .pbet .chip { width: 48px; height: 48px; } .pbstk { position: absolute; right: 0; top: 6px; }   /* the bet you are building stands beside the chips, not in a row of its own */
+    .pbgo { gap: 8px; min-height: 40px; flex-wrap: nowrap; white-space: nowrap; } .pbamt { min-width: 0; } .pbclr { padding: 9px 12px; } .pbdeal { padding: 11px 18px; }
+  }
+  @media (max-width: 520px) and (max-height: 600px) {   /* one header row: arrow, sign-in, feedback, YouTube, language */
+    body.game .wrap { padding-top: max(4px, env(safe-area-inset-top)); } body.game header { margin-bottom: 4px; } body.game .app > .card { padding: 4px 8px 6px; } body.game .tabs { padding: 2px; margin-bottom: 4px; }
+    body.game #v-play > .bar { row-gap: 3px; margin-bottom: 4px; } body.game #table.hascount { padding-top: 33px !important; } body.game #v-play > .acts, body.game #v-play > .next { margin-top: 4px; } body.game #v-play > .fb { height: 54px; margin-top: 4px; }
+    body.game header h1, body.game header #locknote.passive { display: none; } body.game header .crhome { width: 15px; overflow: hidden; } body.game header:has(#locknote[hidden]), body.game header:has(#locknote.passive) { flex-wrap: nowrap; } body.game header .hbtns { flex: none; } body.game .who { min-width: 0; } body.game .who:not(.guest) { display: flex; align-items: center; font-size: 0; } body.game .who:not(.guest) #whoname { font-size: 12px; min-width: 0; } body.game .who:not(.guest) #signout { flex: none; font-size: 11.5px; padding: 0 8px; } body.game header #locknote .lnmain:not(:last-child), body.game header #locknote br { display: none; } body.game header #locknote .lnshort { display: inline; } body.game header #locknote .lntest { display: inline; }
+    body.game #whoname { display: inline-block; max-width: 84px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+  }
+  @media (max-width: 374px) and (max-height: 760px) { body.game header #locknote { min-width: 165px; } body.game #v-play > .bar { column-gap: 4px; } body.game #v-play > .bar .pill, body.game #v-play > .bar #progbtn { padding: 0 6px; font-size: 11px; } body.game #v-play > .bar #filter button { padding: 2px 4px; font-size: 11.5px; } body.game #v-play > .bar #sess { font-size: 10.5px; line-height: 13px; } body.game .tabs button { font-size: 11px; padding: 4px 1px; } .pbgo { gap: 5px; } .pbamt { font-size: 14px; } .pbclr { padding: 9px 8px; font-size: 13px; } .pbdeal { padding: 11px 13px; font-size: 14px; } }
+  @media (max-width: 340px) { body.game .acts button { font-size: 12px; padding-left: 0; padding-right: 0; } body.game .acts { gap: 5px; } }
   /* ---------- landscape phones: table on the left, controls and explanation on the right ---------- */
   @media (orientation: landscape) and (max-height: 520px) {
     body.game .wrap { max-width: none; padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
@@ -931,8 +959,8 @@
     body.game #table { justify-content: space-between; padding: 12px 8px 24px !important; } body.game #table.hascount { padding-top: 35px !important; }
     body.game #table > .lbl { display: none; } body.game #table > .tot.dtot { position: absolute; left: 22px; top: 48px; margin: 0; z-index: 3; width: auto; max-width: calc(50% - var(--cw, 60px) * 1.6 - 42px); white-space: normal; line-height: 15px; hyphens: auto; -webkit-hyphens: auto; }
     #pcount { top: 6px; gap: 5px !important; flex-wrap: nowrap; } #pcount .cb { height: 25px; padding: 0 9px; gap: 5px; border-radius: 8px; white-space: nowrap; } #pcount .cb small { font-size: 9.5px !important; } #pcount .cb b { font-size: 14px !important; } #pcount .cb.dk { font-size: 11.5px !important; } #pcount .cb.tag { display: none; }
-    /* its side column: the lock note gives way (it stays in the upright view) and the filters are slimmer, or the bet chips push Deal off the screen */
-    body.game #v-play > .locknote { display: none; } body.game #v-play > .bar { row-gap: 4px; column-gap: 6px; margin-bottom: 4px; } body.game #v-play > .bar .pill { height: 28px; padding: 0 8px; font-size: 12px; } body.game #v-play > .bar .seg { padding: 2px; gap: 0; } body.game #v-play > .bar #filter { flex: 1 1 100%; justify-content: space-between; } body.game #v-play > .bar #filter button { padding: 2px 5px; flex: 0 1 auto; }
+    /* its side column: the counter of learned deviations gives way (it stays in the upright view) and the filters are slimmer, or the bet chips push Deal off the screen */
+    body.game #v-play > .locknote.passive { display: none; } body.game #v-play > .locknote { padding: 3px 8px; margin-bottom: 4px; font-size: 11px; line-height: 13px; } #v-play > .locknote .lnmain:not(:last-child), #v-play > .locknote .lnnow, #v-play > .locknote br { display: none; } #v-play > .locknote .lnshort, #v-play > .locknote .lntest { display: inline; } body.game #v-play > .bar { row-gap: 4px; column-gap: 6px; margin-bottom: 4px; } body.game #v-play > .bar .pill { height: 28px; padding: 0 8px; font-size: 12px; } body.game #v-play > .bar .seg { padding: 2px; gap: 0; } body.game #v-play > .bar #filter { flex: 1 1 100%; justify-content: space-between; } body.game #v-play > .bar #filter button { padding: 2px 5px; flex: 0 1 auto; }
     body.game #v-play > .bar #progbtn { gap: 0; } body.game #v-play > .bar #progbtn .pbl { display: none; } body.game #v-play > .bar #sess { flex: 1 1 auto; text-align: right; line-height: 16px; }
     .chips.pbet { margin-top: 2px; gap: 6px; position: relative; } .pbrow { align-self: flex-start; gap: 8px; } .pbstk { position: absolute; right: 0; top: 2px; } .pbet .chip { width: 40px !important; height: 40px !important; font-size: 12px; } .pbgo { gap: 6px; min-height: 38px; flex-wrap: nowrap; white-space: nowrap; } .pbamt { min-width: 0; font-size: 13px; } .pbclr { padding: 8px 9px; font-size: 13px; } .pbdeal { padding: 10px 14px; font-size: 14px; }
     /* the casino floor takes the whole width, its four tables stand in one row (czFloor places the guests to match) */
@@ -1818,12 +1846,14 @@
   function lockNote() {
     var n = $("locknote"); if (!n) return; var ph = phase();
     if (mode !== "play" || (ph === 2 && S.dvDone)) { n.hidden = true; return; }
+    n.classList.toggle("passive", ph === 2);   /* only a counter: low screens may leave it out. In the first two stages it is the way to the test and the next task, so it always shows */
     if (ph === 2) { n.hidden = false; n.textContent = "🎓 Deviations learned: " + dvCount() + "/" + DVP().length + ". Tap to see them."; return; }
     if (TST) { n.hidden = false; n.textContent = "⚡ Test:"; n.appendChild(document.createTextNode(" " + Math.min(TST.i + 1, TST.cells.length) + "/" + TST.cells.length + " · ")); n.appendChild(el("span", "", "right")); n.appendChild(document.createTextNode(": " + TST.ok)); return; }
     var d = doneIn(LV()); n.hidden = false;
-    n.textContent = ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 Complete the count task in the Count tab and the deviations unlock: " + ((ctRun() >= 3 ? 1 : 0) + (ctTc() >= 10 ? 1 : 0) + (ctPb() >= 10 ? 1 : 0)) + "/3 done.";
+    n.textContent = ""; n.appendChild(el("span", "lnmain", ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 Complete the count task in the Count tab and the deviations unlock: " + ((ctRun() >= 3 ? 1 : 0) + (ctTc() >= 10 ? 1 : 0) + (ctPb() >= 10 ? 1 : 0)) + "/3 done."));
+    if (ph === 0) n.appendChild(el("span", "lnshort", "🔒 " + d[0] + "/" + d[1] + "\u2002"));   /* the lowest screens show this instead of the sentence */
     var st = !PG && filter === "all" && ph === 0 ? stageOf(LV()) : null;
-    if (st) { n.appendChild(document.createTextNode(" ")); n.appendChild(el("b", "", "Now: " + st[1])); }
+    if (st) { n.appendChild(document.createTextNode(" ")); n.appendChild(el("b", "lnnow", "Now: " + st[1])); }
     if (ph === 0) { n.appendChild(document.createElement("br")); n.appendChild(el("span", "lntest", "⚡ Already know basic strategy? Take the 30-hand test")); }
   }
   /* ⚡ placement test for players who already know basic strategy: 30 mixed hands (10 hard, 10 soft, 10 pairs);
@@ -3146,6 +3176,7 @@
     clearInterval(Z.walkT); Z.walkT = setInterval(zFloorTick, 2200);
   }
   var FLOW = matchMedia("(orientation: landscape) and (max-height: 520px)");   /* a phone on its side: the tables stand in one row, so there is a single aisle, below them */
+  var SHORT = matchMedia("(max-width: 520px) and (max-height: 760px)");   /* short upright phones, the same query as in the styles */
   function zTurned() { if (mode === "casino" && Z.view === "floor") czFloor(); }
   if (FLOW.addEventListener) FLOW.addEventListener("change", zTurned); else if (FLOW.addListener) FLOW.addListener(zTurned);
   var AX = [12, 93], AYS = [4, 43, 81], AYLOW = [93];   /* aisles: left of the tables and along the right-hand slots; above, between and below the rows (slots stand between the columns) */
@@ -4237,7 +4268,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 114;
+  var BUILD = 115;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
@@ -4279,10 +4310,11 @@
     var t = $("table"), h = t.clientHeight, w = t.clientWidth;
     t.classList.toggle("tight", h < 400);           /* small screens: drop the table print */
     var cw = Math.max(30, Math.min(118, (h - 40) / 2.4, (w - 40) / 3.2));   /* start big; the loop below shrinks until everything fits */
-    if (FLOW.matches) cw = Math.max(30, Math.min(cw, (h - (t.classList.contains("hascount") ? 35 : 12) - 63) / 2.8));   /* a phone on its side: the table keeps its height when the cards arrive, so nothing would refit them; two rows of cards must fit from the start */
+    var low1 = FLOW.matches || SHORT.matches;   /* low screens: the first row stands at the top and the last at the bottom, so the room for two rows of cards is known before the deal: height - paddings - totals */
+    if (low1) { var ps = getComputedStyle(t); cw = Math.max(30, Math.min(cw, (h - parseFloat(ps.paddingTop) - parseFloat(ps.paddingBottom) - 39 - (FLOW.matches ? 0 : 26) - (SHORT.matches && h >= 400 ? 40 : 0)) / ($("player").classList.contains("multi") ? 2.44 : 2.8))); }   /* split hands are drawn at .74 */
     t.style.setProperty("--cw", cw.toFixed(1) + "px");
     /* the player side is round: besides not overflowing, the lowest card must stay clear of the curved rim */
-    function low() { var pl = $("player"); if (FLOW.matches || !pl || !pl.querySelector(".pc")) return false;   /* no cards yet: an empty row at the bottom said "too low" and shrank the cards to the minimum (owner) */ var cwNow = parseFloat(t.style.getPropertyValue("--cw")) || cw; return pl.getBoundingClientRect().top + cwNow * 1.4 + 44 > t.getBoundingClientRect().bottom - 10; }   /* your cards plus the bet chip / total row below them must stay inside the round rim; measured from where your cards start, so it holds before the deal too */
+    function low() { var pl = $("player"); if (low1 || !pl || !pl.querySelector(".pc")) return false;   /* no cards yet: an empty row at the bottom said "too low" and shrank the cards to the minimum (owner) */ var cwNow = parseFloat(t.style.getPropertyValue("--cw")) || cw; return pl.getBoundingClientRect().top + cwNow * 1.4 + 44 > t.getBoundingClientRect().bottom - 10; }   /* your cards plus the bet chip / total row below them must stay inside the round rim; measured from where your cards start, so it holds before the deal too */
     while ((t.scrollHeight > t.clientHeight + 1 || low()) && cw > 30) { cw -= 2; t.style.setProperty("--cw", cw + "px"); }
     t.classList.toggle("simple", w < 560 || cw < 64);  /* phones always (no flipping between hands), elsewhere only small cards: big rank and suit */
   }
