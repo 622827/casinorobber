@@ -1022,7 +1022,6 @@
   .oseat .rs[hidden], .oseat .tt[hidden] { display: none; }
   /* the total (and "Bust") sits on the cards' top corner, never on the chips below them (owner) */
   .kseats .oseat .hh > .tt { top: -6px; bottom: auto; right: -8px; transform: translateX(25%); }
-  .pc.sweep { animation: out .45s cubic-bezier(.5, 0, .9, .4) forwards !important; pointer-events: none; }
   .chip.last { outline: 2px solid rgba(240, 212, 138, .8); outline-offset: 2px; }
   .obets .chip { transition: transform .12s, filter .2s; } .obets .chip:active { transform: scale(.9); }
   .acts button.sent { background: rgba(240, 212, 138, .25); border-color: #f0d48a; opacity: 1; animation: pop .35s cubic-bezier(.3, 1.6, .5, 1); }
@@ -1190,7 +1189,7 @@
   @keyframes mascPop { 0% { transform: translateY(24px) scale(.7); opacity: 0; } 70% { transform: translateY(-3px) scale(1.02); opacity: 1; } 100% { transform: none; } }
   @keyframes mascBob { 50% { transform: translateY(-1.5px); } }
   @keyframes mascCheer { to { transform: rotate(4deg); } }
-  .msg { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 12px; text-align: left; }
+  .msg { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 12px; text-align: left; width: max-content; }
   .msg .masc { width: 58px; height: 70px; margin: -30px 0 -6px; }
   .imasc { display: flex; justify-content: center; margin: -4px 0 4px; } .imasc[hidden] { display: none; }
   .imasc .masc { width: 78px; height: 94px; }
@@ -2102,8 +2101,27 @@
     var ok = el("button", "btnnext"); ok.type = "button"; ok.appendChild(el("span", "", "Let's play →")); ok.onclick = function (ev) { pressFx(ok, ev, function () { celeClose(); PS.scn = null; pShoe(); deal(); }); }; b.appendChild(ok);
     $("iok").hidden = true; $("isheet").hidden = false; confetti(1.4);
   }
+  /* the dealer clears the table before a new bet is asked (owner): your cards first, then the dealer's, all to the discard side; your chips go back to you */
+  function clearTable(then) {
+    var tb = $("table"), t = tb.getBoundingClientRect(), quiet = matchMedia("(prefers-reduced-motion: reduce)").matches || !tb.animate || !t.width;
+    PS.betting = false;
+    var cards = [].slice.call($("player").querySelectorAll(".pc")).concat([].slice.call($("dealer").querySelectorAll(".pc")));
+    cur = null; tb.classList.remove("win", "lose"); $("dtot").className = "tot dtot"; pHud();
+    [].forEach.call($("player").querySelectorAll(".tot, .res"), function (x) { x.style.transition = "opacity .15s"; x.style.opacity = 0; });
+    var held = [$("acts"), $("next")]; held.forEach(function (x) { x.style.visibility = "hidden"; });   /* they keep their place until the table is clear: nothing jumps, the cards are not resized on their way */
+    function done() { held.forEach(function (x) { x.style.visibility = ""; }); $("player").textContent = ""; $("player").classList.remove("multi", "over"); $("dealer").textContent = ""; $("dealer").classList.remove("revealed", "many"); $("dtot").textContent = ""; then(); }
+    if (quiet || !cards.length) return done();
+    var step = Math.min(45, 260 / cards.length), tx = t.left + t.width * .1, ty = t.top + t.height * .1;
+    cards.forEach(function (c, k) {
+      var r = c.getBoundingClientRect(), dx = tx - r.left - r.width / 2, dy = ty - r.top - r.height / 2;
+      c.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + dx * .75 + "px," + dy * .75 + "px) rotate(-10deg) scale(.8)", opacity: 1, offset: .75 }, { transform: "translate(" + dx + "px," + dy + "px) rotate(-14deg) scale(.6)", opacity: 0 }], { duration: 400, delay: k * step, easing: "cubic-bezier(.45, .05, .55, .95)", fill: "both" });
+    });
+    [].forEach.call($("player").querySelectorAll(".pfoot > :not(.tot)"), function (c) { if (c.style.opacity !== "0") c.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(70px) scale(.8)", opacity: 0 }], { duration: 320, easing: "ease-in", fill: "forwards" }); });
+    var g0 = gen; setTimeout(function () { if (g0 === gen && mode === "play" && filter === "all") done(); }, 420 + (cards.length - 1) * step);
+  }
   function askBet() {          /* All mode: pick the stake before every round */
     gen++; timers.forEach(clearTimeout); timers = []; stopTimer();
+    if ($("player").querySelector(".pc") || $("dealer").querySelector(".pc")) return clearTable(askBet);
     $("acts").classList.add("hide"); $("next").hidden = true;
     if (scnOn()) { if (PS.shoe.length < 40) { PS.shoe = shoe(6); } newScn(); }
     else { if (PS.scn) { PS.scn = null; pShoe(); } if (!PS.shoe.length) pShoe(); else if (PS.shoe.length <= PS.cut) { finishShoe(); pShoe(); } }   /* shuffle before the bet, so the bet sees the new count */
@@ -2559,6 +2577,7 @@
   function paint() {
     gen++; timers.forEach(clearTimeout); timers = []; stopTimer();
     var dh = $("dealer"), ph = $("player"), tb = $("table");
+    $("acts").style.visibility = $("next").style.visibility = "";
     dh.textContent = ""; ph.textContent = ""; ph.classList.remove("multi", "over"); tb.classList.remove("win", "lose"); dh.classList.remove("revealed", "many"); $("dtot").className = "tot dtot"; $("dtot").textContent = "";
     var h = cur.hands[0], box = el("div", "ph act"), row = el("div", "hand");
     box.appendChild(row); ph.appendChild(box); h.ph = box; h.row = row;
@@ -4268,7 +4287,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 115;
+  var BUILD = 116;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
