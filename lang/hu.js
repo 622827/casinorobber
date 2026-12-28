@@ -393,6 +393,8 @@
     "Next lesson →": "Következő lecke →",
     "Stay on this lesson": "Maradok ennél a leckénél",
     "Slowest": "Leglassabb",
+    "The lessons come from our YouTube channel too. Subscribe so more can be made!": "A leckéket videón is megnézheted a YouTube-csatornánkon. Iratkozz fel, hogy jöhessen még több!",
+    "Subscribe": "Feliratkozás",
     "Repeat bet": "Előző tét",
     "Clear": "Törlés",
     "Build the bet that matches the count from chips, then tap Deal.": "Rakd ki zsetonokból a countnak megfelelő tétet, majd koppints az Osztásra.",
@@ -597,7 +599,7 @@
     q4: "Hogyan telepítem?", a4: "Bökj az „App telepítése” gombra. Androidon és gépen a böngésző egy kattintással telepíti; iPhone-on megmutatjuk a két koppintást Safariban (Megosztás → Főképernyőhöz adás).",
     q5: "Működik offline?", a5: "Igen. Az első látogatás után az egész tréner internet nélkül is működik. A statisztikád szinkronizál, ha újra van kapcsolat.",
     cH: "Készen állsz <em>kirabolni a kaszinót?</em>", cP: "Kezdd egy leosztással. Tíz másodperc.",
-    navYt: "Videók", ytH: "Tanuld meg a <em>YouTube</em>-on", ytSub: "Rövid, animált leckék: hogyan működik a lapszámolás, az alapstratégia kézről kézre, és a tévhitek, amik pénzbe kerülnek. Nézd meg a leckét, aztán gyakorold itt.", ytBtn: "Nézd a YouTube-on",
+    navYt: "Videók", ytH: "Tanuld meg a <em>YouTube</em>-on", ytSub: "Rövid, animált leckék: hogyan működik a lapszámolás, az alapstratégia kézről kézre, és a tévhitek, amik pénzbe kerülnek. Nézd meg a leckét, aztán gyakorold itt.", ytBtn: "Nézd a YouTube-on", subBtn: "Feliratkozás",
     priv: "Adatvédelem és kapcsolat",
     rg: "A Casino Robber gyakorlójáték, itt nincs valódi pénzes szerencsejáték. Ha a szerencsejáték gondot okoz, kérj segítséget – elérhetőségek az adatvédelmi oldalon."
   };

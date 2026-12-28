@@ -609,7 +609,7 @@
       q4: "¿Cómo la instalo?", a4: "Toca «Instalar la app». En Android y en el ordenador, tu navegador la instala con un clic; en el iPhone te enseñamos los dos toques en Safari (Compartir → Añadir a pantalla de inicio).",
       q5: "¿Funciona sin conexión?", a5: "Sí. Después de la primera visita, todo el entrenador funciona sin internet. Tus estadísticas se sincronizan en cuanto vuelves a tener conexión.",
       cH: "¿Listo para <em>robar el casino?</em>", cP: "Empieza con una mano. Son diez segundos.",
-      navYt: "Vídeos", ytH: "Apréndelo en <em>YouTube</em>", ytSub: "Lecciones animadas cortas: cómo funciona el conteo de cartas, la estrategia básica mano a mano y los mitos que les cuestan dinero a los jugadores. Mira una lección y luego practícala aquí. (Por ahora los vídeos están en húngaro; llegarán más idiomas.)", ytBtn: "Ver en YouTube",
+      navYt: "Vídeos", ytH: "Apréndelo en <em>YouTube</em>", ytSub: "Lecciones animadas cortas: cómo funciona el conteo de cartas, la estrategia básica mano a mano y los mitos que les cuestan dinero a los jugadores. Mira una lección y luego practícala aquí. (Por ahora los vídeos están en húngaro; llegarán más idiomas.)", ytBtn: "Ver en YouTube", subBtn: "Suscribirse",
       priv: "Privacidad y contacto",
       rg: "Casino Robber es un juego de entrenamiento. Aquí no hay juego con dinero real. Si el juego te está causando problemas, busca ayuda: tienes contactos en la página de privacidad."
     },
