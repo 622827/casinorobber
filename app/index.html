@@ -21,7 +21,7 @@
   document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
   document.addEventListener("wheel", function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 })();</script>
-<script src="/i18n.js?v=47"></script>
+<script src="/i18n.js?v=48"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -588,6 +588,12 @@
   .chip:active:not([disabled]) { transform: translateY(1px) scale(.96); }
   .chip.w3, .pbet .chip.w3 { font-size: 11px; letter-spacing: -.04em; }
   .chip.right { outline: 3px solid var(--ok); outline-offset: 2px; } .chip.wrong { outline: 3px solid var(--bad); outline-offset: 2px; }
+  @media (max-width: 360px), (orientation: landscape) and (max-height: 520px) {   /* narrow panel: the fourth drill button used to be cut off */
+    #v-count #cmode { display: flex; width: 100%; } #v-count #cmode button { flex: 1 1 auto; min-width: 0; padding: 4px 3px; font-size: 11px; overflow-wrap: anywhere; hyphens: auto; }
+  }
+  .uchips + .subq { max-width: 32ch; margin-inline: auto; text-wrap: balance; }   /* stays inside the curved edge of the felt */
+  .chips.uchips { flex-wrap: nowrap; width: 100%; } .uchips .chip { flex: none; }   /* Count tab bet question: the five bets of the ramp stay on one row */
+  @media (max-width: 360px) { .chips.uchips { gap: 6px; } body.game .uchips .chip { width: 40px; height: 40px; } }
   .chip[disabled] { cursor: default; }
   #cfb .cnote { margin-top: 6px; font-size: 13px; color: var(--u-mut); }
   .cctl { margin-top: 8px; display: flex; gap: 8px; flex: none; }
@@ -2066,14 +2072,17 @@
     if (PS.scn) { var x; do { x = card(); } while (!test(val(x))); return x; }   /* a puzzle keeps its own shoe */
     pShoe(); msg("Shuffle! New shoe."); return pTake(test);
   }
-  function pBetFor(tc) { return 10 * Math.max(1, Math.min(7, tc)); }   /* 1–7 spread on a $10 unit: TC ≤ +1 → $10, each +1 TC adds $10, TC +7 or more → $70 */
-  var PSTAKES = [[10, "#1d4f91"], [20, "#1d6b43"], [50, "#c0661c"]];   /* the table's chips: every bet is built from these (owner); no $5 (the minimum bet is $10) and no $100 (the top of the ramp is $70 = 50 + 20) */
+  /* THE bet ramp, in units (the same as in the YouTube videos, owner 2026-12-29): TC ≤ +1 → 1, +2 → 2, +3 → 4, +4 → 6, +5 or more → 8 (1–8 spread, 6 decks). The bet grows with the player's edge. Practice and Count both read it from here. */
+  var RAMP = [1, 2, 4, 6, 8];
+  function betFor(tc) { return RAMP[Math.max(0, Math.min(RAMP.length - 1, tc - 1))]; }
+  function pBetFor(tc) { return 10 * betFor(tc); }   /* $10 unit: $10 · $20 · $40 · $60 · $80 */
+  var PSTAKES = [[10, "#1d4f91"], [20, "#1d6b43"], [50, "#c0661c"]];   /* the table's chips: every bet is built from these (owner); no $5 (the minimum bet is $10) and no $100 (the top of the ramp is $80 = 50 + 20 + 10) */
   /* a stake on the table is always a stack of real chips ($5 … $200), never one odd-valued chip */
   function chipStack(amt, cls) { var w = el("span", "hstk"); w.dataset.v = amt; zBreak(amt).forEach(function (v) { var c = el("span", "hchip" + (cls ? " " + cls : "")); chipFace(c, v); w.appendChild(c); }); w.dataset.c = Math.min(6, w.children.length); return w; }
   /* step 2 bet puzzle: a fresh running count + decks left for every round, so the bets are varied; the cards come from a shoe with exactly that count (scnShoe) */
   function scnOn() { var ph = phase(); return mode === "play" && filter === "all" && (ph === 1 || (ph === 2 && !S.dvDone)); }
   function newScn() {
-    var r = Math.random(), tc = r < .3 ? -3 + rnd(4) : r < .5 ? 1 + rnd(2) : 2 + rnd(6);   /* ~70% of puzzles at TC +1..+7 */
+    var r = Math.random(), tc = r < .25 ? -3 + rnd(4) : r < .35 ? 1 : 2 + rnd(5);   /* 65% of puzzles at TC +2..+6, so every step of the ramp comes up often */
     PS.scn = scnFor(tc); PS.rc = PS.scn.rc;
     if (phase() === 2) dvScn();
     PS.shoe = scnShoe(PS.scn.rc, PS.scn.left);
@@ -2216,13 +2225,13 @@
       var tc = pTC(), want = pBetFor(tc), right = stake === want; cRec("bet", right);
       if (PS.scn) { var q = CTK(); q.pb = right ? (q.pb || 0) + 1 : 0; q.pbBest = Math.max(q.pbBest || 0, q.pb); q.pbMiss = right ? 0 : (q.pbMiss || 0) + 1; save(); ctCheck(); lockNote(); window.crTrack && crTrack("bet_puzzle", { ok: right ? "yes" : "no" }); }
       PS.betFb = { ok: right, head: right ? "Bet $" + stake + ": right for TC " + signed(tc) + "." : "TC " + signed(tc) + ": the count says bet $" + want + ", you bet $" + stake + ".",
-        why: "Bet ramp: TC +1 or less → 1× ($10, minimum) · +2 → 2× ($20) · +3 → 3× ($30) · +4 → 4× ($40) · +5 → 5× ($50) · +6 → 6× ($60) · +7 or more → 7× ($70). The house has about a 0.5% edge at TC 0, and every +1 of true count moves roughly 0.5% to you, so bet big only when the shoe is rich in 10s and aces.",
+        why: "Bet ramp: TC +1 or less → 1× ($10, minimum) · +2 → 2× ($20) · +3 → 4× ($40) · +4 → 6× ($60) · +5 or more → 8× ($80). The house has about a 0.5% edge at TC 0, and every +1 of true count moves roughly 0.5% to you, so bet big only when the shoe is rich in 10s and aces.",
         calc: PS.scn ? signed(PS.scn.rc) + " ÷ " + PS.scn.left + " decks left = TC " + signed(tc) + " → bet $" + want + " (" + (want / 10) + "× the $10 minimum)." : "" };
       /* the bet gets the same instant feedback as a move: green / red, table glow, vibration, confetti when right */
       [].forEach.call(row.children, function (y) { y.disabled = true; }); clr.disabled = dl.disabled = true;
       go.classList.add(right ? "right" : "wrong");
       var tb = $("table"); tb.classList.remove("win", "lose"); void tb.offsetWidth; tb.classList.add(right ? "win" : "lose");
-      buzz(right ? 10 : [30, 40, 30]); if (right && want >= 50) confetti(.6);   /* confetti only for the big bets */
+      buzz(right ? 10 : [30, 40, 30]); if (right && want >= 60) confetti(.6);   /* confetti only for the big bets */
       var bf = $("fb"); bf.className = "fb"; bf.textContent = "";
       bf.appendChild(el("b", right ? "ok" : "no", PS.betFb.head));
       if (PS.betFb.calc) bf.appendChild(el("span", "why", PS.betFb.calc));
@@ -2952,8 +2961,6 @@
   }
 
   /* ---------- 3) TRUE COUNT + BET ---------- */
-  /* ramp: TC ≤ +1 → 1 unit, each +1 TC adds a unit, TC +7 or more → 7 units (1–7 spread, 6 decks) */
-  function betFor(tc) { return Math.max(1, Math.min(7, tc)); }
   function tray(left) {
     var w = el("div", "tray"), played = 6 - left;
     [["Discards", played], ["Shoe", left]].forEach(function (x) { var g = el("div", ""), bn = el("div", "bin"), f = el("i"); f.style.height = (x[1] / 6 * 100) + "%"; bn.appendChild(f); g.appendChild(bn); g.appendChild(el("small", "", x[0])); w.appendChild(g); });
@@ -2980,8 +2987,8 @@
   function betAsk(tc) {
     var b = body(); hud("Bet", "TC " + signed(tc));
     b.appendChild(el("div", "bigq", "True count " + signed(tc) + ": your bet?"));
-    var ch = el("div", "chips"), COLS = { 1: "#a3262c", 2: "#1d4f91", 3: "#1d6b43", 4: "#0f7c86", 5: "#c0661c", 6: "#5b2c86", 7: "#1a1718" };
-    [1, 2, 3, 4, 5, 6, 7].forEach(function (u) {
+    var ch = el("div", "chips uchips"), COLS = { 1: "#a3262c", 2: "#1d4f91", 4: "#1d6b43", 6: "#c0661c", 8: "#1a1718" };
+    RAMP.forEach(function (u) {   /* only the bets the ramp can ask for */
       var x = el("button", "chip", String(u)); x.type = "button"; x.style.setProperty("--c", COLS[u]); x.title = u + " unit" + (u > 1 ? "s" : "");
       x.onclick = function () {
         var w = betFor(tc), right = u === w; cRec("bet", right);
@@ -2989,7 +2996,7 @@
         if (phase() === 1 && q.tc > 0 && q.tc < 10) msg("Count task: " + q.tc + "/10 in a row");
         [].forEach.call(ch.children, function (y) { y.disabled = true; if (+y.textContent === w) y.classList.add("right"); else if (y === x) y.classList.add("wrong"); });
         cfb(right ? "Correct: " + w + " unit" + (w > 1 ? "s" : "") + "." : "Bet " + w + " unit" + (w > 1 ? "s" : "") + " at TC " + signed(tc) + ".", right,
-          "Ramp: TC ≤ +1 → 1 · +2 → 2 · +3 → 3 · +4 → 4 · +5 → 5 · +6 → 6 · +7 or more → 7.",
+          "Ramp: TC ≤ +1 → 1 · +2 → 2 · +3 → 4 · +4 → 6 · +5 or more → 8.",
           "Off the top the house has about a 0.5% edge (H17). Each +1 of true count moves roughly 0.5% to you, so around TC +1 the game is even and from +2 you're the favourite. You bet big only when you have the edge, and the minimum when you don't.");
         ctl([{ t: "Next →", primary: true, on: tcStart }]);
       };
@@ -4043,7 +4050,7 @@
   /* ================= RULES / HOW-IT-WORKS INFO (one per counting mode + casino) ================= */
   function infoHTML(k) {
     var HL_T = "<table><tr><th>Cards</th><th>Hi-Lo value</th><th>Why</th></tr><tr><td>2 3 4 5 6</td><td><b>+1</b></td><td>Low cards help the dealer, who must hit until 17.</td></tr><tr><td>7 8 9</td><td><b>0</b></td><td>Roughly neutral.</td></tr><tr><td>10 J Q K A</td><td><b>−1</b></td><td>High cards help you: more blackjacks (paid 3:2), better doubles, more dealer busts.</td></tr></table>";
-    var RAMP_T = "<table><tr><th>True count</th><th>Bet</th><th>Your edge (approx.)</th></tr><tr><td>+1 or less</td><td>1 unit</td><td>−0.5% to 0%</td></tr><tr><td>+2</td><td>2 units</td><td>+0.5%</td></tr><tr><td>+3</td><td>3 units</td><td>+1%</td></tr><tr><td>+4</td><td>4 units</td><td>+1.5%</td></tr><tr><td>+5</td><td>5 units</td><td>+2%</td></tr><tr><td>+6</td><td>6 units</td><td>+2.5%</td></tr><tr><td>+7 or more</td><td>7 units</td><td>+3% or more</td></tr></table>";
+    var RAMP_T = "<table><tr><th>True count</th><th>Bet</th><th>Your edge (approx.)</th></tr><tr><td>+1 or less</td><td>1 unit</td><td>−0.5% to 0%</td></tr><tr><td>+2</td><td>2 units</td><td>+0.5%</td></tr><tr><td>+3</td><td>4 units</td><td>+1%</td></tr><tr><td>+4</td><td>6 units</td><td>+1.5%</td></tr><tr><td>+5 or more</td><td>8 units</td><td>+2% or more</td></tr></table>";
     var devRows = DEV.map(function (d) { return "<tr><td>" + d.n + "</td><td>" + DNAME[d.a] + " at TC " + signed(d.i) + "+</td><td>" + DNAME[d.b] + "</td></tr>"; }).join("");
     var DEV_T = "<table><tr><th>Hand</th><th>Deviation</th><th>Otherwise</th></tr>" + devRows + "</table>";
     if (HU) { var tx = HU.info(k, { DEV_T: DEV_T }); if (tx) return tx; }
@@ -4058,10 +4065,10 @@
         "<h4>What to count</h4><ul><li>Every card you see: all players' cards, hits and doubles, the dealer's up card, the hole card when it's turned, and the dealer's draws.</li><li>The count carries over from round to round until the shoe is shuffled (at 75% penetration). After a shuffle it starts again at 0.</li></ul>" +
         "<h4>Check-ins</h4><p>Every few rounds the game stops and asks for the running count. Pause asks at any time.</p>" +
         "<h4>Why it works</h4><p>When many low cards have already been played, the rest of the shoe is rich in 10s and aces, and that favours the player. The running count tracks exactly that surplus.</p>"],
-      bets: ["Bets and the count", "<p>From now on you also <b>bet</b> in the Practice tab. For this, the <b>All</b> button must be selected at the top, among the filter buttons (that's the default).</p><p>Every round starts with a <b>puzzle</b>: I give you a running count and how many decks are still left in the shoe. From these you work out the true count and place the matching bet. Then you play the hand, and at the end of the round I evaluate both your bet and your play.</p><p>With the Hard, Pairs, Soft and Mistakes buttons there are no bets: there you only practise the hands.</p><h4>Running count vs true count</h4><ul><li><b>Running count (RC):</b> the Hi-Lo total of every card you've seen since the shuffle: 2–6 = +1, 7–9 = 0, 10–A = −1.</li><li><b>True count (TC):</b> the running count per deck still in the shoe. <b>TC = RC ÷ decks left</b>, rounded down. Estimate the decks left from the discard tray.</li><li>Why it matters: +6 with 6 decks left is only +1 per deck, a tiny surplus of high cards. +6 with 1 deck left is +6 per deck, a big one. <b>Bets always follow the true count.</b></li></ul><h4>How much to bet</h4><table><tr><th>True count</th><th>Bet</th><th>Your edge (approx.)</th></tr><tr><td>+1 or less</td><td><b>$10</b> (1×)</td><td>−0.5% – 0%</td></tr><tr><td>+2</td><td><b>$20</b> (2×)</td><td>+0.5%</td></tr><tr><td>+3</td><td><b>$30</b> (3×)</td><td>+1%</td></tr><tr><td>+4</td><td><b>$40</b> (4×)</td><td>+1.5%</td></tr><tr><td>+5</td><td><b>$50</b> (5×)</td><td>+2%</td></tr><tr><td>+6</td><td><b>$60</b> (6×)</td><td>+2.5%</td></tr><tr><td>+7 or more</td><td><b>$70</b> (7×)</td><td>+3%</td></tr></table><p>Off the top the house has about a 0.5% edge. Every +1 of true count moves roughly 0.5% to you, so from about TC +2 you're the favourite: that's when you raise the bet. At TC +1 or lower, or with a negative count, bet the minimum.</p><h4>Example</h4><p>RC +9 with about 3 decks left: 9 ÷ 3 = TC +3, so bet $30. RC +9 with 6 decks left: TC +1, so only $10.</p><h4>How I check it</h4><ul><li>After every bet you see whether it was right and what the count called for.</li><li>“Count: on” shows the RC and TC while you learn. Switch it off and keep the count in your head: that's the real skill.</li><li>Count task: 10 right bets in a row in Practice (All).</li></ul>"],
+      bets: ["Bets and the count", "<p>From now on you also <b>bet</b> in the Practice tab. For this, the <b>All</b> button must be selected at the top, among the filter buttons (that's the default).</p><p>Every round starts with a <b>puzzle</b>: I give you a running count and how many decks are still left in the shoe. From these you work out the true count and place the matching bet. Then you play the hand, and at the end of the round I evaluate both your bet and your play.</p><p>With the Hard, Pairs, Soft and Mistakes buttons there are no bets: there you only practise the hands.</p><h4>Running count vs true count</h4><ul><li><b>Running count (RC):</b> the Hi-Lo total of every card you've seen since the shuffle: 2–6 = +1, 7–9 = 0, 10–A = −1.</li><li><b>True count (TC):</b> the running count per deck still in the shoe. <b>TC = RC ÷ decks left</b>, rounded down. Estimate the decks left from the discard tray.</li><li>Why it matters: +6 with 6 decks left is only +1 per deck, a tiny surplus of high cards. +6 with 1 deck left is +6 per deck, a big one. <b>Bets always follow the true count.</b></li></ul><h4>How much to bet</h4><table><tr><th>True count</th><th>Bet</th><th>Your edge (approx.)</th></tr><tr><td>+1 or less</td><td><b>$10</b> (1×)</td><td>−0.5% – 0%</td></tr><tr><td>+2</td><td><b>$20</b> (2×)</td><td>+0.5%</td></tr><tr><td>+3</td><td><b>$40</b> (4×)</td><td>+1%</td></tr><tr><td>+4</td><td><b>$60</b> (6×)</td><td>+1.5%</td></tr><tr><td>+5 or more</td><td><b>$80</b> (8×)</td><td>+2% or more</td></tr></table><p>Off the top the house has about a 0.5% edge. Every +1 of true count moves roughly 0.5% to you, so from about TC +2 you're the favourite: that's when you raise the bet. At TC +1 or lower, or with a negative count, bet the minimum. The bet grows in step with your edge, which is why it jumps by two units from TC +3 on.</p><h4>Example</h4><p>RC +9 with about 3 decks left: 9 ÷ 3 = TC +3, so bet $40. RC +9 with 6 decks left: TC +1, so only $10.</p><h4>How I check it</h4><ul><li>After every bet you see whether it was right and what the count called for.</li><li>“Count: on” shows the RC and TC while you learn. Switch it off and keep the count in your head: that's the real skill.</li><li>Count task: 10 right bets in a row in Practice (All).</li></ul>"],
       tc: ["True count & bet", "<p>The running count alone is misleading: +6 with 6 decks left is a small surplus of high cards, +6 with 1 deck left is a large one. So you convert it to a <b>true count</b>, the surplus per deck.</p>" +
         "<h4>Formula</h4><p><b>True count = running count ÷ decks left</b>, rounded down (truncating toward 0 is also accepted). Estimate the decks left from the discard tray, to the nearest half deck.</p>" +
-        "<h4>Bet ramp (1–7 spread, 6 decks, H17)</h4>" + RAMP_T +
+        "<h4>Bet ramp (1–8 spread, 6 decks, H17)</h4>" + RAMP_T +
         "<p>Off the top the house has about 0.5%. Every +1 of true count moves roughly 0.5% to you, so from around TC +2 you're the favourite. That's when you bet more; otherwise bet the minimum.</p>"],
       dev: ["Deviations", "<p>At certain counts the best play differs from basic strategy. The <b>index</b> is the true count where the play changes: at the index or above, play the deviation; below it, play the other way.</p>" +
         "<h4>Why they exist</h4><ul><li>A high count means more 10s left: hitting stiff hands busts more often, the dealer busts more often, and doubles land on 20–21 more often.</li><li>A low count means fewer 10s: hitting is safer, standing on 12–13 gets worse.</li><li>Insurance is a side bet that only pays when enough 10s remain (TC +3).</li></ul>" +
@@ -4358,7 +4365,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 118;
+  var BUILD = 119;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */

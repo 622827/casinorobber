@@ -20,7 +20,8 @@ function pack(l) {
 function heads(doc, l, title, desc) {
   const h = doc.head;
   doc.documentElement.lang = hl(l);
-  h.querySelectorAll('link[rel="alternate"][hreflang], link[rel="canonical"]').forEach((e) => e.remove());
+  /* take each old link out together with the line break written after it, otherwise every run adds empty lines */
+  h.querySelectorAll('link[rel="alternate"][hreflang], link[rel="canonical"]').forEach((e) => { const n = e.nextSibling; if (n && n.nodeType === 3 && n.data.startsWith("\n")) n.data = n.data.slice(1); e.remove(); });
   const add = (attrs) => { const e = doc.createElement("link"); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); h.appendChild(e); h.appendChild(doc.createTextNode("\n")); };
   add({ rel: "canonical", href: url(l) });
   LANGS.forEach((x) => add({ rel: "alternate", hreflang: hl(x), href: url(x) }));
