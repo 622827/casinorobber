@@ -68,3 +68,15 @@
   .deco #features .f { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; padding: 22px 0; border-left: 0 !important; } .deco #features .f + .f { border-top: 1px solid var(--line); }
   .deco #features .f .ic { grid-row: 1 / 3; margin-top: 2px; } .deco #features .f h3 { margin-bottom: 6px; }
 }
+
+/* ---------- below the first screen: screenshots, questions, footer ---------- */
+.deco .phone img { background: #0b0e16; }
+.deco .shot b { font: 400 24px/28px var(--d-serif); color: #f4ecd8; margin-bottom: 4px; }
+.deco .faq summary { color: #f4ecd8; }
+.deco .faq summary::after { color: var(--gold); font: 400 26px/24px var(--d-serif); }
+.deco .faq details { border-bottom-color: rgba(201, 164, 92, .34); }
+.deco .bmc-ic { border-radius: 4px; border-color: var(--line2); background: var(--raised); color: #ecd9a4; }
+.deco .bmc-btn { border-radius: 5px; color: #ecd9a4; }
+.deco .bmc-btn:hover { border-color: #c9a45c; }
+.deco .bmc-tx h3 { font: 400 25px/28px var(--d-serif); color: #f4ecd8; margin-bottom: 6px; }
+.deco footer { border-top: 4px double rgba(201, 164, 92, .42); }

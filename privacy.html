@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy & contact · Casino Robber</title>
-<meta name="theme-color" content="#3a1519">
+<meta name="theme-color" content="#0b0e16">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png?v=2">
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=2">
@@ -12,23 +12,30 @@
 <link rel="manifest" href="/manifest.json">
 <script src="/i18n.js?v=48"></script>
 <script src="/stats.js?v=3"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Oranienbaum&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; background: #1a0b0d; color: #f6ead6; font: 16px/1.65 Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
+  /* the night blue and gold of the rest of the site */
+  html { background: #0b0e16; }
+  body { margin: 0; color: #efe7d6; font: 16px/1.65 Inter, system-ui, -apple-system, Segoe UI, sans-serif; background: radial-gradient(110% 420px at 50% 0, #213848 0, rgba(19, 26, 38, .9) 48%, rgba(11, 14, 22, 0) 100%) no-repeat, #0b0e16; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
-  a { color: #f0d48a; }
-  h1 { font: 400 40px/1.1 "Instrument Serif", Georgia, serif; margin: 18px 0 6px; }
-  h2 { font-size: 19px; margin: 28px 0 6px; color: #f0d48a; }
-  p, li { color: #e6d3b8; }
+  a { color: #dcb96c; }
+  h1, h2 { font-family: "Instrument Serif", Oranienbaum, Georgia, "Songti SC", "Songti TC", serif; font-weight: 400; color: #f4ecd8; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 18px 0 6px; }
+  h2 { font-size: 27px; line-height: 1.2; margin: 26px 0 8px; padding-top: 16px; border-top: 1px solid rgba(201, 164, 92, .34); }
+  p, li { color: #d9d0be; }
+  li::marker { color: #c9a45c; }
   .top { display: flex; justify-content: space-between; align-items: center; }
   .top a { text-decoration: none; }
-  button { border: 1px solid rgba(240, 212, 138, .3); background: rgba(255, 255, 255, .05); color: #f6ead6; border-radius: 999px; padding: 6px 14px; font: 600 13px Inter, system-ui; cursor: pointer; }
-  small { color: #b9a386; }
+  button { border: 1px solid rgba(201, 164, 92, .5); background: rgba(17, 19, 27, .9); color: #ecd9a4; border-radius: 4px; padding: 6px 14px; font: 600 13px Inter, system-ui; cursor: pointer; }
+  small { color: #a9a29c; }
   [hidden] { display: none; }
-  .crsel { position: relative; display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(240, 212, 138, .3); background: rgba(255, 255, 255, .05); border-radius: 999px; padding: 0 8px 0 10px; color: #f6ead6; font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer; }
+  .crsel { position: relative; display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(201, 164, 92, .46); background: rgba(17, 19, 27, .82); border-radius: 4px; padding: 0 8px 0 10px; color: #efe7d6; font: 600 12.5px Inter, system-ui, sans-serif; cursor: pointer; }
   .crsel select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: inherit; font: inherit; padding: 6px 16px 6px 2px; cursor: pointer; outline: none; }
   .crsel::after { content: "▾"; position: absolute; right: 9px; pointer-events: none; font-size: 11px; opacity: .8; }
-  .crsel select option { color: #1d1a1c; background: #fbf4ea; }
-  .crsel:focus-within { border-color: rgba(240, 212, 138, .7); }
+  .crsel select option { color: #1b1418; background: #f4ecd8; }
+  .crsel:focus-within { border-color: #c9a45c; }
 </style>
 </head>
 <body>
