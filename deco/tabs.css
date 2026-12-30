@@ -120,3 +120,5 @@
 .deco .crlink input { border-radius: 3px; border-color: var(--d-line); background: #0d0f17; color: var(--d-cream); }
 .deco .crarrow { color: var(--d-gold); }
 .deco .locknote span > .lic { margin-right: 4px; }
+.deco .info-box.sheetbox .offer h4, .deco #ibody.offer h4 { font: 400 22px/27px var(--d-serif); letter-spacing: .01em; text-transform: none; }
+.deco .card.lock { border: 9px solid transparent; border-image: var(--d-frame2) 16 fill / 18px / 0 stretch; border-radius: 0; background: none; padding: 32px 12px; }
