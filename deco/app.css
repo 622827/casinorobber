@@ -221,3 +221,67 @@
 .deco:lang(ru) .tabs button, .deco:lang(sr) .tabs button, .deco:lang(zh) .tabs button { font-family: Inter, system-ui, sans-serif; font-weight: 600 !important; font-size: 14px !important; }
 @media (max-width: 520px) { .deco:lang(ru) .tabs button, .deco:lang(sr) .tabs button, .deco:lang(zh) .tabs button { font-size: 12px !important; letter-spacing: -.02em !important; padding-left: 0 !important; padding-right: 0 !important; } }
 @media (max-width: 374px) { .deco:lang(ru) .tabs button, .deco:lang(sr) .tabs button { font-size: 10.500px !important; } }
+
+/* ---------- line icons (our own) instead of emojis ---------- */
+.lic { width: 1.25em; height: 1.25em; vertical-align: -.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.deco header .fbkbtn .lic, .deco header .shopbtn .lic { color: var(--d-gold); }
+.deco #ztip .zs .lic { color: var(--d-goldhi); }
+.deco .locknote > .lic { margin-right: 5px; color: var(--d-gold); }
+
+/* ---------- only the players' hands at the table; their names beside it, outside the felt ---------- */
+.deco #zseats .zav { filter: none; }
+.deco .zav.reach .ar { transform: translate(-2px, -7px); }
+.deco #ztable > .zspec { display: none; }
+.deco .oseat .who { visibility: hidden; }   /* keeps its room in the seat, so cards and buttons stay where they were */
+.ztag { display: none; }
+.deco .ztag { display: block; position: absolute; z-index: 2; white-space: nowrap; font: 600 10.500px/13px Inter, sans-serif; letter-spacing: .02em; padding: 1px 5px; border-radius: 4px; background: rgba(13, 15, 23, .9); border: 1px solid var(--d-line2); color: var(--d-cream); cursor: default; text-transform: none; }
+.deco .ztag:empty { display: none; }
+.deco .ztag.sm { font-size: 9.500px; line-height: 12px; padding: 0 3px; }
+.deco .ztag.mine { background: linear-gradient(#f0dfae, #cfa958); border-color: transparent; color: var(--d-barink); cursor: pointer; }
+.deco .ztag.free { background: none; border-color: transparent; color: var(--d-soft); cursor: pointer; }
+.deco .ztag.turn { box-shadow: 0 0 0 2px rgba(240, 212, 138, .6); border-color: var(--d-gold); }
+
+/* ---------- the pit boss, front view, behind the dealer ---------- */
+.zpb { display: none; }
+.deco body.game #ztable.zfront .zpb { display: block; position: absolute; z-index: 0; --k: calc((var(--zft) - var(--rail) - var(--lamp)) / 385);
+  left: 50%; width: calc(var(--k) * 328); height: calc(var(--k) * 345); margin-left: calc(var(--k) * -164); bottom: calc(60px + var(--rail)); overflow: hidden; opacity: 0; transform-origin: 50% 100%; transition: transform 1.4s ease-in-out, opacity .8s; }
+.zpb img { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; transition: opacity .5s; }
+.deco .zpb img.sus, .deco .zboss img.sus { opacity: 0; } .deco .zpb.sus img.sus, .deco .zboss.sus img.sus { opacity: 1; } .deco .zpb.sus img.calm, .deco .zboss.sus img.calm { opacity: 0; }
+.deco body.game #ztable.zfront .zpb.here { opacity: 1; }
+.zboss .zpic { display: none; }
+.deco .zboss { transform: none; transition: opacity .8s; flex-direction: column; gap: 1px; opacity: 0; z-index: 3; }
+.deco .zboss.here { opacity: 1; }
+.deco .zboss .zp { display: none; }
+.deco .zboss small { font: 600 9px/12px Inter, sans-serif; letter-spacing: .1em; color: var(--d-goldhi); background: rgba(13, 15, 23, .92); border: 1px solid var(--d-line); border-radius: 3px; padding: 0 4px; }
+.deco .zboss.close small { color: #ffb0a6; border-color: #f1a4ae; }
+.deco body.game #ztable:not(.zfront) > .zboss { left: auto !important; top: auto !important; right: var(--br, 56px); bottom: var(--bb, 6px); align-items: center; }
+.deco body.game #ztable:not(.zfront) > .zboss .zpic { display: block; width: 36px; height: 36px; box-shadow: 0 0 0 1.500px #c9a45c, 0 0 0 3px #11131b; }
+.deco .zboss.close .zpic { box-shadow: 0 0 0 2px #f1a4ae, 0 0 0 3px #11131b !important; }
+.deco .zboss .zpic img { position: absolute; left: -22%; top: -12%; width: 144%; }
+@media (min-width: 900px) { .deco .ztag { font-size: 12px; line-height: 16px; padding: 2px 8px; } .deco .zboss small { font-size: 10px; line-height: 14px; } }
+
+/* ---------- the floor map ---------- */
+.deco .zroom .zfelt { background: radial-gradient(90% 80% at 50% 0, #287d5a 0, #1c6447 55%, #124330 100%); border: 0; box-shadow: 0 0 0 1px var(--d-ink), 0 0 0 5px #6e2f20, 0 0 0 6px #c9a45c, 0 0 0 7.500px var(--d-ink), 0 12px 24px rgba(0, 0, 0, .5); }
+.deco .ztbl:hover .zfelt, .deco .ztbl:focus-visible .zfelt { filter: none; box-shadow: 0 0 0 1px var(--d-ink), 0 0 0 5px #7a3421, 0 0 0 7px #ecd9a4, 0 0 0 8.500px var(--d-ink), 0 16px 30px rgba(0, 0, 0, .55); }
+.deco .ztbl.locked .zfelt, .deco .ztbl.locked:hover .zfelt { filter: none; background: radial-gradient(90% 80% at 50% 0, #34534a 0, #24382f 100%); }
+.deco .ztbl.locked .zfdl { opacity: .7; }
+.zfdl { position: absolute; left: 50%; top: 0; transform: translate(-50%, -52%); display: grid; justify-items: center; font-style: normal; }
+.deco .zfdl .zpic { width: 38px; height: 38px; box-shadow: 0 0 0 1.500px #c9a45c, 0 0 0 3px var(--d-ink); }
+.zfdn { margin-top: 3px; font: 400 14px/16px var(--d-serif, serif); color: #f3e6bd; white-space: nowrap; }
+.deco .zsd { border: 1px solid var(--d-line2); background: radial-gradient(circle, #2a1620, #170f14); }
+.deco .zsd.on { background: none; border-color: transparent; }
+.deco .zroom .zp { width: 21px; height: 13px; box-shadow: 0 0 0 1px var(--d-ink), 0 2px 4px rgba(0, 0, 0, .45); }
+.deco .zroom .zp::before { width: 10.500px; height: 10.500px; margin: -6.500px 0 0 -5.250px; }
+.deco .zroom .zsd .zp { position: static; width: 21px; height: 13px; aspect-ratio: auto; }
+.deco .zroom .zsd .zp::before { left: 50%; top: 50%; transform: none; }
+.deco .zcap b { font: 400 18px/20px var(--d-serif); color: var(--d-cream); } .deco .zstars i.on { background: var(--d-gold); } .deco .zcap { color: var(--d-soft); }
+.deco .zbarc { border-radius: 2px; background: linear-gradient(90deg, #4a1c14, #7a3421); box-shadow: 0 0 0 1px #c9a45c, 0 6px 14px rgba(0, 0, 0, .45); }
+.deco .zcage { border-radius: 2px; border-color: var(--d-gold); background: repeating-linear-gradient(90deg, rgba(201, 164, 92, .55) 0 1px, transparent 1px 7px), #11131b; }
+.deco .zsm { border-radius: 2px; background: radial-gradient(circle at 50% 40%, #ecd9a4 0 14%, transparent 18%), #191c28; border: 1px solid var(--d-line2); border-top: 2px solid #c9a45c; box-shadow: 0 2px 5px rgba(0, 0, 0, .5); }
+.deco .zsm::after { display: none; }
+.deco .zlbl { color: var(--d-gold); } .deco .zfhead .zbal b { font-size: 1.5em; }
+
+/* the hearts were put in the flow of the table (a ".zt > *" rule), so they came up in the middle of the felt: they stand where JS places them */
+.deco body.game #ztable > .zheart { position: absolute; }
+.deco body.game #ztable:not(.zfront) > .zboss.tiny .zpic { width: 28px; height: 28px; }
+.deco body.game #ztable:not(.zfront) > .zboss.tiny small { font-size: 8px; letter-spacing: .02em; line-height: 10px; padding: 0 2px; }
