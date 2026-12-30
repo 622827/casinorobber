@@ -1,0 +1,118 @@
+/* Casino Robber app – art deco look, stage 2: Chart, Count, Stats, the rest of Practice and every sheet.
+   Same rules as deco/app.css: only looks, only under <html class="deco">, no filter on moving things. */
+
+/* ---------- section titles: the serif with a gold rule running out of it ---------- */
+.deco #v-chart .gtitle, .deco #v-stats .gtitle { display: flex; align-items: center; gap: 12px; font-family: var(--d-serif); color: var(--d-cream); }
+.deco #v-chart .gtitle::after, .deco #v-stats .gtitle::after { content: ""; flex: 1 1 0; min-width: 0; height: 4px; border-top: 1px solid var(--d-line); border-bottom: 1px solid var(--d-line2); }
+.deco #v-stats .gtitle.clhead::after { order: 1; } .deco #v-stats .gtitle.clhead .clcur { order: 2; flex: none; }
+
+/* ---------- chart ---------- */
+.deco .legend { padding: 8px 12px; border: 1px solid var(--d-line2); border-radius: 3px; background: rgba(17, 19, 27, .82); color: var(--d-text); }
+.deco .legend span::before { border-radius: 1px; box-shadow: 0 0 0 1px var(--d-ink), 0 0 0 2px var(--d-line); }
+.deco .grid .h, .deco .grid .rh { font-family: Inter, system-ui, sans-serif; color: var(--d-soft); }
+.deco .grid .h { border-bottom: 1px solid var(--d-line); }
+.deco .grid .h:empty { border-bottom-color: transparent; }
+.deco .grid .rh { border-right: 1px solid var(--d-line2); }
+.deco .grid .c { border-radius: 2px; color: var(--d-ink); font-weight: 700 !important; box-shadow: inset 0 0 0 1px rgba(23, 15, 20, .6), inset 0 0 0 2px rgba(255, 248, 225, .28); }
+.deco .grid .c.sel { box-shadow: inset 0 0 0 1px var(--d-ink), 0 0 0 2px var(--d-night), 0 0 0 4px var(--d-goldhi), 0 8px 16px rgba(0, 0, 0, .55); }
+.deco .grid .c.miss { outline: 2px solid var(--d-cream); outline-offset: -2px; }
+.deco .grid .h.hl, .deco .grid .rh.hl { color: var(--d-goldhi); }
+.deco .cellinfo { border: 7px solid transparent; border-image: var(--d-frame2) 16 fill / 16px / 0 stretch; border-radius: 0; background: none; box-shadow: none; padding: 6px 10px; color: var(--d-soft); }
+.deco .cellinfo b { color: var(--d-cream); }
+.deco .cellinfo .reason b { color: var(--d-goldhi); }
+.deco .chk input { accent-color: var(--d-gold); }
+
+/* ---------- counting drills (the felt, the chips and the buttons come from app.css) ---------- */
+.deco .bigq, .deco .stepper output { font-family: var(--d-serif); color: #fff6e2; }
+.deco .stepper button { border: 1px solid var(--d-gold); background: rgba(13, 15, 23, .9); color: var(--d-goldhi); box-shadow: inset 0 0 0 3px rgba(13, 15, 23, .9), inset 0 0 0 4px var(--d-line2); }
+.deco .stepper button:hover { background: var(--d-panel2); border-color: var(--d-goldhi); }
+.deco .rr:not(span) , .deco .rrules .rr { border-radius: 3px; border: 1px solid var(--d-line); background: rgba(13, 15, 23, .88); color: var(--d-text); box-shadow: inset 0 0 0 3px rgba(13, 15, 23, .9), inset 0 0 0 4px var(--d-line2); }
+.deco .rr b { font-family: var(--d-serif); font-weight: 400; color: var(--d-goldhi); }
+.deco .tcbadge { border-radius: 3px; background: var(--d-bar); color: var(--d-barink); box-shadow: 0 0 0 1.500px var(--d-ink); }
+.deco .tray .bin { border: 1.500px solid var(--d-gold); background: rgba(13, 15, 23, .6); box-shadow: 0 0 0 1.500px var(--d-ink), 0 0 0 4px #54210f, 0 0 0 5px var(--d-ink); }
+.deco .tray small, .deco .subq, .deco .tspots .sp small, .deco .tdealer small { color: #f3ead3; }
+.deco .ctask { border-radius: 3px; border: 1px solid var(--d-line); background: rgba(17, 19, 27, .9); box-shadow: inset 0 0 0 3px #11131b, inset 0 0 0 4px var(--d-line2); }
+.deco .ctask > b { color: var(--d-goldhi); }
+.deco .ctitem i { border-color: var(--d-line); }
+.deco #cinfo { border-radius: 50%; border-color: var(--d-gold); color: var(--d-goldhi); }
+.deco .cctl .acts button { border-radius: 5px; }
+.deco #cfb .cnote { color: var(--d-soft); }
+
+/* ---------- stats ---------- */
+.deco .kpi { border: 7px solid transparent; border-image: var(--d-frame1) 14 fill / 14px / 0 stretch; border-radius: 0; background: none; padding: 9px; }
+.deco .kpi small { color: #d3b06a; }
+.deco .kpi b { font: 400 36px/1 var(--d-serif); color: var(--d-cream); }
+.deco .kpi #k-acc { color: var(--d-goldhi); }
+.deco #v-stats .meter, .deco #ibody .meter { height: 7px; border-radius: 0; background: #0d0f17; box-shadow: inset 0 0 0 1px var(--d-line2); }
+.deco #v-stats .meter i, .deco #ibody .meter i { border-radius: 0; background: linear-gradient(#f0dfae, #ab8740); }
+.deco .prow.done .meter i { background: var(--ok); }
+.deco .worst li { color: var(--d-soft); } .deco .worst li::marker { color: var(--d-gold); font-family: var(--d-serif); } .deco .worst li b { color: var(--d-cream); }
+.deco .foot { border-top: 1px solid var(--d-line); }
+.deco .support { border-radius: 4px; border-color: var(--d-line); background: rgba(17, 19, 27, .82); color: var(--d-goldhi); }
+.deco .support:hover { border-color: var(--d-gold); color: var(--d-cream); }
+.deco #lbody ol { list-style: none; counter-reset: lb; margin: 12px 0 6px; padding: 0; border-top: 1px solid var(--d-line); }
+.deco #lbody li { counter-increment: lb; position: relative; padding: 7px 4px 7px 34px; border-bottom: 1px solid var(--d-line2); line-height: 20px; }
+.deco #lbody li::before { content: counter(lb); position: absolute; left: 4px; top: 7px; font: 400 18px/20px var(--d-serif); color: var(--d-gold); }
+.deco #lbody li.me { background: rgba(201, 164, 92, .16); box-shadow: inset 3px 0 0 var(--d-gold); }
+/* the casino log */
+.deco .clcur select, .deco #clog input, .deco #clog select, .deco #clog .cldbtn { border-radius: 3px; border-color: var(--d-line); background: #0d0f17; color: var(--d-cream); }
+.deco #clog .clsum > div { border: 7px solid transparent; border-image: var(--d-frame1) 14 fill / 14px / 0 stretch; border-radius: 0; background: none; padding: 3px 5px; }
+.deco #clog .clsum small { color: #d3b06a; }
+.deco #clog .clsum b { font-size: 17px; }
+.deco #clog svg.clch { border-radius: 3px; background: #0d0f17; border-color: var(--d-line); }
+.deco #clog li { border-radius: 3px; background: rgba(17, 19, 27, .92); border-color: var(--d-line2); }
+.deco #clog li .cledit, .deco #clog li .cldel { border-radius: 3px; border-color: var(--d-line); color: var(--d-goldhi); min-width: 28px; }
+.deco #clog li .cldel.arm { border-color: var(--bad); color: var(--bad); }
+.deco #clog li .lic { display: block; margin: 0 auto; width: 15px; height: 15px; }
+.deco #clog .cladd { border-radius: 4px; border: 1px solid var(--d-line); background: rgba(17, 19, 27, .9); color: var(--d-goldhi); }
+.deco #clog form { border: 9px solid transparent; border-image: var(--d-frame2) 16 fill / 18px / 0 stretch; border-radius: 0; background: none; padding: 6px; }
+.deco #clog form .clbtns button { border-radius: 5px; border-color: var(--d-line); color: var(--d-goldhi); }
+.deco #clog form .clbtns button.primary { background: var(--d-bar); border-color: var(--d-ink); color: var(--d-barink); }
+.deco #clog .clcal { border-radius: 3px; background: #11131b; border: 1px solid var(--d-gold); box-shadow: inset 0 0 0 3px #11131b, inset 0 0 0 4px var(--d-line2), 0 18px 40px rgba(0, 0, 0, .6); }
+.deco #clog .clch2 b { font-family: var(--d-serif); }
+.deco #clog .clnav, .deco #clog .clgrid button { border-radius: 2px; }
+.deco #clog .clgrid button.sel { background: var(--d-bar); color: var(--d-barink); }
+
+/* ---------- Practice: the note, progress, the learned lessons ---------- */
+.deco .fb .round { border-top: 1px solid var(--d-line); }
+.deco .rsum { border-bottom: 1px solid var(--d-line); }
+.deco .prow { border-radius: 3px; border-color: var(--d-line2); background: rgba(25, 28, 40, .92); }
+.deco .prow:hover { border-color: var(--d-gold); }
+.deco .prow.tap { border-color: var(--d-gold); background: rgba(201, 164, 92, .18); }
+.deco .prow b { color: var(--d-cream); }
+
+/* ---------- sheets and overlays (the frame of #isheet is in app.css) ---------- */
+.deco .btnnext, .deco .tcard .tgo, .deco .gbtn { border-radius: 5px; }
+.deco #ibody .later { border-radius: 4px; color: var(--d-goldhi); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--d-line); }
+.deco .ptot, .deco .offer h4 { font-family: var(--d-serif); font-weight: 400; }
+.deco .ptot { color: var(--d-goldhi); }
+.deco .offer h4 { font-size: 22px; line-height: 27px; }
+.deco .subask { border-top: 1px solid var(--d-line); }
+.deco .subask a { border-radius: 4px; border-color: var(--d-line); background: rgba(25, 28, 40, .92); color: var(--d-goldhi); }
+.deco .offer .gsmall { border-radius: 4px; background: var(--d-cream); color: #1b1418; }
+.deco .offer.fbk textarea, .deco .offer.fbk input { border-radius: 3px; border-color: var(--d-line); background: #0d0f17; }
+.deco .offer.fbk textarea:focus, .deco .offer.fbk input:focus { border-color: var(--d-goldhi); }
+.deco .tspot { border-radius: 3px; box-shadow: 0 0 0 9999px rgba(6, 8, 13, .8), 0 0 0 2px var(--d-gold), 0 0 0 5px rgba(201, 164, 92, .3); }
+.deco .tcard { border: 9px solid transparent; border-image: var(--d-frame2) 16 fill / 18px / 0 stretch; border-radius: 0; background: none; box-shadow: none; padding: 8px 8px 6px; }
+.deco .tcard h4 { font: 400 22px/26px var(--d-serif); color: var(--d-cream); }
+.deco .tcard .tdots i { border-radius: 0; transform: rotate(45deg); background: var(--d-line2); } .deco .tcard .tdots i.on { background: var(--d-goldhi); }
+.deco .tcard .tskip { color: var(--d-soft); }
+.deco .mhint .bub::before { border-color: var(--d-line); }
+.deco .msg { background: #11131b; border: 1px solid var(--d-gold); box-shadow: inset 0 0 0 3px #11131b, inset 0 0 0 4px var(--d-line2), 0 12px 32px rgba(0, 0, 0, .5); color: var(--d-cream); }
+.deco .lock .lk-cards span { border: 1.500px solid var(--d-ink); }
+.deco .lock h2 { font-family: var(--d-serif); color: var(--d-cream); }
+.deco .guestbtn, .deco .lock a { color: var(--d-goldhi); }
+/* the language list (built by i18n.js) */
+.deco .crfll { border-radius: 3px; background: #11131b; border: 1px solid var(--d-gold); }
+.deco .crfll button { border-radius: 2px; color: var(--d-text); }
+.deco .crfll button:hover, .deco .crfll button:focus-visible { background: rgba(201, 164, 92, .16); }
+.deco .crfll button[aria-current=true] { color: var(--d-goldhi); }
+/* the install guide (built by install.js) */
+.deco .crov { background: rgba(6, 8, 13, .84); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.deco .crbox { border: 9px solid transparent; border-image: var(--d-frame2) 16 fill / 18px / 0 stretch; border-radius: 0; background: none; box-shadow: none; padding: 12px 11px 9px; color: var(--d-text); }
+.deco .crbox h3 { font-family: var(--d-serif); color: var(--d-cream); } .deco .crbox p { color: var(--d-soft); }
+.deco .crbox li::marker { color: var(--d-gold); }
+.deco .crbtns button { border-radius: 5px; border-color: var(--d-line); background: rgba(25, 28, 40, .92); color: var(--d-goldhi); }
+.deco .crbtns button.pri { background: var(--d-bar); color: var(--d-barink); }
+.deco .crlink input { border-radius: 3px; border-color: var(--d-line); background: #0d0f17; color: var(--d-cream); }
+.deco .crarrow { color: var(--d-gold); }

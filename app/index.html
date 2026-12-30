@@ -1242,6 +1242,7 @@
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 <link rel="stylesheet" href="/deco/app.css?v=1">   <!-- the art deco look: one layer over the rules above, switched by <html class="deco"> -->
+<link rel="stylesheet" href="/deco/tabs.css?v=1">
 </head>
 <body>
 <div class="wrap">
@@ -4399,10 +4400,10 @@
         var dd = new Date(e.d + "T12:00:00"), ds; try { ds = dd.toLocaleDateString(document.documentElement.lang || "en", { year: "numeric", month: "short", day: "numeric" }); } catch (x) { ds = e.d; }
         li.appendChild(el("span", "cld", ds + " · " + clogMoney(e.i, false, cu) + " → " + clogMoney(e.o, false, cu) + (e.h ? " · " + hf(e.h) + " h" : "")));
         li.appendChild(el("span", "clr " + (r > 0 ? "pos" : r < 0 ? "neg" : ""), clogMoney(r, true, cu)));
-        var ed = el("button", "cledit", "✎"); ed.type = "button"; ed.setAttribute("aria-label", "Edit");
+        var ed = el("button", "cledit"); ed.innerHTML = '<svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>'; ed.type = "button"; ed.setAttribute("aria-label", "Edit");
         ed.onclick = function () { clogForm = e.t; clogArm = null; clogRender(); var fm = box.querySelector("form"); if (fm) { fm.scrollIntoView({ block: "nearest", behavior: "smooth" }); var c0 = fm.querySelector("input[name=c]"); if (c0) c0.focus({ preventScroll: true }); } };
         li.appendChild(ed);
-        var del = el("button", "cldel" + (clogArm === e.t ? " arm" : ""), clogArm === e.t ? "Delete?" : "✕"); del.type = "button"; del.setAttribute("aria-label", "Delete");
+        var del = el("button", "cldel" + (clogArm === e.t ? " arm" : ""), clogArm === e.t ? "Delete?" : null); if (clogArm !== e.t) del.innerHTML = '<svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; del.type = "button"; del.setAttribute("aria-label", "Delete");
         del.onclick = function () {
           if (clogArm !== e.t) { clogArm = e.t; clogRender(); setTimeout(function () { if (clogArm === e.t) { clogArm = null; clogRender(); } }, 3000); return; }
           clogArm = null; S.clog = (S.clog || []).filter(function (x) { return x.t !== e.t; }); save(); clogRender();
