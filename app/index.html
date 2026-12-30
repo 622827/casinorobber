@@ -4043,7 +4043,7 @@
     else { need = "50 casino rounds"; rows = D.filter(function (x) { return x.cas && x.cas[1] >= 50; }).map(function (x) { var p = x.cas[0] / x.cas[1] * 100; return { x: x, v: p, t: signed(Math.round(p * 10) / 10) + " units / 100 rounds · " + x.cas[1] + " rounds" }; }).sort(function (a, b) { return b.v - a.v; }); }
     if (!rows.length) { box.textContent = "Nobody has qualified yet (minimum: " + need + ")."; return; }
     var ol = el("ol");
-    rows.slice(0, 20).forEach(function (r) { var li = el("li", r.x.uid === me ? "me" : ""); li.appendChild(el("b", "", r.x.name)); li.appendChild(document.createTextNode(" · " + r.t)); ol.appendChild(li); });
+    rows.slice(0, 20).forEach(function (r) { var li = el("li", r.x.uid === me ? "me" : ""); li.appendChild(el("b", "", r.x.name)); li.appendChild(document.createTextNode(" · ")); li.appendChild(el("span", "", r.t)); ol.appendChild(li); });
     box.appendChild(ol); box.appendChild(el("small", "subnote", "Minimum to appear: " + need + "."));
   }
 
@@ -4365,7 +4365,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 119;
+  var BUILD = 120;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
