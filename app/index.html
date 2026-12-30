@@ -1872,11 +1872,17 @@
     }
     if (TST) { n.hidden = false; n.textContent = "⚡ Test:"; n.appendChild(document.createTextNode(" " + Math.min(TST.i + 1, TST.cells.length) + "/" + TST.cells.length + " · ")); n.appendChild(el("span", "", "right")); n.appendChild(document.createTextNode(": " + TST.ok)); return; }
     var d = doneIn(LV()); n.hidden = false;
-    n.textContent = ""; n.appendChild(el("span", "lnmain", ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 Complete the count task in the Count tab and the deviations unlock: " + ((ctRun() >= 3 ? 1 : 0) + (ctTc() >= 10 ? 1 : 0) + (ctPb() >= 10 ? 1 : 0)) + "/3 done."));
-    if (ph === 0) n.appendChild(el("span", "lnshort", "🔒 " + d[0] + "/" + d[1] + "\u2002"));   /* the lowest screens show this instead of the sentence */
+    var LOCK = '<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>', BOLT = '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>';
+    n.textContent = ""; n.appendChild(lnIco("lnmain", LOCK, ph === 0 ? "🔒 Bets and the count unlock when every hand is right: " + d[0] + "/" + d[1] + "." : "🔒 Complete the count task in the Count tab and the deviations unlock: " + ((ctRun() >= 3 ? 1 : 0) + (ctTc() >= 10 ? 1 : 0) + (ctPb() >= 10 ? 1 : 0)) + "/3 done."));
+    if (ph === 0) n.appendChild(lnIco("lnshort", LOCK, "🔒 " + d[0] + "/" + d[1] + "\u2002"));   /* the lowest screens show this instead of the sentence */
     var st = !PG && filter === "all" && ph === 0 ? stageOf(LV()) : null;
     if (st) { n.appendChild(document.createTextNode(" ")); n.appendChild(el("b", "lnnow", "Now: " + st[1])); }
-    if (ph === 0) { n.appendChild(document.createElement("br")); n.appendChild(el("span", "lntest", "⚡ Already know basic strategy? Take the 30-hand test")); }
+    if (ph === 0) { n.appendChild(document.createElement("br")); n.appendChild(lnIco("lntest", BOLT, "⚡ Already know basic strategy? Take the 30-hand test")); }
+  }
+  /* a line icon in place of the leading emoji; the sentence with its emoji stays the dictionary key */
+  function lnIco(cls, path, text) {
+    var x = el("span", cls); x.innerHTML = '<svg class="lic" viewBox="0 0 24 24" aria-hidden="true">' + path + "</svg>";
+    x.appendChild(el("span", "notr", trNow(text).replace(/^\s*(🔒|⚡)\s*/, ""))); return x;
   }
   /* ⚡ placement test for players who already know basic strategy: 30 mixed hands (10 hard, 10 soft, 10 pairs);
      28 right unlocks bets + count + deviations and every casino table at once (S.skip) */

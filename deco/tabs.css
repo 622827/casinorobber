@@ -119,3 +119,4 @@
 .deco .crbtns button.pri { background: var(--d-bar); color: var(--d-barink); }
 .deco .crlink input { border-radius: 3px; border-color: var(--d-line); background: #0d0f17; color: var(--d-cream); }
 .deco .crarrow { color: var(--d-gold); }
+.deco .locknote span > .lic { margin-right: 4px; }
