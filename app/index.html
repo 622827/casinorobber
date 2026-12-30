@@ -4080,7 +4080,7 @@
       var W = t.clientWidth, H = t.clientHeight, w = b.offsetWidth || 40, h2 = b.offsetHeight || 52, o = t.getBoundingClientRect(), best = null, ax = g.Rx + g.rail, ay = g.Ry + g.rail;
       var busy = [].map.call(t.querySelectorAll(".ospot, .pc, .hchip, .tt:not(:empty), .zmed, #zhud > *, .ostand"), function (e) { var q = e.getBoundingClientRect(); return { l: q.left - o.left, r: q.right - o.left, t: q.top - o.top, b: q.bottom - o.top }; }).filter(function (q) { return q.r - q.l > 4; });
       for (var r = 6; r <= W - w - 4; r += 6) for (var bt = 6; bt <= H - h2 - 4; bt += 6) {
-        var q = { l: W - r - w, r: W - r, t: H - bt - h2, b: H - bt }, sc = Math.hypot(r - 56, bt - 6);
+        var q = { l: W - r - w - 2, r: W - r + 2, t: H - bt - h2 - 2, b: H - bt + 2 }, sc = Math.hypot(r - 56, bt - 6);
         if ((best && sc >= best.sc) || Math.pow((Math.max(q.l, Math.min(g.cx, q.r)) - g.cx) / ax, 2) + Math.pow((Math.max(q.t, Math.min(g.ftop, q.b)) - g.ftop) / ay, 2) < 1 || g.pos.some(function (p, j) { return Z.t.seats[j] && zTouch(p, q); }) || busy.some(function (z) { return q.l < z.r && q.r > z.l && q.t < z.b && q.b > z.t; })) continue;
         best = { sc: sc, r: r, b: bt };
       }
