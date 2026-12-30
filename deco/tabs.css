@@ -18,6 +18,7 @@
 .deco .grid .c.miss { outline: 2px solid var(--d-cream); outline-offset: -2px; }
 .deco .grid .h.hl, .deco .grid .rh.hl { color: var(--d-goldhi); }
 .deco .cellinfo { border: 7px solid transparent; border-image: var(--d-frame2) 16 fill / 16px / 0 stretch; border-radius: 0; background: none; box-shadow: none; padding: 6px 10px; color: var(--d-soft); }
+.deco .cellinfo { background: var(--d-night); }
 .deco .cellinfo b { color: var(--d-cream); }
 .deco .cellinfo .reason b { color: var(--d-goldhi); }
 .deco .chk input { accent-color: var(--d-gold); }
