@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="deco">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -26,12 +26,12 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Casino Robber">
-<meta name="theme-color" content="#2f1115">
+<meta name="theme-color" content="#0b0e16">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Oranienbaum&display=swap" rel="stylesheet">
 <style>
   /* Design tokens, shared with the landing page (unslop pass, Dec 2026; unslop by Damir Sokolovsky, @heydamir, CC BY 4.0).
      Direction: precise, sly, after hours. World: a casino table at night. Quiet warm-ink chrome, ONE gold accent;
@@ -1241,6 +1241,7 @@
   .shc::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(45deg); border: 1.5px solid rgba(240, 200, 120, .75); background: #5a1a20; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
+<link rel="stylesheet" href="/deco/app.css?v=1">   <!-- the art deco look: one layer over the rules above, switched by <html class="deco"> -->
 </head>
 <body>
 <div class="wrap">
@@ -1363,6 +1364,8 @@
           <div class="chud khud zhud" id="zhud"></div>
           <div class="zfeltbg" id="zfelt" aria-hidden="true"></div>
           <div class="zav zdl" id="zdlr" aria-hidden="true"></div>
+          <div class="zfr" id="zfr" aria-hidden="true"><div class="zwall"></div><span class="zname notr"></span><span class="zarm l"><img alt=""></span><span class="zarm r"><img alt=""></span><div class="zbody"><img alt=""></div></div>
+          <div class="zmed" id="zmed" aria-hidden="true"><span class="zpic"><img alt=""></span><span class="zmn notr"></span></div>
           <div class="kdealer">
             <div class="mini" id="zdm"></div>
             <div class="tot dtot" id="zdt"></div>
@@ -1437,7 +1440,7 @@
         </div>
 <div class="msg" id="msg" role="status"></div>
 <div class="mhint" id="mhint" hidden></div>
-<span class="zbub" id="zbub" hidden><img src="/img/vera.svg" alt="" width="34" height="34"><span class="zbt"><b class="notr">Vera</b><span id="zbubt"></span></span></span>   <!-- Vera's speech bubble at the casino table; outside the table box, which clips -->
+<span class="zbub" id="zbub" hidden><span class="zpic"><img src="/img/dealers/vera.svg" alt=""></span><span class="zbt"><b class="notr">Vera</b><span id="zbubt"></span></span></span>   <!-- Vera's speech bubble at the casino table; outside the table box, which clips -->
 <div class="tour" id="tour" hidden><div class="tspot" id="tspot"></div><div class="tcard" id="tcard"></div></div>
 
 <script src="/install.js"></script>
@@ -3325,7 +3328,22 @@
     var dealt = 4 + Math.random() * 1.5;   /* the cut card: reshuffle after 4–5.5 of the 6 decks */
     Z.cut = Math.round(312 - dealt * 52); Z.cutD = Math.round(dealt * 2) / 2;
     if (!first) msg("Shuffle! A new shoe: the count starts again from 0.", "teach");
-    zHud(); shuffleFx($("ztable"), function () {});
+    zNewDealer(); zHud(); shuffleFx($("ztable"), function () {});
+  }
+  /* Vera and the dealers of the house take turns (owner, 2026-12-30): somebody else stands there when you sit down and with every new shoe.
+     The pictures are finished drawings in /img/dealers: the figure and one arm for each skin tone (the left arm is the same picture, mirrored) */
+  var DEALERS = [{ n: "Vera", a: "v" }, { n: "Isla", a: 2, top: ["#6a2030", "#1c1418", "#e6b48a"] }, { n: "Keith", a: 6, top: ["#39463e", "#1c1418", "#8f5c3c"] }, { n: "Yvonne", a: 2, top: ["#1c4f7a", "#c9c5bd", "#e6b48a"] }, { n: "Warren", a: 0, top: ["#3b2c4e", "#d9a93c", "#f4d5ba"] }], ZFRONT = document.documentElement.classList.contains("deco");
+  function zNewDealer() {
+    var left = DEALERS.filter(function (d) { return d !== Z.dlr; }), d = Z.dlr = pick(left), src = "/img/dealers/" + d.n.toLowerCase() + ".svg";
+    [].forEach.call(document.querySelectorAll("#zfr .zbody img, #zmed img, #zbub img"), function (i) { i.src = src; });
+    [].forEach.call(document.querySelectorAll("#zfr .zarm img"), function (i) { i.src = "/img/dealers/arm-" + d.a + ".svg"; });
+    [].forEach.call(document.querySelectorAll("#zfr .zname, #zmed .zmn, #zbub b"), function (b) { b.textContent = d.n; });
+    $("zdlr").innerHTML = d.top ? zSvg(d.top[0], "#f4efe6", d.top[1], d.top[2]) : zSvg("#f4efe6", "#f4efe6", "#7d1f33", "#f0c8a6", true);   /* low screens: the figure seen from above wears the same hair and waistcoat */
+  }
+  /* the front-view dealer gives the card: the arm on that side swings towards it */
+  function zArm(turn) {
+    var a = document.querySelector("#zfr .zarm." + (turn > 0 ? "l" : "r")); if (!a) return;
+    a.style.setProperty("--rt", (turn ? turn * .45 : 16) + "deg"); a.classList.add("go"); clearTimeout(a._t); a._t = setTimeout(function () { a.classList.remove("go"); }, 300);
   }
   function zLeft() { return Math.max(.5, Math.round(Z.shoe.length / 26) / 2); }
   function zTC() { return Math.floor(Z.rc / zLeft()); }
@@ -3383,7 +3401,7 @@
   /* the bubble stands beside the dealer, wraps when the table is narrow, and takes the spot that covers no card, chip or bet; among those the one that hides the least of the count line and the guests */
   function zBubPlace() {
     var b = $("zbub"), t = $("ztable"), g = Z.g; if (!g) return;
-    var W = t.clientWidth, o = t.getBoundingClientRect(), side = g.dav * .5 + 9, room = W / 2 - side - 5, best = null;
+    var W = t.clientWidth, o = t.getBoundingClientRect(), side = g.front ? g.ftop * .34 : g.dav * .5 + 9, by = g.front ? g.ftop * .3 : g.oy + 2, room = W / 2 - side - 5, best = null;
     function rects(sel) { return [].map.call(document.querySelectorAll(sel), function (e) { var q = e.getBoundingClientRect(); return { l: q.left - o.left - 2, r: q.right - o.left + 2, t: q.top - o.top - 2, b: q.bottom - o.top + 2 }; }).filter(function (q) { return q.r - q.l > 5; }); }
     var hard = rects("#ztable .pc, #ztable .hchip, #ztable .zins, #ztable .tot.on, #ztable .tt, #ztable .hh, #ztable .ospot, #zbar > *, #tabs, #zctl"), soft = rects("#zhud > *, .zboss.close, .zboss small, #ztable .zav.on");
     function hit(l, y, w, h, q) { var x = Math.min(l + w, q.r) - Math.max(l, q.l), z = Math.min(y + h, q.b) - Math.max(y, q.t); return x > 0 && z > 0 ? x * z : 0; }
@@ -3391,7 +3409,7 @@
       b.style.maxWidth = mw + "px"; b.style.left = "0px"; var w = b.offsetWidth, h = b.offsetHeight, x = b.querySelector(".zbt"); x = x.scrollWidth > x.clientWidth + 1 ? 1e5 : 0;   /* a long word would stick out */
       [g.cx + side, g.cx - side - w].forEach(function (l, k) {
         for (var y = -52; y <= g.ftop + g.rack + 60; y += 3) {   /* above the table too: on a low phone the free strip beside the tip button is the only place */
-          var sc = x + Math.abs(y - g.oy - 2) * .5 + k * 6 + n * 4 + (l < 2 || l + w > W - 2 || o.top + y < 4 ? 1e5 : 0);
+          var sc = x + Math.abs(y - by) * .5 + k * 6 + n * 4 + (l < 2 || l + w > W - 2 || o.top + y < 4 ? 1e5 : 0);
           hard.forEach(function (q) { sc += hit(l, y, w, h, q) * 100; }); soft.forEach(function (q) { sc += hit(l, y, w, h, q) * .2; });
           if (!best || sc < best.sc) best = { sc: sc, l: l, y: y, mw: mw };
         }
@@ -3429,7 +3447,7 @@
     var d = $("zdlr"), t = $("ztable"); if (!d || !t) return;
     var turn = 0;
     if (target) { var r = target.getBoundingClientRect(), o = d.getBoundingClientRect(); turn = Math.max(-55, Math.min(55, Math.atan2(r.left + r.width / 2 - (o.left + o.width / 2), r.top + r.height / 2 - (o.top + o.height / 2)) * -180 / Math.PI)); }
-    d.style.setProperty("--turn", turn + "deg"); zReach(d, 300);
+    d.style.setProperty("--turn", turn + "deg"); zReach(d, 300); zArm(turn);
   }
   /* a chip that leaves the player's hand and lands on the betting spot */
   function zToss(c, av) {
@@ -3509,20 +3527,20 @@
     var ang = [0, 1, 2, 3, 4].map(function (k) { return 90 - span / 2 + span * k / (n - 1); });
     var tall = Hh > W * .9;   /* a phone held upright */
     function avOf(w) { return Math.max(tall ? 32 : 40, Math.min(92, w * 1.15)); }
-    function geom(w) {
+    function geom(w, room) {   /* room = height kept free above the felt for the dealer (front view) */
       /* a real blackjack table is a wide half-moon: on a tall phone screen the felt is no deeper than ~1.2x its half-width
          (it used to stretch into a long U with the seats stacked under each other); the spare height goes above it (owner) */
-      var sw = 1.55 * w + 10, sh = 1.4 * w + 46, av = avOf(w), dav = av * 1.1, rack = Math.max(8, w * .3), ftop = dav * .5;
+      var sw = 1.55 * w + 10, sh = 1.4 * w + 46, av = avOf(w), dav = av * 1.1, rack = Math.max(8, w * .3), ftop = room || dav * .5;
       var Rx = Math.min(W / 2 - av * (tall ? .8 : 1) - (tall ? 4 : 6), W * .48);   /* felt half-width: the side guests sit against the rail (upright phone: half over it) */
-      var top0 = tall && Hh > 420 ? 26 : 0;   /* upright phone: a row above the felt for the shoe / count line */
-      var Ry0 = Hh - ftop - av - 6 - top0, Ry = Math.min(Ry0, Rx * 2.2), oy = top0 + Math.max(0, Ry0 - Ry) * .55;
+      var top0 = !room && tall && Hh > 420 ? 26 : 0;   /* upright phone: a row above the felt for the shoe / count line */
+      var Ry0 = Hh - ftop - av - 6 - top0, Ry = Math.min(Ry0, Rx * 2.2), oy = top0 + Math.max(0, Ry0 - Ry) * .55; if (room) oy = Math.min(oy, 8);
       ftop += oy; var cy = ftop + 14 + rack + 0.7 * w;
       var rx = Rx - sw / 2 - 8, ry = Ry - (cy - ftop) - sh / 2 - 8;
       return { tall: tall, sw: sw, sh: sh, av: av, dav: dav, ftop: ftop, oy: oy, rack: rack, cx: W / 2, cy: cy, Rx: Rx, Ry: Ry, rx: rx, ry: ry };
     }
-    var best = 24, g = null;
-    for (var w = 84; w >= 24; w -= 1) {
-      var G = geom(w); if (G.rx <= 0 || G.ry <= G.sh * .6) continue;
+    var best = 24, g = null, front = 0;
+    function fits(G, w) {
+      if (G.rx <= 0 || G.ry <= G.sh * .6) return false;
       var ok = true;
       for (var k = 0; k < n; k++) {
         var x = G.rx * Math.cos(ang[k] * D), y = G.ry * Math.sin(ang[k] * D);
@@ -3532,15 +3550,21 @@
           if (dx < G.sw * .94 && dy < G.sh * .96) { ok = false; break; }
         }
       }
-      if (ok) { best = w; g = G; break; }
+      return ok;
     }
+    for (var w = 84; w >= 24; w -= 1) { var G = geom(w); if (fits(G, w)) { best = w; g = G; break; } }
+    /* the front-view dealer takes only the room that is left: the most height behind the rail at which the cards keep the size found above; under 92 px (or where the felt of an upright phone would get shorter) there is a portrait in the corner instead */
+    if (g && ZFRONT) for (var q = Math.min(190, Math.round(Hh * .275)); q >= 92; q -= 2) { var F = geom(best, q); if (fits(F, best) && (!g.tall || F.Ry >= g.Ry * .975)) { g = F; front = 1; break; } }
+    /* between two rounds the summary takes height from the table: no cards are out, so the seats may move closer rather than the dealer walking off after every hand */
+    if (g && ZFRONT && !front && $("v-casino").classList.contains("zbetween")) for (var q2 = Math.round(Hh * .275); q2 >= 92 && !front; q2 -= 4) for (var w2 = best - 1; w2 >= 24; w2 -= 1) { var F2 = geom(w2, q2); if (fits(F2, w2)) { best = w2; g = F2; front = 1; break; } }
     if (!g) { best = 24; g = geom(24); g.rx = Math.max(40, g.rx); g.ry = Math.max(40, g.ry); }
+    g.front = front; t.classList.toggle("zfront", !!front); t.style.setProperty("--zft", g.ftop + "px");
     Z.g = g; zSpecPlace(); if (Z.heat) zBoss(Z.heat, true);
     t.style.setProperty("--kw", best + "px"); t.style.setProperty("--av", g.av + "px"); t.classList.toggle("simple", best < 56);
     var f = $("zfelt"); f.style.left = (g.cx - g.Rx) + "px"; f.style.width = (2 * g.Rx) + "px"; f.style.top = g.ftop + "px"; f.style.height = g.Ry + "px";
     var kd = t.querySelector(".kdealer"); if (kd) kd.style.top = (g.ftop + g.rack + 12) + "px";
-    var dl = $("zdlr"); if (dl) dl.style.top = g.oy + "px"; if (!$("zbub").hidden) zBubPlace();
-    t.classList.toggle("zhtop", g.oy >= 24);   /* room above the felt: the shoe / count line sits there in one row */
+    var dl = $("zdlr"); if (dl) dl.style.top = (g.front ? g.ftop - g.dav * .5 : g.oy) + "px"; if (!$("zbub").hidden) zBubPlace();
+    t.classList.toggle("zhtop", !g.front && g.oy >= 24);   /* room above the felt: the shoe / count line sits there in one row */
     zPrint(g, best);
     var arc = $("zarc"); if (arc) { arc.style.left = (g.cx - g.rx) + "px"; arc.style.top = (g.cy - g.ry * .02) + "px"; arc.style.width = (2 * g.rx) + "px"; arc.style.height = (g.ry * 1.02) + "px"; }
     Z.dom.forEach(function (d, k) {
@@ -3953,6 +3977,7 @@
       else if (a < 0) { x = g.cx + (a === -3 ? -1 : 1) * (g.av * 1.7 + 20); y = g.ftop * .55; }
       else { x = g.cx + (g.Rx + g.av * 1.25) * Math.cos(a * D); y = g.ftop + (g.Ry + g.av * 1.1) * Math.sin(a * D); }
       x = Math.max(sz / 2 + 2, Math.min(W - sz / 2 - 2, x)); y = Math.max(sz / 2 + 2, Math.min(Hh - sz / 2 - 2, y));
+      d.style.visibility = g.front && a < -2 ? "hidden" : "";   /* nobody stands in front of the dealer */
       d.style.left = x + "px"; d.style.top = y + "px"; d.style.width = d.style.height = sz + "px"; d.style.margin = (-sz / 2) + "px 0 0 " + (-sz / 2) + "px";
       d.style.setProperty("--rot", (Math.atan2(g.ftop + g.Ry * .3 - y, g.cx - x) / D + 90) + "deg");
     });
@@ -3971,7 +3996,7 @@
       if (d) { var ax = parseFloat(d.av.style.left), ay = parseFloat(d.av.style.top), vx = ax - g.cx, vy = ay - g.ftop, n = Math.hypot(vx, vy) || 1; x = ax + vx / n * g.av * .9; y = ay + vy / n * g.av * .9; }
       else h = 3;
     }
-    if (h !== 4) x = h === 0 ? W + 40 : h === 1 ? g.cx + g.Rx * .85 : h === 2 ? g.cx + g.Rx * .55 : g.cx + g.dav * .75 + 14;
+    if (h !== 4) x = h === 0 ? W + 40 : h === 1 ? g.cx + g.Rx * .85 : h === 2 ? g.cx + g.Rx * .55 : g.cx + (g.front ? g.ftop * .6 + 20 : g.dav * .75 + 14);
     x = Math.max(16, Math.min(maxX, x)); y = Math.max(9, Math.min(H - 12, y));
     b.style.left = x + "px"; b.style.top = y + "px"; b.style.transform = "translate(-13px, -50%) scale(" + (BOSS_SC[h] || 1) + ")"; b.style.opacity = h ? 1 : 0;
     b.classList.toggle("close", h >= 3); b.classList.toggle("behind", h === 4);   /* right behind you: no label, it would lie on the felt */

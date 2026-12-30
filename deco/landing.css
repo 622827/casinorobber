@@ -1,0 +1,70 @@
+/* Casino Robber landing page – art deco theme layer (proposal, 2026-12-30). Works only under <html class="deco">.
+   Same palette and frames as deco/app.css; no text and no order of the page changes. */
+:root.deco {
+  --bg: #0b0e16; --bg2: #11131b; --card: #11131b; --raised: #191c28;
+  --line: rgba(201, 164, 92, .26); --line2: rgba(201, 164, 92, .46);
+  --ink: #f4ecd8; --mut: #cfc6b4; --dim: #a9a29c;
+  --gold: #dcb96c; --gold-ink: #1b1408; --felt: #1f6b4c; --felt2: #123f2d;
+  --d-serif: "Instrument Serif", Oranienbaum, Georgia, "Songti SC", "Songti TC", "Noto Serif CJK SC", serif;
+  --d-bar: linear-gradient(#f0dfae, #d3ae61 52%, #ab8740);
+  --d-frame2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M13 .7h34L59.300 13v34L47 59.300H13L.7 47V13z' fill='%2311131b' stroke='%23c9a45c' stroke-width='1.300'/%3E%3Cpath d='M15.500 6.500h29l9 9v29l-9 9h-29l-9-9v-29z' fill='none' stroke='%23c9a45c' stroke-opacity='.42'/%3E%3C/svg%3E");
+}
+.deco body { background: var(--bg); color: #efe7d6; }
+.deco body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;   /* one still layer: nothing is repainted while the page scrolls */
+  background: radial-gradient(110% 70% at 50% 0, #213848 0, rgba(19, 26, 38, .9) 48%, rgba(11, 14, 22, 0) 100%), repeating-conic-gradient(from 0deg at 50% 106%, rgba(201, 164, 92, .11) 0 .14deg, transparent .14deg 6deg), var(--bg); }
+.deco h1, .deco h2, .deco .brand { font-family: var(--d-serif); letter-spacing: -.01em; }
+.deco .brand em, .deco h1 em { color: var(--gold); }
+.deco .nbtn, .deco .btn.pri { border-radius: 5px; background: var(--d-bar); color: var(--gold-ink); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; box-shadow: inset 0 0 0 1.500px #170f14, inset 0 0 0 5px rgba(255, 255, 255, 0), inset 0 0 0 6px rgba(255, 255, 255, .34), 0 4px 0 rgba(0, 0, 0, .35); }
+.deco .nbtn { font-size: 13px; box-shadow: inset 0 0 0 1.500px #170f14, inset 0 0 0 4px rgba(255, 255, 255, 0), inset 0 0 0 5px rgba(255, 255, 255, .34); }
+.deco .btn.pri { font-size: 15px; padding: 0 26px; height: 52px; }
+.deco .nbtn:hover, .deco .btn.pri:hover { background: linear-gradient(#f7ebc6, #dcba70 52%, #b89249); }
+.deco .btn.sec { border-radius: 5px; height: 52px; background: rgba(17, 19, 27, .9); border-color: var(--line2); color: #ecd9a4; }
+.deco .btn.sec:hover { border-color: #c9a45c; } .deco .crsel { border-radius: 4px; background: rgba(17, 19, 27, .82); }
+.deco .kicker { font: 600 12px/18px Inter, sans-serif; letter-spacing: .17em; text-transform: uppercase; color: #d3b06a; }
+.deco .lead { color: #d9d0be; }
+
+/* hero: an arch with quiet rays and a brass lamp; the product (or on a phone the headline) stands in its light */
+.deco .hero { position: relative; }
+.deco .orbit::before { content: ""; position: absolute; z-index: 0; left: 50%; top: -64px; bottom: -32px; width: 560px; margin-left: -280px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 800' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%23f6e7b4' stop-opacity='.36'/%3E%3Cstop offset='1' stop-color='%23f6e7b4' stop-opacity='.03'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M222 34 60 800h440L338 34z' fill='url(%23c)'/%3E%3Cg fill='none' stroke='%23c9a45c'%3E%3Cpath d='M280 470 60 700M280 470 26 560M280 470 22 430M280 470 40 300M280 470 86 196M280 470 160 110M280 470 400 110M280 470 474 196M280 470 520 300M280 470 538 430M280 470 534 560M280 470 500 700' stroke-opacity='.26'/%3E%3Cpath d='M12 800V288C12 130 130 22 280 22s268 108 268 266v512' stroke-width='2'/%3E%3Cpath d='M24 800V290C24 138 138 35 280 35s256 103 256 255v510' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.deco .orbit::after { content: ""; position: absolute; z-index: 0; left: 50%; top: -72px; width: 200px; height: 46px; margin-left: -100px; background: var(--d-lamp) 0 0 / 100% 100% no-repeat; }
+:root.deco { --d-lamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 17'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23f0dfae'/%3E%3Cstop offset='1' stop-color='%23a8843f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='%23170f14' stroke-width='.8' stroke-linejoin='round'%3E%3Cellipse cx='37' cy='12.500' rx='34' ry='3.600' fill='%23fff3cf'/%3E%3Cpath d='M22 1h30l6 5H16zM15 6h44l12 6.500C60 9.500 14 9.500 3 12.500z' fill='url(%23g)'/%3E%3C/g%3E%3C/svg%3E"); }
+.deco .phone { background: #0b0c12; box-shadow: 0 24px 48px rgba(0, 0, 0, .5), 0 0 0 1.500px #c9a45c, inset 0 0 0 1px rgba(236, 217, 164, .22); }
+/* chips: the chip's own colour, cream inserts, gold ring */
+.deco .chipfloat .ed { background: repeating-conic-gradient(from -9deg, #ded3b8 0 18deg, color-mix(in srgb, var(--c) 72%, #000) 18deg 45deg); }
+.deco .chipfloat .fc { --k: color-mix(in srgb, var(--c) 88%, #fff); --q: color-mix(in srgb, var(--c) 86%, #000); color: #fdf6e6; font-weight: 600; box-shadow: inset 0 0 0 1.500px #170f14;
+  background: radial-gradient(circle closest-side, var(--q) 0 58%, #dfc27f 59% 62%, var(--k) 64% 76%, transparent 77%), repeating-conic-gradient(from -9deg, #f6ecd6 0 18deg, var(--k) 18deg 45deg); }
+.deco .heromasc img, .deco .f img { filter: none; }
+.deco .heromasc .bub { border: 1.500px solid #170f14; border-radius: 14px 14px 14px 3px; background: #f4ecd8; color: #1b1418; font-weight: 500; }
+.deco .heromasc .bub::before { content: none; }
+
+/* features: one framed house board, thin gold rules between the entries */
+.deco #features .grid { gap: 0; padding: 22px 26px; border: 14px solid transparent; border-image: var(--d-frame2) 20 fill / 20px / 0 stretch; }
+.deco #features .f { padding: 26px 24px; border-top: 1px solid var(--line); }
+.deco #features .f:nth-child(-n+3) { border-top: 0; }
+.deco #features .f:not(:nth-child(3n+1)) { border-left: 1px solid var(--line); }
+.deco #features .f h3 { font: 400 25px/28px var(--d-serif); color: #f4ecd8; }
+.deco #features .f p { color: #cfc6b4; }
+.deco .f .ic { position: relative; width: 40px; height: 40px; margin: 4px 0 20px 4px; border: 0; background: none; color: #ecd9a4; border-radius: 0; }
+.deco .f .ic::before { content: ""; position: absolute; inset: 4px; transform: rotate(45deg); border: 1.200px solid #c9a45c; background: #191c28; }
+.deco .f .ic > * { position: relative; } .deco .f .ic .ico { width: 17px; height: 17px; }
+.deco .f .ic.pic::before { content: none; }
+
+/* the rest of the page in the same materials */
+.deco h2 { color: #f4ecd8; }
+.deco .step, .deco .bmc, .deco .f.road { border-radius: 0; background: none; border: 9px solid transparent; border-image: var(--d-frame2) 20 fill / 20px / 0 stretch; padding: 18px; }
+.deco .step::before { border-radius: 0; background: none; box-shadow: none; color: #ecd9a4; font: 400 34px/36px var(--d-serif); justify-items: start; }
+.deco .bmc-btn, .deco .bmc-ic, .deco .ytbox { border-radius: 4px; }
+.deco .final { border-radius: 4px; background: radial-gradient(80% 90% at 50% 10%, #2f9269, #1f6b4c 55%, #154a35); box-shadow: inset 0 0 0 1.500px #170f14, inset 0 0 0 7px #6e2f20, inset 0 0 0 8.500px #c9a45c, inset 0 0 0 14px #54210f, inset 0 0 0 16px #170f14; }
+
+@media (max-width: 860px) {
+  /* on a phone the headline stands in the arch: it runs along the edge of the screen */
+  .deco .hero { padding-top: 58px; }
+  .deco .hero::before { content: ""; position: absolute; z-index: -1; left: -14px; right: -14px; top: 0; height: 640px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 376 640' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%23f6e7b4' stop-opacity='.3'/%3E%3Cstop offset='.8' stop-color='%23f6e7b4' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%23c9a45c'/%3E%3Cstop offset='.55' stop-color='%23c9a45c' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23c9a45c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M154 22 40 640h296L222 22z' fill='url(%23c)'/%3E%3Cg fill='none' stroke='url(%23s)'%3E%3Cpath d='M1 640V84C1 34 56 14 188 14s187 20 187 70v556' stroke-width='1.500'/%3E%3Cpath d='M6 640V87C6 40 60 20 188 20s182 20 182 67v553' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+  .deco .hero::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 4px; width: 118px; height: 27px; margin-left: -59px; background: var(--d-lamp) 0 0 / 100% 100% no-repeat; }
+  .deco .orbit::before { width: 350px; margin-left: -175px; top: -34px; bottom: -20px; } .deco .orbit::after { width: 128px; height: 29px; margin-left: -64px; top: -40px; }
+  .deco #features .grid { padding: 6px 12px; border-width: 12px; }
+  .deco #features .f { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; padding: 22px 0; border-left: 0 !important; } .deco #features .f + .f { border-top: 1px solid var(--line); }
+  .deco #features .f .ic { grid-row: 1 / 3; margin-top: 2px; } .deco #features .f h3 { margin-bottom: 6px; }
+}

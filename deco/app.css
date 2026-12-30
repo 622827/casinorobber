@@ -1,0 +1,223 @@
+/* Casino Robber app – art deco theme layer (proposal, 2026-12-30).
+   Everything here hangs on <html class="deco">: take the class away and the previous look is back.
+   Only looks: no text, no size of a card, no place of a button. Card sizes are computed by fitCw()/zSize() from the
+   boxes, so every rule below keeps the outer size of the element it touches (a frame takes its room out of the padding).
+   Performance: no filter or backdrop-filter; decoration is still pictures; only transform and opacity move. */
+
+:root.deco {
+  /* the palette: night blue rooms, gold line, burgundy, emerald, cream */
+  --d-night: #0b0e16; --d-night2: #131a26; --d-panel: #11131b; --d-panel2: #191c28;
+  --d-gold: #c9a45c; --d-goldhi: #ecd9a4; --d-line: rgba(201, 164, 92, .5); --d-line2: rgba(201, 164, 92, .28);
+  --d-cream: #f4ecd8; --d-text: #efe7d6; --d-soft: #cfc6b4; --d-dim: #a9a29c; --d-ink: #170f14;
+  --d-bar: linear-gradient(#f0dfae, #d3ae61 52%, #ab8740); --d-barink: #1b1408;
+  --d-serif: "Instrument Serif", Oranienbaum, Georgia, "Songti SC", "Songti TC", "Noto Serif CJK SC", serif;   /* Oranienbaum brings the Cyrillic letters */
+  /* two frames, sliced by border-image: the double one for main panels, the single one for small boxes */
+  --d-frame2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M10 .7h28l9.300 9.300v28l-9.300 9.300H10L.7 38V10z' fill='%2311131b' stroke='%23c9a45c' stroke-width='1.300'/%3E%3Cpath d='M12 5h24l7 7v24l-7 7H12l-7-7V12z' fill='none' stroke='%23c9a45c' stroke-opacity='.42'/%3E%3C/svg%3E");
+  --d-frame1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M7 .6h34L47.400 7v34L41 47.400H7L.6 41V7z' fill='%23131620' stroke='%23c9a45c' stroke-opacity='.62' stroke-width='1.100'/%3E%3C/svg%3E");
+  /* the tokens of the page, turned to the palette */
+  --u-bg: var(--d-night); --u-bg2: var(--d-panel); --u-card: var(--d-panel); --u-raised: var(--d-panel2);
+  --u-line: rgba(201, 164, 92, .24); --u-line2: rgba(201, 164, 92, .42);
+  --u-ink: var(--d-cream); --u-mut: var(--d-soft); --u-dim: var(--d-dim);
+  --u-gold: #dcb96c; --u-gold-hi: var(--d-goldhi); --u-gold-ink: var(--d-barink);
+  --ok: #6fd09a; --bad: #ff7f8c;
+  --cH: #e8606f; --cS: #e2b62f; --cD: #4fae78; --cP: #4fa9d6; --cR: #b583e6;
+  background: var(--d-night);
+}
+.deco body { background: radial-gradient(110% 70% at 50% 0, #213848 0, rgba(19, 26, 38, .9) 48%, rgba(11, 14, 22, 0) 100%),
+    repeating-conic-gradient(from 0deg at 50% 106%, rgba(201, 164, 92, .11) 0 .14deg, transparent .14deg 6deg), var(--d-night); color: var(--d-text); }
+
+/* ---------- header, tabs, filters ---------- */
+.deco header h1, .deco .ztname, .deco .zftitle, .deco .bigq { font-family: var(--d-serif); }
+.deco header h1 { color: var(--d-cream); }
+.deco header h1 em { color: var(--d-gold); }
+.deco h1 .build { font: 500 10px/1 Inter, sans-serif; letter-spacing: .04em; }
+.deco header .pill, .deco header .crsel, .deco header a.pill, .deco .who.guest #signout, .deco .who:not(.guest) #signout, .deco header .gsmall {
+  background: rgba(17, 19, 27, .82) !important; border-color: var(--d-line2) !important; border-radius: 4px; color: var(--d-text) !important; }
+.deco header .pill:hover, .deco header .crsel:hover, .deco .who.guest #signout:hover, .deco .who:not(.guest) #signout:hover { background: var(--d-panel2) !important; border-color: var(--d-gold) !important; }
+.deco .shopbtn .soon { background: none; padding-left: 0; padding-right: 0; color: var(--d-gold); letter-spacing: .1em; }
+.deco .app > .card, .deco body.game .app > .card { background: rgba(11, 14, 22, .42); border-color: var(--d-line2); border-radius: 3px; }
+.deco header #locknote, .deco .locknote { border-radius: 4px; border-color: var(--d-line2); background: rgba(17, 19, 27, .82); }
+/* the tabs: a row of joined plates, the open one is the gold plate */
+.deco .tabs { gap: 0 !important; padding: 0 !important; border-radius: 0; background: rgba(17, 19, 27, .92) !important; border: 1px solid var(--d-line) !important; }
+.deco .tabs button { border-radius: 0; font-family: var(--d-serif); font-weight: 400 !important; font-size: 19px !important; line-height: 20px; letter-spacing: 0 !important; color: var(--d-soft); white-space: nowrap;
+  padding-top: 10px !important; padding-bottom: 10px !important; }
+.deco .tabs button + button { box-shadow: inset 1px 0 0 var(--d-line2); }
+.deco .tabs button.on, .deco .tabs button.on + button { box-shadow: none; }
+.deco .tabs button.on { background: var(--d-bar); color: var(--d-barink); }
+.deco .seg, .deco #v-count .seg, .deco #v-stats .seg { padding: 0; gap: 0; border-radius: 4px; border-color: var(--d-line2); background: rgba(17, 19, 27, .82); }
+.deco .seg button, .deco #v-count .seg button, .deco #v-stats .seg button { border-radius: 0; }
+.deco body.game #v-play > .bar .seg button { padding: 4px 9px; }
+.deco .seg button + button { box-shadow: inset 1px 0 0 rgba(201, 164, 92, .16); }
+.deco .seg button.on, .deco #v-count .seg button.on, .deco #v-stats .seg button.on { background: rgba(201, 164, 92, .2); color: var(--d-goldhi); box-shadow: inset 0 -2px 0 var(--d-gold); }
+.deco .pill { border-radius: 4px; border-color: var(--d-line2); background: rgba(17, 19, 27, .82); }
+.deco .pill:hover { border-color: var(--d-gold); }
+.deco .pill .ico { color: var(--d-gold); }
+.deco .pill.info { border-radius: 50%; border-color: var(--d-gold); color: var(--d-goldhi); }
+.deco .score { color: var(--d-soft); } .deco .score b { color: var(--d-cream); }
+
+/* ---------- the felt: emerald under a lamp, a mahogany rail with a brass line (all inside the box: same size) ---------- */
+.deco .table { box-shadow: inset 0 0 0 1.500px var(--d-ink), inset 0 0 0 4px #6e2f20, inset 0 0 0 5px #c9a45c, inset 0 0 0 8.500px #54210f, inset 0 0 0 10px var(--d-ink), inset 0 14px 26px rgba(0, 0, 0, .28), 0 0 0 1px var(--d-ink), 0 14px 30px rgba(0, 0, 0, .42);
+  background: radial-gradient(90% 62% at 50% 24%, #287d5a 0, #216f4f 38%, #195a40 70%, #124330 100%); }
+@keyframes d-win { 30% { opacity: 1; } }
+.deco .table.win { animation: none; }
+.deco .table::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 5px #8fe0b2, inset 0 0 70px rgba(143, 224, 178, .55); }
+.deco .table.win::after { animation: d-win .9s ease-out; }
+.deco .table.zt::after { content: none; }
+/* the house rule printed on the empty felt; it fades when the cards come */
+.deco body.game #table .arc { display: block; opacity: 0; transition: opacity .25s; width: 88%; }
+.deco body.game #table:not(:has(.pc)) .arc { opacity: .62; }
+.deco #table .arc text { fill: #ecd9a4; }
+/* the plates on the felt */
+.deco .pcount .cb { border-radius: 4px; background: rgba(13, 15, 23, .88); border-color: var(--d-line); }
+.deco .pcount .cb small { color: var(--d-gold); letter-spacing: .1em; }
+.deco .pcount .cb b { font-family: var(--d-serif); font-weight: 400; font-size: 20px !important; -webkit-text-stroke: .3px currentColor; color: var(--d-cream); }
+.deco .pcount .cb.tc { background: rgba(13, 15, 23, .94); border-color: var(--d-gold); }
+.deco .pcount .cb.tc small { color: var(--d-gold); } .deco .pcount .cb.tc b { color: var(--d-goldhi); }
+.deco .pcount .cb.dk, .deco .pcount .cb.tag { color: var(--d-soft); }
+.deco .lbl { color: #fff6e2; letter-spacing: .14em; text-transform: uppercase; font-size: 11px !important; }
+.deco .tot { border-radius: 14px; padding-left: 12px; padding-right: 12px; color: var(--d-goldhi); background: rgba(13, 15, 23, .92); border-color: var(--d-gold); }
+.deco .tot.bust, .deco .tot.dtot.bust { background: #8e2338; border-color: #f1a4ae; color: #fff; }
+.deco .hands.multi .ph.act .tot { box-shadow: 0 0 0 2px var(--d-gold); }
+.deco #cstage .subq, .deco #cstage .chud, .deco #cstage .bigq, .deco #cstage small { color: #fff6e2; }
+.deco .timer i { background: var(--d-gold); }
+
+/* ---------- cards: cream stock, a crisp dark outline, regular serif ranks; burgundy lattice on the back ---------- */
+.deco .pc .face { background: linear-gradient(158deg, #fdf9ef, #f5ecd9 62%, #eadfc8); border: 1.500px solid var(--d-ink); border-radius: calc(var(--w) * .095); color: #1b1418; box-shadow: 0 2px 0 rgba(0, 0, 0, .26), 0 7px 13px rgba(0, 0, 0, .3); }
+.deco .pc.red .face { color: #b3202f; }
+.deco .pc .ix b, .deco .simple .pc .ctr b { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+.deco .pc .ix b, .deco .simple .pc .ctr b { -webkit-text-stroke: calc(var(--w) * .008) currentColor; }
+.deco .pc .bk, .deco .shc { border: calc(var(--w, 60px) * .05) solid #f6efe0; border-radius: calc(var(--w, 60px) * .095);
+  background: repeating-linear-gradient(56deg, rgba(236, 217, 164, .5) 0 1px, transparent 1px 8px), repeating-linear-gradient(-56deg, rgba(236, 217, 164, .5) 0 1px, transparent 1px 8px), #7a1c31;
+  box-shadow: 0 0 0 1.500px var(--d-ink), 0 2px 0 1px rgba(0, 0, 0, .26), 0 7px 13px rgba(0, 0, 0, .3); }
+.deco .pc .bk::after { inset: 2px; border-radius: 3px; border-color: #ecd9a4; }
+.deco .pc .bk::before { border-color: #ecd9a4; background: #55111f; box-shadow: 0 0 0 3px #7a1c31, 0 0 0 4px rgba(236, 217, 164, .6); }
+.deco .shc { --w: var(--sw); }
+.deco .shc::after { border-color: #ecd9a4; background: #55111f; }
+.deco .hand.many .pc:first-child .face, .deco .revealed .pc:first-child .face { box-shadow: 0 0 0 2px #ecd9a4, 0 7px 13px rgba(0, 0, 0, .3); }
+/* the result is a stamp */
+.deco .res { border-radius: 4px; padding: 4px 12px; border: 1.500px solid var(--d-goldhi); font-weight: 700 !important; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.deco .res.w, .deco .seat .rs.w { background: #14563a; color: #f3e6bd; box-shadow: inset 0 0 0 2px #14563a, inset 0 0 0 3px rgba(236, 217, 164, .5), 0 6px 14px rgba(0, 0, 0, .4); }
+.deco .res.l, .deco .seat .rs.l { background: #8e2338; color: #ffe9e6; border-color: #f1a4ae; }
+.deco .res.p, .deco .seat .rs.p { background: #2a2d3b; color: var(--d-goldhi); }
+
+/* ---------- chips: the chip's own colour, cream inserts on the rim, a gold ring, cream figure ---------- */
+.deco .chip, .deco .hchip { --k: color-mix(in srgb, var(--c) 88%, #fff); --q: color-mix(in srgb, var(--c) 86%, #000); color: #fdf6e6; font-weight: 700 !important; letter-spacing: -.02em;
+  background: radial-gradient(circle closest-side, var(--q) 0 58%, #dfc27f 59% 62%, var(--k) 64% 76%, transparent 77%), repeating-conic-gradient(from -9deg, #f6ecd6 0 18deg, var(--k) 18deg 45deg);
+  box-shadow: 0 0 0 1.500px var(--d-ink), 0 3px 0 1.500px color-mix(in srgb, var(--c) 45%, #000), 0 8px 12px rgba(0, 0, 0, .38); }
+.deco .chip::before { content: none; }
+.deco .chip::after { background: linear-gradient(165deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%); }
+.deco .chip:hover:not([disabled]) { box-shadow: 0 0 0 1.500px var(--d-ink), 0 3px 0 1.500px color-mix(in srgb, var(--c) 45%, #000), 0 14px 18px rgba(0, 0, 0, .42); }
+.deco .hchip { box-shadow: 0 0 0 1.200px var(--d-ink), 0 2px 0 1px color-mix(in srgb, var(--c) 45%, #000), 0 5px 9px rgba(0, 0, 0, .4); }
+.deco .hstk > .hchip:nth-child(n+2) { box-shadow: 0 0 0 1.200px var(--d-ink), 0 2px 0 1px color-mix(in srgb, var(--c) 45%, #000); }
+.deco .hchip.halfchip { box-shadow: 0 0 0 2px #ecd9a4; } .deco .hchip.wonchip { box-shadow: 0 0 0 2px #8fe0b2; }
+.deco .chip.right { outline-color: #8fe0b2; }
+.deco #zctl .chip.last { outline: 2px solid var(--d-goldhi); }
+
+/* ---------- buttons: one gold bar, the rest quiet with a gold line ---------- */
+.deco .next, .deco .pbdeal, .deco .cctl > button.primary, .deco .btnnext, .deco .tcard .tgo, .deco #zctl .zdeal {
+  border-radius: 5px; background: var(--d-bar); color: var(--d-barink); box-shadow: inset 0 0 0 1.500px var(--d-ink), inset 0 0 0 4px rgba(255, 255, 255, 0), inset 0 0 0 5px rgba(255, 255, 255, .34), 0 3px 0 rgba(0, 0, 0, .35); font-weight: 600 !important; letter-spacing: .05em; text-transform: uppercase; }
+.deco .btnnext small { text-transform: none; letter-spacing: 0; color: #3a2c10; }
+.deco .next:hover, .deco .pbdeal:hover, .deco .btnnext:hover, .deco .tcard .tgo:hover { background: linear-gradient(#f7ebc6, #dcba70 52%, #b89249); }
+.deco .next .rr, .deco .cctl .rr { background: rgba(27, 20, 8, .14); }
+.deco #isheet #iok, .deco .pbclr, .deco #zctl .zclr, .deco .cctl > button:not(.primary):not(.next), .deco .ghost {
+  border-radius: 5px; border: 1px solid var(--d-line); background: rgba(17, 19, 27, .9); color: var(--d-goldhi); box-shadow: none; }
+.deco #isheet #iok { letter-spacing: .05em; text-transform: uppercase; }
+.deco .acts button { border-radius: 5px; border-color: var(--d-line); background: linear-gradient(#1c202d, #131620); color: var(--d-cream); }
+.deco .acts [data-a] { box-shadow: inset 0 -4px 0 var(--a), 0 2px 0 rgba(0, 0, 0, .35); }
+.deco .acts [data-a=H] { --a: var(--cH); } .deco .acts [data-a=S] { --a: var(--cS); } .deco .acts [data-a=D] { --a: var(--cD); } .deco .acts [data-a=P] { --a: var(--cP); } .deco .acts [data-a=R] { --a: var(--cR); }
+.deco .acts button:hover:not([disabled]) { filter: none; border-color: var(--d-gold); }
+.deco .acts button.right { background: #1b4a36; border-color: #6fd09a; } .deco .acts button.wrong { background: #54202c; border-color: #ff7f8c; }
+
+/* ---------- the "Why" box and the sheets: double gold frame with cut corners. The frame is a real border, so a long text scrolls inside the lines ---------- */
+.deco #fb, .deco #zfb, .deco #cfb { border: 7px solid transparent; border-image: var(--d-frame2) 16 fill / 16px / 0 stretch; background: none; border-radius: 0; }
+.deco body.game .fb { padding: 2px 8px; }
+.deco body.game #zfb { padding: 4px 8px; }
+.deco .fb.idle { color: var(--d-soft); }
+.deco .reason { border-radius: 0; border: 0; border-left: 3px solid var(--d-gold); background: rgba(201, 164, 92, .09); }
+.deco .reason b, .deco .betlink { color: var(--d-goldhi); }
+.deco .sheet { background: rgba(6, 8, 13, .8); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.deco #isheet .sheetbox { border: 9px solid transparent; border-image: var(--d-frame2) 16 fill / 18px / 0 stretch; background: none; border-radius: 0; box-shadow: none; padding: 16px 13px max(13px, env(safe-area-inset-bottom)); }
+.deco #isheet #ititle { font-family: var(--d-serif); font-size: 32px; line-height: 1.05; padding-bottom: 12px; border-bottom: 1px solid var(--d-line); color: var(--d-cream); }
+.deco .info-box h4 { font: 600 12px/18px Inter, sans-serif; letter-spacing: .13em; text-transform: uppercase; color: #d3b06a; }
+.deco .info-box p, .deco .info-box li { color: var(--d-text); } .deco .info-box li { font-weight: 500; } .deco .info-box td, .deco .info-box th { color: var(--d-text); border-color: var(--d-line2); } .deco .info-box th { color: #d3b06a; }
+.deco .imasc .masc img, .deco .masc img, .deco .zav, .deco .zdlr { filter: none; }
+.deco .msg, .deco .tcard, .deco .mhint .bub { border-radius: 4px; border-color: var(--d-line); background: var(--d-panel); }
+.deco .mhint .bub::before { background: var(--d-panel); }
+
+/* ---------- the casino table ---------- */
+.deco .zroom { border-radius: 3px; border-color: var(--d-line2); background: radial-gradient(ellipse at 50% 40%, rgba(74, 52, 104, .5), transparent 72%), repeating-radial-gradient(circle at 25% 25%, rgba(201, 164, 92, .06) 0 1.500px, transparent 1.500px 20px), repeating-radial-gradient(circle at 75% 75%, rgba(201, 164, 92, .05) 0 1.500px, transparent 1.500px 20px), #17121f; }
+.deco #ztable.zt { border-radius: 3px; background: radial-gradient(90% 60% at 50% 0, #24404f 0, #16222f 45%, #0d121c 100%); box-shadow: inset 0 0 0 1px var(--d-line2); }
+.deco body.game #ztable > .zfeltbg { background: radial-gradient(85% 62% at 50% 26%, #287d5a 0, #216f4f 40%, #195a40 72%, #124330 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .4), inset 0 12px 22px rgba(0, 0, 0, .26), 0 0 0 1.500px var(--d-ink), 0 0 0 5px #54210f, 0 0 0 6px #c9a45c, 0 0 0 11px #7a3421, 0 0 0 12px #96492f, 0 0 0 13.500px var(--d-ink), 0 18px 34px rgba(0, 0, 0, .5); }
+.deco .karc { border-color: rgba(236, 217, 164, .24); }
+.deco #ztable .tt { border-color: var(--d-gold); background: rgba(13, 15, 23, .94); color: var(--d-goldhi); }
+.deco #ztable .tt.bust { background: #8e2338; border-color: #f1a4ae; color: #fff; }
+.deco #ztable .tt.bj, .deco .rs.bj { background: linear-gradient(#f0dfae, #cfa958); color: var(--d-barink); }
+.deco .seat .rs { border-radius: 4px; border: 1.500px solid var(--d-goldhi); }
+.deco .oseat .who { background: rgba(13, 15, 23, .88); border-color: var(--d-line); color: var(--d-soft); }
+.deco .oseat.mine .who { background: linear-gradient(#f0dfae, #cfa958); color: var(--d-barink); }
+.deco .oseat.free .who { background: none; border-color: transparent; }
+.deco .oseat .hstk:not([data-c="1"])::after, .deco .zhc .hstk:not([data-c="1"])::after { background: rgba(13, 15, 23, .94); color: var(--d-goldhi); border-radius: 4px; }
+.deco .zhud { color: var(--d-gold); } .deco .zhud b { font-family: var(--d-serif); font-weight: 400; color: var(--d-cream); font-size: 1.35em; }
+.deco .ztray { background: #2a2c38; } .deco .ztray i { background: linear-gradient(90deg, #a8843f, #ecd9a4); }
+.deco .zbal b { font-family: var(--d-serif); font-weight: 400; font-size: 1.4em; line-height: 1; color: var(--d-goldhi); }
+
+/* ---------- the dealer at the head of the table (front view). JS gives --zft = where the felt begins; the body ends at the rail, the arms lie over it ---------- */
+.zfr, .zmed { display: none; }
+.deco body.game #ztable.zfront > .zfr { display: block; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: calc(var(--zft) + 60px); pointer-events: none;
+  --rail: 13px; --k: calc((var(--zft) - var(--rail) - var(--lamp)) / 385); --lamp: 15px; }   /* --k = one unit of the drawing: 385 units from the hair to the rail */
+.zfr .zwall { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--zft) - var(--rail)); overflow: hidden; }
+.zfr .zbody { position: absolute; left: 50%; bottom: calc(60px + var(--rail)); width: calc(var(--k) * 260); height: calc(var(--k) * 435); margin-left: calc(var(--k) * -130); overflow: hidden; }
+.zfr .zbody img { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--k) * 480); max-width: none; }
+.zfr .zarm { position: absolute; left: calc(50% + var(--k) * 40); top: calc(var(--zft) - var(--rail) - var(--k) * 127); width: calc(var(--k) * 190); height: calc(var(--k) * 335); transform-origin: 40% 14%; transition: transform .2s ease-out; }
+.zfr .zarm img { display: block; width: 100%; height: 100%; transform-origin: 0 0; transform: scaleY(.5); }
+.zfr .zarm.l { left: calc(50% - var(--k) * 230); transform-origin: 60% 14%; } .zfr .zarm.l img { transform: translateX(100%) scale(-1, .5); }
+.zfr .zarm.go { transform: rotate(var(--rt, 0deg)) translateY(calc(var(--k) * 26)); }
+/* behind her: an arch with quiet rays, a brass lamp and its light */
+.zfr .zwall::before { content: ""; position: absolute; left: 50%; top: 4px; bottom: 0; width: calc(var(--zft) * 1.9); transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 200' preserveAspectRatio='xMidYMax meet'%3E%3Cdefs%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%23f6e7b4' stop-opacity='.42'/%3E%3Cstop offset='1' stop-color='%23f6e7b4' stop-opacity='.1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M150 14 40 200h300L230 14z' fill='url(%23c)'/%3E%3Cg fill='none' stroke='%23c9a45c'%3E%3Cg stroke-opacity='.34' stroke-width='.8'%3E%3Cpath d='M190 170 60 200M190 170 48 160M190 170 58 116M190 170 84 76M190 170 122 46M190 170 258 46M190 170 296 76M190 170 322 116M190 170 332 160M190 170 320 200'/%3E%3C/g%3E%3Cpath d='M30 200v-40C30 72 100 8 190 8s160 64 160 152v40' stroke-width='1.600'/%3E%3Cpath d='M39 200v-39C39 78 106 17 190 17s151 61 151 144v39' stroke-width='.8' stroke-opacity='.55'/%3E%3C/g%3E%3C/svg%3E") 50% 100% / contain no-repeat; }
+.zfr .zwall::after { content: ""; position: absolute; left: 50%; top: 0; width: 74px; height: 17px; margin-left: -37px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 17'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23f0dfae'/%3E%3Cstop offset='1' stop-color='%23a8843f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='%23170f14' stroke-width='1.200' stroke-linejoin='round'%3E%3Cellipse cx='37' cy='12.500' rx='34' ry='3.600' fill='%23fff3cf'/%3E%3Cpath d='M22 1h30l6 5H16zM15 6h44l12 6.500C60 9.500 14 9.500 3 12.500z' fill='url(%23g)'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.zfr .zname { position: absolute; left: 14px; top: calc(var(--zft) - var(--rail) - 27px); font: 400 19px/22px var(--d-serif, serif); color: var(--d-goldhi, #ecd9a4); }
+/* the old top view figure stays in the page (tips, hearts and the bubble measure from it), it is just not seen */
+.deco #ztable.zfront > .zdl { opacity: 0; }
+/* the count line leaves the middle to the dealer: the shoe on the left, the count on the right */
+.deco body.game #ztable.zfront .zhud { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-content: start; gap: 1px 12px; left: 14px; right: 14px; top: 9px; padding: 0; font-size: 12px; line-height: 17px; }
+.deco #ztable.zfront .zhud > * { grid-column: 1; justify-self: start; } .deco #ztable.zfront .zhud .ztray { margin: 2px 0 6px; }
+.deco #ztable.zfront .zhud > :nth-child(4), .deco #ztable.zfront .zhud > :nth-child(5) { grid-column: 2; justify-self: end; letter-spacing: .06em; line-height: 24px; } .deco #ztable.zfront .zhud > :nth-child(4) { grid-row: 1 / 3; } .deco #ztable.zfront .zhud > :nth-child(5) { grid-row: 3 / 5; }
+.deco #ztable.zfront .zhud > :nth-child(4) b, .deco #ztable.zfront .zhud > :nth-child(5) b { margin-left: 4px; font-size: 23px; } .deco #ztable.zfront .zhud > :nth-child(5) b { color: var(--d-goldhi); }
+/* the count line used to run over the rail and the dealer: it stands in the free corner under the curve */
+.deco body.game #ztable:not(.zfront) .zhud { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 0; top: auto; bottom: 6px; left: 8px; right: auto; padding: 0; font-size: 11px; line-height: 15px; } .deco #ztable:not(.zfront) .zhud .ztray { width: 48px; margin-bottom: 4px; }
+/* no room for a figure (short phones, lying phones): a small portrait with the name in the corner */
+.zpic { position: relative; display: block; overflow: hidden; border-radius: 50%; background: #25465a; } .zpic img { position: absolute; left: -7%; top: -19%; width: 114%; height: auto; max-width: none; }
+.deco body.game #ztable:not(.zfront) > .zmed { display: block; position: absolute; z-index: 2; right: 6px; bottom: 6px; width: 46px; text-align: center; font: 400 14px/15px var(--d-serif); color: var(--d-goldhi); pointer-events: none; }
+.zmed .zpic { width: 36px; height: 36px; margin: 0 auto 2px; box-shadow: 0 0 0 1.500px #c9a45c, 0 0 0 3px #11131b; }
+.deco .zbub { background: var(--d-cream); color: #1b1418; border-radius: 21px; } .deco .zbub .zpic { width: 34px; height: 34px; flex: none; box-shadow: inset 0 0 0 1px #8f7136; } .deco .zbub .zpic img { width: 114%; height: auto; }
+.deco .zbt b { color: #7d1f33; }
+
+@media (max-width: 520px) { .deco body:not(.game) .tabs button { font-size: 17px !important; } .deco .zbar .zbal { min-width: 66px; justify-content: flex-end; } }   /* the bar breaks where it did before */
+@media (max-width: 520px) and (min-height: 761px) { .deco .chud.pcount { top: 8px; } }   /* the plates clear the rail */
+
+/* ---------- larger windows ---------- */
+@media (min-width: 900px) {
+  .deco .tabs button { font-size: 21px !important; }
+  .deco #fb, .deco #zfb, .deco #cfb { border-width: 10px; border-image-width: 20px; }
+  .deco body.game .fb { padding: 10px 14px; }
+  .deco body.game #ztable.zfront > .zfr { --lamp: 24px; }
+  /* a wider rail where there is room for it */
+  .deco #table { box-shadow: inset 0 0 0 2px var(--d-ink), inset 0 0 0 7px #7a3421, inset 0 0 0 8.500px #c9a45c, inset 0 0 0 14px #54210f, inset 0 0 0 16px var(--d-ink), inset 0 22px 34px rgba(0, 0, 0, .28), 0 14px 30px rgba(0, 0, 0, .42); }
+  .deco #table .chud.pcount { top: 20px; }
+  .deco body.game #ztable > .zfeltbg { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .4), inset 0 16px 30px rgba(0, 0, 0, .26), 0 0 0 2px var(--d-ink), 0 0 0 7px #54210f, 0 0 0 8.500px #c9a45c, 0 0 0 16px #7a3421, 0 0 0 18px #96492f, 0 0 0 20px var(--d-ink), 0 24px 44px rgba(0, 0, 0, .5); }
+  .deco body.game #ztable.zfront > .zfr { --rail: 19px; }
+  .zfr .zwall::after { width: 118px; height: 27px; margin-left: -59px; }
+  .zfr .zname { left: calc(50% + var(--zft) * .98); font-size: 26px; line-height: 30px; top: calc(var(--zft) - var(--rail) - 38px); }
+  .deco body.game #ztable.zfront .zhud { left: 20px; right: 20px; top: 18px; font-size: 14px; line-height: 20px; }
+  .deco #ztable.zfront .zhud > :nth-child(4) b, .deco #ztable.zfront .zhud > :nth-child(5) b { font-size: 34px; }
+  .deco #ztable.zfront .zhud > :nth-child(4), .deco #ztable.zfront .zhud > :nth-child(5) { line-height: 34px; }
+}
+@media (max-width: 520px) and (max-height: 760px) { .deco .tabs button { font-size: 17px !important; line-height: 18px; padding: 6px 2px !important; } }
+@media (orientation: landscape) and (max-height: 520px) { .deco .tabs button { font-size: 16px !important; line-height: 18px; padding: 6px 2px !important; } }
+/* Cyrillic and Chinese tab words: the page's sans at its earlier sizes (the wide Cyrillic words would not fit in a serif, and Chinese has none here) */
+.deco:lang(ru) .tabs button, .deco:lang(sr) .tabs button, .deco:lang(zh) .tabs button { font-family: Inter, system-ui, sans-serif; font-weight: 600 !important; font-size: 14px !important; }
+@media (max-width: 520px) { .deco:lang(ru) .tabs button, .deco:lang(sr) .tabs button, .deco:lang(zh) .tabs button { font-size: 12px !important; letter-spacing: -.02em !important; padding-left: 0 !important; padding-right: 0 !important; } }
+@media (max-width: 374px) { .deco:lang(ru) .tabs button, .deco:lang(sr) .tabs button { font-size: 10.500px !important; } }
