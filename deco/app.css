@@ -4,13 +4,16 @@
    boxes, so every rule below keeps the outer size of the element it touches (a frame takes its room out of the padding).
    Performance: no filter or backdrop-filter; decoration is still pictures; only transform and opacity move. */
 
+/* until Instrument Serif arrives (slow or blocked network) the phone's own serif stands in, narrowed to the same width: nothing jumps, nothing hangs over */
+@font-face { font-family: "CR Times"; src: local("TimesNewRomanPSMT"), local("Times New Roman"), local("LiberationSerif"), local("Liberation Serif"); size-adjust: 81%; }
+@font-face { font-family: "CR Serif"; src: local("NotoSerif-Regular"), local("Noto Serif"), local("Georgia"); size-adjust: 70%; }
 :root.deco {
   /* the palette: night blue rooms, gold line, burgundy, emerald, cream */
   --d-night: #0b0e16; --d-night2: #131a26; --d-panel: #11131b; --d-panel2: #191c28;
   --d-gold: #c9a45c; --d-goldhi: #ecd9a4; --d-line: rgba(201, 164, 92, .5); --d-line2: rgba(201, 164, 92, .28);
   --d-cream: #f4ecd8; --d-text: #efe7d6; --d-soft: #cfc6b4; --d-dim: #a9a29c; --d-ink: #170f14;
   --d-bar: linear-gradient(#f0dfae, #d3ae61 52%, #ab8740); --d-barink: #1b1408;
-  --d-serif: "Instrument Serif", Oranienbaum, Georgia, "Songti SC", "Songti TC", "Noto Serif CJK SC", serif;   /* Oranienbaum brings the Cyrillic letters */
+  --d-serif: "Instrument Serif", Oranienbaum, "CR Times", "CR Serif", Georgia, "Songti SC", "Songti TC", "Noto Serif CJK SC", serif;   /* Oranienbaum brings the Cyrillic letters */
   /* two frames, sliced by border-image: the double one for main panels, the single one for small boxes */
   --d-frame2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M10 .7h28l9.300 9.300v28l-9.300 9.300H10L.7 38V10z' fill='%2311131b' stroke='%23c9a45c' stroke-width='1.300'/%3E%3Cpath d='M12 5h24l7 7v24l-7 7H12l-7-7V12z' fill='none' stroke='%23c9a45c' stroke-opacity='.42'/%3E%3C/svg%3E");
   --d-frame1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M7 .6h34L47.400 7v34L41 47.400H7L.6 41V7z' fill='%23131620' stroke='%23c9a45c' stroke-opacity='.62' stroke-width='1.100'/%3E%3C/svg%3E");
@@ -84,7 +87,7 @@
 /* ---------- cards: cream stock, a crisp dark outline, regular serif ranks; burgundy lattice on the back ---------- */
 .deco .pc .face { background: linear-gradient(158deg, #fdf9ef, #f5ecd9 62%, #eadfc8); border: 1.500px solid var(--d-ink); border-radius: calc(var(--w) * .095); color: #1b1418; box-shadow: 0 2px 0 rgba(0, 0, 0, .26), 0 7px 13px rgba(0, 0, 0, .3); }
 .deco .pc.red .face { color: #b3202f; }
-.deco .pc .ix b, .deco .simple .pc .ctr b { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+.deco .pc .ix b, .deco .simple .pc .ctr b { font-family: "Instrument Serif", "CR Times", "CR Serif", Georgia, serif; font-weight: 400; }
 .deco .pc .ix b, .deco .simple .pc .ctr b { -webkit-text-stroke: calc(var(--w) * .008) currentColor; }
 .deco .pc .bk, .deco .shc { border: calc(var(--w, 60px) * .05) solid #f6efe0; border-radius: calc(var(--w, 60px) * .095);
   background: repeating-linear-gradient(56deg, rgba(236, 217, 164, .5) 0 1px, transparent 1px 8px), repeating-linear-gradient(-56deg, rgba(236, 217, 164, .5) 0 1px, transparent 1px 8px), #7a1c31;

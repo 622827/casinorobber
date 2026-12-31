@@ -1241,7 +1241,7 @@
   .shc::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(45deg); border: 1.5px solid rgba(240, 200, 120, .75); background: #5a1a20; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<link rel="stylesheet" href="/deco/app.css?v=1">   <!-- the art deco look: one layer over the rules above, switched by <html class="deco"> -->
+<link rel="stylesheet" href="/deco/app.css?v=2">   <!-- the art deco look: one layer over the rules above, switched by <html class="deco"> -->
 <link rel="stylesheet" href="/deco/tabs.css?v=1">
 </head>
 <body>
@@ -4558,7 +4558,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 121;
+  var BUILD = 122;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
