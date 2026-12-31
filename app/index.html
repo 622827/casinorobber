@@ -2458,7 +2458,7 @@
     for (var k = 0; k < DEV.length; k++) {
       var d = DEV[k]; if (d.k !== key || d.u !== u) continue;
       if (d.a === "R" && !L.R) continue;
-      if (/no surrender/.test(d.n) && L.R) continue;
+      if (d.nos && L.R) continue;
       if (d.a === "D" && !L.D) continue;
       if (d.a === "P" && !L.P) continue;
       var dv = tc >= d.i ? d.a : d.b;
@@ -3089,6 +3089,7 @@
     { k: "H15", u: 10, i: 0, a: "R", b: "H", n: "15 vs 10", why: "Fab 4 surrender: at TC 0 or higher surrender; with a negative count there are fewer 10s, so hitting 15 is good enough." }
   ];
   var DNAME = { H: "Hit", S: "Stand", D: "Double", P: "Split", R: "Surrender", Y: "Take insurance", N: "No insurance" };
+  DEV.forEach(function (d) { d.nos = /no surrender/.test(d.n); });   /* counts only when surrender is not on offer; marked BEFORE the names are translated below (a test on the translated name never matched, so 15 and 16 against 9/10 were judged wrong in every language but English) */
   var DEV0 = DEV.map(function (d) { return d.n; });
   if (HU) { DNAME = HU.dname; DEV.forEach(function (d, i) { if (HU.dev[i]) { d.n = HU.dev[i][0]; d.why = HU.dev[i][1]; } }); }
   function devHand(d) {
@@ -3105,7 +3106,7 @@
     var pr = el("div", "tdealer"), pm = el("div", "mini"); p.forEach(function (c, k) { pm.appendChild(cardEl(c, .2 + k * .1)); });
     var pw = el("div", "sp"); pw.appendChild(pm); pw.appendChild(el("small", "", d.k === "INS" ? "You · dealer shows an ace" : "You")); pr.appendChild(pw); b.appendChild(pr);
     cidle(d.k === "INS" ? "The dealer offers insurance." : "Basic strategy or deviation?");
-    var opts = d.k === "INS" ? ["Y", "N"] : (function () { var o = ["H", "S", "D", "P", "R"]; return o.filter(function (a) { return a !== "P" || d.k[0] === "P"; }); })();
+    var opts = d.k === "INS" ? ["Y", "N"] : (function () { var o = ["H", "S", "D", "P", "R"]; return o.filter(function (a) { return a === "P" ? d.k[0] === "P" : a !== "R" || !d.nos; }); })();
     var c = $("cctl"); c.textContent = "";
     var g = el("div", "acts"); g.style.gridTemplateColumns = "repeat(" + opts.length + ", minmax(0, 1fr))";
     opts.forEach(function (a) {
@@ -3964,7 +3965,7 @@
     for (var k = 0; k < DEV.length; k++) {
       var d = DEV[k]; if (d.k !== key || d.u !== u) continue;
       if (d.a === "R" && !(two && Z.hands[i].length === 1)) continue;
-      if (/no surrender/.test(d.n) && two && Z.hands[i].length === 1) continue;
+      if (d.nos && L.R) continue;
       if (d.a === "D" && !L.D) continue;
       if (d.a === "P" && !pair) continue;
       var dv = tc >= d.i ? d.a : d.b;
@@ -4605,7 +4606,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 125;
+  var BUILD = 126;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
