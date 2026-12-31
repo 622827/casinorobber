@@ -171,3 +171,11 @@
   .deco body.game .cstage .rintro:has(.subq + .subq) .rr { height: 21px; padding-top: 0; padding-bottom: 0; }
   .deco body.game .cstage .rintro:has(.subq + .subq) .rr b { font-size: 16px; }
 }
+
+/* three tiles always share the width of the phone, however long the words are */
+@media (max-width: 520px) {
+  .deco body #v-stats .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .deco body #v-stats .kpi { min-width: 0; padding: 6px 3px; }
+  .deco body #v-stats .kpi small { font-size: 12px; line-height: 15px; overflow-wrap: anywhere; hyphens: auto; }
+  .deco body #v-stats .kpi b { font-size: 30px; }
+}

@@ -83,3 +83,10 @@
 
 /* the phone in the pictures: no notch, it covered the header buttons of the screenshot */
 html.deco .phone::after { display: none; }
+
+/* the narrowest phones: the longest button labels (de, ru, sr, pl) still fit beside the language picker */
+@media (max-width: 360px) {
+  html.deco .nbtn { padding: 0 9px; font-size: 12px; letter-spacing: .01em; }
+  html.deco .kicker { letter-spacing: .08em; }
+}
+@media (max-width: 340px) { html.deco .hero h1 { font-size: 40px; line-height: 44px; } }
