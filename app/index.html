@@ -21,7 +21,7 @@
   document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
   document.addEventListener("wheel", function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 })();</script>
-<script src="/i18n.js?v=49"></script>
+<script src="/i18n.js?v=50"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -167,6 +167,9 @@
   .tot.dtot.bust { color: #fff; background: rgba(200, 40, 50, .75); border-color: rgba(255, 140, 140, .6); }
   .pc .tag { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); white-space: nowrap; font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #f0d48a; opacity: 0; transition: opacity .3s .5s; }
   .revealed .pc .tag { opacity: .9; }
+  #table > .pshoe { position: absolute; z-index: 0; margin: 0; text-align: center; pointer-events: none; } #table > .pshoe[hidden], .pshcap { display: none; } .pshoe svg { display: block; width: 100%; height: auto; }
+  .pshoe.cap .pshcap { display: block; width: max-content; margin: 6px 0 0 50%; transform: translateX(-50%); font: 600 12px/16px Inter, system-ui, sans-serif; color: rgba(244, 229, 196, .78); }
+  #table > .hand, #table > .hands { position: relative; z-index: 1; }
   .pc .face, .pc .bk { position: absolute; inset: 0; border-radius: 9px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 1px rgba(0, 0, 0, .25), 0 10px 22px rgba(0, 0, 0, .38); }
   .pc .face { background: linear-gradient(155deg, #fffdf9 0%, #f8f0e6 60%, #efe4d6 100%); color: #1d1a1c; border: 1px solid rgba(0, 0, 0, .12); overflow: hidden; }
   .pc.red .face { color: #c3202b; }
@@ -198,7 +201,7 @@
   .pc .fig span { font: italic 400 calc(var(--w) * .44) "Instrument Serif", serif; line-height: 1; }
   .pc .fig em { position: absolute; font-style: normal; font-size: calc(var(--w) * .11); }
   .pc .fig em.a { top: 3px; left: 4px; } .pc .fig em.b { bottom: 3px; right: 4px; transform: rotate(180deg); }
-  @keyframes fly { from { transform: translate3d(180px, -150px, 0) rotate(28deg) scale(.7); opacity: 0; } 60% { opacity: 1; } }
+  @keyframes fly { from { transform: translate3d(var(--fx, 180px), var(--fy, -150px), 0) rotate(var(--fr, 28deg)) scale(var(--fs0, .7)); opacity: 0; } 60% { opacity: 1; } }
   .win .player .pc .face { animation: glow 1s ease-out .05s; }
   @keyframes glow { 30% { box-shadow: 0 0 0 2px rgba(111, 211, 160, .9), 0 0 28px rgba(111, 211, 160, .6), 0 10px 22px rgba(0, 0, 0, .38); } }
   canvas.fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
@@ -1241,7 +1244,7 @@
   .shc::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(45deg); border: 1.5px solid rgba(240, 200, 120, .75); background: #5a1a20; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<link rel="stylesheet" href="/deco/app.css?v=2">   <!-- the art deco look: one layer over the rules above, switched by <html class="deco"> -->
+<link rel="stylesheet" href="/deco/app.css?v=3">   <!-- the art deco look: one layer over the rules above, switched by <html class="deco"> -->
 <link rel="stylesheet" href="/deco/tabs.css?v=1">
 </head>
 <body>
@@ -1305,6 +1308,20 @@
         <div class="table" id="table">
           <div class="lbl">Dealer</div>
           <div class="chud pcount" id="pcount" hidden></div>
+          <div class="pshoe" id="pshoe" hidden>
+            <svg viewBox="0 0 60 132" aria-hidden="true">
+              <defs><pattern id="pshs" width="4" height="2.6" patternUnits="userSpaceOnUse"><rect width="4" height="2.6" fill="#f6ecd8"/><rect y="1.7" width="4" height=".9" fill="#c3b392"/></pattern><linearGradient id="pshg" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".22" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>
+              <rect x="3" y="5" width="56" height="126" rx="6" fill="#000" opacity=".28"/>
+              <rect x="1.500" y="2" width="57" height="126" rx="6" fill="#14100f" stroke="#c9a45c" stroke-width="1.500"/>
+              <rect x="8" y="8" width="44" height="106" rx="2" fill="#2a1d18" stroke="#000" stroke-opacity=".5"/>
+              <rect id="pshp" x="10" y="16" width="40" height="96" fill="url(#pshs)"/><rect id="pshl" x="10" y="16" width="40" height="96" fill="url(#pshg)"/>
+              <rect id="pshc" x="8" y="0" width="44" height="2.600" fill="#f2c230"/>
+              <g id="pshw"><rect x="10" y="0" width="40" height="8" rx="1.500" fill="#7d2436" stroke="#170f14" stroke-width=".8"/><path d="M14 4h32" stroke="#c9a45c" stroke-width="1"/></g>
+              <path d="M2.500 32h5M2.500 48h5M2.500 64h5M2.500 80h5M2.500 96h5" stroke="#ecd9a4" stroke-width="1.400"/>
+              <path d="M5 112h50v11a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#241a17" stroke="#c9a45c" stroke-width="1"/><rect x="14" y="115" width="32" height="13" rx="1.500" fill="#fbf4ea"/><rect x="16" y="117" width="28" height="11" fill="#8a2330"/>
+            </svg>
+            <span class="pshcap">6-deck shoe</span>
+          </div>
           <div class="hand" id="dealer"></div>
           <div class="tot dtot" id="dtot"></div>
           <svg class="arc" viewBox="20 20 520 150" aria-hidden="true">
@@ -2172,7 +2189,7 @@
     shufStop();
     var w = host.clientWidth, h = host.clientHeight;
     if (!w || !h || !host.animate || Date.now() - shfAt < 400 || matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-    var N = 22, D = 1900, cw = Math.max(44, Math.min(96, w * .17, h * .24)), box = el("div", "shfx"), at = function (ms) { return Math.min(1, ms / D); };
+    var N = 22, D = 1900, cw = Math.max(44, Math.min(96, w * .17, h * .24)), box = el("div", "shfx"), at = function (ms) { return Math.min(1, ms / D); }, sh = host.id === "table" ? pShoeAt() : null;   /* in Practice the pack goes into the drawn shoe */
     box.style.setProperty("--sw", cw + "px");
     for (var i = 0; i < N; i++) (function (i) {
       var sd = i % 2 ? 1 : -1, k = i >> 1, c = el("i", "shc"), x = sd * cw * 1.04, y = cw * .12 - k * cw * .022, t = 260 + i * 38, jx = (i * 37 % 17 - 8) * cw / 110, jr = (i * 53 % 11 - 5) * .9, top = -i * cw * .011, j;
@@ -2180,7 +2197,7 @@
       c.style.zIndex = i;
       c.animate([{ transform: T(0, top, 0), opacity: 0, offset: 0 }, { transform: T(0, top, 0), opacity: 1, offset: at(70), easing: "ease-out" }, { transform: T(x, y, sd * 9), offset: at(240) }, { transform: T(x, y, sd * 9), offset: at(t), easing: "ease-in-out" },
         { transform: T(x * .5, (y + top) / 2 - cw * .2, sd * 4), offset: at(t + 45), easing: "ease-in-out" }, { transform: T(jx, top, jr), offset: at(t + 100) }, { transform: T(jx, top, jr), offset: at(1240), easing: "ease-in-out" }, { transform: T(0, top, 0), offset: at(1420) }, { transform: T(0, top, 0), opacity: 1, offset: at(1560), easing: "ease-in" },
-        { transform: T(w * .36, -h * .36, 14, .5), opacity: 0, offset: 1 }], { duration: D, fill: "both" });
+        { transform: T(sh ? sh.x - w / 2 : w * .36, sh ? sh.y - h / 2 : -h * .36, sh ? 0 : 14, sh ? sh.w / cw : .5), opacity: 0, offset: 1 }], { duration: D, fill: "both" });
       box.appendChild(c);
     })(i);
     host.appendChild(box);
@@ -2188,6 +2205,32 @@
     box.onclick = end; SHF = { box: box, t: setTimeout(end, D) };
     return true;
   }
+  /* the 6-deck shoe on the Practice table (owner), seen from above: the pack inside is as long as the cards really left in it (ticks: one deck each), the yellow line is the cut card, and every card comes out of its mouth */
+  function pShoeAt() {   /* the shoe's place inside the table: middle, mouth, width; null when there is no room for it */
+    var e = $("pshoe"); if (!e || e.hidden || !e.offsetWidth) return null;
+    return { x: e.offsetLeft + e.offsetWidth / 2, y: e.offsetTop + e.offsetWidth * 1.15, m: e.offsetTop + e.offsetWidth * 2.1, w: e.offsetWidth };
+  }
+  function drawShoe() {
+    var e = $("pshoe"), t = $("table"); if (!e || !t.clientWidth) return;
+    var w = t.clientWidth, cw = parseFloat(t.style.getPropertyValue("--cw")) || 80, rim = w < 560 ? 16 : 34, free = (w - cw * 2 - 10) / 2 - rim - 8, sw = Math.min(92, free * .82, t.clientHeight * .175);
+    e.hidden = sw < 24; if (e.hidden) return;
+    var hd = $("pcount"), top = hd.hidden ? (w < 560 ? 18 : 28) : hd.offsetTop + (w < 700 ? hd.offsetHeight + 8 : 4);
+    var rt = w < 560 ? rim : rim + Math.min(26, (free - sw) / 2), lb = !hd.hidden && hd.lastElementChild;
+    if (lb && w >= 700 && lb.getBoundingClientRect().right - t.getBoundingClientRect().left + (hd.querySelector(".bet") ? 10 : 70) > w - rt - sw) top = hd.offsetTop + hd.offsetHeight + 8;   /* a long count bar (with the bet on it) would reach the shoe: the shoe stands below it */
+    e.style.width = sw + "px"; e.style.right = rt + "px"; e.style.top = top + "px"; e.classList.toggle("cap", w >= 560 && sw > 44);
+    var n = PS.shoe && PS.shoe.length ? PS.shoe.length : 312, L = 96 * Math.min(1, n / 312), y = 112 - L;
+    $("pshp").setAttribute("y", y); $("pshp").setAttribute("height", L); $("pshl").setAttribute("y", y); $("pshl").setAttribute("height", L);
+    $("pshw").setAttribute("transform", "translate(0 " + (y - 9) + ")");
+    var cut = !PS.scn && PS.shoe && PS.shoe.length && PS.cut ? y + 96 * PS.cut / 312 : 0, c = $("pshc"); c.setAttribute("visibility", cut && cut < 111 ? "visible" : "hidden"); c.setAttribute("y", cut || 0);
+  }
+  if (window.MutationObserver) new MutationObserver(function (ms) {   /* a card laid on the table starts from the mouth of the shoe */
+    var got = false;
+    ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (x) { if (x.nodeType !== 1) return; (x.classList.contains("pc") ? [x] : [].slice.call(x.querySelectorAll(".pc"))).forEach(function (c) {
+      if (c.classList.contains("still")) return; if (!got) { drawShoe(); got = pShoeAt() || 1; } if (got === 1) return;
+      var X = c.offsetWidth / 2, Y = c.offsetHeight / 2, o = c; while (o && o.id !== "table") { X += o.offsetLeft; Y += o.offsetTop; o = o.offsetParent; } if (!o) return;
+      c.style.setProperty("--fx", (got.x - X).toFixed(0) + "px"); c.style.setProperty("--fy", (got.m - Y).toFixed(0) + "px"); c.style.setProperty("--fr", "0deg"); c.style.setProperty("--fs0", (got.w * .6 / c.offsetWidth).toFixed(2));
+    }); }); });
+  }).observe($("table"), { childList: true, subtree: true });
   /* the dealer clears the table before a new bet is asked (owner): your cards first, then the dealer's, all to the discard side; your chips go back to you */
   function clearTable(then) {
     var tb = $("table"), t = tb.getBoundingClientRect(), quiet = matchMedia("(prefers-reduced-motion: reduce)").matches || !tb.animate || !t.width;
@@ -4558,7 +4601,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 123;
+  var BUILD = 124;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
@@ -4606,6 +4649,8 @@
     /* the player side is round: besides not overflowing, the lowest card must stay clear of the curved rim */
     function low() { var pl = $("player"); if (low1 || !pl || !pl.querySelector(".pc")) return false;   /* no cards yet: an empty row at the bottom said "too low" and shrank the cards to the minimum (owner) */ var cwNow = parseFloat(t.style.getPropertyValue("--cw")) || cw; return pl.getBoundingClientRect().top + cwNow * 1.4 + 44 > t.getBoundingClientRect().bottom - 10; }   /* your cards plus the bet chip / total row below them must stay inside the round rim; measured from where your cards start, so it holds before the deal too */
     while ((t.scrollHeight > t.clientHeight + 1 || low()) && cw > 30) { cw -= 2; t.style.setProperty("--cw", cw + "px"); }
+    drawShoe();
+    var l0 = t.querySelector(".lbl"), hb = $("pcount"); l0.style.visibility = !hb.hidden && l0.offsetTop < hb.offsetTop + hb.offsetHeight + 2 ? "hidden" : "";   /* the "Dealer" word never peeks out from under the count bar */
     t.classList.toggle("simple", w < 560 || cw < 64);  /* phones always (no flipping between hands), elsewhere only small cards: big rank and suit */
   }
   function placeLock() {   /* phones: lock note up in the header; wider screens: above the table */

@@ -24,7 +24,7 @@
     if (location.pathname === "/" || location.pathname === "/index.html" || PATHLANG) location.href = l === "en" ? "/?lang=en" : "/" + l + "/";   /* landing: go to that language's own page */
     else if (/[?&]lang=/.test(location.search)) { try { var u = new URL(location.href); u.searchParams.set("lang", l); location.href = u.toString(); } catch (e) { location.reload(); } }   /* a ?lang= in the address would win over the new choice */
     else location.reload(); };
-  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=48"><\/script>');
+  if (lang !== "en") document.write('<script src="/lang/' + lang + '.js?v=50"><\/script>');
 
   /* language picker: every <select data-langsel> becomes a dropdown with flags (owner); the select stays, hidden, as the source of the list */
   var FLAG = { en: "en.svg", hu: "hu.svg", de: "de.svg", pl: "pl.svg", cs: "cs.svg", sk: "sk.svg", ro: "ro.svg", ru: "ru.svg", sr: "sr.png", es: "es.png", pt: "br.svg", zh: "cn.svg", "zh-hant": "tw.svg" };   /* flags: flag-icons, MIT */
@@ -36,6 +36,7 @@
       ".crflb{display:inline-flex;align-items:center;gap:8px;height:100%;min-height:30px;padding:0 18px 0 0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}" +
       ".crflg{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.18);flex:none}" +
       ".crfll{position:absolute;z-index:2000;right:0;top:calc(100% + 6px);min-width:180px;max-height:min(70vh,420px);overflow:auto;margin:0;padding:6px;list-style:none;border-radius:12px;background:#241618;border:1px solid rgba(227,197,124,.35);box-shadow:0 18px 40px rgba(0,0,0,.55)}" +
+      "@keyframes crfd{from{opacity:0;transform:translateY(-8px) scaleY(.94)}to{opacity:1;transform:none}}.crfll{transform-origin:top;animation:crfd .22s cubic-bezier(.2,.7,.2,1)}@media (prefers-reduced-motion:reduce){.crfll{animation:none}}" +
       ".crfll[hidden]{display:none}.crfll button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:#efe7dc;font:500 14px/20px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}" +
       ".crfll button:hover,.crfll button:focus-visible{background:rgba(227,197,124,.12);outline:none}.crfll button[aria-current=true]{color:#e3c57c;font-weight:700}" +
       "@media (max-width:400px){.crflb .crfln{display:none}.crflb{padding-right:14px}}";

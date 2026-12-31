@@ -76,7 +76,6 @@
 .deco .phone img { background: #0b0e16; }
 .deco .shot b { font: 400 24px/28px var(--d-serif); color: #f4ecd8; margin-bottom: 4px; }
 .deco .faq summary { color: #f4ecd8; }
-.deco .faq summary::after { color: var(--gold); font: 400 26px/24px var(--d-serif); }
 .deco .faq details { border-bottom-color: rgba(201, 164, 92, .34); }
 .deco .bmc-ic { border-radius: 4px; border-color: var(--line2); background: var(--raised); color: #ecd9a4; }
 .deco .bmc-btn { border-radius: 5px; color: #ecd9a4; }

@@ -308,3 +308,5 @@
 @media (max-width: 520px) and (max-height: 720px) { .zfr .zname { top: calc(var(--zft) - var(--rail) - 17px); font-size: 16px; line-height: 16px; } }
 /* the lowest phones: smaller portraits that stand on the felt, clear of the captions of the tables above */
 @media (max-width: 520px) and (max-height: 600px) { .zfdl { transform: translate(-50%, -14%); } .deco .zfdl .zpic { width: 30px; height: 30px; } }
+/* the print on the felt keeps clear of the shoe on phones */
+@media (max-width: 520px) { .deco body.game #table .arc { width: 66%; } }
