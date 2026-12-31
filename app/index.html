@@ -3254,7 +3254,7 @@
       b.appendChild(cap);
       /* onlookers standing behind the chairs, more of them when the casino is busy */
       var lvF = traffic(), nOn = Math.max(0, Math.min(ZFRONT ? 1 : 5, rnd(lvF) + (lvF >= 4 ? 1 : 0) - 1));
-      [200, -20, 35, 145, 62, 118].slice(0, 6).sort(function () { return Math.random() - .5; }).slice(0, nOn).forEach(function (a) {
+      (ZFRONT ? [200, -20, 35, 145] : [200, -20, 35, 145, 62, 118]).sort(function () { return Math.random() - .5; }).slice(0, nOn).forEach(function (a) {
         var r = a * Math.PI / 180, o = zp({ hair: pick(HAIR), shirt: pick(SHIRT) }, "still onl");
         o.style.left = (50 + 76 * Math.cos(r)) + "%"; o.style.top = (142 * Math.sin(r) + (a > 180 || a < 0 ? 30 : 0)) + "%";
         o.style.transform = "translate(-50%, -50%) rotate(" + (Math.atan2(-Math.sin(r), -Math.cos(r)) * 180 / Math.PI + 90) + "deg)"; felt.appendChild(o);
@@ -3355,19 +3355,40 @@
   function zDlrPick(not) { var left = DEALERS.filter(function (d) { return not.indexOf(d) < 0; }); if (left.indexOf(DEALERS[0]) > -1) left.push(DEALERS[0]); return pick(left); }
   function zDlrSrc(d) { return "/img/dealers/" + d.n.toLowerCase() + ".svg"; }
   function zPreload(src) { src.forEach(function (u) { var i = new Image(); i.src = u; }); }
-  /* every table of the floor has its own dealer; whoever you had last has moved on */
+  /* every table of the floor has its own dealer, never the same person twice (owner): Vera stands at Table 1 for a new player; whoever you had last has moved on */
   function zFloorDealers() {
     var last = zLastDlr(), used = [];
-    ZTB.forEach(function (t) { if (!last) { t.dlr = DEALERS[0]; return; } if (!t.dlr || t.dlr === last || used.indexOf(t.dlr) > -1) t.dlr = zDlrPick(used.concat([last])); used.push(t.dlr); });
+    ZTB.forEach(function (t, i) {
+      if (!last && !i) t.dlr = DEALERS[0];
+      else if (!t.dlr || t.dlr === last || used.indexOf(t.dlr) > -1) t.dlr = zDlrPick(used.concat([last]));
+      used.push(t.dlr);
+    });
   }
+  /* sitting down keeps the dealer shown at that table; a new shoe brings the next one */
   function zNewDealer(first) {
-    var last = zLastDlr(), d = !last ? DEALERS[0] : first ? (Z.t.dlr && Z.t.dlr !== last ? Z.t.dlr : zDlrPick([last])) : (Z.nxt && Z.nxt !== last ? Z.nxt : zDlrPick([last])), src = zDlrSrc(d);
+    var last = zLastDlr(), d;
+    if (first) d = Z.t.dlr && Z.t.dlr !== last ? Z.t.dlr : !last ? DEALERS[0] : zDlrPick([last]);
+    else d = Z.nxt && Z.nxt !== last ? Z.nxt : zDlrPick([last || DEALERS[0]]);
     Z.dlr = Z.t.dlr = d; try { localStorage.setItem("cr_dlr", d.n); } catch (e) {}
     Z.nxt = zDlrPick([d]); zPreload([zDlrSrc(Z.nxt), "/img/dealers/arm-" + Z.nxt.a + ".svg"]);   /* only the next one */
-    [].forEach.call(document.querySelectorAll("#zfr .zbody img, #zmed img, #zbub img"), function (i) { i.src = src; });
-    [].forEach.call(document.querySelectorAll("#zfr .zarm img"), function (i) { i.src = "/img/dealers/arm-" + d.a + ".svg"; });
-    [].forEach.call(document.querySelectorAll("#zfr .zname, #zmed .zmn, #zbub b"), function (b) { b.textContent = d.n; });
-    $("zdlr").innerHTML = d.top ? zSvg(d.top[0], "#f4efe6", d.top[1], d.top[2]) : zSvg("#f4efe6", "#f4efe6", "#7d1f33", "#f0c8a6", true);   /* low screens: the figure seen from above wears the same hair and waistcoat */
+    zShowDealer(d);
+  }
+  /* picture and name change in the same instant: an <img> keeps its old drawing until the new one has arrived, so both are fetched first
+     and the figure is out of sight meanwhile; a late answer for a dealer who has already been replaced is dropped */
+  function zShowDealer(d) {
+    var src = zDlrSrc(d), arm = "/img/dealers/arm-" + d.a + ".svg", ticket = Z.dseq = (Z.dseq || 0) + 1, left = 2, t = $("ztable"), bub = $("zbub");
+    function apply() {
+      if (ticket !== Z.dseq) return;
+      [].forEach.call(document.querySelectorAll("#zfr .zbody img, #zmed img, #zbub img"), function (i) { i.src = src; });
+      [].forEach.call(document.querySelectorAll("#zfr .zarm img"), function (i) { i.src = arm; });
+      [].forEach.call(document.querySelectorAll("#zfr .zname, #zmed .zmn, #zbub b"), function (b) { b.textContent = d.n; });
+      $("zdlr").innerHTML = d.top ? zSvg(d.top[0], "#f4efe6", d.top[1], d.top[2]) : zSvg("#f4efe6", "#f4efe6", "#7d1f33", "#f0c8a6", true);   /* low screens: the figure seen from above wears the same hair and waistcoat */
+      t.classList.remove("zdload"); bub.classList.remove("zdload");
+    }
+    function one() { if (!--left) apply(); }
+    t.classList.add("zdload"); bub.classList.add("zdload");
+    var wait = [src, arm].map(function (u) { var i = new Image(); i.onload = i.onerror = one; i.src = u; return i; });
+    if (wait.every(function (i) { return i.complete && i.naturalWidth; })) apply();
   }
   /* the front-view dealer gives the card: the arm on that side swings towards it */
   function zArm(turn) {
@@ -3535,7 +3556,7 @@
   function zTouch(p, q) { return p.c.some(function (c) { var dx = c.x - Math.max(q.l, Math.min(c.x, q.r)), dy = c.y - Math.max(q.t, Math.min(c.y, q.b)); return dx * dx + dy * dy < c.r * c.r; }); }
   /* the name plates stand outside the felt and the rail, next to their seat: the nearest free place wins */
   function zNames() {
-    var g = Z.g, t = $("ztable"); if (!g || !g.hw || !t || !Z.dom.length) return;
+    var g = Z.g, t = $("ztable"); if (!g || !g.hw || !t || Z.dom.length < 5) return;   /* the seats are still being built */
     if (!g.front) zBossDraw(Z.heat, true);   /* cards and counts move: the second medallion may have to */
     var W = t.clientWidth, H = t.clientHeight, D = Math.PI / 180, R = g.rail + 1, ax = g.Rx + R, ay = g.Ry + R, o = t.getBoundingClientRect(), taken = [];
     function rect(l, y, w, h) { return { l: l, t: y, r: l + w, b: y + h }; }
@@ -3614,7 +3635,8 @@
       var sw = 1.55 * w + 10, sh = 1.4 * w + 46, av = avOf(w), dav = av * 1.1, rack = Math.max(8, w * .3), ftop = room || dav * .5;
       var Rx = Math.min(W / 2 - av * (tall ? .8 : 1) - (tall ? 4 : 6), W * .48);   /* felt half-width: the side guests sit against the rail (upright phone: half over it) */
       var top0 = !room && tall && Hh > 420 ? 26 : 0;   /* upright phone: a row above the felt for the shoe / count line */
-      var Ry0 = Hh - ftop - av - 6 - top0, Ry = Math.min(Ry0, Rx * 2.2), oy = top0 + Math.max(0, Ry0 - Ry) * .55; if (room) oy = Math.min(oy, 8);
+      var below = room && W >= 520 ? Math.min(av, 54) : av;   /* wide table with a standing dealer: only hands sit under the felt, a free margin the figure can use */
+      var Ry0 = Hh - ftop - below - 6 - top0, Ry = Math.min(Ry0, Rx * 2.2), oy = top0 + Math.max(0, Ry0 - Ry) * .55; if (room) oy = Math.min(oy, 8);
       ftop += oy; var cy = ftop + 14 + rack + 0.7 * w;
       var rx = Rx - sw / 2 - 8, ry = Ry - (cy - ftop) - sh / 2 - 8;
       return { tall: tall, sw: sw, sh: sh, av: av, dav: dav, ftop: ftop, oy: oy, rack: rack, cx: W / 2, cy: cy, Rx: Rx, Ry: Ry, rx: rx, ry: ry };
@@ -3635,9 +3657,9 @@
     }
     for (var w = 84; w >= 24; w -= 1) { var G = geom(w); if (fits(G, w)) { best = w; g = G; break; } }
     /* the front-view dealer takes only the room that is left: the most height behind the rail at which the cards keep the size found above; under 92 px (or where the felt of an upright phone would get shorter) there is a portrait in the corner instead */
-    if (g && ZFRONT) for (var q = Math.min(190, Math.round(Hh * .275)); q >= 92; q -= 2) { var F = geom(best, q); if (fits(F, best) && (!g.tall || F.Ry >= g.Ry * .975)) { g = F; front = 1; break; } }
-    /* between two rounds the summary takes height from the table: no cards are out, so the seats may move closer rather than the dealer walking off after every hand */
-    if (g && ZFRONT && !front && $("v-casino").classList.contains("zbetween")) for (var q2 = Math.round(Hh * .275); q2 >= 92 && !front; q2 -= 4) for (var w2 = best - 1; w2 >= 24; w2 -= 1) { var F2 = geom(w2, q2); if (fits(F2, w2)) { best = w2; g = F2; front = 1; break; } }
+    if (g && ZFRONT) for (var full = Math.min(190, Math.round(Hh * .275)), least = W >= 520 ? Math.max(92, Math.round(full * .65)) : 92, q = full; q >= least; q -= 2) { var F = geom(best, q); if (fits(F, best) && (W >= 520 || !g.tall || F.Ry >= g.Ry * .975)) { g = F; front = 1; break; } }
+    /* on an upright screen the summary between two rounds takes height from the table: with no cards out the seats may move closer rather than the dealer walking off after every hand */
+    if (g && ZFRONT && !front && g.tall && $("v-casino").classList.contains("zbetween") && !t.querySelector(".pc")) for (var q2 = Math.round(Hh * .275); q2 >= 92 && !front; q2 -= 4) for (var w2 = best - 1; w2 >= 24; w2 -= 1) { var F2 = geom(w2, q2); if (fits(F2, w2)) { best = w2; g = F2; front = 1; break; } }
     if (!g) { best = 24; g = geom(24); g.rx = Math.max(40, g.rx); g.ry = Math.max(40, g.ry); }
     g.front = front; t.classList.toggle("zfront", !!front); t.style.setProperty("--zft", g.ftop + "px");
     Z.g = g; zSpecPlace(); if (Z.heat) zBoss(Z.heat, true);
@@ -3684,7 +3706,8 @@
   function czMine() { var a = []; (Z.t ? Z.t.seats : []).forEach(function (s, k) { if (s && s.me) a.push(k); }); return a; }
   function zfb(nodes, idle) {
     var vc = $("v-casino"), sum = Z.phase === "bet" || Z.phase === "idle", fb = $("zfb");
-    vc.classList.toggle("zbetween", sum);
+    var was = vc.classList.contains("zbetween"); vc.classList.toggle("zbetween", sum);
+    if (ZFRONT && was !== sum && Z.view === "table") zSize();   /* the card size follows at once, also where the table keeps its size */
     if (sum) fb.style.height = "";   /* during a round the message box keeps the height of its first line (longer text scrolls), so the table does not resize under the cards */
     fb.className = "fb" + (idle ? " idle" : "");
     if (!sum && !fb.style.height && getComputedStyle(vc).display === "flex") { fb.textContent = "\u00a0"; fb.style.height = fb.offsetHeight + "px"; }
@@ -4087,7 +4110,7 @@
       var W = t.clientWidth, H = t.clientHeight, w = b.offsetWidth || 40, h2 = b.offsetHeight || 52, o = t.getBoundingClientRect(), best = null, ax = g.Rx + g.rail, ay = g.Ry + g.rail;
       var busy = [].map.call(t.querySelectorAll(".ospot, .pc, .hchip, .tt:not(:empty), .zmed, #zhud > *, .ostand"), function (e) { var q = e.getBoundingClientRect(); return { l: q.left - o.left, r: q.right - o.left, t: q.top - o.top, b: q.bottom - o.top }; }).filter(function (q) { return q.r - q.l > 4; });
       for (var r = 6; r <= W - w - 4; r += 6) for (var bt = 6; bt <= H - h2 - 4; bt += 6) {
-        var q = { l: W - r - w, r: W - r, t: H - bt - h2, b: H - bt }, sc = Math.hypot(r - 56, bt - 6);
+        var q = { l: W - r - w - 2, r: W - r + 2, t: H - bt - h2 - 2, b: H - bt + 2 }, sc = Math.hypot(r - 56, bt - 6);
         if ((best && sc >= best.sc) || Math.pow((Math.max(q.l, Math.min(g.cx, q.r)) - g.cx) / ax, 2) + Math.pow((Math.max(q.t, Math.min(g.ftop, q.b)) - g.ftop) / ay, 2) < 1 || g.pos.some(function (p, j) { return Z.t.seats[j] && zTouch(p, q); }) || busy.some(function (z) { return q.l < z.r && q.r > z.l && q.t < z.b && q.b > z.t; })) continue;
         best = { sc: sc, r: r, b: bt };
       }

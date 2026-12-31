@@ -285,3 +285,9 @@
 .deco body.game #ztable > .zheart { position: absolute; }
 .deco body.game #ztable:not(.zfront) > .zboss.tiny .zpic { width: 28px; height: 28px; }
 .deco body.game #ztable:not(.zfront) > .zboss.tiny small { font-size: 8px; letter-spacing: .02em; line-height: 10px; padding: 0 2px; }
+
+/* the next dealer is still loading: nobody rather than the wrong face */
+.deco #ztable.zdload .zfr .zbody, .deco #ztable.zdload .zfr .zarm, .deco #ztable.zdload .zfr .zname, .deco #ztable.zdload .zmed, .deco .zbub.zdload { visibility: hidden; }
+/* floor map: walking guests pass under the tables, nobody covers a dealer or a table name */
+.deco .zpeople { z-index: 0; } .deco .zgrid { z-index: 1; } .deco .ztbl .zfdl, .deco .ztbl .zcap { z-index: 4; } .deco .ztbl .zcap { position: relative; }
+@media (min-width: 700px) and (min-height: 521px) { .deco .zgrid { row-gap: max(5%, 52px); } }   /* the medallion of the lower table must not reach the caption of the upper one */
