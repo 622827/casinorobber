@@ -4,7 +4,7 @@
   function n(u) { return u === 11 ? "A" : String(u); }
   window.CR_PACK = {
     d: [],
-    dx: {
+    dx: {"after the split": "分牌后", "The split gave you another pair: you can split that too, up to 4 hands.": "分牌后你又拿到一对：还可以继续分牌，最多分成4手牌。", 
       "Repeat bet": "重复下注",
       "Practice": "练习",
       "Chart": "策略表",

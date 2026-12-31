@@ -21,7 +21,7 @@
   document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
   document.addEventListener("wheel", function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 })();</script>
-<script src="/i18n.js?v=50"></script>
+<script src="/i18n.js?v=51"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3952,20 +3952,20 @@
   /* basic strategy first, then the count may override it (Illustrious 18 + Fab 4); judged against the true count of the shoe */
   function czStrat(i, H) {
     var L = czLegal(i, H), two = H.cards.length === 2, r = dTotal(H.cards), u = val(Z.dealer[0]), tc = zTC(), key, note = "";
-    var pair = two && val(H.cards[0]) === val(H.cards[1]) && Z.hands[i].length < 4;
+    var pair = L.P;   /* a split or a double you have no chips for is never expected */
     if (pair) key = "P" + val(H.cards[0]);
     else if (r.soft && r.t >= 13 && r.t <= 20) key = "S" + (r.t - 11);
     else if (r.soft && r.t === 12) return { a: "H", key: "P11", why: "Soft 12: always hit.", L: L };
     else key = "H" + (r.t <= 8 ? 8 : r.t >= 17 ? 17 : r.t);
     var a = best(key, u);
-    if (a === "D" && !two) a = (key === "S7" || key === "S8") ? "S" : "H";
+    if (a === "D" && !L.D) a = (key === "S7" || key === "S8") ? "S" : "H";
     if (a === "R" && !(two && Z.hands[i].length === 1 && !H.split)) a = key === "H17" ? "S" : "H";
     var base = { a: a, key: key, why: why(key, u), L: L };
     for (var k = 0; k < DEV.length; k++) {
       var d = DEV[k]; if (d.k !== key || d.u !== u) continue;
       if (d.a === "R" && !(two && Z.hands[i].length === 1)) continue;
       if (/no surrender/.test(d.n) && two && Z.hands[i].length === 1) continue;
-      if (d.a === "D" && !two) continue;
+      if (d.a === "D" && !L.D) continue;
       if (d.a === "P" && !pair) continue;
       var dv = tc >= d.i ? d.a : d.b;
       if (dv !== base.a) return { a: dv, key: key, dev: true, tc: tc, why: d.n + ": " + DNAME[d.a].toLowerCase() + " at TC " + signed(d.i) + " or higher, otherwise " + DNAME[d.b].toLowerCase() + ".", L: L };
@@ -4016,7 +4016,7 @@
     var w = Z.wait; if (!w || Z.phase !== "play") return; var L = czLegal(w.i, w.H); if (!L[a]) return;
     Z.wait = null; var H = w.H, i = w.i, B = czStrat(i, H), right = a === B.a, ks = KS();
     ks.decN++; if (right) ks.decOk++; if (B.dev || B.devSpot) { ks.devN++; if (right) ks.devOk++; }
-    if (!right) Z.mis.push({ seat: i, key: B.key, up: val(Z.dealer[0]), a: a, best: B.a, dev: !!B.dev, tc: B.tc, why: B.why });
+    if (!right) Z.mis.push({ seat: i, H: H, sp: !!H.split, again: !!H.split && B.a === "P", key: B.key, up: val(Z.dealer[0]), a: a, best: B.a, dev: !!B.dev, tc: B.tc, why: B.why });
     save(); buzz(8); zctl();
     if (a === "H") { var c = zDraw(true); H.cards.push(c); H.m.appendChild(cardEl(c, 0)); zTot(H); zDeal(H.m); if (dTotal(H.cards).t >= 21) H.done = true; }
     else if (a === "S") H.done = true;
@@ -4094,9 +4094,13 @@
           li.appendChild(el("b", "", m.want ? "Insurance: take it" : "Insurance: decline it"));
           var t1 = el("span", ""); t1.appendChild(document.createTextNode(" · TC " + signed(m.tc) + " · ")); t1.appendChild(el("span", "", "insurance pays only from TC +3")); li.appendChild(t1);
         } else {
-          li.appendChild(el("b", "", longLabel(m.key))); li.appendChild(document.createTextNode(" · ")); li.appendChild(el("span", "", "dealer")); li.appendChild(document.createTextNode(" " + upName(m.up) + " → "));
+          li.appendChild(el("b", "", longLabel(m.key))); li.appendChild(document.createTextNode(" · "));
+          if (czMine().length > 1) { li.appendChild(el("span", "", "Seat")); li.appendChild(document.createTextNode(" " + (m.seat + 1) + " · ")); }
+          if (m.sp) { li.appendChild(el("span", "", "after the split")); li.appendChild(document.createTextNode(" " + (Z.hands[m.seat].indexOf(m.H) + 1) + "/" + Z.hands[m.seat].length + " · ")); }   /* which of the split hands it was: without it the line reads as if the first pair had not been split (owner) */
+          li.appendChild(el("span", "", "dealer")); li.appendChild(document.createTextNode(" " + upName(m.up) + " → "));
           li.appendChild(el("b", "", NAME[m.best])); li.appendChild(document.createTextNode(" (")); li.appendChild(el("span", "", "you")); li.appendChild(document.createTextNode(": " + NAME[m.a] + ")"));
           if (m.dev) li.appendChild(el("span", "zdev", " · TC " + signed(m.tc)));
+          if (m.again) li.appendChild(el("small", "why", "The split gave you another pair: you can split that too, up to 4 hands."));
           li.appendChild(el("small", "why", m.why));
         }
         ul.appendChild(li);
@@ -4601,7 +4605,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 124;
+  var BUILD = 125;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */

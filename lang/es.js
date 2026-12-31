@@ -4,7 +4,7 @@
   function n(u) { return u === 11 ? "as" : String(u); }
   window.CR_PACK = {
     d: [],
-    dx: {
+    dx: {"after the split": "tras dividir", "The split gave you another pair: you can split that too, up to 4 hands.": "Al dividir te ha salido otra pareja: también puedes dividirla, hasta 4 manos.", 
       "Repeat bet": "Repetir apuesta",
       "Practice": "Práctica",
       "Chart": "Tabla",
