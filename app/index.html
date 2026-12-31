@@ -3547,10 +3547,42 @@
     if (ZFRONT) zNames();
   }
   function zTouch(p, q) { return p.c.some(function (c) { var dx = c.x - Math.max(q.l, Math.min(c.x, q.r)), dy = c.y - Math.max(q.t, Math.min(c.y, q.b)); return dx * dx + dy * dy < c.r * c.r; }); }
+  /* totals, result stamps and "Stand up" never lie on somebody's hands: where they would, they move the least bit towards the middle (or up / down).
+     Only `translate` is set, so their own animations are left alone */
+  function zNudge() {
+    var g = Z.g, t = $("ztable"); if (!ZFRONT || !g || !g.pos || !t || Z.dom.length < 5) return;
+    var o = t.getBoundingClientRect(), hands = g.pos.filter(function (p, k) { return Z.t.seats[k]; });
+    [].forEach.call(t.querySelectorAll((g.cx > 400 ? "#zseats .hh, " : "") + "#zseats .tt, #zseats .rs, #zseats .ostand"), function (e) {   /* on a wide table a long side hand of cards moves in as well */
+      if (e.style.translate) e.style.translate = "";
+      var q = e.getBoundingClientRect();
+      if (e.classList.contains("hh")) {   /* fanned cards reach past their box: measure the cards themselves */
+        var c = [].map.call(e.querySelectorAll(".pc"), function (x) { return x.getBoundingClientRect(); }); if (!c.length) return;
+        var L = Math.min.apply(0, c.map(function (x) { return x.left; })), T = Math.min.apply(0, c.map(function (x) { return x.top; }));
+        q = { left: L, top: T, right: Math.max.apply(0, c.map(function (x) { return x.right; })), bottom: Math.max.apply(0, c.map(function (x) { return x.bottom; })), width: 9 };
+      }
+      if (q.width < 4) return;
+      var r = { l: q.left - o.left - 1, t: q.top - o.top - 1, r: q.right - o.left + 1, b: q.bottom - o.top + 1 }, side = (r.l + r.r) / 2 > g.cx ? -1 : 1;
+      function free(x, y) { var m = { l: r.l + x, t: r.t + y, r: r.r + x, b: r.b + y }; return !hands.some(function (p) { return zTouch(p, m); }); }
+      if (free(0, 0)) return;
+      for (var d = 2; d <= 60; d += 2) {
+        var tries = [[side * d, 0], [side * d, -d / 2], [0, -d], [side * d, d / 2], [0, d]];
+        for (var i = 0; i < tries.length; i++) if (free(tries[i][0], tries[i][1])) { e.style.translate = tries[i][0] + "px " + tries[i][1] + "px"; return; }
+      }
+    });
+  }
+  if (ZFRONT && window.MutationObserver) {
+    var nudgeRaf = 0, nudgeT = 0;
+    new MutationObserver(function () {
+      if (!nudgeRaf) nudgeRaf = requestAnimationFrame(function () { nudgeRaf = 0; zNudge(); });
+      clearTimeout(nudgeT); nudgeT = setTimeout(zNudge, 450);   /* again once the pop-in has settled */
+    }).observe($("ztable"), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    $("ztable").addEventListener("transitionend", function (e) { if (e.propertyName === "top" || e.propertyName === "left") zNudge(); });   /* a seat has arrived at its new place */
+  }
   /* the name plates stand outside the felt and the rail, next to their seat: the nearest free place wins */
   function zNames() {
     var g = Z.g, t = $("ztable"); if (!g || !g.hw || !t || Z.dom.length < 5) return;   /* the seats are still being built */
     if (!g.front) zBossDraw(Z.heat, true);   /* cards and counts move: the second medallion may have to */
+    zNudge();
     var W = t.clientWidth, H = t.clientHeight, D = Math.PI / 180, R = g.rail + 1, ax = g.Rx + R, ay = g.Ry + R, o = t.getBoundingClientRect(), taken = [];
     function rect(l, y, w, h) { return { l: l, t: y, r: l + w, b: y + h }; }
     function hit(a, b) { return a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t; }
