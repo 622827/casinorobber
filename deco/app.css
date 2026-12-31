@@ -291,3 +291,17 @@
 /* floor map: walking guests pass under the tables, nobody covers a dealer or a table name */
 .deco .zpeople { z-index: 0; } .deco .zgrid { z-index: 1; } .deco .ztbl .zfdl, .deco .ztbl .zcap { z-index: 4; } .deco .ztbl .zcap { position: relative; }
 @media (min-width: 700px) and (min-height: 521px) { .deco .zgrid { row-gap: max(5%, 52px); } }   /* the medallion of the lower table must not reach the caption of the upper one */
+
+/* ---- found by the last round of testing ---- */
+/* the second row buttons in the casino: long words (ru, de) stay on one line inside the button */
+@media (max-width: 520px), (orientation: landscape) and (max-height: 520px) {
+  .deco #zctl .zclr { text-transform: none; letter-spacing: 0; font-size: 13px !important; padding-left: 8px !important; padding-right: 8px !important; }
+}
+/* a phone on its side: the short tip button leaves room for the info button beside it, so the message box keeps its lines */
+@media (orientation: landscape) and (max-height: 520px) {
+  .deco #ztip .zl { display: none; } .deco #ztip .zs { display: inline; }
+}
+/* low phones (Safari with its bars): the dealer's name stands right on the rail, clear of the shoe line above */
+@media (max-width: 520px) and (max-height: 720px) { .zfr .zname { top: calc(var(--zft) - var(--rail) - 17px); font-size: 16px; line-height: 16px; } }
+/* the lowest phones: smaller portraits that stand on the felt, clear of the captions of the tables above */
+@media (max-width: 520px) and (max-height: 600px) { .zfdl { transform: translate(-50%, -14%); } .deco .zfdl .zpic { width: 30px; height: 30px; } }

@@ -411,7 +411,7 @@
       "bet": "aposta",
       "Shop": "Loja",
       "Soon": "Em breve",
-      "Shop: coming soon! You'll spend chips here that you win in the Casino mode, which is also coming soon. Practice is for learning, so it doesn't earn shop chips.": "Loja: em breve! Aqui você vai gastar as fichas que ganhar no modo Cassino, que também chega em breve. A Prática é para aprender, então não rende fichas para a loja.",
+      "Shop: coming soon! You'll spend chips here that you win in the Casino. Practice is for learning, so it doesn't earn shop chips.": "Loja: em breve! Aqui você vai gastar as fichas que ganhar no modo Cassino. A Prática é para aprender, então não rende fichas para a loja.",
       "Casino Robber home": "Início do Casino Robber",
       "Learn perfect basic strategy": "Aprenda a estratégia básica perfeita",
       "Install app": "Instalar o app",

@@ -411,7 +411,7 @@
       "bet": "下注",
       "Shop": "商店",
       "Soon": "即將推出",
-      "Shop: coming soon! You'll spend chips here that you win in the Casino mode, which is also coming soon. Practice is for learning, so it doesn't earn shop chips.": "商店：即將推出！在這裡可以花掉你在賭場模式中贏到的籌碼，賭場模式也即將推出。「練習」是用來學習的，所以不會獲得商店籌碼。",
+      "Shop: coming soon! You'll spend chips here that you win in the Casino. Practice is for learning, so it doesn't earn shop chips.": "商店：即將推出！在這裡可以花掉你在賭場模式中贏到的籌碼。「練習」是用來學習的，所以不會獲得商店籌碼。",
       "Casino Robber home": "Casino Robber 首頁",
       "Learn perfect basic strategy": "學會完美的基本策略",
       "Install app": "安裝應用",

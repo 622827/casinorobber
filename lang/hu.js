@@ -521,7 +521,7 @@
     "Casino chips": "Kaszinó zseton",
     "20 casino rounds": "20 kaszinókör",
     "bet": "tét",
-    "Shop": "Shop", "Soon": "Hamarosan", "Shop: coming soon! You'll spend chips here that you win in the Casino mode, which is also coming soon. Practice is for learning, so it doesn't earn shop chips.": "Shop: hamarosan! Itt a szintén hamarosan érkező Kaszinó menüpontban nyert zsetonjaidat költheted el. A gyakorlás a tanulásé, ott nem lehet shop-zsetont nyerni.",
+    "Shop": "Shop", "Soon": "Hamarosan", "Shop: coming soon! You'll spend chips here that you win in the Casino. Practice is for learning, so it doesn't earn shop chips.": "Shop: hamarosan! Itt a Kaszinóban nyert zsetonjaidat költheted el. A gyakorlás a tanulásé, ott nem lehet shop-zsetont nyerni.",
     "That was the last lesson of this step!": "Ez volt ennek a lépésnek az utolsó leckéje!",
     "Shuffle! New shoe.": "Keverés! Új cipő.",
     "Shuffle! New 6-deck shoe.": "Keverés! Új 6 paklis cipő.",

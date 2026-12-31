@@ -589,7 +589,7 @@
   .chip.w3, .pbet .chip.w3 { font-size: 11px; letter-spacing: -.04em; }
   .chip.right { outline: 3px solid var(--ok); outline-offset: 2px; } .chip.wrong { outline: 3px solid var(--bad); outline-offset: 2px; }
   @media (max-width: 360px), (orientation: landscape) and (max-height: 520px) {   /* narrow panel: the fourth drill button used to be cut off */
-    #v-count #cmode { display: flex; width: 100%; } #v-count #cmode button { flex: 1 1 auto; min-width: 0; padding: 4px 3px; font-size: 11px; overflow-wrap: anywhere; hyphens: auto; }
+    #v-count #cmode { display: flex; width: 100%; } #v-count #cmode button { flex: 1 1 auto; min-width: min-content; padding: 4px 3px; font-size: 11px; }
   }
   .uchips + .subq { max-width: 32ch; margin-inline: auto; text-wrap: balance; }   /* stays inside the curved edge of the felt */
   .chips.uchips { flex-wrap: nowrap; width: 100%; } .uchips .chip { flex: none; }   /* Count tab bet question: the five bets of the ramp stay on one row */
@@ -3838,7 +3838,7 @@
     var d = el("div", "hh"), m = el("div", "mini"), tt = el("span", "tt", ""), cb = el("div", "zhc");
     d.appendChild(m); d.appendChild(tt); d.appendChild(cb); H.d = d; H.m = m; H.tt = tt; H.cb = cb;
     if (!H.chips) { H.chips = []; zAddChip(H, H.bet, false); } else H.chips.forEach(function (c) { cb.appendChild(c); });
-    H.cards.forEach(function (c) { var ce = cardEl(c, 0); ce.classList.add("still"); m.appendChild(ce); });
+    H.cards.forEach(function (c, i) { var ce = cardEl(c, 0); ce.classList.add("still"); if (H.dbl && i === H.cards.length - 1) ce.classList.add("dbl"); m.appendChild(ce); });   /* a doubled hand keeps its tilted card when a split redraws the seat */
     zTot(H);
   }
   /* payouts are counted out in the table's chips: $200, $100, $50, $20, $10 (+ a $5 for half amounts, e.g. a $10 blackjack pays $10 + $5) */
@@ -3951,7 +3951,7 @@
     zLater(function () {
       if (a === "H" || a === "D") {
         if (a === "D") { H.bet *= 2; zAddChip(H, H.bet / 2, true); }
-        var c = zDraw(true); H.cards.push(c); var ce = cardEl(c, 0); if (a === "D") ce.classList.add("dbl"); H.m.appendChild(ce); zTot(H); zDeal(H.m);
+        var c = zDraw(true); H.cards.push(c); var ce = cardEl(c, 0); if (a === "D") { ce.classList.add("dbl"); H.dbl = true; } H.m.appendChild(ce); zTot(H); zDeal(H.m);
         if (a === "D" || dTotal(H.cards).t >= 21) H.done = true;
       } else H.done = true;
       zLater(czNext, 300);
@@ -3977,7 +3977,7 @@
     save(); buzz(8); zctl();
     if (a === "H") { var c = zDraw(true); H.cards.push(c); H.m.appendChild(cardEl(c, 0)); zTot(H); zDeal(H.m); if (dTotal(H.cards).t >= 21) H.done = true; }
     else if (a === "S") H.done = true;
-    else if (a === "D") { czMoney(-H.bet); zAddChip(H, H.bet, true); H.bet *= 2; var c2 = zDraw(true); H.cards.push(c2); var ce = cardEl(c2, 0); ce.classList.add("dbl"); H.m.appendChild(ce); zTot(H); zDeal(H.m); H.done = true; }
+    else if (a === "D") { czMoney(-H.bet); zAddChip(H, H.bet, true); H.bet *= 2; var c2 = zDraw(true); H.cards.push(c2); var ce = cardEl(c2, 0); ce.classList.add("dbl"); H.dbl = true; H.m.appendChild(ce); zTot(H); zDeal(H.m); H.done = true; }
     else if (a === "R") { H.surr = true; H.done = true; H.d.classList.add("surr"); }
     else if (a === "P") {
       czMoney(-H.bet);
@@ -4635,7 +4635,7 @@
     };
     $("iok").hidden = true; $("isheet").hidden = false; setTimeout(function () { ta.focus(); }, 50);
   };
-  $("shopbtn").onclick = function () { msg("Shop: coming soon! You'll spend chips here that you win in the Casino mode, which is also coming soon. Practice is for learning, so it doesn't earn shop chips."); };   /* placeholder until the shop opens (owner) */
+  $("shopbtn").onclick = function () { msg("Shop: coming soon! You'll spend chips here that you win in the Casino. Practice is for learning, so it doesn't earn shop chips."); };   /* placeholder until the shop opens (owner) */
   placeLock(); window.addEventListener("resize", placeLock);
   if (window.ResizeObserver) new ResizeObserver(sizeCards).observe($("table")); else window.addEventListener("resize", sizeCards);
 
@@ -4762,6 +4762,27 @@
     new MutationObserver(f).observe(b, { childList: true, subtree: true, attributes: true });
     if (window.ResizeObserver) new ResizeObserver(f).observe(b);
   });
+})();
+</script>
+<script>
+/* the action buttons (Hit, Stand, Surrender…) keep their word on one line: a long word (Surrender, Aufgeben, Rendirse) gets smaller letters instead of a broken line */
+(function () {
+  var t = 0;
+  function fit() {
+    t = 0;
+    document.querySelectorAll(".acts button").forEach(function (b) {
+      if (!b.offsetParent) return;
+      b.style.fontSize = ""; b.style.whiteSpace = "nowrap";
+      var f = parseFloat(getComputedStyle(b).fontSize), min = Math.max(10, f * .68);
+      var over = function () { var r = document.createRange(); r.selectNodeContents(b.firstChild || b); return r.getBoundingClientRect().width / (b.getBoundingClientRect().width / b.offsetWidth || 1) > b.clientWidth - 8; };
+      while (over() && f > min) { f -= .5; b.style.fontSize = f + "px"; }
+      if (b.scrollWidth > b.clientWidth) { b.style.fontSize = ""; b.style.whiteSpace = ""; }
+    });
+  }
+  function ask() { if (!t) t = requestAnimationFrame(fit); }
+  new MutationObserver(function (ms) { if (ms.some(function (m) { var e = m.target.nodeType === 1 ? m.target : m.target.parentElement; return e && (e.closest(".acts") || e.id === "zctl" || (e.querySelector && m.type === "childList" && [].some.call(m.addedNodes, function (n) { return n.nodeType === 1 && (n.classList.contains("acts") || n.querySelector(".acts")); }))); })) ask(); }).observe(document.body, { childList: true, characterData: true, subtree: true });
+  addEventListener("resize", ask); document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#tabs, #cmode")) setTimeout(ask, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ask); ask();
 })();
 </script>
 </body>

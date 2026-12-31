@@ -411,7 +411,7 @@
       "bet": "下注",
       "Shop": "商店",
       "Soon": "即将推出",
-      "Shop: coming soon! You'll spend chips here that you win in the Casino mode, which is also coming soon. Practice is for learning, so it doesn't earn shop chips.": "商店：即将推出！在这里可以花掉你在赌场模式中赢到的筹码，赌场模式也即将推出。“练习”是用来学习的，所以不会获得商店筹码。",
+      "Shop: coming soon! You'll spend chips here that you win in the Casino. Practice is for learning, so it doesn't earn shop chips.": "商店：即将推出！在这里可以花掉你在赌场模式中赢到的筹码。“练习”是用来学习的，所以不会获得商店筹码。",
       "Casino Robber home": "Casino Robber 首页",
       "Learn perfect basic strategy": "学会完美的基本策略",
       "Install app": "安装应用",
