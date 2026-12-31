@@ -92,3 +92,6 @@ html.deco .phone::after { display: none; }
   html.deco .kicker { letter-spacing: .08em; }
 }
 @media (max-width: 340px) { html.deco .hero h1 { font-size: 40px; line-height: 44px; } }
+
+/* the decorative ring of the hero must not make the page scroll sideways (iPad, landscape) */
+html.deco { overflow-x: clip; }

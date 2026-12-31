@@ -334,3 +334,26 @@
 /* a phone on its side: the two insurance buttons keep a height you can tap */
 @media (orientation: landscape) and (max-height: 520px) { .deco #zctl > button { flex: none; min-height: 34px; } }
 @media (max-width: 360px) { .deco body.game #table .arc { width: 76%; transform: translate(-50%, -8%); } }
+
+/* ---- on/off switches: a casino chip rolls across ---- */
+.deco .swt { position: relative; display: inline-block; flex: none; box-sizing: border-box; width: 40px; height: 22px; margin: 0; border: 1px solid #8a7340; border-radius: 11px; background: #171e2a; transition: background .35s, border-color .35s; }
+.deco .swt::before { content: ""; position: absolute; left: 1px; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Ccircle cx='23' cy='23' r='22' fill='%239c2230' stroke='%231a0a08' stroke-width='1.5'/%3E%3Ccircle cx='23' cy='23' r='18' fill='none' stroke='%23fbf0d6' stroke-width='8' stroke-dasharray='9.425 9.425'/%3E%3Ccircle cx='23' cy='23' r='12.5' fill='%23b52a3a' stroke='%23f2cd5c' stroke-width='2'/%3E%3Cpath d='M23 15C20.500 19 16.500 20.500 16.500 24.300A3.400 3.400 0 0 0 22 26.700C22 28 21.500 30 20 31H26C24.500 30 24 28 24 26.700A3.400 3.400 0 0 0 29.500 24.300C29.500 20.500 25.500 19 23 15Z' fill='%23fbf0d6'/%3E%3C/svg%3E") center / 100% 100%; filter: none; opacity: .72; transition: transform .5s cubic-bezier(.3, 1.3, .5, 1), opacity .35s; }
+.deco [aria-checked="true"] > .swt, .deco input.swt:checked { background: #1f7a54; border-color: #ecd9a4; }
+.deco [aria-checked="true"] > .swt::before, .deco input.swt:checked::before { transform: translateX(18px) rotate(360deg); opacity: 1; }
+.deco input.swt { -webkit-appearance: none; appearance: none; cursor: pointer; }
+.deco input.swt:focus-visible { outline: 2px solid #ecd9a4; outline-offset: 2px; }
+.deco .pill.swb { gap: 7px; padding-right: 6px !important; white-space: nowrap; color: var(--u-ink); border-color: var(--d-line2); }
+.deco .pill.swb[aria-checked="false"] { color: var(--u-mut); }
+@media (prefers-reduced-motion: reduce) { .deco .swt, .deco .swt::before { transition: none; } }
+/* the bar above the Practice table with the two switches: on phones the Progress button stands beside the filters, so the row of the switches keeps room for the score; elsewhere the score may take two lines */
+.deco body.game #v-play > .bar #sess { flex: 1 1 0; min-width: 104px; white-space: normal; text-align: right; text-wrap: balance; }
+@media (max-width: 520px) {
+  .deco body.game #v-play > .bar > * { order: 2; } .deco body.game #v-play > .bar > #filter { order: 0; flex: 1 1 calc(100% - 50px); min-width: 0; justify-content: space-between; } .deco body.game #v-play > .bar > #progbtn { order: 1; }
+  .deco body.game #v-play > .bar #sess { min-width: 0; font-size: 11px; line-height: 13px; }
+}
+@media (max-width: 520px), (orientation: landscape) and (max-height: 520px) {
+  .deco #v-play .swt { width: 34px; height: 20px; } .deco #v-play .swt::before { width: 16px; height: 16px; } .deco #v-play [aria-checked="true"] > .swt::before { transform: translateX(14px) rotate(360deg); }
+  .deco #v-play .pill.swb { gap: 5px; padding-left: 8px !important; padding-right: 4px !important; }
+}
+@media (orientation: landscape) and (max-height: 520px) { .deco body.game #v-play > .bar #sess { flex: 1 1 150px; } }
+@media (max-width: 374px) { .deco #v-play .swt { width: 30px; height: 18px; } .deco #v-play .swt::before { width: 14px; height: 14px; } .deco #v-play [aria-checked="true"] > .swt::before { transform: translateX(12px) rotate(360deg); } .deco #v-play .pill.swb { gap: 4px; padding-left: 6px !important; } .deco body.game #v-play > .bar #sess { font-size: 10px; line-height: 12px; } }
