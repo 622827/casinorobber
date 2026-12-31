@@ -123,3 +123,25 @@
 .deco .locknote span > .lic { margin-right: 4px; }
 .deco .info-box.sheetbox .offer h4, .deco #ibody.offer h4 { font: 400 22px/27px var(--d-serif); letter-spacing: .01em; text-transform: none; }
 .deco .card.lock { border: 9px solid transparent; border-image: var(--d-frame2) 16 fill / 18px / 0 stretch; border-radius: 0; background: none; padding: 32px 12px; }
+
+/* long words (13 languages) in the tab row and the answer buttons on narrow screens */
+@media (max-width: 420px) {
+  .deco .tabs.t5 { grid-template-columns: repeat(5, minmax(0, auto)); }
+  .deco .tabs.t5 button { min-width: 0; padding-left: 1px !important; padding-right: 1px !important; }
+}
+@media (max-width: 340px) {
+  .deco body .tabs.t5 button { font-size: 14px !important; }
+  .deco:lang(ru) body .tabs.t5 button, .deco:lang(sr) body .tabs.t5 button { font-size: 12px !important; }
+}
+.deco body #v-count .acts button { padding-left: 1px; padding-right: 1px; }
+@media (max-width: 420px), (orientation: landscape) and (max-height: 520px) {
+  .deco body #v-count .acts button { font-size: 12.5px; letter-spacing: 0; }
+}
+@media (max-width: 370px) {
+  .deco body #v-stats .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .deco body #v-stats .kpi { min-width: 0; overflow-wrap: break-word; padding: 4px 2px; }
+  .deco body #v-stats .kpi small { font-size: 11px; line-height: 14px; }
+  .deco body #v-stats .kpi b { font-size: 26px; }
+  .deco body #v-stats .row { grid-template-columns: 90px 1fr auto; }
+  .deco body #clog .cldbtn { font-size: 12px; padding-left: 4px; padding-right: 4px; white-space: normal; }
+}
