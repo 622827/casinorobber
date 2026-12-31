@@ -1325,7 +1325,7 @@
           <div class="hand" id="dealer"></div>
           <div class="tot dtot" id="dtot"></div>
           <svg class="arc" viewBox="0 0 560 190" aria-hidden="true">
-            <defs><path id="arcp" d="M62 34 A 230 146 0 0 0 498 34"/><path id="arcq" d="M112 30 A 176 104 0 0 0 448 30"/></defs>
+            <defs><path id="arcp" d="M62 34 A 230 146 0 0 0 498 34"/><path id="arcq" d="M108 20.3 A 182 105 0 0 0 452 20.3"/></defs>
             <path d="M94 22 A 194 116 0 0 0 466 22 L 436 27 L 430 12 A 160 84 0 0 1 130 12 L 124 27 Z" fill="#9c2230" stroke="#f2cd5c" stroke-width="2" stroke-linejoin="round"/>
             <text class="arcs" fill="#fbf0d6" font-size="15" font-weight="700" letter-spacing="1.3" text-anchor="middle"><textPath href="#arcq" startOffset="50%">INSURANCE • PAYS 2 TO 1 • INSURANCE</textPath></text>
             <text class="arcs" fill="#f2cd5c" stroke="#3a120c" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="30" font-weight="900" letter-spacing="2.4" text-anchor="middle"><textPath href="#arcp" startOffset="50%">BLACKJACK PAYS 3 TO 2</textPath></text>
@@ -3711,6 +3711,7 @@
     var bh = (k2 - k1) * B, q = Math.min(3.5, bh * .14) / B;
     if (bh > 15) [k1 + q, k2 - q].forEach(function (k) { n("path", { d: seg(k, e0 + 5, e1 - 5), fill: "none", stroke: GOLD, "stroke-width": .8, opacity: .7 }); });
     var ki = k1 + (k2 - k1) * .5, ins = say("zpins", ki + bh * .2 / B, "INSURANCE \u2022 PAYS 2 TO 1 \u2022 INSURANCE", .74, bh * .56, 9, 700, CREAM) || say("zpins", ki + bh * .2 / B, "INSURANCE PAYS 2 TO 1", .66, bh * .6, 5, 700, CREAM);
+    if (ins) sv.querySelector("#zpins").setAttribute("d", seg(ki + ins.fs * .35 / B, 0, 180));   /* the capitals are .7 of the size: this puts them in the middle of the ribbon, however small they came out */
     /* the main line, with a rule and a diamond running out on both sides */
     var gap = (1 - k2) * B, m = say("zpbj", 1, "BLACKJACK PAYS 3 TO 2", .66, Math.max(8, (gap - 4) / .74), 6, 900, GOLD, INK);
     if (m && m.fs > 13) { var kr = 1 - m.fs * .34 / B, r0 = 90 - m.half - 4; if (r0 > 20) [[r0, 14], [180 - r0, 166]].forEach(function (r) { n("path", { d: seg(kr, r[0], r[1]), fill: "none", stroke: GOLD, "stroke-width": 1.6 }); var c = pt(kr, r[0]).split(" "); suit("d", +c[0], +c[1], m.fs * .5, GOLD, INK); c = pt(kr, r[1]).split(" "); suit("d", +c[0], +c[1], m.fs * .36, GOLD, INK); }); }
@@ -4658,7 +4659,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 128;
+  var BUILD = 129;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
