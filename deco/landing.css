@@ -80,3 +80,6 @@
 .deco .bmc-btn:hover { border-color: #c9a45c; }
 .deco .bmc-tx h3 { font: 400 25px/28px var(--d-serif); color: #f4ecd8; margin-bottom: 6px; }
 .deco footer { border-top: 4px double rgba(201, 164, 92, .42); }
+
+/* the phone in the pictures: no notch, it covered the header buttons of the screenshot */
+html.deco .phone::after { display: none; }

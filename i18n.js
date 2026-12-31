@@ -210,6 +210,7 @@
 
   /* ================= live translation of the app page ================= */
   if (lang === "en" || !window.CR_DOM) return;
+  var FIELD = { TEXTAREA: 1, INPUT: 1, SELECT: 1 };
   var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, svg: 1 };
   function tText(n) {
     var v = n.nodeValue; if (!v || !/[A-Za-z]{2}/.test(v)) return;
@@ -222,10 +223,11 @@
   function tAttr(e) { ["title", "aria-label", "placeholder"].forEach(function (a) { var v = e.getAttribute && e.getAttribute(a); if (v && /[A-Za-z]{2}/.test(v)) { var t = TR(v); if (t !== v) e.setAttribute(a, t); } }); }
   function walk(root) {
     if (root.nodeType === 3) return tText(root);
-    if (root.nodeType !== 1 || SKIP[root.nodeName] || (root.closest && root.closest(".notr"))) return;
+    if (root.nodeType !== 1 || (root.closest && root.closest(".notr"))) return;
+    if (SKIP[root.nodeName]) { if (FIELD[root.nodeName]) tAttr(root); return; }   /* form fields: never their content, only placeholder and labels */
     tAttr(root);
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), n;
-    while ((n = w.nextNode())) { if (n.nodeType === 3) tText(n); else if (!SKIP[n.nodeName]) tAttr(n); }
+    while ((n = w.nextNode())) { if (n.nodeType === 3) tText(n); else if (!SKIP[n.nodeName] || FIELD[n.nodeName]) tAttr(n); }
   }
   function start() {
     if (!P()) return;
