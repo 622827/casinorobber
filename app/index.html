@@ -3247,7 +3247,7 @@
       b.appendChild(cap);
       /* onlookers standing behind the chairs, more of them when the casino is busy */
       var lvF = traffic(), nOn = Math.max(0, Math.min(ZFRONT ? 1 : 5, rnd(lvF) + (lvF >= 4 ? 1 : 0) - 1));
-      [200, -20, 35, 145, 62, 118].slice(0, 6).sort(function () { return Math.random() - .5; }).slice(0, nOn).forEach(function (a) {
+      (ZFRONT ? [200, -20, 35, 145] : [200, -20, 35, 145, 62, 118]).sort(function () { return Math.random() - .5; }).slice(0, nOn).forEach(function (a) {
         var r = a * Math.PI / 180, o = zp({ hair: pick(HAIR), shirt: pick(SHIRT) }, "still onl");
         o.style.left = (50 + 76 * Math.cos(r)) + "%"; o.style.top = (142 * Math.sin(r) + (a > 180 || a < 0 ? 30 : 0)) + "%";
         o.style.transform = "translate(-50%, -50%) rotate(" + (Math.atan2(-Math.sin(r), -Math.cos(r)) * 180 / Math.PI + 90) + "deg)"; felt.appendChild(o);
@@ -3348,19 +3348,40 @@
   function zDlrPick(not) { var left = DEALERS.filter(function (d) { return not.indexOf(d) < 0; }); if (left.indexOf(DEALERS[0]) > -1) left.push(DEALERS[0]); return pick(left); }
   function zDlrSrc(d) { return "/img/dealers/" + d.n.toLowerCase() + ".svg"; }
   function zPreload(src) { src.forEach(function (u) { var i = new Image(); i.src = u; }); }
-  /* every table of the floor has its own dealer; whoever you had last has moved on */
+  /* every table of the floor has its own dealer, never the same person twice (owner): Vera stands at Table 1 for a new player; whoever you had last has moved on */
   function zFloorDealers() {
     var last = zLastDlr(), used = [];
-    ZTB.forEach(function (t) { if (!last) { t.dlr = DEALERS[0]; return; } if (!t.dlr || t.dlr === last || used.indexOf(t.dlr) > -1) t.dlr = zDlrPick(used.concat([last])); used.push(t.dlr); });
+    ZTB.forEach(function (t, i) {
+      if (!last && !i) t.dlr = DEALERS[0];
+      else if (!t.dlr || t.dlr === last || used.indexOf(t.dlr) > -1) t.dlr = zDlrPick(used.concat([last]));
+      used.push(t.dlr);
+    });
   }
+  /* sitting down keeps the dealer shown at that table; a new shoe brings the next one */
   function zNewDealer(first) {
-    var last = zLastDlr(), d = !last ? DEALERS[0] : first ? (Z.t.dlr && Z.t.dlr !== last ? Z.t.dlr : zDlrPick([last])) : (Z.nxt && Z.nxt !== last ? Z.nxt : zDlrPick([last])), src = zDlrSrc(d);
+    var last = zLastDlr(), d;
+    if (first) d = Z.t.dlr && Z.t.dlr !== last ? Z.t.dlr : !last ? DEALERS[0] : zDlrPick([last]);
+    else d = Z.nxt && Z.nxt !== last ? Z.nxt : zDlrPick([last || DEALERS[0]]);
     Z.dlr = Z.t.dlr = d; try { localStorage.setItem("cr_dlr", d.n); } catch (e) {}
     Z.nxt = zDlrPick([d]); zPreload([zDlrSrc(Z.nxt), "/img/dealers/arm-" + Z.nxt.a + ".svg"]);   /* only the next one */
-    [].forEach.call(document.querySelectorAll("#zfr .zbody img, #zmed img, #zbub img"), function (i) { i.src = src; });
-    [].forEach.call(document.querySelectorAll("#zfr .zarm img"), function (i) { i.src = "/img/dealers/arm-" + d.a + ".svg"; });
-    [].forEach.call(document.querySelectorAll("#zfr .zname, #zmed .zmn, #zbub b"), function (b) { b.textContent = d.n; });
-    $("zdlr").innerHTML = d.top ? zSvg(d.top[0], "#f4efe6", d.top[1], d.top[2]) : zSvg("#f4efe6", "#f4efe6", "#7d1f33", "#f0c8a6", true);   /* low screens: the figure seen from above wears the same hair and waistcoat */
+    zShowDealer(d);
+  }
+  /* picture and name change in the same instant: an <img> keeps its old drawing until the new one has arrived, so both are fetched first
+     and the figure is out of sight meanwhile; a late answer for a dealer who has already been replaced is dropped */
+  function zShowDealer(d) {
+    var src = zDlrSrc(d), arm = "/img/dealers/arm-" + d.a + ".svg", ticket = Z.dseq = (Z.dseq || 0) + 1, left = 2, t = $("ztable"), bub = $("zbub");
+    function apply() {
+      if (ticket !== Z.dseq) return;
+      [].forEach.call(document.querySelectorAll("#zfr .zbody img, #zmed img, #zbub img"), function (i) { i.src = src; });
+      [].forEach.call(document.querySelectorAll("#zfr .zarm img"), function (i) { i.src = arm; });
+      [].forEach.call(document.querySelectorAll("#zfr .zname, #zmed .zmn, #zbub b"), function (b) { b.textContent = d.n; });
+      $("zdlr").innerHTML = d.top ? zSvg(d.top[0], "#f4efe6", d.top[1], d.top[2]) : zSvg("#f4efe6", "#f4efe6", "#7d1f33", "#f0c8a6", true);   /* low screens: the figure seen from above wears the same hair and waistcoat */
+      t.classList.remove("zdload"); bub.classList.remove("zdload");
+    }
+    function one() { if (!--left) apply(); }
+    t.classList.add("zdload"); bub.classList.add("zdload");
+    var wait = [src, arm].map(function (u) { var i = new Image(); i.onload = i.onerror = one; i.src = u; return i; });
+    if (wait.every(function (i) { return i.complete && i.naturalWidth; })) apply();
   }
   /* the front-view dealer gives the card: the arm on that side swings towards it */
   function zArm(turn) {
@@ -3528,7 +3549,7 @@
   function zTouch(p, q) { return p.c.some(function (c) { var dx = c.x - Math.max(q.l, Math.min(c.x, q.r)), dy = c.y - Math.max(q.t, Math.min(c.y, q.b)); return dx * dx + dy * dy < c.r * c.r; }); }
   /* the name plates stand outside the felt and the rail, next to their seat: the nearest free place wins */
   function zNames() {
-    var g = Z.g, t = $("ztable"); if (!g || !g.hw || !t || !Z.dom.length) return;
+    var g = Z.g, t = $("ztable"); if (!g || !g.hw || !t || Z.dom.length < 5) return;   /* the seats are still being built */
     if (!g.front) zBossDraw(Z.heat, true);   /* cards and counts move: the second medallion may have to */
     var W = t.clientWidth, H = t.clientHeight, D = Math.PI / 180, R = g.rail + 1, ax = g.Rx + R, ay = g.Ry + R, o = t.getBoundingClientRect(), taken = [];
     function rect(l, y, w, h) { return { l: l, t: y, r: l + w, b: y + h }; }
