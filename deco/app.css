@@ -357,3 +357,6 @@
 }
 @media (orientation: landscape) and (max-height: 520px) { .deco body.game #v-play > .bar #sess { flex: 1 1 150px; } }
 @media (max-width: 374px) { .deco #v-play .swt { width: 30px; height: 18px; } .deco #v-play .swt::before { width: 14px; height: 14px; } .deco #v-play [aria-checked="true"] > .swt::before { transform: translateX(12px) rotate(360deg); } .deco #v-play .pill.swb { gap: 4px; padding-left: 6px !important; } .deco body.game #v-play > .bar #sess { font-size: 10px; line-height: 12px; } }
+/* every filter button fills its own field, so the mark of the chosen one reaches from line to line */
+.deco body.game #v-play > .bar #filter button { flex: 1 1 auto; text-align: center; }
+.deco body.game #v-play > .bar #filter { padding: 0; }
