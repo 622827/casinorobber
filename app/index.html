@@ -3552,7 +3552,7 @@
   function zNudge() {
     var g = Z.g, t = $("ztable"); if (!ZFRONT || !g || !g.pos || !t || Z.dom.length < 5) return;
     var o = t.getBoundingClientRect(), hands = g.pos.filter(function (p, k) { return Z.t.seats[k]; });
-    [].forEach.call(t.querySelectorAll((g.cx > 400 ? "#zseats .hh, " : "") + "#zseats .tt, #zseats .rs, #zseats .ostand"), function (e) {   /* on a wide table a long side hand of cards moves in as well */
+    [].forEach.call(t.querySelectorAll((g.cx > 400 ? "#zseats .hh, " : "") + "#zseats .tt, #zseats .rs, #zseats .ostand, .kdealer .dtot"), function (e) {   /* on a wide table a long side hand of cards moves in as well */
       if (e.style.translate) e.style.translate = "";
       var q = e.getBoundingClientRect();
       if (e.classList.contains("hh")) {   /* fanned cards reach past their box: measure the cards themselves */
@@ -3565,7 +3565,7 @@
       function free(x, y) { var m = { l: r.l + x, t: r.t + y, r: r.r + x, b: r.b + y }; return !hands.some(function (p) { return zTouch(p, m); }); }
       if (free(0, 0)) return;
       for (var d = 2; d <= 60; d += 2) {
-        var tries = [[side * d, 0], [side * d, -d / 2], [0, -d], [side * d, d / 2], [0, d]];
+        var tries = e.classList.contains("dtot") ? [[0, d], [0, -d], [side * d, d]] : [[side * d, 0], [side * d, -d / 2], [0, -d], [side * d, d / 2], [0, d]];
         for (var i = 0; i < tries.length; i++) if (free(tries[i][0], tries[i][1])) { e.style.translate = tries[i][0] + "px " + tries[i][1] + "px"; return; }
       }
     });
