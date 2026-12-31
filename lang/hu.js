@@ -393,6 +393,7 @@
     "Next lesson →": "Következő lecke →",
     "Stay on this lesson": "Maradok ennél a leckénél",
     "Slowest": "Leglassabb",
+    "The cards since the last question, with the count after each one:": "A lapok az utolsó kérdés óta, alattuk a számolás állása:",
     "after the split": "split után",
     "The split gave you another pair: you can split that too, up to 4 hands.": "A split után megint párt kaptál: ezt is splittelheted, összesen 4 kézig.",
     "±0 units": "±0 egység", "±0 units ✓": "±0 egység ✓",

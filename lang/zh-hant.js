@@ -4,7 +4,7 @@
   function n(u) { return u === 11 ? "A" : String(u); }
   window.CR_PACK = {
     d: [],
-    dx: {"after the split": "分牌後", "The split gave you another pair: you can split that too, up to 4 hands.": "分牌後你又拿到一對：還可以繼續分牌，最多分成4手牌。", 
+    dx: {"The cards since the last question, with the count after each one:": "上次提問以來的牌，下面是每張牌之後的點數：", "after the split": "分牌後", "The split gave you another pair: you can split that too, up to 4 hands.": "分牌後你又拿到一對：還可以繼續分牌，最多分成4手牌。", 
       "Repeat bet": "重複下注",
       "Practice": "練習",
       "Chart": "策略表",

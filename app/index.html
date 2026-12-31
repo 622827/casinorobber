@@ -21,7 +21,7 @@
   document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
   document.addEventListener("wheel", function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 })();</script>
-<script src="/i18n.js?v=52"></script>
+<script src="/i18n.js?v=53"></script>
 <script src="/stats.js?v=3"></script>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -483,6 +483,11 @@
   .cele > .cttask { animation: celeItem .45s .5s cubic-bezier(.2, 1.3, .4, 1) both; }
   .ctask .ctitem { font-size: 13px; line-height: 18px; color: var(--u-mut); }
   .ctask .ctitem span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* one line per task, so the drill below keeps its room on phones */
+  body.game .cbody > .subq.rlogq { font-size: 13px; line-height: 17px; margin: 0; } .cbody > .rlogq[hidden] { display: none; } body.game .cstage > .cbody:has(.rlog) { gap: 6px; }
+  .rlog { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; width: 95%; max-width: 700px; margin: 0 auto; padding-bottom: 12px; }
+  .rlog span { display: grid; justify-items: center; width: var(--rl, 30px); padding: 2px 0; border-radius: 5px; background: rgba(8, 14, 24, .62); color: #e9dfc9; font: 500 calc(var(--rl, 30px) * .46)/1.15 Inter, sans-serif; font-variant-numeric: tabular-nums; }
+  .rlog b { font-weight: 600; } .rlog i { font-style: normal; font-size: .82em; color: #cfc4ab; } .rlog .up b { color: #86e3b1; } .rlog .dn b { color: #ff9d97; } .rlog .from { background: none; box-shadow: inset 0 0 0 1px rgba(242, 205, 92, .6); }
+  .rlog .end { background: #f2cd5c; } .rlog .end b, .rlog .end i { color: #14100f; }
   .ctask .ctitem i { width: 16px; height: 16px; border: 1.5px solid var(--u-line2); font-size: 10px; }
   .ctask .ctitem.ok i { background: #4cc38a; border-color: #4cc38a; }
   .ctask .ctitem.ok span { opacity: 1; color: var(--u-dim); }
@@ -1846,12 +1851,14 @@
     setTimeout(function () { if ($("isheet").hidden) devIntro(); else { msg("Count task complete! The deviations are unlocked. 🎉"); confetti(1); } }, 500);
   }
   function ctItems(box) {   /* the two task lines with ✓ / progress */
-    [[ctRun(), 3, "Count drill: 3 right in a row (" + ctRun() + "/3)"], [ctTc(), 10, "True count & bet: 10 right in a row (" + ctTc() + "/10)"], [ctPb(), 10, "Practice (All): 10 right bets in a row (" + ctPb() + "/10)"]].forEach(function (x) {
-      var r = el("div", "ctitem" + (x[0] >= x[1] ? " ok" : "")); r.appendChild(el("i", "", x[0] >= x[1] ? "✓" : "")); r.appendChild(el("span", "", x[2])); box.appendChild(r); });
+    var q = CTK(), a = ctRun() >= 3 ? 3 : RN ? Math.min(3, RN.fair) : 0, t = ctTc() >= 10 ? 10 : Math.min(10, q.tc), p = ctPb() >= 10 ? 10 : Math.min(10, q.pb || 0);   /* the streak as it stands now: a mistake takes it back to 0 */
+    [[a, 3, "Count drill: 3 right in a row (" + a + "/3)"], [t, 10, "True count & bet: 10 right in a row (" + t + "/10)"], [p, 10, "Practice (All): 10 right bets in a row (" + p + "/10)"]].forEach(function (x) {
+      var r = el("div", "ctitem" + (x[0] >= x[1] ? " ok" : "")); r.appendChild(el("i", "", x[0] >= x[1] ? "✓" : "")); var tx = trNow(x[2]); r.appendChild(el("span", "notr", x[0] >= x[1] ? tx.replace(/\s*[(（]\d+\/\d+[)）]\s*$/, "") : tx)); box.appendChild(r); });
   }
   function ctBanner() {   /* task box on top of the Count tab while step 2 is open */
     var b = $("ctask"); if (!b) return; b.hidden = phase() !== 1; if (b.hidden) return;
     b.textContent = ""; b.appendChild(el("b", "", "Count task (unlocks the deviations):")); ctItems(b);
+    requestAnimationFrame(function () { [].forEach.call(b.querySelectorAll(".ctitem span"), function (s) { var f = 13; while (f > 10 && s.scrollWidth > s.clientWidth) { f -= .5; s.style.fontSize = f + "px"; } }); });   /* the numbers at the end must be readable in every language */
   }
   function goCount(m) {   /* open the Count tab on a drill */
     if (mode !== "count") tab("count");
@@ -2870,23 +2877,40 @@
     body(); runHud(); cidle("Count each card: 2–6 = +1 · 7–9 = 0 · 10–A = −1."); ctl([{ t: "Stop", on: function () { runIntro(false); } }]);
     if (!shuffleFx($("cstage"), runResume)) runResume();
   }
+  /* cards nobody can see are not dealt: while a sheet covers the stage or the app is in the background the drill waits, and the card on the table stays its full time afterwards */
+  function runHidden() { return document.hidden || [].some.call(document.querySelectorAll(".sheet"), function (s) { return !s.hidden; }); }
   function runResume() {
-    var b = body(); RN.spot = el("div", "deckspot"); b.appendChild(RN.spot);
+    var b = body(), on = RN.dealt > 0 || RN.rc; RN.seg = []; RN.from = RN.rc; ctBanner(); RN.spot = el("div", "deckspot"); b.appendChild(RN.spot);
     RN.askAt = RN.dealt + 10 + rnd(21);
-    cidle("Count each card: 2–6 = +1 · 7–9 = 0 · 10–A = −1.");
+    cidle(on ? "Keep counting from " + signed(RN.rc) + "." : "Count each card: 2–6 = +1 · 7–9 = 0 · 10–A = −1.");
     ctl([{ t: "Stop", on: function () { runIntro(false); } }]);
     runHud(); cLater(runTick, 350);
   }
   function runHud() { hud("Count drill", (RN.streak ? "Streak " + RN.streak + " · " : "") + mmss(RN.live)); }
   function runTick() {
+    if (runHidden()) { RN.held = true; return cLater(runTick, 250); }
+    if (RN.held) { RN.held = false; return cLater(runTick, cspd); }
     if (RN.dealt >= RN.askAt) return runAsk();
-    if (RN.shoe.length <= RN.cut) { RN.shoe = shoe(6); RN.rc = 0; msg("Shuffle! New 6-deck shoe, the count starts at 0."); }
+    if (RN.shoe.length <= RN.cut) { RN.shoe = shoe(6); RN.rc = 0; RN.seg = []; RN.from = 0; cidle("Shuffle! New 6-deck shoe, the count starts at 0."); msg("Shuffle! New 6-deck shoe, the count starts at 0."); }
     var old = RN.spot.firstChild; if (old) { old.classList.add("out"); setTimeout(function () { old.remove(); }, 250); }
     if (cspd > 1600) RN.slowest = true;
-    var c = RN.shoe.pop(), ce = cardEl(c, 0); RN.rc += HL(c); ce.style.animationDuration = Math.min(.4, cspd / 1600) + "s"; RN.spot.appendChild(ce);
+    var c = RN.shoe.pop(), ce = cardEl(c, 0); RN.rc += HL(c); RN.seg.push(c); ce.style.animationDuration = Math.min(.4, cspd / 1600) + "s"; RN.spot.appendChild(ce);
     RN.dealt += cspd / 1000; RN.live += cspd / 1000; runHud();
     cLater(runTick, cspd);
   }
+  /* after a wrong answer: every card since the last question with the count after it, so the player can see where it slipped */
+  function runLog() {
+    var b = body(), n = RN.from, g = el("div", "rlog notr"), t = $("cstage"), w0 = t.clientWidth > 600 ? 50 : 34, w, q;
+    function cell(top, v, cls) { var c = el("span", cls); c.appendChild(el("b", "", top)); c.appendChild(el("i", "", signed(v))); g.appendChild(c); }
+    if (n) cell("•", n, "from");
+    RN.seg.forEach(function (c) { var h = HL(c); n += h; cell(c.r, n, h > 0 ? "up" : h < 0 ? "dn" : ""); });
+    g.lastChild.classList.add("end");
+    q = b.appendChild(el("div", "subq rlogq", trNow("The cards since the last question, with the count after each one:"))); b.appendChild(g);
+    function fit() { for (w = w0; w > 19; w--) { g.style.setProperty("--rl", w + "px"); if (t.scrollHeight <= t.clientHeight + 1) return true; } }
+    function lay() { if (g.isConnected && (!fit() || w < 26) && !$("ctask").hidden) { $("ctask").hidden = true; fit(); } if (g.isConnected && t.scrollHeight > t.clientHeight + 1) { q.hidden = true; fit(); } }   /* on a small screen the task box makes room; it is back with the next cards */
+    lay(); requestAnimationFrame(function () { requestAnimationFrame(lay); });   /* once more when the translated texts are in place */
+  }
+  function runRoom() { var f = $("cfb"); fitBox(f); if (f.scrollHeight > f.clientHeight + 1 && !$("ctask").hidden) { $("ctask").hidden = true; fitBox(f); } }
   function runAsk() {
     var b = body(); b.appendChild(el("div", "bigq", "Running count?"));
     var st = stepper(0, "running count"); STEP = st; b.appendChild(st);
@@ -2898,12 +2922,15 @@
       save(); pushBoard(); ctCheck();
       if (right) {
         cfb("Correct: " + signed(RN.rc) + ".", true, "Well done!" + (RN.streak > 1 ? " " + RN.streak + " in a row! 🔥" : ""));
+        $("cfb").appendChild(document.createTextNode(" ")); $("cfb").appendChild(el("span", "", "Keep counting from " + signed(RN.rc) + "."));
         if (slowest) $("cfb").appendChild(el("div", "cnote", "On Slowest this answer doesn't count toward the count task or the leaderboard: switch to Slow or Fast for that."));
       } else cfb("Not quite: it was " + signed(RN.rc) + ", you said " + signed(st.val) + ".", false, "Keep counting from " + signed(RN.rc) + ".");
       if (!right) { RN.streak = 0; RN.fair = 0; RN.live = 0; }
+      ctBanner(); if (!right) runLog();
       if (right && RN.streak % 5 === 0) confetti(.5);
       runHud(); STEP = null;
       ctl([{ t: "Continue →", primary: true, on: runResume }, { t: "Stop", on: function () { runIntro(false); } }]);
+      runRoom();
     } }]);
   }
 
@@ -4659,7 +4686,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 129;
+  var BUILD = 130;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */
