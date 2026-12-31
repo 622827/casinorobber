@@ -1244,7 +1244,7 @@
   .shc::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(45deg); border: 1.5px solid rgba(240, 200, 120, .75); background: #5a1a20; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<link rel="stylesheet" href="/deco/app.css?v=3">   <!-- the art deco look: one layer over the rules above, switched by <html class="deco"> -->
+<link rel="stylesheet" href="/deco/app.css?v=4">   <!-- the art deco look: one layer over the rules above, switched by <html class="deco"> -->
 <link rel="stylesheet" href="/deco/tabs.css?v=1">
 </head>
 <body>
@@ -1324,10 +1324,12 @@
           </div>
           <div class="hand" id="dealer"></div>
           <div class="tot dtot" id="dtot"></div>
-          <svg class="arc" viewBox="20 20 520 150" aria-hidden="true">
-            <defs><path id="arcp" d="M40 40 Q280 190 520 40"/><path id="arcq" d="M80 72 Q280 205 480 72"/></defs>
-            <text fill="#f0d48a" font-family="Instrument Serif, serif" font-size="22" letter-spacing="5" text-anchor="middle"><textPath href="#arcp" startOffset="50%">BLACKJACK PAYS 3 TO 2</textPath></text>
-            <text fill="#f0d48a" font-family="Inter, sans-serif" font-size="10.5" letter-spacing="3" text-anchor="middle" opacity=".8"><textPath href="#arcq" startOffset="50%">DEALER MUST HIT SOFT 17 · INSURANCE PAYS 2 TO 1</textPath></text>
+          <svg class="arc" viewBox="0 0 560 190" aria-hidden="true">
+            <defs><path id="arcp" d="M62 34 A 230 146 0 0 0 498 34"/><path id="arcq" d="M112 30 A 176 104 0 0 0 448 30"/></defs>
+            <path d="M94 22 A 194 116 0 0 0 466 22 L 436 27 L 430 12 A 160 84 0 0 1 130 12 L 124 27 Z" fill="#9c2230" stroke="#f2cd5c" stroke-width="2" stroke-linejoin="round"/>
+            <text class="arcs" fill="#fbf0d6" font-size="15" font-weight="700" letter-spacing="1.3" text-anchor="middle"><textPath href="#arcq" startOffset="50%">INSURANCE • PAYS 2 TO 1 • INSURANCE</textPath></text>
+            <text class="arcs" fill="#f2cd5c" stroke="#3a120c" stroke-width="3" paint-order="stroke" stroke-linejoin="round" font-size="30" font-weight="900" letter-spacing="2.4" text-anchor="middle"><textPath href="#arcp" startOffset="50%">BLACKJACK PAYS 3 TO 2</textPath></text>
+            <text class="arcs" fill="#fbf0d6" x="280" y="20" font-size="12.500" font-weight="700" letter-spacing="1" text-anchor="middle">DEALER MUST HIT SOFT 17</text>
           </svg>
           <div class="lbl">You</div>
           <div class="hands player" id="player"></div>
@@ -3443,7 +3445,7 @@
   function zTC() { return Math.floor(Z.rc / zLeft()); }
   function zDraw(up) { var c = Z.shoe.pop(); if (up) Z.rc += HL(c); zHud(); return c; }
   function zHud() {
-    if (Z.discEl && Z.discGeo) { var gn = Math.max(0, Math.min(1, 1 - Z.shoe.length / 312)), dh = Z.discGeo.h * gn; Z.discEl.setAttribute("y", Z.discGeo.y - dh); Z.discEl.setAttribute("height", dh); }
+    if (Z.discEl && Z.discGeo) { var gn = Math.max(0, Math.min(1, 1 - Z.shoe.length / 312)), dh = Z.discGeo.h * gn; Z.discEl.setAttribute("y", Z.discGeo.y - dh); Z.discEl.setAttribute("height", dh); if (Z.shoeEl) { Z.shoeEl.setAttribute("y", Z.shoeGeo.y - Z.shoeGeo.h * (1 - gn)); Z.shoeEl.setAttribute("height", Z.shoeGeo.h * (1 - gn)); } }
     var h = $("zhud"); if (!h) return; h.textContent = "";
     var left = Z.shoe.length / 52, gone = 6 - left;
     var tray = el("span", "ztray"); tray.setAttribute("aria-hidden", "true"); var fill = el("i"); fill.style.width = (gone / 6 * 100) + "%"; tray.appendChild(fill);
@@ -3667,38 +3669,83 @@
      the straight edge; seats (cards, betting spot) stay on the felt */
   /* the felt's print, drawn to the table's size: the house rules on arcs, the insurance line, the dealer's chip rack,
      the shoe on the dealer's left and the discard tray (filling up as the shoe empties) on the right */
+  /* the four suits as small drawings (24 x 24, middle 12,12): a letter would turn into an emoji on some phones */
+  var SUITD = { s: "M12 2C9 7 3 9.500 3 14.500A4.500 4.500 0 0 0 10.800 17.600C10.700 19.500 10 21 8.500 22H15.500C14 21 13.300 19.500 13.200 17.600A4.500 4.500 0 0 0 21 14.500C21 9.500 15 7 12 2Z", h: "M12 21.500C4 15.500 2.500 12 2.500 8.500A4.900 4.900 0 0 1 12 6.600A4.900 4.900 0 0 1 21.500 8.500C21.500 12 20 15.500 12 21.500Z", d: "M12 1.500L20 12L12 22.500L4 12Z", c: "M12 2A4.700 4.700 0 0 0 8 9.200A4.700 4.700 0 1 0 10.700 16.700C10.600 19.200 10 21 8.500 22H15.500C14 21 13.400 19.200 13.300 16.700A4.700 4.700 0 1 0 16 9.200A4.700 4.700 0 0 0 12 2Z" };
+  /* the felt is printed like a real casino layout (owner): gold lettering in arcs, a red insurance ribbon, betting circles, the four suits; the chip rack, the shoe and the discard tray stand on it */
   function zPrint(g, w) {
     var f = $("zfelt"); if (!f) return;
-    var W2 = 2 * g.Rx, H2 = g.Ry, cx = g.Rx, cyR = g.cy - g.ftop, NS = "http://www.w3.org/2000/svg";
+    var W2 = 2 * g.Rx, H2 = g.Ry, cx = g.Rx, cyR = g.cy - g.ftop, NS = "http://www.w3.org/2000/svg", GOLD = "#f2cd5c", INK = "#3a120c", RED = "#9c2230", CREAM = "#fbf0d6";
     var sv = f.querySelector("svg") || f.appendChild(document.createElementNS(NS, "svg")); sv.textContent = "";
     sv.setAttribute("viewBox", "0 0 " + W2 + " " + H2); sv.setAttribute("width", W2); sv.setAttribute("height", H2);
-    function n(tag, at) { var e = document.createElementNS(NS, tag); Object.keys(at).forEach(function (k) { e.setAttribute(k, at[k]); }); sv.appendChild(e); return e; }
-    function arc(id, k) { var a = g.rx * k, b = g.ry * k; return n("path", { id: id, d: "M " + (cx - a) + " " + cyR + " A " + a + " " + b + " 0 0 0 " + (cx + a) + " " + cyR, fill: "none" }); }
-    var fs = Math.max(7, Math.min(15, g.Rx * .042)), gold = "rgba(240, 212, 138, .5)";
-    function say(id, k, txt, size, op) {
-      arc(id, k); var t = n("text", { "font-size": size, "letter-spacing": size * .22, fill: "rgba(240, 212, 138, " + op + ")", "text-anchor": "middle", "font-family": "Inter, system-ui, sans-serif", "font-weight": "700" });
-      var tp = document.createElementNS(NS, "textPath"); tp.setAttribute("href", "#" + id); tp.setAttribute("startOffset", "50%"); tp.textContent = txt; t.appendChild(tp);
+    function n(tag, at, to) { var e = document.createElementNS(NS, tag); Object.keys(at).forEach(function (k) { e.setAttribute(k, at[k]); }); (to || sv).appendChild(e); return e; }
+    /* the arcs have a measure of their own, A x B: as wide as the side places and as deep as the middle one allow, and never a steep U on a tall phone table; k = 1 is the main line */
+    var D = Math.PI / 180, A = g.rx * Math.cos(15 * D) - g.sw / 2 - 4, B = Math.min(g.ry - g.sh / 2 - 6, A * 1.12), vx = g.rx * Math.cos(52.5 * D) - g.sw / 2, vy = g.ry * Math.sin(52.5 * D) - g.sh / 2;
+    var tiny = A < 62 || B < 46;   /* a table this small gets its circles only */
+    A = Math.max(50, A); B = Math.max(44, B); if (vx > 0 && vy > 0) { var sc = Math.sqrt(vx * vx / A / A + vy * vy / B / B); if (sc < 1.09) { A *= sc / 1.09; B *= sc / 1.09; } }
+    function pt(k, deg) { var t = deg * D; return (cx - A * k * Math.cos(t)).toFixed(1) + " " + (cyR + B * k * Math.sin(t)).toFixed(1); }   /* 0 = left end, 90 = the middle nearest to you, 180 = right end */
+    function seg(k, d0, d1) { return "M " + pt(k, d0) + " A " + A * k + " " + B * k + " 0 0 " + (d1 > d0 ? 0 : 1) + " " + pt(k, d1); }
+    function suit(k, x, y, size, fill, line, op) { n("path", { d: SUITD[k], fill: fill, stroke: line, "stroke-width": 24 / size * 1.1, "stroke-linejoin": "round", "paint-order": "stroke", opacity: op || 1, transform: "translate(" + (x - size / 2) + " " + (y - size / 2) + ") scale(" + size / 24 + ")" }); }
+    /* a line of print along an arc: as large as its share of the arc allows, never above max; under min it is left out */
+    function say(id, k, txt, share, max, min, weight, fill, line) {
+      var p = n("path", { id: id, d: seg(k, 0, 180), fill: "none" }), len = p.getTotalLength();
+      var t = n("text", { "font-size": 20, "letter-spacing": 1.6, fill: fill, "text-anchor": "middle", "font-family": "'CR Felt', 'CR Times', Georgia, serif", "font-weight": weight });
+      if (line) { t.setAttribute("stroke", line); t.setAttribute("paint-order", "stroke"); t.setAttribute("stroke-linejoin", "round"); }
+      var tp = n("textPath", { href: "#" + id, startOffset: "50%" }, t); tp.textContent = txt;
+      var wide = t.getComputedTextLength() || txt.length * 16, fs = Math.min(max, 20 * len * share / wide); if (fs < min) { t.remove(); return null; }
+      t.setAttribute("font-size", fs); t.setAttribute("letter-spacing", fs * .08); if (line) t.setAttribute("stroke-width", Math.max(1.2, fs * .11));
+      return { fs: fs, half: wide * fs / 20 / len * 90 };   /* half: how far the print reaches from the middle, in degrees */
     }
-    say("zpbj", .74, "BLACKJACK PAYS 3 TO 2", fs * 1.15, .42);
-    [.5, .62].forEach(function (k) { var a = g.rx * k, b = g.ry * k; n("path", { d: "M " + (cx - a) + " " + cyR + " A " + a + " " + b + " 0 0 0 " + (cx + a) + " " + cyR, fill: "none", stroke: gold, "stroke-width": 1, opacity: .7 }); });
-    say("zpins", .575, "INSURANCE PAYS 2 TO 1", fs * .82, .5);
-    say("zph17", .4, "DEALER MUST DRAW TO 16 AND HIT SOFT 17", fs * .62, .3);
-    /* dealer's chip rack: rows of chips seen from above */
+    var k2 = .785, k1 = Math.max(.35, Math.min(.6, k2 - 13 / B)), kd = (.7 * w + 6) / B;   /* the ribbon between k1 and k2; kd: where the dealer's cards end */
+    /* border lines along the rail */
+    [[9, 1.8, .75], [14, .9, .55]].forEach(function (l) { var a = g.Rx - l[0], b = H2 - l[0]; n("path", { d: "M " + (cx - a) + " 0 A " + a + " " + b + " 0 0 0 " + (cx + a) + " 0", fill: "none", stroke: GOLD, "stroke-width": l[1], opacity: l[2] }); });
+    if (!tiny && B >= 44) {
+    /* the insurance ribbon */
+    var e0 = 13, e1 = 167, tip = (pt((k1 + k2) / 2, e0 + 3.5)), tip2 = pt((k1 + k2) / 2, e1 - 3.5);
+    var rib = seg(k2, e0, e1) + " L " + tip2 + " L " + pt(k1, e1) + " A " + A * k1 + " " + B * k1 + " 0 0 1 " + pt(k1, e0) + " L " + tip + " Z";
+    n("path", { d: rib, fill: RED, stroke: GOLD, "stroke-width": w < 40 ? 1.2 : 2, "stroke-linejoin": "round" });
+    var bh = (k2 - k1) * B, q = Math.min(3.5, bh * .14) / B;
+    if (bh > 15) [k1 + q, k2 - q].forEach(function (k) { n("path", { d: seg(k, e0 + 5, e1 - 5), fill: "none", stroke: GOLD, "stroke-width": .8, opacity: .7 }); });
+    var ki = k1 + (k2 - k1) * .5, ins = say("zpins", ki + bh * .2 / B, "INSURANCE \u2022 PAYS 2 TO 1 \u2022 INSURANCE", .74, bh * .56, 9, 700, CREAM) || say("zpins", ki + bh * .2 / B, "INSURANCE PAYS 2 TO 1", .66, bh * .6, 5, 700, CREAM);
+    /* the main line, with a rule and a diamond running out on both sides */
+    var gap = (1 - k2) * B, m = say("zpbj", 1, "BLACKJACK PAYS 3 TO 2", .66, Math.max(8, (gap - 4) / .74), 6, 900, GOLD, INK);
+    if (m && m.fs > 13) { var kr = 1 - m.fs * .34 / B, r0 = 90 - m.half - 4; if (r0 > 20) [[r0, 14], [180 - r0, 166]].forEach(function (r) { n("path", { d: seg(kr, r[0], r[1]), fill: "none", stroke: GOLD, "stroke-width": 1.6 }); var c = pt(kr, r[0]).split(" "); suit("d", +c[0], +c[1], m.fs * .5, GOLD, INK); c = pt(kr, r[1]).split(" "); suit("d", +c[0], +c[1], m.fs * .36, GOLD, INK); }); }
+    /* the dealer's rule under his cards, and the suits when there is room */
+    var kr2 = k1 - 6 / B, dl = say("zph17", kr2, "DEALER MUST DRAW TO 16 AND HIT SOFT 17", .74, 19, 6.500, 700, CREAM);
+    var room = (kr2 - kd) * B - (dl ? dl.fs : 0) - 10, ss = Math.min(26, room * .62, A * k1 * .2);
+    if (ss >= 11) ["s", "h", "c", "d"].forEach(function (k, i) { suit(k, cx + (i - 1.5) * ss * 1.5, cyR + kd * B + 4 + room / 2, ss, k === "h" || k === "d" ? "#c5303d" : "#15110f", GOLD, .95); });
+    }
+    /* a betting circle at every place */
+    var R = Math.max(40, 1.15 * w) / 2, sp = [15, 52.5, 90].map(function (a) { return [g.rx * Math.cos(a * D), g.ry * Math.sin(a * D)]; });
+    R = Math.min(R, Math.hypot(sp[0][0] - sp[1][0], sp[0][1] - sp[1][1]) / 2 - 1.5, Math.hypot(sp[1][0] - sp[2][0], sp[1][1] - sp[2][1]) / 2 - 1.5);
+    [15, 52.5, 90, 127.5, 165].forEach(function (a) {
+      var p = [cx - g.rx * Math.cos(a * D), cyR + g.ry * Math.sin(a * D)]; n("circle", { cx: p[0], cy: p[1], r: R - 3, fill: "rgba(4, 32, 22, .34)", stroke: RED, "stroke-width": 4 });
+      n("circle", { cx: p[0], cy: p[1], r: R - .5, fill: "none", stroke: GOLD, "stroke-width": 1.600 }); n("circle", { cx: p[0], cy: p[1], r: R - 5.500, fill: "none", stroke: GOLD, "stroke-width": 1 });
+    });
+    /* the dealer's rack: chips standing on edge in their tubes */
+    var df = n("defs", {}), st = n("pattern", { id: "zpedge", width: 6, height: 3.6, patternUnits: "userSpaceOnUse" }, df); n("rect", { y: 2.7, width: 6, height: .9, fill: "#000", opacity: .42 }, st); n("rect", { width: 6, height: .7, fill: "#fff", opacity: .22 }, st);
     var rw = Math.min(W2 * .42, w * 5.2), rh = g.rack, rx0 = cx - rw / 2, cols = ["#b3262e", "#2f6db5", "#2f8f5b", "#c8742a", "#1d1a1c", "#7b4bb0"];
-    n("rect", { x: rx0 - 3, y: 3, width: rw + 6, height: rh + 4, rx: 4, fill: "rgba(8, 20, 14, .55)", stroke: "rgba(240, 212, 138, .25)" });
+    n("rect", { x: rx0 - 5, y: 1, width: rw + 10, height: rh + 8, rx: 4, fill: "#1a1312", stroke: "#c9a45c", "stroke-width": 1.2 });
     var colW = rw / cols.length;
-    cols.forEach(function (c, i) { n("rect", { x: rx0 + i * colW + 1, y: 5, width: colW - 2, height: rh, rx: Math.min(3, colW / 4), fill: c, stroke: "rgba(255, 255, 255, .35)", "stroke-width": .8, "stroke-dasharray": "2 2" }); });
+    cols.forEach(function (c, i) {
+      var x = rx0 + i * colW + 1.5, cwd = colW - 3; n("rect", { x: x, y: 5, width: cwd, height: rh, rx: 1.500, fill: c });
+      [.2, .68].forEach(function (z) { n("rect", { x: x + cwd * z, y: 5, width: cwd * .12, height: rh, fill: "#f6ecd8", opacity: .92 }); });
+      n("rect", { x: x, y: 5, width: cwd, height: rh, rx: 1.500, fill: "url(#zpedge)" });
+    });
     /* the shoe (dealer's left = our right) and the discard tray (our left) */
+    var cs = n("pattern", { id: "zpcards", width: 6, height: 2.4, patternUnits: "userSpaceOnUse" }, df); n("rect", { width: 6, height: 2.4, fill: "#f6ecd8" }, cs); n("rect", { y: 1.600, width: 6, height: .8, fill: "#bfae8b" }, cs);
     var cw = Math.max(16, w * .72), ch = cw * 1.25, y0 = 4;
-    var sx = Math.min(W2 - cw - 10, cx + rw / 2 + cw * .9);
-    n("rect", { x: sx, y: y0, width: cw, height: ch, rx: 4, fill: "#141414", stroke: "rgba(240, 212, 138, .35)" });
-    n("rect", { x: sx + 3, y: y0 + ch * .62, width: cw - 6, height: ch * .3, rx: 2, fill: "#8a2330" });
+    var sx = Math.min(W2 - cw - 10, cx + rw / 2 + cw * .9), left = Math.max(0, Math.min(1, Z.shoe.length / 312)), sm = ch * .2;
+    n("rect", { x: sx, y: y0, width: cw, height: ch, rx: 4, fill: "#17110f", stroke: "#c9a45c", "stroke-width": 1.2 });
+    n("rect", { x: sx + 3, y: y0 + 3, width: cw - 6, height: ch - sm - 5, rx: 1.500, fill: "#2c1f1a" });
+    Z.shoeGeo = { y: y0 + ch - sm - 2, h: ch - sm - 5 }; Z.shoeEl = n("rect", { x: sx + 4, y: Z.shoeGeo.y - Z.shoeGeo.h * left, width: cw - 8, height: Z.shoeGeo.h * left, fill: "url(#zpcards)" });
+    n("rect", { x: sx + cw * .2, y: y0 + ch - sm + 1, width: cw * .6, height: sm - 2, rx: 1.500, fill: "#8a2330", stroke: "#fbf4ea", "stroke-width": 1.4 });
     var dx = Math.max(10, cx - rw / 2 - cw * 1.9);
-    n("rect", { x: dx, y: y0, width: cw, height: ch, rx: 4, fill: "rgba(255, 255, 255, .06)", stroke: "rgba(240, 212, 138, .35)" });
-    var gone = Math.max(0, Math.min(1, 1 - Z.shoe.length / 312)), dh = (ch - 6) * gone;
-    Z.discEl = n("rect", { x: dx + 3, y: y0 + ch - 3 - dh, width: cw - 6, height: dh, rx: 1.5, fill: "#efe6d4", opacity: .9 });
+    n("rect", { x: dx, y: y0, width: cw, height: ch, rx: 4, fill: "rgba(120, 24, 34, .55)", stroke: "#c9a45c", "stroke-width": 1.2 });
+    var gone = 1 - left, dh = (ch - 6) * gone;
+    Z.discEl = n("rect", { x: dx + 3, y: y0 + ch - 3 - dh, width: cw - 6, height: dh, fill: "url(#zpcards)" });
     Z.discGeo = { y: y0 + ch - 3, h: ch - 6 };
   }
+  if (document.fonts && document.fonts.load) ["900", "700"].forEach(function (k) { document.fonts.load(k + " 20px 'CR Felt'", "BLACKJACK 321").then(function () { if (Z.view === "table" && Z.g) zPrint(Z.g, parseFloat($("ztable").style.getPropertyValue("--kw")) || 50); }).catch(function () {}); });   /* the print is measured again with the real letters */
   function zSize() {
     var t = $("ztable"); if (!t || !t.clientHeight || !Z.dom.length) return;
     var W = t.clientWidth, Hh = t.clientHeight, n = 5, span = 150, D = Math.PI / 180;
@@ -4606,7 +4653,7 @@
   /* ---------- automatic update: /version.json holds the live build number ----------
      Checked on start, whenever the app comes back to the foreground, and every 5 minutes;
      a newer build reloads the page (progress is saved locally, so nothing is lost). */
-  var BUILD = 126;
+  var BUILD = 127;
   var FBK_MAIL = "https://script.google.com/macros/s/AKfycbyr0HtZhynHwPfLtb0_FLAWiWkFlJuTWQd2I576GBlZSyRmSNak0I5qQzMojVJp5gPfOA/exec";   /* feedback → owner e-mail */
   $("build").textContent = "v" + BUILD;
   /* hidden owner switch: tap the version number 5 times to leave this device out of the statistics (or count it again) */

@@ -5,6 +5,9 @@
    Performance: no filter or backdrop-filter; decoration is still pictures; only transform and opacity move. */
 
 /* until Instrument Serif arrives (slow or blocked network) the phone's own serif stands in, narrowed to the same width: nothing jumps, nothing hangs over */
+/* the lettering printed on the felt: Cinzel (SIL OFL), capitals and digits only */
+@font-face { font-family: "CR Felt"; font-weight: 700; font-display: swap; src: url("/deco/felt-700.woff2") format("woff2"); }
+@font-face { font-family: "CR Felt"; font-weight: 900; font-display: swap; src: url("/deco/felt-900.woff2") format("woff2"); }
 @font-face { font-family: "CR Times"; src: local("TimesNewRomanPSMT"), local("Times New Roman"), local("LiberationSerif"), local("Liberation Serif"); size-adjust: 81%; }
 @font-face { font-family: "CR Serif"; src: local("NotoSerif-Regular"), local("Noto Serif"), local("Georgia"); size-adjust: 70%; }
 :root.deco {
@@ -68,8 +71,8 @@
 .deco .table.zt::after { content: none; }
 /* the house rule printed on the empty felt; it fades when the cards come */
 .deco body.game #table .arc { display: block; opacity: 0; transition: opacity .25s; width: 88%; }
-.deco body.game #table:not(:has(.pc)) .arc { opacity: .62; }
-.deco #table .arc text { fill: #ecd9a4; }
+.deco body.game #table:not(:has(.pc)) .arc { opacity: .96; }
+.deco #table .arc text { font-family: "CR Felt", "CR Times", Georgia, serif; }
 /* the plates on the felt */
 .deco .pcount .cb { border-radius: 4px; background: rgba(13, 15, 23, .88); border-color: var(--d-line); }
 .deco .pcount .cb small { color: var(--d-gold); letter-spacing: .1em; }
@@ -309,4 +312,25 @@
 /* the lowest phones: smaller portraits that stand on the felt, clear of the captions of the tables above */
 @media (max-width: 520px) and (max-height: 600px) { .zfdl { transform: translate(-50%, -14%); } .deco .zfdl .zpic { width: 30px; height: 30px; } }
 /* the print on the felt keeps clear of the shoe on phones */
-@media (max-width: 520px) { .deco body.game #table .arc { width: 66%; } }
+@media (max-width: 520px) { .deco body.game #table .arc { width: 80%; transform: translate(-50%, -30%); } }
+
+/* ---- the printed casino felt ---- */
+:root.deco { --felt-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='%23041d14' fill-opacity='.13'%3E%3Cpath transform='translate(6 6) scale(.84)' d='M12 2C9 7 3 9.500 3 14.500A4.500 4.500 0 0 0 10.800 17.600C10.700 19.500 10 21 8.500 22H15.500C14 21 13.300 19.500 13.200 17.600A4.500 4.500 0 0 0 21 14.500C21 9.500 15 7 12 2Z'/%3E%3Cpath transform='translate(38 6) scale(.84)' d='M12 1.500L20 12L12 22.500L4 12Z'/%3E%3Cpath transform='translate(6 38) scale(.84)' d='M12 21.500C4 15.500 2.500 12 2.500 8.500A4.900 4.900 0 0 1 12 6.600A4.900 4.900 0 0 1 21.500 8.500C21.500 12 20 15.500 12 21.500Z'/%3E%3Cpath transform='translate(38 38) scale(.84)' d='M12 2A4.700 4.700 0 0 0 8 9.200A4.700 4.700 0 1 0 10.700 16.700C10.600 19.200 10 21 8.500 22H15.500C14 21 13.400 19.200 13.300 16.700A4.700 4.700 0 1 0 16 9.200A4.700 4.700 0 0 0 12 2Z'/%3E%3C/svg%3E"); }
+.deco body.game #ztable > .zfeltbg { background: radial-gradient(80% 60% at 50% 30%, rgba(255, 255, 220, .12), transparent 70%), var(--felt-print) 50% 0 / 64px, radial-gradient(95% 80% at 50% 26%, #2b8c63 0, #237a55 42%, #1a6245 74%, #124733 100%); }
+.deco .karc { display: none; }
+.deco .kseats .oseat .ospot { border-color: transparent; background: none; box-shadow: none; }
+.deco .kseats .oseat.mine .ospot { background: radial-gradient(circle, rgba(242, 205, 92, .3), transparent 68%); } .deco .kseats .oseat.sel .ospot { box-shadow: 0 0 0 3px rgba(242, 205, 92, .45), 0 0 22px rgba(242, 205, 92, .4); }
+.deco .kseats .oseat.free .ospot::after { color: #f2cd5c; }
+.deco .kseats .oseat.free { opacity: .9; }
+@media (max-width: 520px) { .deco body.game #ztable > .zfeltbg { background-size: auto, 40px, auto; } }
+/* the chip of a taken place lies in the middle of its printed circle: the name and the button under it take no room */
+.deco .kseats .oseat:not(.has):not(.free) .who { display: none; }
+.deco .kseats .oseat:not(.has):not(.free) { padding: 0; gap: 0; } .deco .kseats .oseat:not(.has):not(.free) .hrow { height: 0; }
+.deco .kseats .oseat:not(.has):not(.free) .ostand { position: absolute; left: 50%; top: calc(100% + 3px); bottom: auto; margin: 0; transform: translateX(-50%); }
+/* Practice stands on the same cloth */
+.deco #table { background: radial-gradient(80% 60% at 50% 30%, rgba(255, 255, 220, .12), transparent 70%), var(--felt-print) 50% 0 / 64px, radial-gradient(95% 80% at 50% 26%, #2b8c63 0, #237a55 42%, #1a6245 74%, #124733 100%); }
+@media (max-width: 520px) { .deco #table { background-size: auto, 40px, auto; } }
+@media (min-width: 900px) { .deco body.game #table .arc { max-width: 600px; } }
+/* a phone on its side: the two insurance buttons keep a height you can tap */
+@media (orientation: landscape) and (max-height: 520px) { .deco #zctl > button { flex: none; min-height: 34px; } }
+@media (max-width: 360px) { .deco body.game #table .arc { width: 76%; transform: translate(-50%, -8%); } }

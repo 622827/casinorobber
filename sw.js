@@ -1,13 +1,13 @@
 /* Casino Robber – offline support for the whole site.
    Pages: network first (updates arrive at once), cache when offline. Assets, Firebase SDK, fonts: cache first, refreshed in the background.
    Firestore / Google sign-in traffic is never cached. */
-var VERSION = "cr-v126";
+var VERSION = "cr-v127";
 var CORE = [
   "/", "/app/", "/privacy.html", "/firebase-config.json", "/favicon.ico", "/manifest.json",
   "/i18n.js", "/install.js", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-96.png", "/icons/icon.svg",
   "/img/spade-happy.svg", "/img/spade-cheer.svg", "/img/spade-think.svg", "/img/spade-sad.svg", "/img/spade-teach.svg",
   "/img/spade-cheer-face.svg", "/img/spade-think-face.svg", "/img/spade-sad-face.svg", "/img/vera.svg",
-  "/deco/app.css?v=3",
+  "/deco/app.css?v=4", "/deco/felt-700.woff2", "/deco/felt-900.woff2",
   "/deco/tabs.css?v=1",
   "/img/dealers/fiona.svg", "/img/dealers/joy.svg", "/img/dealers/wendy.svg", "/img/dealers/nadia.svg", "/img/dealers/kevin.svg", "/img/dealers/duncan.svg", "/img/dealers/dominic.svg", "/img/dealers/elliot.svg", "/img/dealers/vera.svg", "/img/dealers/isla.svg", "/img/dealers/keith.svg", "/img/dealers/warren.svg", "/img/dealers/yvonne.svg", "/img/dealers/arm-v.svg", "/img/dealers/arm-0.svg", "/img/dealers/arm-1.svg", "/img/dealers/arm-2.svg", "/img/dealers/arm-3.svg", "/img/dealers/arm-5.svg", "/img/dealers/arm-6.svg", "/img/bosses/a.svg", "/img/bosses/a-sus.svg", "/img/bosses/b.svg", "/img/bosses/b-sus.svg", "/img/bosses/c.svg", "/img/bosses/c-sus.svg",
   "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js",
