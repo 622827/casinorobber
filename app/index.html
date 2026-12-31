@@ -4697,5 +4697,17 @@
     });
 })();
 </script>
+<script>
+/* deco: a soft fade at the foot of the explanation box while there is more to scroll to */
+(function () {
+  ["fb", "cfb"].forEach(function (id) {
+    var b = document.getElementById(id); if (!b) return;
+    function f() { b.classList.toggle("more", b.scrollHeight - b.clientHeight - b.scrollTop > 6 && getComputedStyle(b).overflowY === "auto"); }
+    b.addEventListener("scroll", f, { passive: true }); addEventListener("resize", f);
+    new MutationObserver(f).observe(b, { childList: true, subtree: true, attributes: true });
+    if (window.ResizeObserver) new ResizeObserver(f).observe(b);
+  });
+})();
+</script>
 </body>
 </html>
