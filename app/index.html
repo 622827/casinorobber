@@ -3607,7 +3607,8 @@
       var sw = 1.55 * w + 10, sh = 1.4 * w + 46, av = avOf(w), dav = av * 1.1, rack = Math.max(8, w * .3), ftop = room || dav * .5;
       var Rx = Math.min(W / 2 - av * (tall ? .8 : 1) - (tall ? 4 : 6), W * .48);   /* felt half-width: the side guests sit against the rail (upright phone: half over it) */
       var top0 = !room && tall && Hh > 420 ? 26 : 0;   /* upright phone: a row above the felt for the shoe / count line */
-      var Ry0 = Hh - ftop - av - 6 - top0, Ry = Math.min(Ry0, Rx * 2.2), oy = top0 + Math.max(0, Ry0 - Ry) * .55; if (room) oy = Math.min(oy, 8);
+      var below = room && W >= 520 ? Math.min(av, 54) : av;   /* wide table with a standing dealer: only hands sit under the felt, a free margin the figure can use */
+      var Ry0 = Hh - ftop - below - 6 - top0, Ry = Math.min(Ry0, Rx * 2.2), oy = top0 + Math.max(0, Ry0 - Ry) * .55; if (room) oy = Math.min(oy, 8);
       ftop += oy; var cy = ftop + 14 + rack + 0.7 * w;
       var rx = Rx - sw / 2 - 8, ry = Ry - (cy - ftop) - sh / 2 - 8;
       return { tall: tall, sw: sw, sh: sh, av: av, dav: dav, ftop: ftop, oy: oy, rack: rack, cx: W / 2, cy: cy, Rx: Rx, Ry: Ry, rx: rx, ry: ry };
@@ -3628,9 +3629,9 @@
     }
     for (var w = 84; w >= 24; w -= 1) { var G = geom(w); if (fits(G, w)) { best = w; g = G; break; } }
     /* the front-view dealer takes only the room that is left: the most height behind the rail at which the cards keep the size found above; under 92 px (or where the felt of an upright phone would get shorter) there is a portrait in the corner instead */
-    if (g && ZFRONT) for (var q = Math.min(190, Math.round(Hh * .275)); q >= 92; q -= 2) { var F = geom(best, q); if (fits(F, best) && (!g.tall || F.Ry >= g.Ry * .975)) { g = F; front = 1; break; } }
-    /* between two rounds the summary takes height from the table: no cards are out, so the seats may move closer rather than the dealer walking off after every hand */
-    if (g && ZFRONT && !front && $("v-casino").classList.contains("zbetween")) for (var q2 = Math.round(Hh * .275); q2 >= 92 && !front; q2 -= 4) for (var w2 = best - 1; w2 >= 24; w2 -= 1) { var F2 = geom(w2, q2); if (fits(F2, w2)) { best = w2; g = F2; front = 1; break; } }
+    if (g && ZFRONT) for (var full = Math.min(190, Math.round(Hh * .275)), least = W >= 520 ? Math.max(92, Math.round(full * .65)) : 92, q = full; q >= least; q -= 2) { var F = geom(best, q); if (fits(F, best) && (W >= 520 || !g.tall || F.Ry >= g.Ry * .975)) { g = F; front = 1; break; } }
+    /* on an upright screen the summary between two rounds takes height from the table: with no cards out the seats may move closer rather than the dealer walking off after every hand */
+    if (g && ZFRONT && !front && g.tall && $("v-casino").classList.contains("zbetween") && !t.querySelector(".pc")) for (var q2 = Math.round(Hh * .275); q2 >= 92 && !front; q2 -= 4) for (var w2 = best - 1; w2 >= 24; w2 -= 1) { var F2 = geom(w2, q2); if (fits(F2, w2)) { best = w2; g = F2; front = 1; break; } }
     if (!g) { best = 24; g = geom(24); g.rx = Math.max(40, g.rx); g.ry = Math.max(40, g.ry); }
     g.front = front; t.classList.toggle("zfront", !!front); t.style.setProperty("--zft", g.ftop + "px");
     Z.g = g; zSpecPlace(); if (Z.heat) zBoss(Z.heat, true);
@@ -3677,7 +3678,8 @@
   function czMine() { var a = []; (Z.t ? Z.t.seats : []).forEach(function (s, k) { if (s && s.me) a.push(k); }); return a; }
   function zfb(nodes, idle) {
     var vc = $("v-casino"), sum = Z.phase === "bet" || Z.phase === "idle", fb = $("zfb");
-    vc.classList.toggle("zbetween", sum);
+    var was = vc.classList.contains("zbetween"); vc.classList.toggle("zbetween", sum);
+    if (ZFRONT && was !== sum && Z.view === "table") zSize();   /* the card size follows at once, also where the table keeps its size */
     if (sum) fb.style.height = "";   /* during a round the message box keeps the height of its first line (longer text scrolls), so the table does not resize under the cards */
     fb.className = "fb" + (idle ? " idle" : "");
     if (!sum && !fb.style.height && getComputedStyle(vc).display === "flex") { fb.textContent = "\u00a0"; fb.style.height = fb.offsetHeight + "px"; }
